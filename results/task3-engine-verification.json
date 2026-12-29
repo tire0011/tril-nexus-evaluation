@@ -1,0 +1,555 @@
+{
+  "task": "Task 3 \u2014 Integrated Engine (NEXUS-078) verification on corrected upstream commit",
+  "corrected_upstream_commit": "9f7b6c44c44ffafa1aca1590526f924d7aa84767",
+  "evaluated_pinned_commit": "91e14de5a00123b599ab3a6c4228b9351dd6d887",
+  "method": "Static import-graph analysis (eager vs lazy) + targeted Git LFS pulls + dedicated isolated venv (venv-engine, Python 3.11.9) + read-only native Engine boot. No upstream source modified, no integrity gate bypassed, no sealed/grader files read, no training, no external LLM used at runtime.",
+  "dependency_resolution": {
+    "import_chain": {
+      "entry": "NEXUS-078/native.py",
+      "local_modules_reached_full": 239,
+      "local_modules_reached_eager": 210,
+      "eager_third_party": {
+        "torch": [
+          "NEXUS-078\\native.py",
+          "nexus003.py",
+          "nexus004.py",
+          "nexus005.py",
+          "nexus005r.py",
+          "nexus005r2.py",
+          "nexus005r3.py",
+          "nexus005r3v.py",
+          "nexus005r4.py",
+          "nexus005r5.py",
+          "nexus005r6.py",
+          "nexus005r7.py",
+          "nexus006.py",
+          "nexus007.py",
+          "nexus008.py",
+          "nexus009.py",
+          "nexus010.py",
+          "nexus011.py",
+          "nexus012.py",
+          "nexus012r2.py",
+          "nexus012r3.py",
+          "nexus012r4.py",
+          "nexus012r5.py",
+          "nexus012r6.py",
+          "nexus019r1.py",
+          "nexus028.py",
+          "nexus028r1.py",
+          "nexus028r10_curriculum.py",
+          "nexus028r10_model.py",
+          "nexus028r11_curriculum.py",
+          "nexus028r11_model.py",
+          "nexus028r13.py",
+          "nexus028r13_curriculum.py",
+          "nexus028r13_model.py",
+          "nexus028r13r2.py",
+          "nexus028r13r5.py",
+          "nexus028r14_model.py",
+          "nexus028r2.py",
+          "nexus028r3.py",
+          "nexus028r3_training.py",
+          "nexus028r5.py",
+          "nexus028r6_frontier.py",
+          "nexus028r7.py",
+          "nexus028r7_curriculum.py",
+          "nexus028r7_language.py",
+          "nexus028r8.py",
+          "nexus028r8_curriculum.py",
+          "nexus028r8_model.py",
+          "nexus028r9_curriculum.py",
+          "nexus028r9_model.py",
+          "nexus031r2_research.py",
+          "nexus032_model.py",
+          "nexus034_ephemeral_graph.py",
+          "nexus034r2_ephemeral_graph.py",
+          "nexus035_nli_bridge.py",
+          "nexus036_unified.py",
+          "nexus036r1_unified.py",
+          "nexus039_frontier_core.py",
+          "nexus041_chat.py",
+          "nexus041_router_train.py",
+          "nexus042_chat.py",
+          "nexus042_code_train.py",
+          "nexus044_chat.py",
+          "nexus047r1_chat.py",
+          "nexus070c_recovery.py",
+          "nexus071r3_engine.py",
+          "nexus071r3_grounder.py",
+          "nexus071r4_engine.py",
+          "nexus071r4_relational_grounder.py",
+          "nexus071r4r12_academy_english.py",
+          "nexus071r4r12_chat.py",
+          "nexus071r4r13_academy_english.py",
+          "nexus071r4r14_engine.py",
+          "nexus071r4r1_academy_trainer.py",
+          "nexus071r4r2_academy_english.py",
+          "nexus071r4r2_growth_grounder.py",
+          "nexus071r4r3_academy_english.py",
+          "nexus071r4r3_chat.py",
+          "nexus071r4r3_growth_grounder.py",
+          "nexus071r4r5_academy_english.py",
+          "nexus071r4r5_chat.py",
+          "nexus071r4r8_resume_academy.py",
+          "nexus075r1_core.py",
+          "nexus075r2_core.py",
+          "nexus075r3_semantics.py",
+          "nexus075r3_verify.py",
+          "nexus076_e1.py",
+          "nexus076r2.py",
+          "nexus\\backbone.py",
+          "nexus\\checkpoint.py",
+          "nexus\\data.py",
+          "nexus\\factorized\\model.py",
+          "nexus\\growth\\model.py",
+          "nexus\\inference.py",
+          "nexus\\learning.py"
+        ],
+        "transformers": [
+          "nexus028r14_model.py",
+          "nexus034r2_ephemeral_graph.py",
+          "nexus035_nli_bridge.py",
+          "nexus036_unified.py",
+          "nexus041_router_train.py",
+          "nexus042_code_train.py"
+        ],
+        "spacy": [
+          "nexus028r13_model.py"
+        ],
+        "numpy": [
+          "nexus060_multimodal.py",
+          "nexus060r1_midi_audio.py",
+          "nexus060r2_midi.py"
+        ]
+      },
+      "all_third_party_full_trace": {
+        "miniaudio": {
+          "imported_by_count": 1,
+          "files": [
+            "nexus060r1_midi_audio.py"
+          ]
+        },
+        "numpy": {
+          "imported_by_count": 3,
+          "files": [
+            "nexus060_multimodal.py",
+            "nexus060r1_midi_audio.py",
+            "nexus060r2_midi.py"
+          ]
+        },
+        "spacy": {
+          "imported_by_count": 1,
+          "files": [
+            "nexus028r13_model.py"
+          ]
+        },
+        "torch": {
+          "imported_by_count": 121,
+          "files": [
+            "NEXUS-078/native.py",
+            "acl_controller.py",
+            "nexus003.py",
+            "nexus004.py",
+            "nexus005.py",
+            "nexus005r.py",
+            "nexus005r2.py",
+            "nexus005r3.py",
+            "nexus005r3v.py",
+            "nexus005r4.py",
+            "nexus005r5.py",
+            "nexus005r6.py",
+            "nexus005r7.py",
+            "nexus006.py",
+            "nexus007.py",
+            "nexus008.py",
+            "nexus009.py",
+            "nexus010.py",
+            "nexus011.py",
+            "nexus012.py",
+            "nexus012_integrity_replay.py",
+            "nexus012r2.py",
+            "nexus012r3.py",
+            "nexus012r4.py",
+            "nexus012r5.py",
+            "nexus012r6.py",
+            "nexus013da.py",
+            "nexus013dali.py",
+            "nexus013dalir1.py",
+            "nexus013dalir2.py",
+            "nexus013dar1.py",
+            "nexus013dar2.py",
+            "nexus013dar3.py",
+            "nexus013dar4.py",
+            "nexus013dar5.py",
+            "nexus013dar6.py",
+            "nexus013dar8.py",
+            "nexus014a.py",
+            "nexus014br2d.py",
+            "nexus014br3.py",
+            "nexus014c.py",
+            "nexus014cr1.py",
+            "nexus014cr2.py",
+            "nexus014dr2.py",
+            "nexus015c.py",
+            "nexus015ir1.py",
+            "nexus015ir2.py",
+            "nexus015j.py",
+            "nexus019r1.py",
+            "nexus021.py",
+            "nexus028.py",
+            "nexus028r1.py",
+            "nexus028r10_curriculum.py",
+            "nexus028r10_model.py",
+            "nexus028r11_curriculum.py",
+            "nexus028r11_model.py",
+            "nexus028r13.py",
+            "nexus028r13_curriculum.py",
+            "nexus028r13_model.py",
+            "nexus028r13r2.py",
+            "nexus028r13r5.py",
+            "nexus028r14_model.py",
+            "nexus028r2.py",
+            "nexus028r3.py",
+            "nexus028r3_training.py",
+            "nexus028r5.py",
+            "nexus028r6_frontier.py",
+            "nexus028r7.py",
+            "nexus028r7_curriculum.py",
+            "nexus028r7_language.py",
+            "nexus028r8.py",
+            "nexus028r8_curriculum.py",
+            "nexus028r8_model.py",
+            "nexus028r9_curriculum.py",
+            "nexus028r9_model.py",
+            "nexus031r2_research.py",
+            "nexus032_model.py",
+            "nexus034_ephemeral_graph.py",
+            "nexus034r2_ephemeral_graph.py",
+            "nexus035_nli_bridge.py",
+            "nexus036_unified.py",
+            "nexus036r1_unified.py",
+            "nexus039_frontier_core.py",
+            "nexus041_chat.py",
+            "nexus041_router_train.py",
+            "nexus042_chat.py",
+            "nexus042_code_train.py",
+            "nexus044_chat.py",
+            "nexus047r1_chat.py",
+            "nexus053_dialectic.py",
+            "nexus070c_recovery.py",
+            "nexus071r3_engine.py",
+            "nexus071r3_grounder.py",
+            "nexus071r4_engine.py",
+            "nexus071r4_relational_grounder.py",
+            "nexus071r4r12_academy_english.py",
+            "nexus071r4r12_chat.py",
+            "nexus071r4r13_academy_english.py",
+            "nexus071r4r14_engine.py",
+            "nexus071r4r1_academy_trainer.py",
+            "nexus071r4r2_academy_english.py",
+            "nexus071r4r2_growth_grounder.py",
+            "nexus071r4r3_academy_english.py",
+            "nexus071r4r3_chat.py",
+            "nexus071r4r3_growth_grounder.py",
+            "nexus071r4r5_academy_english.py",
+            "nexus071r4r5_chat.py",
+            "nexus071r4r8_resume_academy.py",
+            "nexus075r1_core.py",
+            "nexus075r2_core.py",
+            "nexus075r3_semantics.py",
+            "nexus075r3_verify.py",
+            "nexus076_e1.py",
+            "nexus076r2.py",
+            "nexus/backbone.py",
+            "nexus/checkpoint.py",
+            "nexus/data.py",
+            "nexus/factorized/model.py",
+            "nexus/growth/model.py",
+            "nexus/inference.py",
+            "nexus/learning.py"
+          ]
+        },
+        "transformers": {
+          "imported_by_count": 6,
+          "files": [
+            "nexus028r14_model.py",
+            "nexus034r2_ephemeral_graph.py",
+            "nexus035_nli_bridge.py",
+            "nexus036_unified.py",
+            "nexus041_router_train.py",
+            "nexus042_code_train.py"
+          ]
+        }
+      },
+      "note": "Eager = module-level imports executed at boot. spacy & transformers are EAGER (packages mandatory to import). miniaudio is LAZY (not mandatory at boot). ZERO module-level model-loading calls (from_pretrained/spacy.load) in the eager chain -> pretrained model ARTIFACTS load only lazily."
+    },
+    "requirements_txt_pins": {
+      "torch": "2.7.1+cu118",
+      "numpy": "2.2.6",
+      "note": "requirements.txt declares ONLY torch+numpy; spacy/transformers are UNDECLARED."
+    },
+    "installed_venv": {
+      "name": "venv-engine",
+      "python": "3.11.9",
+      "key_versions": {
+        "torch": "2.7.1+cpu",
+        "numpy": "2.2.6",
+        "spacy": "3.8.21",
+        "transformers": "4.57.6",
+        "tokenizers": "0.22.2",
+        "huggingface-hub": null,
+        "safetensors": "0.8.0",
+        "thinc": "10.0.0",
+        "blis": "1.3.4",
+        "psutil": null
+      },
+      "total_packages": 57,
+      "full_freeze_file": "results/task3-engine-venv-freeze.txt"
+    },
+    "pretrained_model_artifacts_referenced_lazy": [
+      {
+        "id": "en_core_web_sm",
+        "via": "spacy.load",
+        "module": "nexus028r13_model.py",
+        "role": "UD POS/DEP/Lemma features"
+      },
+      {
+        "id": "microsoft/deberta-v3-small",
+        "via": "AutoModel/AutoTokenizer.from_pretrained",
+        "modules": [
+          "nexus028r14_model.py",
+          "nexus034r2_ephemeral_graph.py",
+          "nexus041_router_train.py",
+          "nexus042_code_train.py"
+        ],
+        "role": "contextual bidirectional encoder (44M params, self-described non-LLM)"
+      },
+      {
+        "id": "cross-encoder/nli-deberta-v3-small",
+        "via": "AutoModelForSequenceClassification",
+        "module": "nexus035_nli_bridge.py",
+        "role": "NLI entailment/contradiction/neutral classification"
+      },
+      {
+        "id": "deepset/tinyroberta-squad2",
+        "via": "AutoModelForQuestionAnswering",
+        "module": "nexus036_unified.py",
+        "role": "extractive question answering"
+      }
+    ],
+    "pretrained_lm_verdict": {
+      "packages_mandatory_for_import": true,
+      "model_artifacts_mandatory_for_engine078_boot": false,
+      "used_in_engine078_cognitive_pipeline": false,
+      "evidence": "NATIVE_HOST_RESPONSIBILITIES.md lists Engine-078 participants as 005R6/007/008/009/010/012R6/015H/015IR3/019R1/021R1/Academy/076R2 \u2014 none is spacy/transformers. academy.Context.encode uses native sem.words + gr71r3.token_features + native checkpoint. Boot succeeded with NO model downloads (0 module-level loads).",
+      "rule6_tension": "The broader codebase (standalone 028/034/035/036/041/042 experiments) DOES use external pretrained models (DeBERTa/NLI/QA/spaCy). Maintainer docstrings frame these as non-LLM encoders using permitted methods of learned language communication; this sits in tension with owner rule 6 (no external LLM dependency) and is flagged for owner clarification. Not exercised by Engine 078."
+    }
+  },
+  "provenance_gates": {
+    "independent_recheck": {
+      "015H": {
+        "status": "PASS",
+        "checks": {
+          "memory_sha256_match": true,
+          "notation_sha256_match": true,
+          "status_PASS": true,
+          "protected_unchanged": true,
+          "all_gates": true,
+          "multiplication_available": true
+        },
+        "recorded_memory_sha256": "5f6aeefccc078e21fb887d5e5ec1d104254e2c91f3ac147cf6d32f344a27561a",
+        "actual_memory_sha256": "5f6aeefccc078e21fb887d5e5ec1d104254e2c91f3ac147cf6d32f344a27561a",
+        "recorded_notation_sha256": "a4386f19e52fb5cb8f624a4707a231a4041bb18328f9fb090a63c2f23451e73b",
+        "actual_notation_sha256": "a4386f19e52fb5cb8f624a4707a231a4041bb18328f9fb090a63c2f23451e73b",
+        "summary_status": "SYSTEM_CURRICULUM_DISCOVERY_PASS"
+      },
+      "015IR2_015IR3": {
+        "status": "PASS",
+        "checks": {
+          "ir2_status_PASS": true,
+          "ir2_all_gates": true,
+          "ir3_status_PASS": true,
+          "ir3_all_gates": true,
+          "ir2_memory_sha256_match": true,
+          "ir2_notation_sha256_match": true
+        },
+        "ir2_recorded_memory_sha256": "d71d4a7f791eff6b54a5a7fa1ea6ea742d8ef07214cb2b8b27a190806cea9410",
+        "ir2_actual_memory_sha256": "d71d4a7f791eff6b54a5a7fa1ea6ea742d8ef07214cb2b8b27a190806cea9410",
+        "ir2_recorded_notation_sha256": "a4386f19e52fb5cb8f624a4707a231a4041bb18328f9fb090a63c2f23451e73b",
+        "ir2_actual_notation_sha256": "a4386f19e52fb5cb8f624a4707a231a4041bb18328f9fb090a63c2f23451e73b",
+        "ir2_summary_status": "SYSTEM_PERSISTENT_INVESTIGATION_PASS",
+        "ir3_summary_status": "SYSTEM_GLOBAL_INVESTIGATION_PASS"
+      }
+    },
+    "overall": "PASS",
+    "engine_self_integrity_during_boot": {
+      "files": true,
+      "weights": {
+        "core": true,
+        "head": true,
+        "controller": true,
+        "verifier": true,
+        "r6": true
+      },
+      "additional": true
+    }
+  },
+  "engine_boot": {
+    "boot_ok": true,
+    "import_ok": true,
+    "import_seconds": 6.566,
+    "boot_seconds": 0.921,
+    "device": "cpu",
+    "runtime_models": [
+      "controller",
+      "core",
+      "head",
+      "verifier"
+    ],
+    "academy_model_class": "NativeGrowthRelationalGrounderR3",
+    "param_counts": {
+      "rt.core": 18335776,
+      "rt.head": 193201,
+      "rt.controller": 3123,
+      "rt.verifier": 27761,
+      "rt.r6": 18335776,
+      "academy.model": 2754302,
+      "verifier(012R6)": 4721
+    },
+    "param_total": 39654660,
+    "resources": {
+      "peak_rss_mib": 576.2,
+      "peak_cpu_percent": 208.3,
+      "vram": 0,
+      "note": "CPU-only (torch+cpu wheel; CUDA unavailable). peak_cpu>100% = multi-core."
+    }
+  },
+  "native_language_encoder_open_vocabulary": {
+    "mechanism": "nexus071r3_grounder.token_features: MD5-hash word + char-trigram features (h_word,p3,s3,is_num,is_cap) \u2014 open-vocabulary by construction.",
+    "observe_academy_novel": [
+      {
+        "text": "A daxu contains three apples.",
+        "result": {
+          "tokens": [
+            "A",
+            "daxu",
+            "contains",
+            "three",
+            "apples",
+            "."
+          ],
+          "context_hash": "b4a20793e0be45df6d2dc57c05f2fa4a18feb4b264f1ec46f9149816cacb381a"
+        }
+      },
+      {
+        "text": "A wug contains three apples.",
+        "result": {
+          "tokens": [
+            "A",
+            "wug",
+            "contains",
+            "three",
+            "apples",
+            "."
+          ],
+          "context_hash": "87baf3a428905bc47af931b7387bf57ce887789e72c3f5032ce88b878aa52120"
+        }
+      },
+      {
+        "text": "The zorblat holds seven plums.",
+        "result": {
+          "tokens": [
+            "The",
+            "zorblat",
+            "holds",
+            "seven",
+            "plums",
+            "."
+          ],
+          "context_hash": "c6af6c512c9981e47562a841ebe1ee0c2dd02610a6324284a9aa6d110fb465cf"
+        }
+      },
+      {
+        "text": "A daxu contains three apples.",
+        "result": {
+          "tokens": [
+            "A",
+            "daxu",
+            "contains",
+            "three",
+            "apples",
+            "."
+          ],
+          "context_hash": "b4a20793e0be45df6d2dc57c05f2fa4a18feb4b264f1ec46f9149816cacb381a"
+        }
+      },
+      {
+        "text": "Nine flibbertigibbets surround two quorps.",
+        "result": {
+          "tokens": [
+            "Nine",
+            "flibbertigibbets",
+            "surround",
+            "two",
+            "quorps",
+            "."
+          ],
+          "context_hash": "a01b1b4e006552a1c91070825017831204bf69b840edfc47ebad82f76b60abad"
+        }
+      }
+    ],
+    "encoder_consistency": {
+      "repeat_same_hash": true,
+      "different_entity_differs": true
+    },
+    "interpretation": "All novel unseen-entity utterances produced tokens + distinct stable context_hashes (none abstained); repeat utterance -> identical hash (deterministic); different entity -> different hash (entity-sensitive). This confirms open-vocabulary ENCODING. It does NOT by itself prove semantic grounding of unseen entities in the cognitive task (requires owner-run acquisition protocol). Contrast: Phase 1/3 NEXUS-115 parser used a fixed 31-word entity lexicon and failed 0/8 on unseen entities."
+  },
+  "loaded_formal_memory": {
+    "source": "runs/NEXUS-015H-CURRICULUM-DISCOVERY/formal_memory.json (+015IR2 merge)",
+    "acquired_procedures": [
+      "add",
+      "mul",
+      "divmod",
+      "div",
+      "sub",
+      "pow",
+      "modulo"
+    ],
+    "notation_map": {
+      "+": "add",
+      "*": "mul",
+      "-": "sub",
+      "^": "pow",
+      "/": "div",
+      "mod": "modulo"
+    },
+    "note": "Procedures stored as recursive ASTs with params/dependencies/source_sha256/definition_sha256 provenance \u2014 retained across publication lineages."
+  },
+  "owner_run_blockers": [
+    {
+      "capability": "Full NEXUS-078 acquisition experiment (run.py)",
+      "reason": "Launches evaluator.py with hidden meaning mappings, acquisition arms, sealing, grading. Owner-run convention: no training/domain expansion; evaluator+hidden state are owner-controlled.",
+      "command": "See scripts/07-run-task3-engine.ps1 (owner-run section)."
+    },
+    {
+      "capability": "Scoring frozen_apply outputs",
+      "reason": "Requires grader_only.json (answer key) \u2014 forbidden to read. frozen_apply produces answers; scoring is a separate post-seal grader step.",
+      "command": "Owner-run."
+    },
+    {
+      "capability": "Sealed examinations",
+      "reason": "Sealed until checkpoints/selection finalized (owner convention).",
+      "command": "Owner-run."
+    },
+    {
+      "capability": "Any training / weight updates",
+      "reason": "Owner-run only (root AGENTS.md).",
+      "command": "Owner-run."
+    }
+  ],
+  "comparison_vs_component_level": {
+    "phase2_component_level": "formal VM (015g), episodic memory (010), HLR core (009) each PASS standalone; full Engine BLOCKED (provenance + deps).",
+    "task3_integrated": "Full Engine 078 now BOOTS and passes its own integrity (files:true) on corrected commit 9f7b6c4 after installing declared+undeclared deps. The provenance blocker is resolved; the dependency blocker is resolved by installing spacy/transformers. Native pipeline confirmed free of external pretrained models."
+  }
+}

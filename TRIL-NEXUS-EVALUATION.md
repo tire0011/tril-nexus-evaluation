@@ -252,7 +252,7 @@ Every *model* checkpoint is intact. The **only** failures are the formal-memory 
 > doc changed, no source/checkpoint/manifest touched). This **corrects** the Task 1 "stale-provenance
 > packaging bug" conclusion (original preserved in `TASK1-PROVENANCE-INVESTIGATION.md`).
 
-### 10.3 Full Engine (078) boot — BLOCKED (provenance now RESOLVED in `9f7b6c4`; dependency blocker remains)
+### 10.3 Full Engine (078) boot — was BLOCKED in Phase 2; **now BOOTS** (Task 3, corrected commit `9f7b6c4`)
 1. **Integrity:** the 015H/015IR2 formal-memory provenance mismatch above — **RESOLVED** upstream in commit `9f7b6c4` (CRLF/LF root cause; independently validated — see Task 2). On the pinned `91e14de` the gate still fails closed (not bypassed).
 2. **Undeclared heavy dependencies:** the Engine import chain pulls in **spacy** and **transformers/HuggingFace (DeBERTa, AutoModelForQuestionAnswering)** via `nexus075r3_core → nexus075r2_core → nexus069_general_causal → … → nexus047_brave_search → nexus045_safe_search → nexus031_research → nexus028r1x_model`. This **contradicts** the repo's "torch+numpy only" `requirements.txt` and its "no external LLM" invariant **at the import level**. Both are lazy (loaded inside functions). I used transparent fail-loud shims (that *raise* on any real NLP/model use) to pass the imports — then hit the real 015H integrity gate. **The clean core (nexus009/010/015g/005r*) imports neither spacy nor transformers** — contamination is isolated to the full Engine wrapper.
 
@@ -408,3 +408,22 @@ Every *model* checkpoint is intact. The **only** failures are the formal-memory 
 **Central finding:** native TRIL **cannot discover/induce** new competencies from examples — that capability is **adapter-provided** (hypothesis generation + search). Native TRIL provides execution, branch verification, abstention, and provenance-tracked persistence, which the adapter reuses. Genuine autonomous learning would require a **native hypothesis-generation / program-synthesis component** plus native objective-formulation, evidence-request, composition-discovery, and revoke — integrated with (not replacing) the existing backbone, and resolution of the Phase 2 Engine blockers.
 
 **AI-assistance disclosure:** experimental code was developed with AI coding assistance (Mistral Vibe), as permitted and disclosed by the Phase 5 constraints.
+
+
+---
+
+## 16. Task 3 — integrated Engine (NEXUS-078) verification
+
+**Tested on corrected upstream commit `9f7b6c4`** (provenance fixed in Task 2). Full report: `TASK3-INTEGRATED-ENGINE-VERIFICATION.md`; evidence: `results/task3-engine-verification.json`.
+
+**Headline:** the integrated Engine **now boots and passes its own integrity checks**. Both Phase-2 blockers are resolved: (a) provenance — fixed upstream in `9f7b6c4`; (b) undeclared `spacy`/`transformers` — installed here in a dedicated isolated venv (`venv-engine`, Python 3.11.9; torch 2.7.1+cpu, numpy 2.2.6, spacy 3.8.21, transformers 4.57.6).
+
+- **Provenance gates:** 015H + 015IR2/015IR3 **PASS** (independent recheck **and** Engine self-`integrity()` → `files: true`, `weights` all true).
+- **Boot:** `Engine('cpu')` succeeds (import 6.6 s, boot 0.9 s). Runtime models `core/head/controller/verifier` + `r6`; academy model `NativeGrowthRelationalGrounderR3` — **native, no external LM**.
+- **Resources:** peak RSS **576 MiB**, peak CPU **208%** (multi-core), **0 VRAM** (CPU wheel), **39,654,660** total parameters.
+- **Pretrained LMs:** `spacy`/`transformers` **packages are mandatory to import** (eager module-level imports) but their **model artifacts are NOT used** in the Engine-078 pipeline (confirmed via `NATIVE_HOST_RESPONSIBILITIES.md` + boot with zero model downloads). The broader codebase's standalone 028/034/035/036/041/042 experiments DO use DeBERTa/NLI/QA/spaCy — flagged as tension with owner rule 6.
+- **Native language encoder is open-vocabulary** (MD5-hash word + char-trigram features): novel unseen entities (daxu/wug/zorblat/…) all encode to distinct, deterministic hashes (none abstain) — contrasts with the Phase-1/3 NEXUS-115 parser's fixed-lexicon 0/8 failure. *Encoding-level only; semantic grounding of unseen entities untested (owner-run).*
+- **Loaded formal memory:** 7 acquired arithmetic procedures (add/mul/divmod/div/sub/pow/modulo) as recursive ASTs with provenance.
+- **Owner-run (documented, not bypassed):** full acquisition experiment (`run.py` + evaluator/hidden mappings), scoring via `grader_only.json`, sealed exams, and any training.
+
+**Updated status:** the integrated Engine is **no longer blocked from booting**; behavioural evaluation (acquisition/learning/transfer/sealed exams) remains **owner-run**.

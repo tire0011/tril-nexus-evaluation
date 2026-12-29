@@ -1,0 +1,38 @@
+{
+  "repo": "<WORKSPACE>\\repo\\tril-nexus-fresh-9f7b6c4",
+  "gates": {
+    "015H": {
+      "status": "PASS",
+      "checks": {
+        "memory_sha256_match": true,
+        "notation_sha256_match": true,
+        "status_PASS": true,
+        "protected_unchanged": true,
+        "all_gates": true,
+        "multiplication_available": true
+      },
+      "recorded_memory_sha256": "5f6aeefccc078e21fb887d5e5ec1d104254e2c91f3ac147cf6d32f344a27561a",
+      "actual_memory_sha256": "5f6aeefccc078e21fb887d5e5ec1d104254e2c91f3ac147cf6d32f344a27561a",
+      "recorded_notation_sha256": "a4386f19e52fb5cb8f624a4707a231a4041bb18328f9fb090a63c2f23451e73b",
+      "actual_notation_sha256": "a4386f19e52fb5cb8f624a4707a231a4041bb18328f9fb090a63c2f23451e73b",
+      "summary_status": "SYSTEM_CURRICULUM_DISCOVERY_PASS"
+    },
+    "015IR2_015IR3": {
+      "status": "PASS",
+      "checks": {
+        "ir2_status_PASS": true,
+        "ir2_all_gates": true,
+        "ir3_status_PASS": true,
+        "ir3_all_gates": true,
+        "ir2_memory_sha256_match": true,
+        "ir2_notation_sha256_match": true
+      },
+      "ir2_recorded_memory_sha256": "d71d4a7f791eff6b54a5a7fa1ea6ea742d8ef07214cb2b8b27a190806cea9410",
+      "ir2_actual_memory_sha256": "d71d4a7f791eff6b54a5a7fa1ea6ea742d8ef07214cb2b8b27a190806cea9410",
+      "ir2_recorded_notation_sha256": "a4386f19e52fb5cb8f624a4707a231a4041bb18328f9fb090a63c2f23451e73b",
+      "ir2_actual_notation_sha256": "a4386f19e52fb5cb8f624a4707a231a4041bb18328f9fb090a63c2f23451e73b",
+      "ir2_summary_status": "SYSTEM_PERSISTENT_INVESTIGATION_PASS",
+      "ir3_summary_status": "SYSTEM_GLOBAL_INVESTIGATION_PASS"
+    }
+  }
+}

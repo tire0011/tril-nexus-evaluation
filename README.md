@@ -55,6 +55,7 @@ or its model checkpoints.
   (text mode → CRLF on Windows) + raw-byte `sha`. Upstream correction commit **`9f7b6c4`** restored the
   original CRLF bytes; a fresh clone + `git lfs pull` now reproduces all recorded hashes (independently
   validated). See `PROVENANCE-VERIFICATION.md`.
+- **Task 3 (integrated Engine verification):** on the corrected commit `9f7b6c4` the full Engine (NEXUS-078) **now boots and passes its own integrity checks** — both Phase-2 blockers resolved (provenance fixed upstream; undeclared `spacy`/`transformers` installed in a dedicated venv). The cognitive pipeline is **fully native** (no external pretrained model used). Native language encoder is **open-vocabulary** at the encoding level. Behavioural evaluation (acquisition/sealed exams/scoring) remains **owner-run**. See `TASK3-INTEGRATED-ENGINE-VERIFICATION.md`.
 
 **Bottom line:** TRIL-Nexus is a substantial, well-documented body of work, but its *demonstrated*
 capabilities are narrow and domain-bound; the integrated general-cognitive claim is not reproduced
@@ -72,6 +73,7 @@ tril-nexus-evaluation/
 ├── PHASE5-AUTONOMOUS-COMPETENCY-ACQUISITION.md  # Phase 5 report
 ├── TASK1-PROVENANCE-INVESTIGATION.md     # Task 1 (LFS-pointer hypothesis disproven; Task 2 correction)
 ├── PROVENANCE-VERIFICATION.md            # Task 2 (CRLF/LF root cause; correction 9f7b6c4 validated)
+├── TASK3-INTEGRATED-ENGINE-VERIFICATION.md # Task 3 (Engine boots on 9f7b6c4; native pipeline)
 ├── Start-CognitivePlayground.ps1         # one-command playground launcher
 ├── phase3-results.json / phase3-evidence.jsonl   # Phase 3 evidence (as produced)
 ├── phase4-results.json / phase4-evidence.jsonl   # Phase 4 evidence (as produced)
@@ -151,6 +153,9 @@ bypassed.
 .\venv\Scripts\python.exe -B .\harness\verify_provenance_freshclone.py --repo .\repo\tril-nexus-fresh-9f7b6c4
 # Task 2 — consolidated result
 .\venv\Scripts\python.exe -B .\harness\consolidate_provenance_verification.py
+
+# Task 3 — integrated Engine verification (corrected commit 9f7b6c4; dedicated venv-engine)
+.\scripts\07-run-task3-engine.ps1
 ```
 
 Owner-run steps (training / sealed examinations / full Engine boot) are **not** executed here;
@@ -158,10 +163,10 @@ exact commands are provided in `scripts/04-owner-run-commands.ps1`.
 
 ## Limitations and remaining blockers (preserved)
 
-- The **full integrated Engine** is not yet reproduced end-to-end. The 015H/015IR2 provenance
-  mismatch is **resolved** upstream in commit `9f7b6c4` (CRLF/LF root cause — see Task 2; use that
-  commit). The remaining blocker is the undeclared `spacy`/`transformers` dependencies, which require
-  **owner** action or a documented install.
+- The **full integrated Engine now boots** on commit `9f7b6c4` (Task 3) after installing the
+  previously-undeclared `spacy`/`transformers` dependencies; its pipeline is native. **Behavioural**
+  evaluation (full acquisition experiment, sealed exams, scoring via `grader_only.json`) remains
+  **owner-run** and was not executed.
 - All executed neural results concern a **narrow synthetic possession/containment microworld**;
   no claim is made about open-domain language.
 - Phase 5 hypothesis generation + search orchestration are **adapter-provided**, not native;

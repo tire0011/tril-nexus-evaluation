@@ -1,0 +1,133 @@
+{
+  "repo": "<WORKSPACE>\\repo\\tril-nexus-fresh-9f7b6c4",
+  "device": "cpu",
+  "import_ok": true,
+  "import_seconds": 6.566,
+  "boot_ok": true,
+  "boot_seconds": 0.921,
+  "integrity": {
+    "weights": {
+      "core": true,
+      "head": true,
+      "controller": true,
+      "verifier": true,
+      "r6": true
+    },
+    "additional": true,
+    "files": true,
+    "hashes": {
+      "<WORKSPACE>\\repo\\tril-nexus-fresh-9f7b6c4\\runs\\NEXUS-007\\replay\\selected.pt": "191335831268c26aff17016de8cc5eacf044763f2dbab33de4b6998372c747a8",
+      "<WORKSPACE>\\repo\\tril-nexus-fresh-9f7b6c4\\runs\\NEXUS-005R7\\frontier_deep\\selected.pt": "58257403a8ffad6c53d874a1b708a3716e568c99fcc0e9ce5129341e9ba2e0f6",
+      "<WORKSPACE>\\repo\\tril-nexus-fresh-9f7b6c4\\runs\\NEXUS-006\\controller.pt": "2f11d212e863b8dc65f31f99505cc217a968b5956128622e43134771b58850c4",
+      "<WORKSPACE>\\repo\\tril-nexus-fresh-9f7b6c4\\runs\\NEXUS-008\\verifier.pt": "5fb9087d1ac99c28a50ad4859f9e6148a4abc4effe0f106a0eb7b2a3e39aef81",
+      "<WORKSPACE>\\repo\\tril-nexus-fresh-9f7b6c4\\runs\\NEXUS-005R6\\soft_corrupt\\selected.pt": "a9a9cd40fc622489522249a908e1bc7ee0c9a40e869f3d1ea53ab75d40ab1cc4",
+      "<WORKSPACE>\\repo\\tril-nexus-fresh-9f7b6c4\\runs\\NEXUS-015H-CURRICULUM-DISCOVERY\\formal_memory.json": "5f6aeefccc078e21fb887d5e5ec1d104254e2c91f3ac147cf6d32f344a27561a",
+      "<WORKSPACE>\\repo\\tril-nexus-fresh-9f7b6c4\\runs\\NEXUS-015H-CURRICULUM-DISCOVERY\\notation_map.json": "a4386f19e52fb5cb8f624a4707a231a4041bb18328f9fb090a63c2f23451e73b",
+      "<WORKSPACE>\\repo\\tril-nexus-fresh-9f7b6c4\\runs\\NEXUS-015H-CURRICULUM-DISCOVERY\\summary.json": "d0432c3b89562c21f584e3d4acc0985c6c1954eb2e3b316311ab46abc1291e66",
+      "<WORKSPACE>\\repo\\tril-nexus-fresh-9f7b6c4\\runs\\NEXUS-015IR2-PERSISTENT-INVESTIGATION\\summary.json": "2a9bdc60c5cb88388365843f43f3772050f89b6d90b27984bf357d54cc86a5bc",
+      "<WORKSPACE>\\repo\\tril-nexus-fresh-9f7b6c4\\runs\\NEXUS-015IR3-GLOBAL-INVESTIGATION\\summary.json": "d4fe8490328961fe0c3b1c933e8ac2c84f73836ac86c85adb25a7838489ed0df",
+      "<WORKSPACE>\\repo\\tril-nexus-fresh-9f7b6c4\\runs\\NEXUS-015IR2-PERSISTENT-INVESTIGATION\\formal_memory.json": "d71d4a7f791eff6b54a5a7fa1ea6ea742d8ef07214cb2b8b27a190806cea9410",
+      "<WORKSPACE>\\repo\\tril-nexus-fresh-9f7b6c4\\runs\\NEXUS-015IR2-PERSISTENT-INVESTIGATION\\notation_map.json": "a4386f19e52fb5cb8f624a4707a231a4041bb18328f9fb090a63c2f23451e73b",
+      "<WORKSPACE>\\repo\\tril-nexus-fresh-9f7b6c4\\runs\\NEXUS-012R6\\premise_verifier.pt": "d6d69f2f26d45cceb2692d1f224efc69de5efac8708ca4ce86fd259e2f6798b5",
+      "<WORKSPACE>\\repo\\tril-nexus-fresh-9f7b6c4\\runs\\NEXUS-071R4R13-ACADEMY\\selected.pt": "5d5ce40e5674f4d32cd2c7a064f32c305d84e4d78b6ddf399665dc9e6de798cd"
+    },
+    "peak_cuda_allocated": 0
+  },
+  "param_counts": {
+    "rt.core": 18335776,
+    "rt.head": 193201,
+    "rt.controller": 3123,
+    "rt.verifier": 27761,
+    "rt.r6": 18335776,
+    "academy.model": 2754302,
+    "verifier(012R6)": 4721
+  },
+  "param_total": 39654660,
+  "runtime_models": [
+    "controller",
+    "core",
+    "head",
+    "verifier"
+  ],
+  "academy_model_class": "NativeGrowthRelationalGrounderR3",
+  "observe_academy_novel": [
+    {
+      "text": "A daxu contains three apples.",
+      "result": {
+        "tokens": [
+          "A",
+          "daxu",
+          "contains",
+          "three",
+          "apples",
+          "."
+        ],
+        "context_hash": "b4a20793e0be45df6d2dc57c05f2fa4a18feb4b264f1ec46f9149816cacb381a"
+      }
+    },
+    {
+      "text": "A wug contains three apples.",
+      "result": {
+        "tokens": [
+          "A",
+          "wug",
+          "contains",
+          "three",
+          "apples",
+          "."
+        ],
+        "context_hash": "87baf3a428905bc47af931b7387bf57ce887789e72c3f5032ce88b878aa52120"
+      }
+    },
+    {
+      "text": "The zorblat holds seven plums.",
+      "result": {
+        "tokens": [
+          "The",
+          "zorblat",
+          "holds",
+          "seven",
+          "plums",
+          "."
+        ],
+        "context_hash": "c6af6c512c9981e47562a841ebe1ee0c2dd02610a6324284a9aa6d110fb465cf"
+      }
+    },
+    {
+      "text": "A daxu contains three apples.",
+      "result": {
+        "tokens": [
+          "A",
+          "daxu",
+          "contains",
+          "three",
+          "apples",
+          "."
+        ],
+        "context_hash": "b4a20793e0be45df6d2dc57c05f2fa4a18feb4b264f1ec46f9149816cacb381a"
+      }
+    },
+    {
+      "text": "Nine flibbertigibbets surround two quorps.",
+      "result": {
+        "tokens": [
+          "Nine",
+          "flibbertigibbets",
+          "surround",
+          "two",
+          "quorps",
+          "."
+        ],
+        "context_hash": "a01b1b4e006552a1c91070825017831204bf69b840edfc47ebad82f76b60abad"
+      }
+    }
+  ],
+  "encoder_consistency": {
+    "repeat_same_hash": true,
+    "different_entity_differs": true
+  },
+  "peak_rss_bytes": 604147712,
+  "peak_rss_mib": 576.2,
+  "peak_cpu_percent": 208.3,
+  "monitor_samples": 1304
+}
