@@ -1,0 +1,22 @@
+{
+  "description": "Minimal artifacts to import nexus009/nexus010 and boot the HLR/Frontier/verifier core (below nexus021). Reference JSONs are read at module import; checkpoints are hash-pinned in nexus009_reference.json.",
+  "files": [
+    "nexus005r5_reference.json",
+    "nexus005r6_reference.json",
+    "nexus005r7_reference.json",
+    "nexus006_reference.json",
+    "nexus007_reference.json",
+    "nexus008_reference.json",
+    "nexus009_reference.json",
+    "nexus010_reference.json",
+    "nexus011_reference.json",
+    "nexus012_reference.json",
+    "nexus012r4_reference.json",
+    "nexus012r5_reference.json",
+    "nexus012r6_reference.json",
+    "runs/NEXUS-007/replay/selected.pt",
+    "runs/NEXUS-005R7/frontier_deep/selected.pt",
+    "runs/NEXUS-006/controller.pt",
+    "runs/NEXUS-008/verifier.pt"
+  ]
+}

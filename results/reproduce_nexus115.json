@@ -1,0 +1,136 @@
+{
+  "checkpoint_active": {
+    "checkpoint": "<WORKSPACE>\\repo\\tril-nexus\\NEXUS-115\\runs\\predicate-v1\\reverse-step-0512.pt",
+    "sha256_verified": true,
+    "sidecar_sha256": "f3731c3c4ade137943a602b2b699abaad76a1a060d421111ce6a5ba73582f581",
+    "computed_sha256": "f3731c3c4ade137943a602b2b699abaad76a1a060d421111ce6a5ba73582f581",
+    "version": "NEXUS-115",
+    "parent": "5af2dab7412c5fca57bb5368afa862c497f17c83666d44b513f612a051b77767",
+    "stage": "reverse",
+    "step": 512,
+    "seed": 115031,
+    "academy_dim_from_checkpoint": 192,
+    "vocab_size": 100,
+    "entity_words_count": 31,
+    "param_count": 1343034,
+    "device": "cpu"
+  },
+  "checkpoint_teacher": {
+    "checkpoint": "<WORKSPACE>\\repo\\tril-nexus\\NEXUS-115\\runs\\predicate-v1\\parse-step-0512.pt",
+    "sha256_verified": true,
+    "sidecar_sha256": "4fd351122b4647512efdd375edb5ac33c764f4bf9ea491bd3188733e800fae86",
+    "computed_sha256": "4fd351122b4647512efdd375edb5ac33c764f4bf9ea491bd3188733e800fae86",
+    "version": "NEXUS-115",
+    "parent": "5af2dab7412c5fca57bb5368afa862c497f17c83666d44b513f612a051b77767",
+    "stage": "parse",
+    "step": 512,
+    "seed": 115031,
+    "academy_dim_from_checkpoint": 192,
+    "vocab_size": 100,
+    "entity_words_count": 31,
+    "param_count": 1343034,
+    "device": "cpu"
+  },
+  "load_seconds": 0.072,
+  "parse_seconds_160rows_x2": 0.737,
+  "beam_seconds_160rows_width16": 31.187,
+  "peak_rss_bytes": 309657600,
+  "owner_recorded_peak_process_bytes": 1085136896,
+  "owner_recorded_peak_cuda_bytes": 277919744,
+  "parse_active": {
+    "total": 160,
+    "parse_exact": 152,
+    "novel_parse_exact": 8,
+    "novel_total": 8,
+    "seen_parse_exact": 144,
+    "seen_total": 152,
+    "intent": 160,
+    "relation": 152,
+    "structure": 160,
+    "polarity": 160,
+    "constraints_exact": 160,
+    "arguments": 160
+  },
+  "parse_teacher": {
+    "total": 160,
+    "parse_exact": 152,
+    "novel_parse_exact": 8,
+    "novel_total": 8,
+    "seen_parse_exact": 144,
+    "seen_total": 152,
+    "intent": 160,
+    "relation": 152,
+    "structure": 160,
+    "polarity": 160,
+    "constraints_exact": 160,
+    "arguments": 160
+  },
+  "parse_active_by_predicate_class": {
+    "unseen_inflection": {
+      "parse_exact": 40,
+      "total": 48,
+      "novel_parse_exact": 0,
+      "novel_total": 0
+    },
+    "seen_form": {
+      "parse_exact": 80,
+      "total": 80,
+      "novel_parse_exact": 0,
+      "novel_total": 0
+    },
+    "no_verb": {
+      "parse_exact": 32,
+      "total": 32,
+      "novel_parse_exact": 8,
+      "novel_total": 8
+    }
+  },
+  "realization": {
+    "greedy": {
+      "seen": 152,
+      "seen_total": 152,
+      "novel": 0,
+      "novel_total": 8,
+      "rate": 0.95
+    },
+    "beam_top_reverse": {
+      "seen": 152,
+      "seen_total": 152,
+      "novel": 0,
+      "novel_total": 8,
+      "rate": 0.95
+    },
+    "beam_verified": {
+      "seen": 152,
+      "seen_total": 152,
+      "novel": 1,
+      "novel_total": 8,
+      "rate": 0.95625
+    },
+    "beam_faithful": {
+      "seen": 104,
+      "seen_total": 152,
+      "novel": 1,
+      "novel_total": 8,
+      "rate": 0.65625
+    },
+    "beam_oracle": {
+      "seen": 152,
+      "seen_total": 152,
+      "novel": 1,
+      "novel_total": 8,
+      "rate": 0.95625
+    }
+  },
+  "documented": {
+    "parse_exact": "152/160",
+    "novel_parse_exact": "8/8",
+    "seen_parse_exact": "144/152",
+    "unseen_inflection": "40/48",
+    "relation": "152/160",
+    "constraints_exact": "160/160",
+    "arguments": "160/160",
+    "greedy": "seen 152/152, novel 0/8",
+    "beam_faithful": "seen 104/152, novel 1/8"
+  }
+}

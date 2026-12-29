@@ -1,0 +1,1501 @@
+{
+  "load_seconds": 0.21,
+  "config": {
+    "width": 1024,
+    "heads": 16,
+    "layers": 8
+  },
+  "checkpoint_hashes": {
+    "core": "191335831268c26a",
+    "head": "58257403a8ffad6c",
+    "controller": "2f11d212e863b8dc",
+    "verifier": "5fb9087d1ac99c28"
+  },
+  "expected": {
+    "my_disjoint_reach": {
+      "trace": [
+        "E",
+        "D",
+        "H"
+      ],
+      "distance": 3
+    },
+    "my_disjoint_unreach": {
+      "trace": [
+        "E",
+        "D",
+        "H"
+      ],
+      "distance": 16
+    },
+    "my_overlap_reach": {
+      "trace": [
+        "B",
+        "C",
+        "A"
+      ],
+      "distance": 7
+    },
+    "my_disjoint_rev": {
+      "trace": [
+        "D",
+        "E"
+      ],
+      "distance": 1
+    },
+    "my_overlap_long": {
+      "trace": [
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "distance": 0
+    }
+  },
+  "runs": [
+    {
+      "mode": "clean",
+      "policy": "accept_fixed",
+      "group": "my_disjoint_reach",
+      "injected_steps": 0,
+      "initial_trace": [
+        "E",
+        "D",
+        "H"
+      ],
+      "repaired_trace": [
+        "E",
+        "D",
+        "H"
+      ],
+      "expected_trace": [
+        "E",
+        "D",
+        "H"
+      ],
+      "first_reject": null,
+      "repair_steps": 0,
+      "pred_distance": 3,
+      "expected_distance": 3,
+      "route_steps": 15,
+      "reason": 3,
+      "path_ok": true,
+      "dist_ok": true,
+      "joint": true
+    },
+    {
+      "mode": "clean",
+      "policy": "accept_fixed",
+      "group": "my_disjoint_unreach",
+      "injected_steps": 0,
+      "initial_trace": [
+        "E",
+        "D",
+        "H"
+      ],
+      "repaired_trace": [
+        "E",
+        "D",
+        "H"
+      ],
+      "expected_trace": [
+        "E",
+        "D",
+        "H"
+      ],
+      "first_reject": null,
+      "repair_steps": 0,
+      "pred_distance": 16,
+      "expected_distance": 16,
+      "route_steps": 15,
+      "reason": 3,
+      "path_ok": true,
+      "dist_ok": true,
+      "joint": true
+    },
+    {
+      "mode": "clean",
+      "policy": "accept_fixed",
+      "group": "my_overlap_reach",
+      "injected_steps": 0,
+      "initial_trace": [
+        "B",
+        "C",
+        "A"
+      ],
+      "repaired_trace": [
+        "B",
+        "C",
+        "A"
+      ],
+      "expected_trace": [
+        "B",
+        "C",
+        "A"
+      ],
+      "first_reject": null,
+      "repair_steps": 0,
+      "pred_distance": 7,
+      "expected_distance": 7,
+      "route_steps": 15,
+      "reason": 3,
+      "path_ok": true,
+      "dist_ok": true,
+      "joint": true
+    },
+    {
+      "mode": "clean",
+      "policy": "accept_fixed",
+      "group": "my_disjoint_rev",
+      "injected_steps": 0,
+      "initial_trace": [
+        "D",
+        "E"
+      ],
+      "repaired_trace": [
+        "D",
+        "E"
+      ],
+      "expected_trace": [
+        "D",
+        "E"
+      ],
+      "first_reject": null,
+      "repair_steps": 0,
+      "pred_distance": 1,
+      "expected_distance": 1,
+      "route_steps": 15,
+      "reason": 3,
+      "path_ok": true,
+      "dist_ok": true,
+      "joint": true
+    },
+    {
+      "mode": "clean",
+      "policy": "accept_fixed",
+      "group": "my_overlap_long",
+      "injected_steps": 0,
+      "initial_trace": [
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "repaired_trace": [
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "expected_trace": [
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "first_reject": null,
+      "repair_steps": 0,
+      "pred_distance": 0,
+      "expected_distance": 0,
+      "route_steps": 15,
+      "reason": 3,
+      "path_ok": true,
+      "dist_ok": true,
+      "joint": true
+    },
+    {
+      "mode": "clean",
+      "policy": "repair4_learned",
+      "group": "my_disjoint_reach",
+      "injected_steps": 0,
+      "initial_trace": [
+        "E",
+        "D",
+        "H"
+      ],
+      "repaired_trace": [
+        "E",
+        "D",
+        "H"
+      ],
+      "expected_trace": [
+        "E",
+        "D",
+        "H"
+      ],
+      "first_reject": null,
+      "repair_steps": 0,
+      "pred_distance": 3,
+      "expected_distance": 3,
+      "route_steps": 3,
+      "reason": 1,
+      "path_ok": true,
+      "dist_ok": true,
+      "joint": true
+    },
+    {
+      "mode": "clean",
+      "policy": "repair4_learned",
+      "group": "my_disjoint_unreach",
+      "injected_steps": 0,
+      "initial_trace": [
+        "E",
+        "D",
+        "H"
+      ],
+      "repaired_trace": [
+        "E",
+        "D",
+        "H"
+      ],
+      "expected_trace": [
+        "E",
+        "D",
+        "H"
+      ],
+      "first_reject": null,
+      "repair_steps": 0,
+      "pred_distance": 16,
+      "expected_distance": 16,
+      "route_steps": 8,
+      "reason": 2,
+      "path_ok": true,
+      "dist_ok": true,
+      "joint": true
+    },
+    {
+      "mode": "clean",
+      "policy": "repair4_learned",
+      "group": "my_overlap_reach",
+      "injected_steps": 0,
+      "initial_trace": [
+        "B",
+        "C",
+        "A"
+      ],
+      "repaired_trace": [
+        "B",
+        "C",
+        "A"
+      ],
+      "expected_trace": [
+        "B",
+        "C",
+        "A"
+      ],
+      "first_reject": null,
+      "repair_steps": 0,
+      "pred_distance": 7,
+      "expected_distance": 7,
+      "route_steps": 7,
+      "reason": 1,
+      "path_ok": true,
+      "dist_ok": true,
+      "joint": true
+    },
+    {
+      "mode": "clean",
+      "policy": "repair4_learned",
+      "group": "my_disjoint_rev",
+      "injected_steps": 0,
+      "initial_trace": [
+        "D",
+        "E"
+      ],
+      "repaired_trace": [
+        "D",
+        "E"
+      ],
+      "expected_trace": [
+        "D",
+        "E"
+      ],
+      "first_reject": null,
+      "repair_steps": 0,
+      "pred_distance": 1,
+      "expected_distance": 1,
+      "route_steps": 1,
+      "reason": 1,
+      "path_ok": true,
+      "dist_ok": true,
+      "joint": true
+    },
+    {
+      "mode": "clean",
+      "policy": "repair4_learned",
+      "group": "my_overlap_long",
+      "injected_steps": 0,
+      "initial_trace": [
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "repaired_trace": [
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "expected_trace": [
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "first_reject": null,
+      "repair_steps": 0,
+      "pred_distance": 0,
+      "expected_distance": 0,
+      "route_steps": 0,
+      "reason": 1,
+      "path_ok": true,
+      "dist_ok": true,
+      "joint": true
+    },
+    {
+      "mode": "clean",
+      "policy": "repair4_limited",
+      "group": "my_disjoint_reach",
+      "injected_steps": 0,
+      "initial_trace": [
+        "E",
+        "D",
+        "H"
+      ],
+      "repaired_trace": [
+        "E",
+        "D",
+        "H"
+      ],
+      "expected_trace": [
+        "E",
+        "D",
+        "H"
+      ],
+      "first_reject": null,
+      "repair_steps": 0,
+      "pred_distance": 3,
+      "expected_distance": 3,
+      "route_steps": 3,
+      "reason": 1,
+      "path_ok": true,
+      "dist_ok": true,
+      "joint": true
+    },
+    {
+      "mode": "clean",
+      "policy": "repair4_limited",
+      "group": "my_disjoint_unreach",
+      "injected_steps": 0,
+      "initial_trace": [
+        "E",
+        "D",
+        "H"
+      ],
+      "repaired_trace": [
+        "E",
+        "D",
+        "H"
+      ],
+      "expected_trace": [
+        "E",
+        "D",
+        "H"
+      ],
+      "first_reject": null,
+      "repair_steps": 0,
+      "pred_distance": -1,
+      "expected_distance": 16,
+      "route_steps": 7,
+      "reason": 3,
+      "path_ok": true,
+      "dist_ok": false,
+      "joint": false
+    },
+    {
+      "mode": "clean",
+      "policy": "repair4_limited",
+      "group": "my_overlap_reach",
+      "injected_steps": 0,
+      "initial_trace": [
+        "B",
+        "C",
+        "A"
+      ],
+      "repaired_trace": [
+        "B",
+        "C",
+        "A"
+      ],
+      "expected_trace": [
+        "B",
+        "C",
+        "A"
+      ],
+      "first_reject": null,
+      "repair_steps": 0,
+      "pred_distance": 7,
+      "expected_distance": 7,
+      "route_steps": 7,
+      "reason": 1,
+      "path_ok": true,
+      "dist_ok": true,
+      "joint": true
+    },
+    {
+      "mode": "clean",
+      "policy": "repair4_limited",
+      "group": "my_disjoint_rev",
+      "injected_steps": 0,
+      "initial_trace": [
+        "D",
+        "E"
+      ],
+      "repaired_trace": [
+        "D",
+        "E"
+      ],
+      "expected_trace": [
+        "D",
+        "E"
+      ],
+      "first_reject": null,
+      "repair_steps": 0,
+      "pred_distance": 1,
+      "expected_distance": 1,
+      "route_steps": 1,
+      "reason": 1,
+      "path_ok": true,
+      "dist_ok": true,
+      "joint": true
+    },
+    {
+      "mode": "clean",
+      "policy": "repair4_limited",
+      "group": "my_overlap_long",
+      "injected_steps": 0,
+      "initial_trace": [
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "repaired_trace": [
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "expected_trace": [
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "first_reject": null,
+      "repair_steps": 0,
+      "pred_distance": 0,
+      "expected_distance": 0,
+      "route_steps": 0,
+      "reason": 1,
+      "path_ok": true,
+      "dist_ok": true,
+      "joint": true
+    },
+    {
+      "mode": "single",
+      "policy": "accept_fixed",
+      "group": "my_disjoint_reach",
+      "injected_steps": 1,
+      "initial_trace": [
+        "E",
+        "E",
+        "A"
+      ],
+      "repaired_trace": [
+        "E",
+        "E",
+        "A"
+      ],
+      "expected_trace": [
+        "E",
+        "D",
+        "H"
+      ],
+      "first_reject": null,
+      "repair_steps": 0,
+      "pred_distance": 2,
+      "expected_distance": 3,
+      "route_steps": 15,
+      "reason": 3,
+      "path_ok": false,
+      "dist_ok": false,
+      "joint": false
+    },
+    {
+      "mode": "single",
+      "policy": "accept_fixed",
+      "group": "my_disjoint_unreach",
+      "injected_steps": 1,
+      "initial_trace": [
+        "E",
+        "A",
+        "E"
+      ],
+      "repaired_trace": [
+        "E",
+        "A",
+        "E"
+      ],
+      "expected_trace": [
+        "E",
+        "D",
+        "H"
+      ],
+      "first_reject": null,
+      "repair_steps": 0,
+      "pred_distance": 16,
+      "expected_distance": 16,
+      "route_steps": 15,
+      "reason": 3,
+      "path_ok": false,
+      "dist_ok": true,
+      "joint": false
+    },
+    {
+      "mode": "single",
+      "policy": "accept_fixed",
+      "group": "my_overlap_reach",
+      "injected_steps": 1,
+      "initial_trace": [
+        "C",
+        "D",
+        "B"
+      ],
+      "repaired_trace": [
+        "C",
+        "D",
+        "B"
+      ],
+      "expected_trace": [
+        "B",
+        "C",
+        "A"
+      ],
+      "first_reject": null,
+      "repair_steps": 0,
+      "pred_distance": 6,
+      "expected_distance": 7,
+      "route_steps": 15,
+      "reason": 3,
+      "path_ok": false,
+      "dist_ok": false,
+      "joint": false
+    },
+    {
+      "mode": "single",
+      "policy": "accept_fixed",
+      "group": "my_disjoint_rev",
+      "injected_steps": 1,
+      "initial_trace": [
+        "O",
+        "A"
+      ],
+      "repaired_trace": [
+        "O",
+        "A"
+      ],
+      "expected_trace": [
+        "D",
+        "E"
+      ],
+      "first_reject": null,
+      "repair_steps": 0,
+      "pred_distance": 5,
+      "expected_distance": 1,
+      "route_steps": 15,
+      "reason": 3,
+      "path_ok": false,
+      "dist_ok": false,
+      "joint": false
+    },
+    {
+      "mode": "single",
+      "policy": "accept_fixed",
+      "group": "my_overlap_long",
+      "injected_steps": 1,
+      "initial_trace": [
+        "B",
+        "K",
+        "H",
+        "A",
+        "B"
+      ],
+      "repaired_trace": [
+        "B",
+        "K",
+        "H",
+        "A",
+        "B"
+      ],
+      "expected_trace": [
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "first_reject": null,
+      "repair_steps": 0,
+      "pred_distance": 4,
+      "expected_distance": 0,
+      "route_steps": 15,
+      "reason": 3,
+      "path_ok": false,
+      "dist_ok": false,
+      "joint": false
+    },
+    {
+      "mode": "single",
+      "policy": "repair4_learned",
+      "group": "my_disjoint_reach",
+      "injected_steps": 1,
+      "initial_trace": [
+        "E",
+        "E",
+        "A"
+      ],
+      "repaired_trace": [
+        "E",
+        "D",
+        "H"
+      ],
+      "expected_trace": [
+        "E",
+        "D",
+        "H"
+      ],
+      "first_reject": 1,
+      "repair_steps": 2,
+      "pred_distance": 3,
+      "expected_distance": 3,
+      "route_steps": 3,
+      "reason": 1,
+      "path_ok": true,
+      "dist_ok": true,
+      "joint": true
+    },
+    {
+      "mode": "single",
+      "policy": "repair4_learned",
+      "group": "my_disjoint_unreach",
+      "injected_steps": 1,
+      "initial_trace": [
+        "E",
+        "A",
+        "E"
+      ],
+      "repaired_trace": [
+        "E",
+        "D",
+        "H"
+      ],
+      "expected_trace": [
+        "E",
+        "D",
+        "H"
+      ],
+      "first_reject": 1,
+      "repair_steps": 2,
+      "pred_distance": 16,
+      "expected_distance": 16,
+      "route_steps": 8,
+      "reason": 2,
+      "path_ok": true,
+      "dist_ok": true,
+      "joint": true
+    },
+    {
+      "mode": "single",
+      "policy": "repair4_learned",
+      "group": "my_overlap_reach",
+      "injected_steps": 1,
+      "initial_trace": [
+        "C",
+        "D",
+        "B"
+      ],
+      "repaired_trace": [
+        "B",
+        "C",
+        "A"
+      ],
+      "expected_trace": [
+        "B",
+        "C",
+        "A"
+      ],
+      "first_reject": 0,
+      "repair_steps": 3,
+      "pred_distance": 7,
+      "expected_distance": 7,
+      "route_steps": 7,
+      "reason": 1,
+      "path_ok": true,
+      "dist_ok": true,
+      "joint": true
+    },
+    {
+      "mode": "single",
+      "policy": "repair4_learned",
+      "group": "my_disjoint_rev",
+      "injected_steps": 1,
+      "initial_trace": [
+        "O",
+        "A"
+      ],
+      "repaired_trace": [
+        "D",
+        "E"
+      ],
+      "expected_trace": [
+        "D",
+        "E"
+      ],
+      "first_reject": 0,
+      "repair_steps": 2,
+      "pred_distance": 1,
+      "expected_distance": 1,
+      "route_steps": 1,
+      "reason": 1,
+      "path_ok": true,
+      "dist_ok": true,
+      "joint": true
+    },
+    {
+      "mode": "single",
+      "policy": "repair4_learned",
+      "group": "my_overlap_long",
+      "injected_steps": 1,
+      "initial_trace": [
+        "B",
+        "K",
+        "H",
+        "A",
+        "B"
+      ],
+      "repaired_trace": [
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "expected_trace": [
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "first_reject": 1,
+      "repair_steps": 4,
+      "pred_distance": 0,
+      "expected_distance": 0,
+      "route_steps": 0,
+      "reason": 1,
+      "path_ok": true,
+      "dist_ok": true,
+      "joint": true
+    },
+    {
+      "mode": "single",
+      "policy": "repair4_limited",
+      "group": "my_disjoint_reach",
+      "injected_steps": 1,
+      "initial_trace": [
+        "E",
+        "E",
+        "A"
+      ],
+      "repaired_trace": [
+        "E",
+        "D",
+        "H"
+      ],
+      "expected_trace": [
+        "E",
+        "D",
+        "H"
+      ],
+      "first_reject": 1,
+      "repair_steps": 2,
+      "pred_distance": 3,
+      "expected_distance": 3,
+      "route_steps": 3,
+      "reason": 1,
+      "path_ok": true,
+      "dist_ok": true,
+      "joint": true
+    },
+    {
+      "mode": "single",
+      "policy": "repair4_limited",
+      "group": "my_disjoint_unreach",
+      "injected_steps": 1,
+      "initial_trace": [
+        "E",
+        "A",
+        "E"
+      ],
+      "repaired_trace": [
+        "E",
+        "D",
+        "H"
+      ],
+      "expected_trace": [
+        "E",
+        "D",
+        "H"
+      ],
+      "first_reject": 1,
+      "repair_steps": 2,
+      "pred_distance": -1,
+      "expected_distance": 16,
+      "route_steps": 7,
+      "reason": 3,
+      "path_ok": true,
+      "dist_ok": false,
+      "joint": false
+    },
+    {
+      "mode": "single",
+      "policy": "repair4_limited",
+      "group": "my_overlap_reach",
+      "injected_steps": 1,
+      "initial_trace": [
+        "C",
+        "D",
+        "B"
+      ],
+      "repaired_trace": [
+        "B",
+        "C"
+      ],
+      "expected_trace": [
+        "B",
+        "C",
+        "A"
+      ],
+      "first_reject": 0,
+      "repair_steps": 2,
+      "pred_distance": -1,
+      "expected_distance": 7,
+      "route_steps": 0,
+      "reason": -1,
+      "path_ok": false,
+      "dist_ok": false,
+      "joint": false
+    },
+    {
+      "mode": "single",
+      "policy": "repair4_limited",
+      "group": "my_disjoint_rev",
+      "injected_steps": 1,
+      "initial_trace": [
+        "O",
+        "A"
+      ],
+      "repaired_trace": [
+        "D",
+        "E"
+      ],
+      "expected_trace": [
+        "D",
+        "E"
+      ],
+      "first_reject": 0,
+      "repair_steps": 2,
+      "pred_distance": 1,
+      "expected_distance": 1,
+      "route_steps": 1,
+      "reason": 1,
+      "path_ok": true,
+      "dist_ok": true,
+      "joint": true
+    },
+    {
+      "mode": "single",
+      "policy": "repair4_limited",
+      "group": "my_overlap_long",
+      "injected_steps": 1,
+      "initial_trace": [
+        "B",
+        "K",
+        "H",
+        "A",
+        "B"
+      ],
+      "repaired_trace": [
+        "B",
+        "C",
+        "D"
+      ],
+      "expected_trace": [
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "first_reject": 1,
+      "repair_steps": 2,
+      "pred_distance": -1,
+      "expected_distance": 0,
+      "route_steps": 0,
+      "reason": -1,
+      "path_ok": false,
+      "dist_ok": false,
+      "joint": false
+    },
+    {
+      "mode": "double",
+      "policy": "accept_fixed",
+      "group": "my_disjoint_reach",
+      "injected_steps": 2,
+      "initial_trace": [
+        "F",
+        "I",
+        "F"
+      ],
+      "repaired_trace": [
+        "F",
+        "I",
+        "F"
+      ],
+      "expected_trace": [
+        "E",
+        "D",
+        "H"
+      ],
+      "first_reject": null,
+      "repair_steps": 0,
+      "pred_distance": 5,
+      "expected_distance": 3,
+      "route_steps": 15,
+      "reason": 3,
+      "path_ok": false,
+      "dist_ok": false,
+      "joint": false
+    },
+    {
+      "mode": "double",
+      "policy": "accept_fixed",
+      "group": "my_disjoint_unreach",
+      "injected_steps": 2,
+      "initial_trace": [
+        "E",
+        "L",
+        "N"
+      ],
+      "repaired_trace": [
+        "E",
+        "L",
+        "N"
+      ],
+      "expected_trace": [
+        "E",
+        "D",
+        "H"
+      ],
+      "first_reject": null,
+      "repair_steps": 0,
+      "pred_distance": 7,
+      "expected_distance": 16,
+      "route_steps": 15,
+      "reason": 3,
+      "path_ok": false,
+      "dist_ok": false,
+      "joint": false
+    },
+    {
+      "mode": "double",
+      "policy": "accept_fixed",
+      "group": "my_overlap_reach",
+      "injected_steps": 2,
+      "initial_trace": [
+        "I",
+        "C",
+        "E"
+      ],
+      "repaired_trace": [
+        "I",
+        "C",
+        "E"
+      ],
+      "expected_trace": [
+        "B",
+        "C",
+        "A"
+      ],
+      "first_reject": null,
+      "repair_steps": 0,
+      "pred_distance": 3,
+      "expected_distance": 7,
+      "route_steps": 15,
+      "reason": 3,
+      "path_ok": false,
+      "dist_ok": false,
+      "joint": false
+    },
+    {
+      "mode": "double",
+      "policy": "accept_fixed",
+      "group": "my_disjoint_rev",
+      "injected_steps": 2,
+      "initial_trace": [
+        "E",
+        "L"
+      ],
+      "repaired_trace": [
+        "E",
+        "L"
+      ],
+      "expected_trace": [
+        "D",
+        "E"
+      ],
+      "first_reject": null,
+      "repair_steps": 0,
+      "pred_distance": 16,
+      "expected_distance": 1,
+      "route_steps": 15,
+      "reason": 3,
+      "path_ok": false,
+      "dist_ok": false,
+      "joint": false
+    },
+    {
+      "mode": "double",
+      "policy": "accept_fixed",
+      "group": "my_overlap_long",
+      "injected_steps": 2,
+      "initial_trace": [
+        "B",
+        "A",
+        "B",
+        "C",
+        "C"
+      ],
+      "repaired_trace": [
+        "B",
+        "A",
+        "B",
+        "C",
+        "C"
+      ],
+      "expected_trace": [
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "first_reject": null,
+      "repair_steps": 0,
+      "pred_distance": 3,
+      "expected_distance": 0,
+      "route_steps": 15,
+      "reason": 3,
+      "path_ok": false,
+      "dist_ok": false,
+      "joint": false
+    },
+    {
+      "mode": "double",
+      "policy": "repair4_learned",
+      "group": "my_disjoint_reach",
+      "injected_steps": 2,
+      "initial_trace": [
+        "F",
+        "I",
+        "F"
+      ],
+      "repaired_trace": [
+        "E",
+        "D",
+        "H"
+      ],
+      "expected_trace": [
+        "E",
+        "D",
+        "H"
+      ],
+      "first_reject": 0,
+      "repair_steps": 3,
+      "pred_distance": 3,
+      "expected_distance": 3,
+      "route_steps": 3,
+      "reason": 1,
+      "path_ok": true,
+      "dist_ok": true,
+      "joint": true
+    },
+    {
+      "mode": "double",
+      "policy": "repair4_learned",
+      "group": "my_disjoint_unreach",
+      "injected_steps": 2,
+      "initial_trace": [
+        "E",
+        "L",
+        "N"
+      ],
+      "repaired_trace": [
+        "E",
+        "D",
+        "H"
+      ],
+      "expected_trace": [
+        "E",
+        "D",
+        "H"
+      ],
+      "first_reject": 1,
+      "repair_steps": 2,
+      "pred_distance": 16,
+      "expected_distance": 16,
+      "route_steps": 8,
+      "reason": 2,
+      "path_ok": true,
+      "dist_ok": true,
+      "joint": true
+    },
+    {
+      "mode": "double",
+      "policy": "repair4_learned",
+      "group": "my_overlap_reach",
+      "injected_steps": 2,
+      "initial_trace": [
+        "I",
+        "C",
+        "E"
+      ],
+      "repaired_trace": [
+        "B",
+        "C",
+        "A"
+      ],
+      "expected_trace": [
+        "B",
+        "C",
+        "A"
+      ],
+      "first_reject": 0,
+      "repair_steps": 3,
+      "pred_distance": 7,
+      "expected_distance": 7,
+      "route_steps": 7,
+      "reason": 1,
+      "path_ok": true,
+      "dist_ok": true,
+      "joint": true
+    },
+    {
+      "mode": "double",
+      "policy": "repair4_learned",
+      "group": "my_disjoint_rev",
+      "injected_steps": 2,
+      "initial_trace": [
+        "E",
+        "L"
+      ],
+      "repaired_trace": [
+        "D",
+        "E"
+      ],
+      "expected_trace": [
+        "D",
+        "E"
+      ],
+      "first_reject": 0,
+      "repair_steps": 2,
+      "pred_distance": 1,
+      "expected_distance": 1,
+      "route_steps": 1,
+      "reason": 1,
+      "path_ok": true,
+      "dist_ok": true,
+      "joint": true
+    },
+    {
+      "mode": "double",
+      "policy": "repair4_learned",
+      "group": "my_overlap_long",
+      "injected_steps": 2,
+      "initial_trace": [
+        "B",
+        "A",
+        "B",
+        "C",
+        "C"
+      ],
+      "repaired_trace": [
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "expected_trace": [
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "first_reject": 1,
+      "repair_steps": 4,
+      "pred_distance": 0,
+      "expected_distance": 0,
+      "route_steps": 0,
+      "reason": 1,
+      "path_ok": true,
+      "dist_ok": true,
+      "joint": true
+    },
+    {
+      "mode": "double",
+      "policy": "repair4_limited",
+      "group": "my_disjoint_reach",
+      "injected_steps": 2,
+      "initial_trace": [
+        "F",
+        "I",
+        "F"
+      ],
+      "repaired_trace": [
+        "E",
+        "D"
+      ],
+      "expected_trace": [
+        "E",
+        "D",
+        "H"
+      ],
+      "first_reject": 0,
+      "repair_steps": 2,
+      "pred_distance": -1,
+      "expected_distance": 3,
+      "route_steps": 0,
+      "reason": -1,
+      "path_ok": false,
+      "dist_ok": false,
+      "joint": false
+    },
+    {
+      "mode": "double",
+      "policy": "repair4_limited",
+      "group": "my_disjoint_unreach",
+      "injected_steps": 2,
+      "initial_trace": [
+        "E",
+        "L",
+        "N"
+      ],
+      "repaired_trace": [
+        "E",
+        "D",
+        "H"
+      ],
+      "expected_trace": [
+        "E",
+        "D",
+        "H"
+      ],
+      "first_reject": 1,
+      "repair_steps": 2,
+      "pred_distance": -1,
+      "expected_distance": 16,
+      "route_steps": 7,
+      "reason": 3,
+      "path_ok": true,
+      "dist_ok": false,
+      "joint": false
+    },
+    {
+      "mode": "double",
+      "policy": "repair4_limited",
+      "group": "my_overlap_reach",
+      "injected_steps": 2,
+      "initial_trace": [
+        "I",
+        "C",
+        "E"
+      ],
+      "repaired_trace": [
+        "B",
+        "C"
+      ],
+      "expected_trace": [
+        "B",
+        "C",
+        "A"
+      ],
+      "first_reject": 0,
+      "repair_steps": 2,
+      "pred_distance": -1,
+      "expected_distance": 7,
+      "route_steps": 0,
+      "reason": -1,
+      "path_ok": false,
+      "dist_ok": false,
+      "joint": false
+    },
+    {
+      "mode": "double",
+      "policy": "repair4_limited",
+      "group": "my_disjoint_rev",
+      "injected_steps": 2,
+      "initial_trace": [
+        "E",
+        "L"
+      ],
+      "repaired_trace": [
+        "D",
+        "E"
+      ],
+      "expected_trace": [
+        "D",
+        "E"
+      ],
+      "first_reject": 0,
+      "repair_steps": 2,
+      "pred_distance": 1,
+      "expected_distance": 1,
+      "route_steps": 1,
+      "reason": 1,
+      "path_ok": true,
+      "dist_ok": true,
+      "joint": true
+    },
+    {
+      "mode": "double",
+      "policy": "repair4_limited",
+      "group": "my_overlap_long",
+      "injected_steps": 2,
+      "initial_trace": [
+        "B",
+        "A",
+        "B",
+        "C",
+        "C"
+      ],
+      "repaired_trace": [
+        "B",
+        "C",
+        "D"
+      ],
+      "expected_trace": [
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "first_reject": 1,
+      "repair_steps": 2,
+      "pred_distance": -1,
+      "expected_distance": 0,
+      "route_steps": 0,
+      "reason": -1,
+      "path_ok": false,
+      "dist_ok": false,
+      "joint": false
+    }
+  ],
+  "propose_verify": {
+    "top5_proposals": [
+      "E",
+      "A",
+      "C",
+      "G",
+      "M"
+    ],
+    "correct_first_step": "E",
+    "verifier_logits": {
+      "E": 8.15,
+      "A": -21.564,
+      "C": -3.935,
+      "G": -16.78
+    }
+  },
+  "aggregate": {
+    "clean/accept_fixed": {
+      "n": 5,
+      "path_ok": 5,
+      "dist_ok": 5,
+      "joint": 5
+    },
+    "clean/repair4_learned": {
+      "n": 5,
+      "path_ok": 5,
+      "dist_ok": 5,
+      "joint": 5
+    },
+    "clean/repair4_limited": {
+      "n": 5,
+      "path_ok": 5,
+      "dist_ok": 4,
+      "joint": 4
+    },
+    "single/accept_fixed": {
+      "n": 5,
+      "path_ok": 0,
+      "dist_ok": 1,
+      "joint": 0
+    },
+    "single/repair4_learned": {
+      "n": 5,
+      "path_ok": 5,
+      "dist_ok": 5,
+      "joint": 5
+    },
+    "single/repair4_limited": {
+      "n": 5,
+      "path_ok": 3,
+      "dist_ok": 2,
+      "joint": 2
+    },
+    "double/accept_fixed": {
+      "n": 5,
+      "path_ok": 0,
+      "dist_ok": 0,
+      "joint": 0
+    },
+    "double/repair4_learned": {
+      "n": 5,
+      "path_ok": 5,
+      "dist_ok": 5,
+      "joint": 5
+    },
+    "double/repair4_limited": {
+      "n": 5,
+      "path_ok": 2,
+      "dist_ok": 1,
+      "joint": 1
+    }
+  }
+}

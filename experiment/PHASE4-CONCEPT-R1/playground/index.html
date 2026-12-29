@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TRIL-Nexus Cognitive Playground (component-level)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --bg:#0f1115; --panel:#161a22; --fg:#e6e6e6; --muted:#9aa4b2; --accent:#4da3ff;
+          --native:#37c871; --adapter:#ffb020; --bad:#ff5d5d; --line:#2a3140; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.45 system-ui,Segoe UI,Arial; background:var(--bg); color:var(--fg); }
+  header { padding:10px 16px; border-bottom:1px solid var(--line); background:var(--panel); }
+  header h1 { margin:0; font-size:16px; }
+  .banner { background:#3a2c00; color:#ffd77a; padding:8px 16px; font-size:12px; border-bottom:1px solid var(--line); }
+  .layout { display:grid; grid-template-columns: 1fr 360px; gap:12px; padding:12px; height:calc(100vh - 92px); }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:10px; overflow:auto; }
+  .panel h2 { margin:0 0 8px; font-size:13px; color:var(--accent); text-transform:uppercase; letter-spacing:.04em; }
+  #chat { display:flex; flex-direction:column; gap:8px; }
+  #log { flex:1; overflow:auto; display:flex; flex-direction:column; gap:8px; padding:4px; }
+  .msg { padding:8px 10px; border-radius:8px; max-width:92%; white-space:pre-wrap; word-break:break-word; }
+  .msg.user { background:#1f2a3a; align-self:flex-end; }
+  .msg.sys { background:#121820; align-self:flex-start; border:1px solid var(--line); }
+  .msg .tag { font-size:10px; text-transform:uppercase; letter-spacing:.05em; margin-right:6px; }
+  .tag.native { color:var(--native); } .tag.adapter { color:var(--adapter); } .tag.warn { color:var(--bad); }
+  .row { display:flex; gap:6px; }
+  input[type=text] { flex:1; background:#0c0f14; color:var(--fg); border:1px solid var(--line);
+                     border-radius:6px; padding:8px 10px; }
+  button { background:var(--accent); color:#04121f; border:0; border-radius:6px; padding:8px 12px;
+           cursor:pointer; font-weight:600; }
+  button.secondary { background:#2a3140; color:var(--fg); }
+  button.warn { background:var(--bad); color:#fff; }
+  .mode { display:flex; gap:6px; margin-bottom:8px; }
+  .mode button.active { outline:2px solid var(--accent); }
+  .kv { font-family:ui-monospace,Consolas,monospace; font-size:12px; white-space:pre-wrap; word-break:break-word; }
+  .badge { display:inline-block; font-size:10px; padding:1px 6px; border-radius:10px; margin:1px 2px; }
+  .badge.native { background:#0d2f1c; color:var(--native); }
+  .badge.adapter { background:#3a2c00; color:var(--adapter); }
+  .badge.warn { background:#3a0d0d; color:var(--bad); }
+  .badge.muted { background:#20262f; color:var(--muted); }
+  .section { margin-bottom:12px; }
+  .muted { color:var(--muted); }
+  small { color:var(--muted); }
+  .tabs { display:flex; gap:4px; margin-bottom:8px; flex-wrap:wrap; }
+  .tabs button { padding:4px 8px; font-size:12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>TRIL-Nexus Cognitive Playground <span class="muted" style="font-size:12px">(component-level)</span></h1>
+</header>
+<div class="banner" id="banner">Loading…</div>
+<div class="layout">
+  <div class="panel" id="chat">
+    <h2>Interaction</h2>
+    <div class="mode">
+      <button id="modeChat" class="active" onclick="setMode('chat')">Chat / parse (native)</button>
+      <button id="modeTell" onclick="setMode('tell')">Teach (structured)</button>
+      <button id="modeAsk" onclick="setMode('ask')">Ask (structured)</button>
+      <button id="modeVm" onclick="setMode('vm')">Formal VM (native)</button>
+    </div>
+    <div id="log"></div>
+    <div class="row">
+      <input id="inp" type="text" placeholder="Type here…" onkeydown="if(event.key==='Enter')send()">
+      <button onclick="send()">Send</button>
+    </div>
+    <small id="hint" class="muted"></small>
+  </div>
+  <div class="panel">
+    <h2>Inspectors</h2>
+    <div class="tabs">
+      <button onclick="showTab('concepts')">Concepts</button>
+      <button onclick="showTab('memory')">Memory</button>
+      <button onclick="showTab('vm')">Competencies</button>
+      <button onclick="showTab('prov')">Provenance</button>
+      <button onclick="showTab('trace')">Traces</button>
+    </div>
+    <div id="inspector" class="kv">…</div>
+    <div class="section" style="margin-top:10px">
+      <h2>Session</h2>
+      <div class="row" style="flex-wrap:wrap;gap:6px">
+        <button class="secondary" onclick="session('save')">Save</button>
+        <button class="secondary" onclick="session('load')">Reload</button>
+        <button class="secondary" onclick="session('new_test')">New test session</button>
+        <button class="warn" onclick="session('reset')">Reset</button>
+      </div>
+      <small class="muted" id="sessionInfo"></small>
+    </div>
+  </div>
+</div>
+<script>
+let mode = 'chat';
+let currentTab = 'concepts';
+const HINTS = {
+  chat: 'Native parser (NEXUS-115 + dynamic entity binding). Try: "the daxu contains 3 apples." or "grace has 9 oranges." — possession/containment only.',
+  tell: 'Structured concept teaching (ADAPTER concept store + NATIVE memory). Try: isa(daxu, container)  ·  can(container, contain)  ·  instance(fido, daxu)  ·  contains(fido, apples, 3)',
+  ask:  'Structured question. Try: isa?(daxu, container)  ·  can?(daxu, contain)  ·  isa?(fido, container)  ·  contains?(fido, apples)',
+  vm:   'Native formal VM (nexus015g). Arithmetic over acquired procedures, e.g. "3 * 4" (abstains if not acquired).'
+};
+function setMode(m){ mode=m;
+  for (const k of ['Chat','Tell','Ask','Vm']) document.getElementById('mode'+k).classList.toggle('active', k.toLowerCase()===m);
+  document.getElementById('hint').textContent = HINTS[m]; }
+function esc(s){ return String(s).replace(/[&<>]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+function addMsg(who, html){
+  const d=document.createElement('div'); d.className='msg '+who; d.innerHTML=html;
+  const log=document.getElementById('log'); log.appendChild(d); log.scrollTop=log.scrollHeight; }
+function tag(t,cls){ return `<span class="tag ${cls}">${esc(t)}</span>`; }
+function badges(o){
+  let h='';
+  if(o.component) h+=`<span class="badge ${o.component.includes('native')?'native':'adapter'}">${esc(o.component)}</span>`;
+  if(o.valid===false) h+=`<span class="badge warn">invalid</span>`;
+  if(o.abstained) h+=`<span class="badge muted">abstained</span>`;
+  if(o.uncertainty) h+=`<span class="badge warn">uncertain</span>`;
+  return h; }
+async function post(path, body){
+  const r = await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body||{})});
+  return r.json(); }
+async function send(){
+  const inp=document.getElementById('inp'); const text=inp.value.trim(); if(!text) return;
+  inp.value=''; addMsg('user', esc(text));
+  let res;
+  if(mode==='chat'){ res=await post('/api/parse',{text});
+    if(res.supported){ addMsg('sys', tag('native','native')+badges(res)+'\n'+esc(JSON.stringify(res.frame,null,1))+(res.constraints&&Object.values(res.constraints).some(Boolean)?'\nconstraints: '+esc(JSON.stringify(res.constraints)):'')); }
+    else addMsg('sys', tag('warn','warn')+'parse unavailable: '+esc(res.error||'unsupported'));
+  } else if(mode==='tell'){ res=await post('/api/tell',{text});
+    if(res.status==='stored'){ addMsg('sys', tag('adapter','adapter')+tag('native','native')+'stored\n'+esc(JSON.stringify(res.assertion))+'\n<small>'+esc(res.note||'')+'</small>'); }
+    else addMsg('sys', tag('warn','warn')+esc(res.status)+': '+esc(res.reason||''));
+  } else if(mode==='ask'){ res=await post('/api/ask',{text});
+    if(res.question){ const a=res.adapter_concept_store, n=res.native_memory;
+      addMsg('sys', tag('adapter','adapter')+'concept store: '+esc(JSON.stringify(a))+'\n'+tag('native','native')+'native memory: '+esc(JSON.stringify(n))+'\n<small>'+esc(res.note||'')+'</small>'); }
+    else addMsg('sys', tag('warn','warn')+esc(res.reason||res.status));
+  } else if(mode==='vm'){ res=await post('/api/vm',{expression:text});
+    addMsg('sys', tag('native','native')+'VM '+esc(text)+' => '+esc(JSON.stringify(res.result))+(res.error?'\n'+esc(res.error):'')+'\n<small>acquired: '+esc((res.acquired||[]).join(', '))+'</small>'); }
+  refresh();
+}
+async function session(action){ const r=await post('/api/session',{action});
+  addMsg('sys', tag('muted','muted')+'session '+esc(action)+': '+esc(JSON.stringify(r))); refresh(); }
+async function refresh(){ const s=await (await fetch('/api/state')).json();
+  document.getElementById('banner').textContent = s.banner;
+  document.getElementById('sessionInfo').textContent = 'session: '+s.session;
+  renderInspector(s); }
+function showTab(t){ currentTab=t; refresh(); }
+function renderInspector(s){
+  const el=document.getElementById('inspector'); let h='';
+  if(currentTab==='concepts'){ const c=s.concepts_adapter;
+    h+='<span class="badge adapter">ADAPTER concept store</span>\n';
+    h+='kind: '+esc(JSON.stringify(c.kind))+'\nedges: '+esc(JSON.stringify(c.edges))+'\ncaps: '+esc(JSON.stringify(c.caps))+'\nfacts: '+esc(JSON.stringify(c.facts));
+    if(c.contradictions&&c.contradictions.length) h+='\n<span class="badge warn">contradictions</span> '+esc(JSON.stringify(c.contradictions)); }
+  else if(currentTab==='memory'){ const m=s.memory_native;
+    h+='<span class="badge native">NATIVE nexus010 memory</span>\nrecords: '+esc(m.n_records)+'\naddresses:\n'+esc((m.addresses||[]).join('\n')); }
+  else if(currentTab==='vm'){ h+='<span class="badge native">NATIVE formal VM procedures</span>\n'+esc((s.vm_procedures_native||[]).join('\n')||'(none acquired)'); }
+  else if(currentTab==='prov'){ h+='<span class="badge adapter">ADAPTER provenance log</span>\n'+esc(JSON.stringify(s.provenance_adapter,null,1)); }
+  else if(currentTab==='trace'){ h+='execution / verification trace (last 50):\n'+esc(JSON.stringify(s.trace,null,1)); }
+  el.innerHTML = esc(h).replace(/\n/g,'<br>');
+  // re-apply badges as HTML (they were escaped) — simpler: rebuild with badges allowed
+  el.innerHTML = h.replace(/\n/g,'<br>');
+}
+setMode('chat'); refresh();
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "description": "Full native-core (NEXUS-078 Engine) boot set: 005R6 soft_corrupt HLR, 015H formal memory, 015IR2/015IR3 investigation summaries+memory, 012R6 premise verifier, 071R4R13 academy grounder. Combined with manifest_core.json (4 checkpoints + 13 reference JSONs) this is the ~156 MiB minimal native-core boot.",
+  "files": [
+    "runs/NEXUS-005R6/soft_corrupt/selected.pt",
+    "runs/NEXUS-015H-CURRICULUM-DISCOVERY/formal_memory.json",
+    "runs/NEXUS-015H-CURRICULUM-DISCOVERY/notation_map.json",
+    "runs/NEXUS-015H-CURRICULUM-DISCOVERY/summary.json",
+    "runs/NEXUS-015IR2-PERSISTENT-INVESTIGATION/summary.json",
+    "runs/NEXUS-015IR2-PERSISTENT-INVESTIGATION/formal_memory.json",
+    "runs/NEXUS-015IR2-PERSISTENT-INVESTIGATION/notation_map.json",
+    "runs/NEXUS-015IR3-GLOBAL-INVESTIGATION/summary.json",
+    "runs/NEXUS-012R6/premise_verifier.pt",
+    "runs/NEXUS-071R4R13-ACADEMY/selected.pt"
+  ]
+}

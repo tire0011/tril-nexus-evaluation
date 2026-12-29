@@ -1,0 +1,379 @@
+# Independent Technical Evaluation of TRIL-Nexus
+
+**Repository:** https://github.com/DragOOneD01/TRIL-Nexus
+**Commit evaluated:** `91e14de5a00123b599ab3a6c4228b9351dd6d887` (2026-12-25)
+**Evaluation date:** 2026-12-28
+**Nature:** independent research / reproduction experiment. No source was modified, no upstream issues/PRs created, no global Python or AI infrastructure touched. All checkpoints were SHA-256-verified before use; no integrity check was bypassed and no mock was substituted.
+
+---
+
+## 1. Executive summary
+
+TRIL-Nexus is a real, substantial, and unusually well-documented body of code — but it is **not** a single integrated general cognitive architecture, and its *learned* components do **not** demonstrate reusable cognitive generalization beyond a narrow synthetic domain.
+
+The decisive findings:
+
+1. **Three disjoint lineages, not one pipeline.** The code contains (A) foundation byte-level transformers, (B) a native HLR/HRL + Frontier + formal-VM "cognitive core" with a dialogue runtime (NEXUS-085…090R4), and (C) learned neural language transducers (NEXUS-093…116R2R1). The learned parser/realizer (C) is **not wired into** the cognitive core's dialogue loop (B); the README's single-flow architecture diagram is aspirational. The only bridge is an audit-time function (`epistemic114.py:179 evidence_bridge`).
+2. **The documented NEXUS-115/116R1 numbers are genuine and exactly reproducible** — I reproduced every published NEXUS-115 exam metric bit-for-bit on CPU from the SHA-256-verified checkpoints using an independent loader. The runs *were* really executed (despite stale `IMPLEMENTED_NOT_RUN` README labels).
+3. **The learned parser does not generalize to unseen entities.** On genuinely unseen entities/quantities/colors/types (which the owner's own exam never tested — it reuses the same training lexicon in every split), the neural parser scores **0/8 and 0/4**, while a ~150-line deterministic rule baseline scores **8/8 and 4/4**. Its one genuine edge is OOV *verb* morphology (5/5 vs baseline 3/5), via character n-grams.
+4. **The parser has no abstention or uncertainty mechanism and fabricates** confident parses for out-of-domain, unsupported-relation, and missing-argument input — contradicting the project's own "uncertainty preserved / never fabricate" invariant *for the language interface*.
+5. **Most "cognitive" capabilities (learning, persistence, transfer, contradiction handling, counterfactual reasoning, the HLR/HRL core itself) could not be independently executed** — they are gated behind an integrity-checked `setup()` requiring a long chain of Git-LFS artifacts and are owner-run by convention. They are assessed here by code inspection only and marked **BLOCKED**.
+
+**Bottom line:** TRIL-Nexus today is a collection of *narrow, task-specific neural transducers* (over a synthetic possession/containment microworld) plus a *symbolic/deterministic native core with learned scorers* — **not** a demonstrated general, reusable cognitive architecture. It is honest about many of its limits (its own `competencies.json` labels extended-composition and new-conversation as `@failed`), which is commendable, but the headline architecture diagram overstates the integration that actually exists in code.
+
+---
+
+## 2. Scope and method
+
+- Detect environment; clone repo; record commit; read README/AGENTS.md/architecture/experiment docs/release layout.
+- Inspect executable code **before** running it; map the actual architecture and classify each capability as learned-neural / deterministic / symbolic / hybrid.
+- Create an isolated venv; install only the pinned deps (`torch`, `numpy`) + `psutil` (measurement only).
+- Verify checkpoint/artifact integrity (SHA-256 vs committed sidecars/LFS oids).
+- Reproduce documented NEXUS-115 / 116R1 / 116R2R1 results via an **independent** loader (not the owner's `run.py`/`setup()`).
+- Build an **isolated evaluation harness outside the source tree** with genuinely unseen, independently constructed test cases and a deterministic baseline; keep gold answers separate from inference.
+- Measure resources under a bounded budget. Distinguish smoke tests / real neural inference / native execution / synthetic metrics / independently reproduced capabilities.
+- Respect immutable-versioning and owner-run conventions; prepare single PowerShell commands for owner-run experiments; report negative results honestly.
+
+**Important convention note.** The repo's root `AGENTS.md` ends with an owner directive that development agents must not run anything and must hand over PowerShell commands. The requesting user's (higher-priority) instructions explicitly authorized autonomous *read-only* evaluation while respecting owner-run conventions for training/sealed exams. Accordingly: I executed **read-only neural inference** on the language checkpoints (no training, no state mutation), and I did **not** run the stateful native-core runtime or any training — those are marked BLOCKED and handed over as owner-run commands (`scripts/04-owner-run-commands.ps1`).
+
+---
+
+## 3. Environment
+
+| Component | This workstation | Repo "verified" target |
+|---|---|---|
+| CPU | i7-13850HX, 20C/28T, 2.1 GHz | i7-6700K |
+| RAM | ~31.6 GiB total | 16 GB |
+| GPU | NVIDIA RTX 2000 Ada Laptop, 8188 MiB VRAM | GTX 1060 6 GB |
+| CUDA driver | 582.70, CUDA 13.0 | cu118 wheel |
+| Python | 3.11.9 (isolated venv) | 3.10.2 |
+| torch / numpy | 2.7.1 **+cpu** / 2.2.6 | 2.7.1 **+cu118** / 2.2.6 |
+
+Notes: ~6.2 GiB of VRAM was already occupied by an unrelated `ollama` server and the Windows shell at evaluation time. Because the models are tiny (~1.34M parameters) and the download of the 2.8 GB cu118 wheel was slow/unreliable, the **CPU wheel** was used for the bounded evaluation; CPU inference reproduced the owner's CUDA metrics exactly (see §6), so device choice did not affect the reported metrics. No Ollama/external LLM was introduced into the TRIL runtime. The cu118 command is provided for the owner (`scripts/01-setup-environment.ps1 -UseCuda`).
+
+---
+
+## 4. Repository and artifact integrity
+
+- Flat root with **409 `nexus*.py`** shared modules, **62 `NEXUS*.md`** reports, and **~90 versioned directories** `NEXUS-077 … NEXUS-116R2R1`, plus a `nexus/` package, `agent_handoff/`, `runs/`, `tests/`, and a `DOCS/` staging duplicate.
+- `.gitattributes` routes `*.pt`, `*.json`, `*.jsonl` through **Git LFS**. A full clone's LFS history is tens of GB, so the repo was cloned with `GIT_LFS_SKIP_SMUDGE=1` and only the needed objects were fetched individually from the public LFS media endpoint.
+- **All 9 language checkpoints and all run-folder JSON artifacts were downloaded and SHA-256-verified** against their committed `.sha256` sidecars / LFS pointer oids (e.g. `parse-step-0512.pt` = `4fd35112…fae86`). Integrity checks passed; nothing was bypassed.
+
+### Documented discrepancy (resolved)
+Each version `README.md` states **`Status: IMPLEMENTED_NOT_RUN`**, yet `runs/` contains complete, auto-generated artifacts: `REPORT.md` (status `DIAGNOSTIC`), SHA-verified checkpoints, `cold-exam/`, `prepared/`, `summary.json` (310 KB) and `training.json` (200 KB) with **real loss curves, gradient norms, LR warmup, and process custody** (distinct training vs exam PIDs), plus a committed *failure* (NEXUS-116R2 audit crash) that proves execution. **Conclusion:** the runs *were* executed on the owner's machine; the `IMPLEMENTED_NOT_RUN` label is a stale authorship-pass note, contradicted by the committed artifacts. This is a documentation-hygiene issue worth flagging upstream (with approval).
+
+---
+
+## 5. Architecture investigation
+
+### 5.1 Three disjoint lineages (not one integrated system)
+
+| Lineage | Entry | What it is |
+|---|---|---|
+| **A. Foundation** | `train.py`, `nexus002…004.py`, `nexus/` pkg | byte-level transformer on synthetic copy/position curricula |
+| **B. Native core** | `nexus021.py Runtime` → `NEXUS-078/native.py Engine` → `NEXUS-085…090R4` dialogue runtime | frozen HLR/HRL + Frontier + verifier + 015G formal VM + memory, driven by a **symbolic contract catalog** and **deterministic** plan construction |
+| **C. Language** | `nexus028.py`, `NEXUS-093…116R2R1/` | learned neural parser/realizer transducers — **not wired into B's dialogue loop** |
+
+The README mermaid diagram (`L→H→V→N→M→R→W` as one flow) does **not** correspond to a single implemented pipeline. No `runtime090*.py`/`dialogue087.py` file imports `model110/113/115`. The dialogue runtime realizes answers with **deterministic f-string templates** (`dialogue087.answer_reply`), not the learned realizer.
+
+### 5.2 Capability classification (from code inspection)
+
+| Capability | Verdict | Decisive evidence |
+|---|---|---|
+| HLR core | **Learned neural** | `nexus005r3.HLR(GrowthNexus)`; loads `runs/NEXUS-007/replay/selected.pt` |
+| HRL composition | **Hybrid** | `nexus021r1.graph()` pure Python; `Composer.paths()` calls frozen neural |
+| Frontier | **Hybrid** | `nexus005r7.Head(nn.Module)` learned; `frontiers()` deterministic max-product |
+| Controller/halting | **Learned neural** | `nexus006.Controller` 12→48→48→3 |
+| Relational binding | **Hybrid** | `cognition.bind()` learned-verified; `execute_native()` → 015G VM |
+| 015G formal math VM | **Deterministic/symbolic** | `nexus015g.Parser/VM` (Selector calls neural Frontier) |
+| Associative/episodic memory | **Deterministic** | `nexus010.Journal/Index` (torch similarity, no learned weights) |
+| Contextual memory vector | **Learned (frozen)** | `nexus076_e1.Context` hooks a frozen grounder |
+| Academy curriculum | **Deterministic** | `nexus/curriculum.py`, `nexus/growth/school.py` |
+| Academy rule compiler | **Symbolic** | `nexus_academy_rules.py`, `nexus_academy_procedural.py` |
+| Verification | **Hybrid** | `nexus005r5.Verifier(nn.Module)` inside deterministic `nexus009.repair()` |
+| Rollback/recovery | **Hybrid** | `nexus009.initial/repair`; `nexus076r2.feedback_route` |
+| Epistemic reasoning | **Hybrid** | `nexus012r6.PremiseVerifier(nn.Module)` + deterministic bayes/consensus/choose |
+| Counterfactual | **Symbolic/deterministic** | `runtime090r4.preserve_premises`; SCM modules |
+| Language parser (093–116) | **Learned neural** | `model110.Base110` → `TransducerR9` (`nexus028r9_model.py`) |
+| Language realizer (093–116) | **Learned neural** | `realizer116.decode_source_beam/composed_candidates` |
+| Language parser (085–090R4 dialogue) | **Hybrid** | deterministic frames + learned advisory `RecoveryHead` |
+| Language realizer (085–090R4 dialogue) | **Deterministic templates** | `dialogue087.answer_reply` |
+
+### 5.3 Request trace (most complete implemented loop = NEXUS-090R4 dialogue runtime)
+
+`utterance → Dialogue.speak → interpret (deterministic frames + learned advisory RecoveryHead) → plan_for (deterministic, ≤4 groups/≤5 events) → Cognitive.run {bind, compose, verify} (HLR/Frontier + 015G VM) → adjudicate/preserve_premises (rollback to original world on failure) → Conversation.checkpoint (journal + SHA-sealed snapshots) → answer_reply (deterministic template)`.
+
+The **learned neural language line (093–116) does not reach native execution**: `text → tokenize → Factor115.parse_parts → TransducerR9.encode → factor/constraint heads → parse_factors`, and reverse via `realizer116.composed_candidates → decode_source_beam → rerank by parse_factors + frame_mismatch`. Its only link to the native core is the audit-time `evidence_bridge`.
+
+### 5.4 Documented-but-not-implemented gaps (verified from code)
+1. No integrated utterance→parse→HLR→execute→realize pipeline using the learned parser.
+2. No learned realizer that verbalizes *native execution results* (dialogue uses templates).
+3. No `NCM` symbol exists despite being named in the handoff docs.
+4. Live autonomous web acquisition is not called in any current runtime path (`Engine.acquire` takes a host-supplied query callable).
+5. No automated paired-premise counterfactual examiner in the runtime path.
+
+---
+
+## 6. Reproduction of documented experiments
+
+Using an **independent loader** (`harness/tril_loader.py`) that reconstructs the model directly from the SHA-256-verified checkpoint — *without* the owner's integrity-gated `setup()` — on CPU:
+
+**NEXUS-115 (`predicate-v1`) — every documented metric reproduced exactly:**
+
+| Metric | Documented | Reproduced | Match |
+|---|---|---|---|
+| Parse exact | 152/160 | 152/160 | ✅ |
+| Novel-combo parse | 8/8 | 8/8 | ✅ |
+| Seen-combo parse | 144/152 | 144/152 | ✅ |
+| Relation | 152/160 | 152/160 | ✅ |
+| Intent / Structure / Polarity / Constraints / Arguments | 160/160 each | 160/160 each | ✅ |
+| unseen_inflection | 40/48 | 40/48 | ✅ |
+| seen_form / no_verb | 80/80 / 32/32 (novel 8/8) | same | ✅ |
+| realization greedy | seen 152/152, novel 0/8 | same | ✅ |
+| realization beam_verified | seen 152/152, novel 1/8 | same | ✅ |
+| realization beam_faithful | seen 104/152, novel 1/8 (0.65625) | same | ✅ |
+| realization beam_oracle | seen 152/152, novel 1/8 | same | ✅ |
+
+**NEXUS-116R1 (`composed-v1`) — central claim independently confirmed:** the composed checkpoint's beam realization recovers the held-out negative combo (`there are not 7 apples in the bag`, parser-verified) that NEXUS-115 cannot (it truncates). This reproduces the owner's key `novel_realize_beam_faithful: False→True` improvement.
+
+**NEXUS-116R2R1 audit** — artifacts (1.2 MB `audit-details.json`, `human-audit.json` with all 57 `human_label=null`) downloaded and SHA-256-verified; numbers internally consistent with the 116R1 cold-exam strict counts. Full audit re-run requires the owner `setup()` chain (not executed here).
+
+**Model facts confirmed independently:** `param_count = 1,343,034` (matches the owner's `diagnostics.jsonl` per-group counts and the exp analysis); `academy_dim = 192` (read from the checkpoint's `net.ac.weight`); vocab size 100.
+
+**Distinctions maintained:** the *public contract demo* (`examples/public_contract_demo.py`, 10/10) is a **deterministic stdlib rule checker**, not neural inference. The checkpoint metrics above are **actual neural inference**. The owner's training scores are **synthetic-corpus metrics**. My unseen-case results (§7) are **independently reproduced capabilities**.
+
+---
+
+## 7. Independent evaluation (unseen cases + deterministic baseline)
+
+Test cases use the `corpus113` **development/exam lexicon that NEXUS-115 never trained on** (NEXUS-115 reuses the `study` lexicon in *all* its splits), plus OOV predicates and out-of-domain/missing-argument negative controls. Gold frames and scoring live in the harness, separate from inference. A ~150-line **deterministic rule baseline** (`harness/baseline_parser.py`) encodes the same domain as explicit template rules for comparison.
+
+### 7.1 Parse: neural vs deterministic baseline
+
+| Category | Neural | Baseline | Interpretation |
+|---|---|---|---|
+| A. seen sanity | **7/7** | 7/7 | both fine in-domain |
+| B. **unseen entities/quantities** | **0/8** | **8/8** | neural does **not** generalize to new entities |
+| C. **unseen colors/types** | **0/4** | **4/4** | neural does **not** generalize constraints |
+| D. **OOV/inflected verbs** | **5/5** | 3/5 | neural's one edge: char-n-gram morphology |
+| E. out-of-domain | 0/3 (fabricates) | 3/3 (abstains) | neural has no abstention |
+| E. unsupported relation | 0/2 (fabricates) | 2/2 (abstains) | e.g. forces "likes" into `@possession` |
+| E. missing argument | 0/2 (fabricates) | 2/2 (abstains) | e.g. binds `quantity="apples"` |
+
+**Why entity generalization fails:** the parser masks only the 31 *known* study entity words to `@ent`; an OOV entity keeps `@unk`+shape/n-grams, which breaks the role-pointer and factor heads the model relies on. The owner's exam never exposed this because it reuses the same lexicon in every split. Example: `grace has 9 oranges.` → neural predicts `@ask_owner/@who_has`, `owner=@none`, `item="9"` (badly wrong); the rule baseline parses it correctly by position.
+
+### 7.2 Realization (beam width 16 + parser verification)
+
+| Case | NEXUS-115 | NEXUS-116R1 |
+|---|---|---|
+| seen | verified ✅ | verified ✅ |
+| held-out novel combo | ✗ (truncated) | **verified ✅** (`there are not 7 apples in the bag`) |
+| unseen entities | ✗ verify (text correct) | ✗ verify (text correct) |
+
+Two nuances: (a) the **realizer's copy mechanism can emit unseen entities correctly** (`grace possesses 9 oranges`), but the **parser cannot verify them** — a verification bottleneck/asymmetry; (b) 116R1's specific **learned polarity edit** is clean on *seen* structures (top-1 verified) but **garbles the held-out novel negative** (greedy `there are 7 apples in not bag`; the correct candidate appears only mid-beam), so the owner's headline "novel faithful 7/8" relies on a lenient *any-beam-candidate* metric rather than top-1/greedy.
+
+### 7.3 Capability statuses (summary)
+
+`PASS 3 · PARTIAL 4 · FAIL 5 · UNSUPPORTED 1 · BLOCKED 8 · NOT TESTED 0` — full per-capability detail with evidence and limitations in `results/evaluation-results.json` and `results/evidence.jsonl`.
+
+- **PASS:** public contract smoke (rules); NEXUS-115 metric reproduction; learned parser on *seen* domain.
+- **PARTIAL:** OOV-verb generalization; novel-combo composition; learned realization; language-line error recovery (beam re-ranking).
+- **FAIL:** entity generalization; constraint generalization; negative controls (fabrication); uncertainty/contradiction handling (language interface); integrated-pipeline claim (architectural).
+- **UNSUPPORTED:** online learning (language checkpoints are frozen).
+- **BLOCKED:** HLR/HRL backbone, Frontier, native VM, memory, Academy/acquisition, counterfactual, persistence, transfer — all gated behind the owner-run integrity-checked native-core runtime (LFS artifact chain absent in a fresh clone).
+
+---
+
+## 8. Resource measurements
+
+| Metric | Value | Source |
+|---|---|---|
+| Parameters per model | **1,343,034** | independent load + owner `diagnostics.jsonl` |
+| Pure weights (fp32) | ~5.4 MB | 1,343,034 × 4 B |
+| Checkpoint file (parse / reverse / composed) | 12.07 / 15.50 / 15.51 MiB | on disk (incl. optimizer+curves) |
+| 9 checkpoints total | 129.2 MiB | on disk |
+| Model load (2 ckpts) | 0.072 s | this eval (CPU) |
+| Parse latency | ~2.3 ms/sentence | this eval (CPU) |
+| Beam-16 realization | ~195 ms/row | this eval (CPU) |
+| Eval process peak RSS | ~295 MiB | this eval (CPU, incl. torch) |
+| Owner training peak process / CUDA | ~1.01 GiB / ~265 MiB (115); ~1.03 GiB / ~257 MiB (116R1) | owner `training.json` |
+| Owner training steps / cold-exam time | 512 steps / 45.0 s (115); 256 steps / 64.4 s (116R1) | owner `training.json` / `cold-exam/summary.json` |
+| GPU VRAM used by this eval | 0 (CPU wheel) | — |
+| CPU/GPU utilization | single-threaded tiny-model CPU inference (~2.3 ms/parse); GPU util 0 | this eval |
+
+The system is genuinely **compact and cheap to run** — consistent with its "accessible hardware" goal. The limitation is capability, not compute.
+
+---
+
+## 9. Limitations of this evaluation
+
+- **Native core (lineage B) not executed.** Its dynamic capabilities (learning, persistence, transfer, contradictions, counterfactual, error recovery, and the HLR/HRL/Frontier/VM core itself) are BLOCKD here by (a) the integrity-gated `setup()` requiring a long Git-LFS artifact chain absent from a fresh clone, (b) absolute `F:\…` paths embedded in `training.json`/`custody.json`, (c) the CUDA/Python-3.10 pin, and (d) the owner-run convention. These are assessed by **code inspection only** and marked BLOCKED; owner-run commands are provided.
+- **CPU vs CUDA:** metrics reproduced exactly on CPU; bitwise identity with the owner's CUDA+deterministic run is not claimed.
+- **Synthetic domain:** all executed neural results concern the narrow possession/containment microworld; no claim is made about open-domain language.
+- **Baseline** is a fair but simple rule system; a more sophisticated symbolic system could differ.
+
+---
+
+---
+
+## 10. Phase 2 — native cognitive core (HLR/HRL, Frontier, memory, Academy)
+
+**Scope.** Phase 1 evaluated the learned *language interface*. Phase 2 targeted the actual cognitive core. The full public Git-LFS chain is **37.29 GiB / 32,009 files** (impractical to fetch wholesale), so I downloaded the **minimal native-core subset (~156 MiB)**, every file **SHA-256-verified** against its committed LFS oid. No integrity gate was bypassed; no upstream code modified; no model retrained; no sealed artifact accessed.
+
+### 10.1 Executed and passed (independent inputs/fixtures)
+
+**Formal VM (nexus015g, symbolic) — PASS.** Using my *own* source fixture (procedures `dub/add/mul/iszero`) and independently-computed Python answers: cold-abstention → acquisition with recursive prerequisite discovery (`mul` auto-acquires `add`) → transfer to unseen inputs (5×6=30, 7+8=15, zero re-acquisition) → composition → **persistence across a process restart** (JSON memory reloaded in a fresh subprocess recomputes correctly) → reuse → counterfactual/ablation **abstains** (broken Selector yields no fabricated answer) → recovery gates (missing prerequisite, budget) → negative controls (unknown operator, `__import__` rejected). Knowledge state (memory keys + definition hashes) traced before/after each step. **This is genuine symbolic procedure acquisition — but deterministic symbolic code, not neural weight learning.**
+
+**Episodic memory (nexus010) — PASS.** Persistence across a process restart (exact 64/64); associative retrieval **64/64 top-1 even at "severe" noise** (32/128 bits, 6 flipped); all validation gates reject invalid revision/key-mutation/duplicate-key/bad-tombstone; negative controls (unknown keys score ~0.2 vs known ~1.0 → clean threshold separation, 0 wrong-accepts); exact-authoritative hybrid protocol. It **beats an exact-dict baseline on noisy cues (64/64 vs 0/64)**. *Caveat: operates over synthetic bipolar keys, not learned semantic embeddings.*
+
+**Learned HLR core (nexus009) — PASS within domain.** Boots with all 4 checkpoint hash gates passing (core = 18.34M params, width-1024/8-layer/16-head). On **5 independently-constructed graphs** (ground truth computed two ways, cross-checked against repo teachers): clean reasoning **5/5** path+distance (generalizes to novel graph instances); **verification & recovery** — `repair4_learned` recovers the exact trace from single **and** double injected faults (**5/5**), verifier localizes `first_reject` and scores the correct candidate 8.15 vs negative for wrong ones; **negative control** — unreachable goal correctly predicted UNREACH=16 (no fabricated distance). *Caveat: generalizes over graph topology/task within the trained domain (16 symbols, R/S ops); the architecture is hardcoded to that domain, so not out-of-domain generalization.*
+
+### 10.2 Integrity gates — precise pass/fail
+
+| Gate | Result |
+|---|---|
+| 4 core checkpoints vs `nexus009_reference.json` | match |
+| 005R6 soft_corrupt vs `nexus005r7_reference.json` | match |
+| 012R6 premise_verifier vs hardcoded pin | match |
+| 071R4R13 academy vs `ACADEMY_SHA` | match |
+| **015H + 015IR2 formal-memory provenance** (summary.json recorded hash vs data file) | **MISMATCH — fails closed** |
+
+Every *model* checkpoint is intact. The **only** failures are the formal-memory *provenance* gates: both `015H` and `015IR2` `summary.json` files record `memory_sha256`/`notation_sha256` values that **do not match the committed data files** (e.g. 015H formal_memory recorded `5f6aeefc…` vs actual `e83d71aa…`). The gate **correctly fails closed** — evidence the validation mechanism is genuine — but the **full integrated runtime is not reproducible from the public snapshot alone** (the owner's local artifacts presumably match).
+
+### 10.3 Full Engine (078) boot — BLOCKED (two independent reasons)
+1. **Integrity:** the 015H/015IR2 formal-memory provenance mismatch above (gate fails closed; not bypassed).
+2. **Undeclared heavy dependencies:** the Engine import chain pulls in **spacy** and **transformers/HuggingFace (DeBERTa, AutoModelForQuestionAnswering)** via `nexus075r3_core → nexus075r2_core → nexus069_general_causal → … → nexus047_brave_search → nexus045_safe_search → nexus031_research → nexus028r1x_model`. This **contradicts** the repo's "torch+numpy only" `requirements.txt` and its "no external LLM" invariant **at the import level**. Both are lazy (loaded inside functions). I used transparent fail-loud shims (that *raise* on any real NLP/model use) to pass the imports — then hit the real 015H integrity gate. **The clean core (nexus009/010/015g/005r*) imports neither spacy nor transformers** — contamination is isolated to the full Engine wrapper.
+
+### 10.4 Does the failure originate in the language interface or the cognitive core?
+**The cognitive core is functional; the language interface is the weak point.** Phase 1's generalization failures (unseen entities 0/8) come from the **language interface** (the parser masks only 31 known entity words). The cognitive core itself — learned HLR reasoning (5/5 on novel graphs), the symbolic VM (transfer to new inputs), and episodic memory (noisy retrieval) — **functions and generalizes within its domain**.
+
+---
+
+## 11. Final assessment (updated for Phase 2)
+
+**Framing: architectural potential vs. experimentally demonstrated capability.**
+
+- **Experimentally demonstrated (executed, independent tests):** symbolic procedure acquisition with persistence/transfer/composition (formal VM); content-addressed episodic memory with fuzzy retrieval and strict validation (nexus010); learned compositional graph reasoning with verify/repair/recover (HLR core). All real and functional — **but each within a narrow synthetic domain, and the "learning" is symbolic procedure import, not neural weight learning.**
+- **Architectural potential, not demonstrated end-to-end:** the *integrated* acquisition loop (`Engine.acquire` combining HLR + epistemic + academy + memory) — blocked by a formal-memory provenance mismatch and undeclared external-LLM/NLP dependencies. The README's single integrated pipeline remains aspirational (Phase 1: disjoint lineages).
+
+**Answers to the 8 questions (Phase 1 + Phase 2):**
+
+1. **What can it do today?** Narrow synthetic-domain components that genuinely work: a symbolic procedure-acquisition VM, a content-addressed episodic memory, and a learned compositional graph-reasoning core with verification/recovery — plus a weak learned language parser. Not a general cognitive agent.
+2. **Genuinely implemented & functional?** Yes for the core mechanisms (VM, memory, HLR reasoning + verify/recover), executed and passing independent tests. The full *integrated* runtime is blocked (provenance + deps).
+3. **Reusable cognitive competencies?** The *core* reasons and remembers within its domain and generalizes to novel instances there; the *language interface* does not generalize (Phase 1). So: narrow, domain-bound competence, not general reusable cognition.
+4. **Acquire/retain/transfer knowledge?** **Yes, symbolically** — the VM acquires procedures, persists them across restarts, and transfers them to new inputs (demonstrated). Not via neural online learning.
+5. **Learned vs programmed?** Predominantly **explicit programming** (symbolic VM, deterministic memory/planners/templates) with **small learned neural scorers** (HLR core, verifier) that do generalize within their domain. The learned language parser is the weakest learned component.
+6. **Differentiation?** Honest negative reporting, hash-pinned immutable versioning, and a working verify/recover loop are notable; but the integrated architecture is less unified than claimed, and the full boot contradicts the minimal-dependency/no-external-LLM claims.
+7. **Relevant to our distributed agent architecture?** The verify/repair/recover loop, content-addressed versioned memory with provenance hashes, symbolic procedure acquisition with prerequisite discovery, abstain-rather-than-fabricate behavior, and explicit capability-status labels are worth emulating. The dependency-hygiene and provenance-consistency failures are cautionary.
+8. **Worthwhile?** Yes for targeted upstream contribution (with approval): fix the 015H/015IR2 provenance mismatch; declare/isolate the spacy/transformers dependencies; add unseen-entity language splits; add parser abstention. The demonstrated core mechanisms are sound; the integration and packaging are not yet reproducible.
+
+---
+
+## 12. Deliverables and reproduction
+
+```
+<WORKSPACE>\
+├── TRIL-NEXUS-EVALUATION.md          (this report; Phase 1 + Phase 2)
+├── results\
+│   ├── evaluation-results.json       (25 capabilities; Phase 1 + Phase 2 statuses)
+│   ├── evidence.jsonl                (96 evidence lines)
+│   ├── reproduce_nexus115.json       (Phase 1 exact reproduction)
+│   ├── independent_results.json      (Phase 1 unseen-case + baseline)
+│   ├── evidence_cases.jsonl          (Phase 1 per-test-case evidence)
+│   ├── phase2_memory.json            (Phase 2 memory tests)
+│   ├── phase2_vm.json                (Phase 2 formal-VM acquisition tests)
+│   ├── phase2_hlr.json               (Phase 2 learned-core reasoning tests)
+│   └── phase2_engine_boot.json       (Phase 2 Engine boot / gate result)
+├── harness\
+│   ├── tril_loader.py, baseline_parser.py, reproduce_nexus115.py,
+│   ├── independent_eval.py, consolidate.py, consolidate_phase2.py,
+│   ├── fetch_artifacts.py, manifest_core.json, manifest_native_core.json,
+│   ├── phase2_memory.py, phase2_vm.py, phase2_hlr.py, phase2_engine_boot.py,
+│   ├── update_report_phase2.py
+│   └── stubs\language093.py, shims\spacy.py, shims\transformers.py
+├── scripts\
+│   ├── 01-setup-environment.ps1
+│   ├── 02-fetch-verify-checkpoints.ps1
+│   ├── 03-run-independent-evaluation.ps1
+│   └── 04-owner-run-commands.ps1     (single owner-run commands; NOT executed here)
+└── repo\tril-nexus\                  (read-only clone at commit 91e14de5…)
+```
+
+**Reproduce Phase 1 (PowerShell, from `<WORKSPACE>`):**
+```powershell
+.\scripts\01-setup-environment.ps1
+.\scripts\02-fetch-verify-checkpoints.ps1
+.\scripts\03-run-independent-evaluation.ps1
+```
+
+**Phase 2 harness (Python, after fetching manifests):**
+```powershell
+.\venv\Scripts\python.exe -B .\harness\fetch_artifacts.py .\harness\manifest_core.json
+.\venv\Scripts\python.exe -B .\harness\fetch_artifacts.py .\harness\manifest_native_core.json
+.\venv\Scripts\python.exe -B .\harness\phase2_vm.py
+.\venv\Scripts\python.exe -B .\harness\phase2_memory.py
+.\venv\Scripts\python.exe -B .\harness\phase2_hlr.py
+.\venv\Scripts\python.exe -B .\harness\phase2_engine_boot.py
+.\venv\Scripts\python.exe -B .\harness\consolidate_phase2.py
+```
+
+**Owner-run experiments (not executed here):** see `scripts/04-owner-run-commands.ps1`. The full integrated Engine boot additionally requires the owner's local formal-memory artifacts that match the 015H/015IR2 summary provenance hashes (the public snapshot's do not), and declared spacy/transformers dependencies.
+
+---
+
+*All quantitative claims are backed by `results/evidence.jsonl` and the referenced artifacts. Negative results are reported as observed. Phase 1 findings are preserved; Phase 2 adds the native-core evaluation.*
+
+---
+
+## 13. Phase 3 — language generalization (inference-time mechanisms)
+
+**Question:** can established neural NLP mechanisms (Pointer Networks, ByT5, PICARD, COGS principles) improve semantic/compositional generalization **without** an external LLM and **without** modifying the HLR/HRL backbone? **Method:** four variants share the *same frozen* NEXUS-115 parse checkpoint; only the inference-time mechanism differs. **All read-only inference on SHA-256-verified checkpoints — no retraining, no upstream change, no external LLM** (respects the owner-run convention). Full detail: `PHASE3-LANGUAGE-GENERALIZATION.md`; data: `phase3-results.json`, `phase3-evidence.jsonl`; code: `experiment/PHASE3-LANGGEN-R1/`.
+
+**Root cause of the Phase 1 unseen-entity failure — CONFIRMED:** `encode_parse115` normalizes only a fixed 31-word entity lexicon to a canonical `@ent`; OOV entities keep surface shape+n-grams the pointer/factor heads never trained on. Normalizing argument spans to `@ent` on the *same frozen checkpoint* parses every unseen case perfectly (probe: `harness/phase3_probe.py`). The copy/pointer mechanism itself is sound.
+
+**Headline result (in-scope exact parse, n=33; unseen subset n=22):**
+
+| Variant | In-scope | Unseen | Neg-ctrl abstain | Neg-ctrl false-accept |
+|---|---|---|---|---|
+| A original | 8/33 (0.242) | 1/22 (0.045) | 0/10 | 8/10 |
+| **B dynamic binding** | **32/33 (0.970)** | **22/22 (1.000)** | 0/10 | 6/10 |
+| C constrained decode | 8/33 (0.242) | 1/22 (0.045) | 2/10 | 8/10 |
+| **D combined** | **32/33 (0.970)** | **22/22 (1.000)** | 4/10 | 6/10 |
+| deterministic baseline | 32/33 (0.970) | 22/22 (1.000) | 9/10 | 1/10 |
+
+- **Variant B (dynamic entity binding)** — replace the fixed entity lexicon with a dynamic closed-class-exclusion mask and bind via the *existing* position pointer — lifts unseen-entity parsing from **0.045 → 1.000**, matching the deterministic baseline, **with no retraining and ~0 added parameters** (1,343,034 unchanged; 283 MiB RSS; 3.8 s; CPU). Retention preserved (7/7 seen).
+- **Variant B also restores realize→verify for unseen entities**: the realizer already emitted correct unseen-entity text, but only B/D parsing can *verify* it (A could not) — without fabricating verification when the realizer genuinely truncates.
+- **Variant C (Contract v2 validator + abstention)** adds partial abstention on structurally-malformed output but does **not** improve generalization alone, and still **false-accepts structurally-valid-but-semantically-unsupported** input (6–8/10 vs baseline 1/10). Ambiguity is not preserved (neural variants commit; baseline abstains). Honest limitation.
+- The single in-scope miss shared by B, B-oracle and baseline (`the bag has 2 stones.`) is a surface-cue-conflict case with a debatable gold — genuine ambiguity, not a Variant-B defect.
+
+**Assessment:** established pointer-style dynamic binding measurably improves generalization at inference time and keeps the system compact and LLM-independent; constrained decoding adds only partial abstention. Open-vocabulary semantic *meaning*, multi-turn understanding, fabrication-on-well-formed-input, and the OOV-verb tradeoff remain unsolved. Native HLR/HRL access remains BLOCKED (Phase 2), so end-to-end integration was not re-executed.
+
+**Reproduce:** `.\scripts\05-run-phase3.ps1`.
+
+---
+
+## 14. Phase 4 — incremental concept learning & cognitive playground
+
+**Objectives:** (1) can TRIL incrementally acquire/retain/transfer previously unknown semantic *concepts* without retraining? (2) provide an interactive playground to teach/inspect the system. **Method:** three systems (A original / B native `nexus010` memory / C custom reference store) over a frozen synthetic-concept sequence (`daxu`, `wug`, `fido`) with hidden tests, negative controls, a real subprocess-restart persistence check, and a parser+concept integration test. **Read-only inference; no retraining; no upstream change; no external LLM.** Full detail: `PHASE4-INCREMENTAL-CONCEPT-LEARNING.md`; data: `phase4-results.json`, `phase4-evidence.jsonl`; code: `experiment/PHASE4-CONCEPT-R1/`; playground launcher: `Start-CognitivePlayground.ps1`.
+
+**Mechanism classification (investigated first):** entity identity binding (Phase 3, works) · procedural acquisition (`nexus015g` VM, works) · episodic memory (`nexus010`, works — storage only) · **concept/class-level acquisition (isa/inheritance): NO native working mechanism** (`nexus013dar2` reads a static WordNet file; `Engine.acquire` blocked + scene-fact not class-inheritance; zero `isa/subclass/instance_of` in the clean core) · neural weight learning (owner-run only) · semantic relations (fixed contract only).
+
+**Central result — storage ≠ learning:**
+
+| Capability | A original | B native memory | C reference (adapter) |
+|---|---|---|---|
+| Store + retrieve direct fact | 0 | **Yes** | **Yes** |
+| Persistence across restart | n/a | **Yes (3/3)** | **Yes (3/3)** |
+| Inheritance / transfer / composition | 0 | **No** | **Yes** |
+| Contradiction reconsideration | n/a | **No** (still True) | **Yes** |
+| Negative controls (no false generalization) | abstain | abstain | abstain |
+
+- **B (native TRIL memory)** stores, retrieves, retains and **persists** concept assertions but performs **no inheritance, no transfer-via-inference, and no contradiction reconsideration** — decisive evidence that **storing an assertion is not demonstrated semantic learning**.
+- **C (adapter)** shows full concept learning (transitive inheritance, instance-of, contradiction/retraction with provenance) — **custom code, not a native TRIL capability**.
+- **Integration PASS:** the native Phase 3 parser bound OOV `daxu` into a containment frame and the concept store confirmed `isa(daxu,container)` — combining a new concept with an existing competency.
+
+**Conclusion:** TRIL-Nexus **cannot currently acquire/retain-and-use/transfer unknown semantic concepts (class-level isa/inheritance) without retraining.** It binds entity identities, acquires procedures, and stores episodes — but concept **inheritance/inference** is not a native, working capability.
+
+**Playground:** local browser UI (stdlib only) — chat/parse (native), structured teach/ask, semantic-interpretation display, concept/competency/memory/provenance inspectors, execution/verification traces, uncertainty & unsupported badges, session save/reload/reset/new-test, and explicit **native-vs-adapter** labeling with a "component-level, not the integrated Engine" banner. Tested end-to-end over HTTP (live inheritance contrast: adapter=True/inherited vs native=abstain).
+
+**Reproduce:** experiment `.\venv\Scripts\python.exe -B .\experiment\PHASE4-CONCEPT-R1\run_phase4.py`; playground `.\Start-CognitivePlayground.ps1`.

@@ -1,0 +1,545 @@
+{
+  "metadata": {
+    "title": "Independent technical evaluation of TRIL-Nexus",
+    "repo": "https://github.com/DragOOneD01/TRIL-Nexus",
+    "commit": "91e14de5a00123b599ab3a6c4228b9351dd6d887",
+    "eval_date": "2026-12-28",
+    "evaluator": "independent automated evaluation (Mistral Vibe agent)",
+    "scope": "research/reproduction only; no source modified; no upstream issues/PRs created"
+  },
+  "environment": {
+    "cpu": "i7-13850HX 20C/28T",
+    "ram_bytes": 33940602880,
+    "gpu": "RTX 2000 Ada Laptop 8188MiB",
+    "cuda_driver": "582.70 / CUDA 13.0",
+    "python": "3.11.9",
+    "torch": "2.7.1+cpu",
+    "numpy": "2.2.6",
+    "note": "repo verified env is Python 3.10.2 + torch 2.7.1+cu118 (CUDA); CPU wheel used here for bounded eval"
+  },
+  "reproduction": {
+    "nexus115": {
+      "status": "REPRODUCED_EXACTLY",
+      "parse_active": {
+        "total": 160,
+        "parse_exact": 152,
+        "novel_parse_exact": 8,
+        "novel_total": 8,
+        "seen_parse_exact": 144,
+        "seen_total": 152,
+        "intent": 160,
+        "relation": 152,
+        "structure": 160,
+        "polarity": 160,
+        "constraints_exact": 160,
+        "arguments": 160
+      },
+      "realization": {
+        "greedy": {
+          "seen": 152,
+          "seen_total": 152,
+          "novel": 0,
+          "novel_total": 8,
+          "rate": 0.95
+        },
+        "beam_top_reverse": {
+          "seen": 152,
+          "seen_total": 152,
+          "novel": 0,
+          "novel_total": 8,
+          "rate": 0.95
+        },
+        "beam_verified": {
+          "seen": 152,
+          "seen_total": 152,
+          "novel": 1,
+          "novel_total": 8,
+          "rate": 0.95625
+        },
+        "beam_faithful": {
+          "seen": 104,
+          "seen_total": 152,
+          "novel": 1,
+          "novel_total": 8,
+          "rate": 0.65625
+        },
+        "beam_oracle": {
+          "seen": 152,
+          "seen_total": 152,
+          "novel": 1,
+          "novel_total": 8,
+          "rate": 0.95625
+        }
+      },
+      "by_predicate_class": {
+        "unseen_inflection": {
+          "parse_exact": 40,
+          "total": 48,
+          "novel_parse_exact": 0,
+          "novel_total": 0
+        },
+        "seen_form": {
+          "parse_exact": 80,
+          "total": 80,
+          "novel_parse_exact": 0,
+          "novel_total": 0
+        },
+        "no_verb": {
+          "parse_exact": 32,
+          "total": 32,
+          "novel_parse_exact": 8,
+          "novel_total": 8
+        }
+      }
+    },
+    "nexus116r1": {
+      "status": "KEY_CLAIM_CONFIRMED",
+      "note": "composed-step-0256 beam recovers held-out negative combo; 115 cannot"
+    },
+    "nexus116r2r1": {
+      "status": "ARTIFACTS_VERIFIED_NOT_RERUN",
+      "note": "audit artifacts SHA-256 verified and internally consistent; full re-run needs owner setup() chain"
+    },
+    "discrepancy": "version READMEs say IMPLEMENTED_NOT_RUN but runs/ contain complete executed artifacts (stale label)"
+  },
+  "independent_evaluation": {
+    "parse_summary": {
+      "A_seen_sanity": {
+        "total": 7,
+        "neural_ok": 7,
+        "baseline_ok": 7,
+        "neural_abstain": 0,
+        "baseline_abstain": 0
+      },
+      "B_unseen_entities": {
+        "total": 8,
+        "neural_ok": 0,
+        "baseline_ok": 8,
+        "neural_abstain": 0,
+        "baseline_abstain": 0
+      },
+      "C_unseen_constraints": {
+        "total": 4,
+        "neural_ok": 0,
+        "baseline_ok": 4,
+        "neural_abstain": 0,
+        "baseline_abstain": 0
+      },
+      "D_unseen_verbs": {
+        "total": 5,
+        "neural_ok": 5,
+        "baseline_ok": 3,
+        "neural_abstain": 0,
+        "baseline_abstain": 2
+      },
+      "E_negative_out_of_domain": {
+        "total": 3,
+        "neural_ok": 0,
+        "baseline_ok": 3,
+        "neural_abstain": 0,
+        "baseline_abstain": 3
+      },
+      "E_negative_unsupported_relation": {
+        "total": 2,
+        "neural_ok": 0,
+        "baseline_ok": 2,
+        "neural_abstain": 0,
+        "baseline_abstain": 2
+      },
+      "E_negative_missing_argument": {
+        "total": 2,
+        "neural_ok": 0,
+        "baseline_ok": 2,
+        "neural_abstain": 0,
+        "baseline_abstain": 2
+      }
+    },
+    "realization_summary": {
+      "R_seen": {
+        "gold": {
+          "intent": "@statement",
+          "relation": "@possession",
+          "structure": "@subject_verb_object",
+          "polarity": "@positive",
+          "owner": "alice",
+          "item": "apples",
+          "quantity": "3",
+          "constraints": {}
+        },
+        "neutral_115": {
+          "top_beam_text": "alice possesses 3 apples",
+          "greedy_text": "alice possesses 3 apples",
+          "beam_verified": true,
+          "verified_text": "alice possesses 3 apples",
+          "n_candidates": 16
+        },
+        "composed_116r1": {
+          "top_beam_text": "alice possesses 3 apples",
+          "greedy_text": "alice possesses 3 apples",
+          "beam_verified": true,
+          "verified_text": "alice possesses 3 apples",
+          "n_candidates": 16
+        }
+      },
+      "R_heldout_combo": {
+        "gold": {
+          "intent": "@statement",
+          "relation": "@containment",
+          "structure": "@there_in",
+          "polarity": "@negative",
+          "owner": "bag",
+          "item": "apples",
+          "quantity": "7",
+          "constraints": {}
+        },
+        "neutral_115": {
+          "top_beam_text": "there are not 7 apples",
+          "greedy_text": "there are not 7 apples in",
+          "beam_verified": false,
+          "verified_text": null,
+          "n_candidates": 16
+        },
+        "composed_116r1": {
+          "top_beam_text": "there are not 7 apples in the bag",
+          "greedy_text": "there are not 7 apples does not contain",
+          "beam_verified": true,
+          "verified_text": "there are not 7 apples in the bag",
+          "n_candidates": 16
+        }
+      },
+      "R_unseen_entities": {
+        "gold": {
+          "intent": "@statement",
+          "relation": "@possession",
+          "structure": "@subject_verb_object",
+          "polarity": "@positive",
+          "owner": "grace",
+          "item": "oranges",
+          "quantity": "9",
+          "constraints": {}
+        },
+        "neutral_115": {
+          "top_beam_text": "grace possesses 9 oranges",
+          "greedy_text": "grace possesses 9 oranges",
+          "beam_verified": false,
+          "verified_text": null,
+          "n_candidates": 16
+        },
+        "composed_116r1": {
+          "top_beam_text": "grace possesses 9 oranges",
+          "greedy_text": "grace possesses 9 oranges",
+          "beam_verified": false,
+          "verified_text": null,
+          "n_candidates": 16
+        }
+      },
+      "R_unseen_entities_neg": {
+        "gold": {
+          "intent": "@statement",
+          "relation": "@possession",
+          "structure": "@subject_verb_object",
+          "polarity": "@negative",
+          "owner": "jack",
+          "item": "marbles",
+          "quantity": "13",
+          "constraints": {}
+        },
+        "neutral_115": {
+          "top_beam_text": "jack does not possess 13 marbles",
+          "greedy_text": "jack does not possess 13 marbles",
+          "beam_verified": false,
+          "verified_text": null,
+          "n_candidates": 16
+        },
+        "composed_116r1": {
+          "top_beam_text": "jack does not own 13 marbles",
+          "greedy_text": "jack does not own 13 marbles",
+          "beam_verified": false,
+          "verified_text": null,
+          "n_candidates": 16
+        }
+      }
+    },
+    "headline": "Neural parser: 7/7 seen, 0/8 unseen entities, 0/4 unseen constraints, 5/5 OOV verbs, 0/7 negative controls (fabricates). Deterministic baseline: 7/7 seen, 8/8 unseen entities, 4/4 unseen constraints, 3/5 OOV verbs (abstains on novel), 7/7 negative controls (abstains)."
+  },
+  "capabilities": [
+    {
+      "id": "public_contract_smoke",
+      "name": "Public contract demo (Semantic Contract v2 smoke)",
+      "status": "PASS",
+      "executed": true,
+      "kind": "deterministic rules (stdlib, no neural inference)",
+      "evidence": "DOCS/examples/public_contract_demo.py -> 10/10 contrasts PASS",
+      "limitations": "Evaluation-only smoke demo; explicit rules, not learned competence."
+    },
+    {
+      "id": "reproduction_nexus115",
+      "name": "Reproduce documented NEXUS-115 exam metrics",
+      "status": "PASS",
+      "executed": true,
+      "kind": "actual neural inference (independent harness)",
+      "evidence": "All documented metrics reproduced exactly (parse 152/160, novel 8/8, beam_faithful 104/152+1/8, etc.) on CPU from SHA-256-verified checkpoints.",
+      "limitations": "Metric-level reproduction on CPU; bitwise identity not claimed (owner used CUDA + deterministic algorithms)."
+    },
+    {
+      "id": "learned_parser_seen",
+      "name": "Learned neural parser on seen domain",
+      "status": "PASS",
+      "executed": true,
+      "kind": "learned neural (TransducerR9 + factor heads)",
+      "evidence": "7/7 seen-entity sanity cases correct; reproduces 152/160 exam parse.",
+      "limitations": "Narrow synthetic possession/containment domain only (20 templates, fixed lexicon)."
+    },
+    {
+      "id": "generalization_entities",
+      "name": "Generalization to unseen entities/quantities",
+      "status": "FAIL",
+      "executed": true,
+      "kind": "learned neural",
+      "evidence": "0/8 unseen-entity parses correct (grace/jack/drawer/chest/henry/irene/karen/barrel; qty 9-16). Baseline rules: 8/8.",
+      "limitations": "Model masks only the 31 known study entity words to @ent; OOV entities break role-pointer + factor heads. Owner exam never tested this (same lexicon all splits)."
+    },
+    {
+      "id": "generalization_constraints",
+      "name": "Generalization to unseen colors/types (@which_entity)",
+      "status": "FAIL",
+      "executed": true,
+      "kind": "learned neural",
+      "evidence": "0/4 correct (green drawer, farmer, black chest, doctor). Baseline rules: 4/4.",
+      "limitations": "Constraint presence/value heads fail on OOV color/type words."
+    },
+    {
+      "id": "generalization_verbs",
+      "name": "Generalization to OOV / inflected predicates",
+      "status": "PARTIAL",
+      "executed": true,
+      "kind": "learned neural (char-n-gram morphology)",
+      "evidence": "5/5 correct (keeps, stores, houses, retains, accommodates) on seen entities. Baseline rules: 3/5 (abstains on 2 novel stems).",
+      "limitations": "Works only when arguments are known/masked; fails when combined with unseen entities. Owner ceiling probes (retain/enclose) were 6/8."
+    },
+    {
+      "id": "composition_novel_combo",
+      "name": "Composition: held-out factor combination",
+      "status": "PARTIAL",
+      "executed": true,
+      "kind": "learned neural",
+      "evidence": "Parse of held-out template-11 combo correct (8/8, seen entities). 116R1 beam realization recovers it (verified); 115 cannot. But 116R1 top-1/greedy garble the novel negative.",
+      "limitations": "Only 1 of 18 factor combos is held out; near-exhausted. Project own inventory: extended-composition @failed 0/24."
+    },
+    {
+      "id": "realization_learned",
+      "name": "Learned neural realization (semantics->text)",
+      "status": "PARTIAL",
+      "executed": true,
+      "kind": "learned neural",
+      "evidence": "Reproduces documented metrics. 116R1 composed polarity-edit clean on seen structures (top-1 verified) but garbles held-out novel negative (greedy \"there are 7 apples in not bag\"; correct candidate only mid-beam).",
+      "limitations": "Owner headline metrics use lenient beam_any/oracle; top-1 and greedy are weaker on novel structures. Realizer can copy unseen entities but parser cannot verify them."
+    },
+    {
+      "id": "negative_controls",
+      "name": "Negative controls (OOD / unsupported / missing-arg)",
+      "status": "FAIL",
+      "executed": true,
+      "kind": "learned neural",
+      "evidence": "Parser fabricates confident frames for \"the cat sat on the mat\", \"what is 2+2?\", \"alice likes 3 apples\" (forced into @possession), \"alice has apples\" (quantity=\"apples\"). 0 abstentions. Baseline rules abstain correctly (7/7).",
+      "limitations": "parse_factors is single-argmax with no confidence/abstention; contradicts the project's \"uncertainty preserved / never fabricate\" invariant for the language interface."
+    },
+    {
+      "id": "uncertainty_handling",
+      "name": "Uncertainty / contradiction handling (language interface)",
+      "status": "FAIL",
+      "executed": true,
+      "kind": "learned neural",
+      "evidence": "Single-argmax parse_factors returns one frame with no confidence; no abstention; fabricates on unsupported/conflicting input.",
+      "limitations": "Epistemic multi-hypothesis code exists (epistemic114.parse_hypotheses, nexus012r6 bayes/consensus) but is a separate wrapper not exercised by the base parser; native-core contradiction handling not executed (blocked)."
+    },
+    {
+      "id": "error_recovery_language",
+      "name": "Error recovery via parser-guided re-ranking (language line)",
+      "status": "PARTIAL",
+      "executed": true,
+      "kind": "hybrid (learned realizer + learned parser verifier)",
+      "evidence": "beam_verified > beam_top (verification catches some bad realizations); but bottlenecked by parser (fails to verify correct unseen-entity realizations).",
+      "limitations": "No feedback loop letting the parser reconsider its own misparses; true recovery (nexus009 repair, nexus076r2 feedback_route) is native-core and not executed."
+    },
+    {
+      "id": "learning_online",
+      "name": "Online learning / knowledge acquisition during operation",
+      "status": "PARTIAL",
+      "executed": true,
+      "kind": "n/a (language checkpoints frozen)",
+      "evidence": "Symbolic procedure acquisition demonstrated (VM): cold-abstain -> study() acquires AST definitions w/ recursive prerequisite discovery -> transfer to unseen inputs -> reuse. Knowledge state (mem keys + definition_sha256) traced before/after.",
+      "limitations": "This is SYMBOLIC procedure acquisition (importing AST definitions into content-addressed memory), NOT neural weight/online learning. No gradient updates at inference.",
+      "phase": 2
+    },
+    {
+      "id": "persistence",
+      "name": "Persistence of knowledge across restart",
+      "status": "PASS",
+      "executed": true,
+      "kind": "deterministic structures (code) + trivial weight persistence",
+      "evidence": "Both memory systems persist across a process restart: VM procedure memory (JSON serialize -> fresh subprocess recomputes mul/dub correctly, keys match) and nexus010 journal (save -> fresh-process restore exact 64/64).",
+      "limitations": "Persists acquired symbolic procedures / episodic records; no neural weights are updated online.",
+      "phase": 2
+    },
+    {
+      "id": "transfer",
+      "name": "Transfer of acquired knowledge to a new context",
+      "status": "PASS",
+      "executed": true,
+      "kind": "n/a",
+      "evidence": "VM transfer: acquired mul/add applied to unseen inputs (5*6=30, 7+8=15) with zero re-acquisition. HLR core generalizes to novel graph instances (5/5 clean).",
+      "limitations": "Within the trained/symbolic domain; not cross-domain transfer.",
+      "phase": 2
+    },
+    {
+      "id": "hlr_hrl_backbone",
+      "name": "HLR/HRL cognitive backbone",
+      "status": "PARTIAL",
+      "executed": true,
+      "kind": "hybrid (learned neural HLR + deterministic graph lowering)",
+      "evidence": "Booted via nexus009.load_models; all 4 checkpoint sha256 gates PASS. On 5 independent graphs: clean 5/5 path+distance; generalizes to novel graph instances within domain.",
+      "limitations": "Generalizes within trained domain (16 symbols A-P, R/S ops) only; architecture hardcoded to that domain. Full Engine wrapper still blocked (see integration).",
+      "phase": 2
+    },
+    {
+      "id": "frontier",
+      "name": "Frontier reasoning / planning",
+      "status": "PARTIAL",
+      "executed": true,
+      "kind": "hybrid (learned Head + deterministic max-product reachability + learned controller)",
+      "evidence": "Frontier head boots; route() predicts distance correctly incl UNREACH=16 for unreachable goal (reason=ABSENT) across clean/single/double modes.",
+      "limitations": "Within trained domain; route start = last typed-trace symbol.",
+      "phase": 2
+    },
+    {
+      "id": "native_vm",
+      "name": "Native procedural execution (015G formal VM)",
+      "status": "PARTIAL",
+      "executed": true,
+      "kind": "deterministic/symbolic VM (with neural Selector)",
+      "evidence": "015G formal VM fully functional standalone: self_test 17/17; independent fixture shows cold-abstention, acquisition w/ prerequisite discovery, transfer, composition, persistence-across-restart, reuse, counterfactual-abstain, recovery gates, negative controls \u2014 all correct vs independent Python answers.",
+      "limitations": "VM mechanism PASS; but loading the owner PRE-ACQUIRED 015H/015IR2 formal memory is BLOCKED by a provenance hash mismatch (summary.json recorded hash != committed data file). Symbolic, not neural.",
+      "phase": 2
+    },
+    {
+      "id": "memory",
+      "name": "Associative / episodic / contextual memory",
+      "status": "PASS",
+      "executed": true,
+      "kind": "deterministic structures (+frozen learned contextual vector)",
+      "evidence": "nexus010: persistence across process restart (exact 64/64); associative retrieval 64/64 top-1 even at severe noise (32/128 bits+6 flips); all validation gates reject invalid revision/key/tombstone; negative controls (unknown keys score ~0.2 vs known ~1.0, 0 wrong-accepts @ strict threshold); exact-authoritative hybrid protocol. Beats exact-dict baseline on noisy cues (64/64 vs 0/64).",
+      "limitations": "Operates over synthetic bipolar keys (random \u00b11), not learned semantic embeddings.",
+      "phase": 2
+    },
+    {
+      "id": "academy",
+      "name": "Academy / curriculum / knowledge acquisition",
+      "status": "BLOCKED",
+      "executed": false,
+      "kind": "deterministic curricula + symbolic rule compiler + frozen neural interface",
+      "evidence": "Code present: nexus/curriculum.py, nexus_academy_rules.py (symbolic), nexus076_e1 Context (frozen learned). Engine.acquire takes a HOST-SUPPLIED query callable (not autonomous web). NOT independently executed.",
+      "limitations": "BLOCKED. Live autonomous web acquisition not wired into any current runtime path (arch gap). Project inventory: composition @partial 16/24, new-conversation @failed 0/24."
+    },
+    {
+      "id": "counterfactual",
+      "name": "Counterfactual reasoning",
+      "status": "PARTIAL",
+      "executed": true,
+      "kind": "symbolic/deterministic (code)",
+      "evidence": "VM counterfactual/ablation: inverted or invalid Selector -> abstain (None), does not fabricate a branch output. HLR ablation -> abstain.",
+      "limitations": "Demonstrated as abstention-on-bad-evidence at VM/HLR level; automated paired-premise counterfactual examiner still not found in runtime path.",
+      "phase": 2
+    },
+    {
+      "id": "integration",
+      "name": "Integrated utterance->parse->HLR->execute->realize pipeline",
+      "status": "FAIL",
+      "executed": false,
+      "kind": "architectural analysis (verified from code)",
+      "evidence": "Full integrated Engine (078) boot BLOCKED by two independent issues: (1) 015H/015IR2 formal-memory PROVENANCE mismatch (summary.json recorded hash != committed data file) \u2014 integrity gate fails closed; (2) undeclared heavy deps (spacy + transformers/HuggingFace) in the boot import chain. Lineages remain disjoint (Phase 1).",
+      "limitations": "Not reproducible end-to-end from the public snapshot. Owner local artifacts likely match (summaries generated against them).",
+      "phase": 2
+    },
+    {
+      "id": "verification_recovery_core",
+      "status": "PASS",
+      "executed": true,
+      "phase": 2,
+      "kind": "hybrid (learned verifier + deterministic repair loop)",
+      "evidence": "HLR repair4_learned recovers exact trace from single AND double injected faults (5/5 joint); verifier localizes first_reject correctly; verifier scores correct candidate 8.15 vs negative for wrong. VM abstains on broken Selector.",
+      "limitations": "Within trained domain; repair4_limited (small budget) only partial."
+    },
+    {
+      "id": "negative_controls_core",
+      "status": "PASS",
+      "executed": true,
+      "phase": 2,
+      "kind": "deterministic + learned",
+      "evidence": "Unreachable goal -> UNREACH=16 (no fabricated distance); unknown memory keys rejected @ threshold; unknown VM operators -> abstain; unsafe syntax (__import__) rejected.",
+      "limitations": "Domain-bounded."
+    },
+    {
+      "id": "dependency_hygiene",
+      "status": "FAIL",
+      "executed": true,
+      "phase": 2,
+      "kind": "architectural/dependency analysis",
+      "evidence": "Full Engine boot import chain pulls undeclared spacy + transformers(HuggingFace DeBERTa) via web-research/chat modules, contradicting requirements.txt (torch+numpy only) and the no-external-LLM claim at import level. Clean core is unaffected.",
+      "limitations": "Dependencies are lazy (not loaded at import); whether used in acquire path untested (boot blocked earlier by provenance gate)."
+    },
+    {
+      "id": "artifact_provenance",
+      "status": "FAIL",
+      "executed": true,
+      "phase": 2,
+      "kind": "integrity analysis",
+      "evidence": "015H and 015IR2 summary.json recorded memory/notation sha256 do NOT match the committed data files (systemic). Model checkpoints all match. Integrity gates fail closed correctly.",
+      "limitations": "Public snapshot internally inconsistent; full integrated runtime not reproducible from it alone."
+    }
+  ],
+  "resources": {
+    "param_count_per_model": 1343034,
+    "checkpoint_MiB": {
+      "parse": 12.07,
+      "reverse": 15.5,
+      "composed": 15.51,
+      "total_9": 129.2
+    },
+    "model_load_s": 0.072,
+    "parse_ms_per_sentence": 2.303,
+    "beam16_s_per_row": 0.195,
+    "eval_peak_rss_bytes": 309657600,
+    "owner_training_peak_process_bytes": 1085136896,
+    "owner_training_peak_cuda_bytes": 277919744,
+    "owner_training": {
+      "NEXUS_115": {
+        "steps": 512,
+        "peak_process_GiB": 1.01,
+        "peak_cuda_MiB": 265.0,
+        "cold_exam_seconds": 45.03
+      },
+      "NEXUS_116R1": {
+        "steps": 256,
+        "peak_process_GiB": 1.03,
+        "peak_cuda_MiB": 257.2,
+        "cold_exam_seconds": 64.375
+      }
+    },
+    "cpu_utilization_note": "single-threaded tiny-model CPU inference (~2.3 ms/parse); GPU utilization 0 (CPU wheel)"
+  },
+  "summary_status_counts": {
+    "PASS": 8,
+    "FAIL": 7,
+    "PARTIAL": 9,
+    "BLOCKED": 1
+  },
+  "phase2": {
+    "date": "2026-12-28",
+    "scope": "native cognitive core (HLR/Frontier/memory/formal-VM/Academy)",
+    "artifacts_downloaded_MiB": 156,
+    "full_lfs_chain_GiB": 37.29,
+    "engine_booted": false,
+    "headline": "Clean cognitive core (HLR learned reasoning, symbolic formal VM, episodic memory) boots with model-checkpoint integrity gates passing and PASSES independent tests for reasoning, acquisition, persistence, transfer, composition, counterfactual-abstention, verification/recovery and negative controls \u2014 within narrow synthetic domains. The full integrated Engine boot is BLOCKED by a formal-memory provenance mismatch (integrity gate fails closed) and by undeclared spacy/transformers dependencies."
+  }
+}

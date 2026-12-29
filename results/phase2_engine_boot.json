@@ -1,0 +1,12 @@
+{
+  "boot_attempted": true,
+  "gates": {
+    "module_import": "OK",
+    "Engine(cpu)": "FAIL: RuntimeError: Formal memory integrity mismatch: <WORKSPACE>\\repo\\tril-nexus\\runs\\NEXUS-015H-CURRICULUM-DISCOVERY\\formal_memory.json"
+  },
+  "engine_booted": false,
+  "tracebacks": {
+    "cpu": "Traceback (most recent call last):\n  File \"<WORKSPACE>\\harness\\phase2_engine_boot.py\", line 53, in main\n    engine = native.Engine(device)\n             ^^^^^^^^^^^^^^^^^^^^^\n  File \"<WORKSPACE>\\repo\\tril-nexus\\NEXUS-078\\native.py\", line 34, in __init__\n    self.core = trunk.Nexus075R3Core(device=device)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<WORKSPACE>\\repo\\tril-nexus\\nexus075r3_core.py\", line 18, in __init__\n    super().__init__(*args,**kw)\n  File \"<WORKSPACE>\\repo\\tril-nexus\\nexus075r2_core.py\", line 127, in __init__\n    self.rt = base021.Runtime(args_ns, self.rt_report)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<WORKSPACE>\\repo\\tril-nexus\\nexus021.py\", line 75, in __init__\n    self.paths[str(p)]=sha(p);require(self.paths[str(p)]==sr[k],f'Formal memory integrity mismatch: {p}')\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<WORKSPACE>\\repo\\tril-nexus\\nexus021.py\", line 19, in require\n    if not ok: raise RuntimeError(msg)\n               ^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Formal memory integrity mismatch: <WORKSPACE>\\repo\\tril-nexus\\runs\\NEXUS-015H-CURRICULUM-DISCOVERY\\formal_memory.json\n"
+  },
+  "total_seconds": 3.52
+}

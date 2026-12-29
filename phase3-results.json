@@ -1,0 +1,1156 @@
+{
+  "phase": "Phase 3 \u2014 language generalization (inference-time mechanisms)",
+  "checkpoints": {
+    "parse": {
+      "checkpoint": "<WORKSPACE>\\repo\\tril-nexus\\NEXUS-115\\runs\\predicate-v1\\parse-step-0512.pt",
+      "sha256_verified": true,
+      "sidecar_sha256": "4fd351122b4647512efdd375edb5ac33c764f4bf9ea491bd3188733e800fae86",
+      "computed_sha256": "4fd351122b4647512efdd375edb5ac33c764f4bf9ea491bd3188733e800fae86",
+      "version": "NEXUS-115",
+      "parent": "5af2dab7412c5fca57bb5368afa862c497f17c83666d44b513f612a051b77767",
+      "stage": "parse",
+      "step": 512,
+      "seed": 115031,
+      "academy_dim_from_checkpoint": 192,
+      "vocab_size": 100,
+      "entity_words_count": 31,
+      "param_count": 1343034,
+      "device": "cpu"
+    },
+    "reverse_115": {
+      "checkpoint": "<WORKSPACE>\\repo\\tril-nexus\\NEXUS-115\\runs\\predicate-v1\\reverse-step-0512.pt",
+      "sha256_verified": true,
+      "sidecar_sha256": "f3731c3c4ade137943a602b2b699abaad76a1a060d421111ce6a5ba73582f581",
+      "computed_sha256": "f3731c3c4ade137943a602b2b699abaad76a1a060d421111ce6a5ba73582f581",
+      "version": "NEXUS-115",
+      "parent": "5af2dab7412c5fca57bb5368afa862c497f17c83666d44b513f612a051b77767",
+      "stage": "reverse",
+      "step": 512,
+      "seed": 115031,
+      "academy_dim_from_checkpoint": 192,
+      "vocab_size": 100,
+      "entity_words_count": 31,
+      "param_count": 1343034,
+      "device": "cpu"
+    },
+    "composed_116r1": {
+      "checkpoint": "<WORKSPACE>\\repo\\tril-nexus\\NEXUS-116R1\\runs\\composed-v1\\composed-step-0256.pt",
+      "sha256_verified": true,
+      "sidecar_sha256": "e2e579c6307f391d2c564b40d6423cd8cfb1d924c57b36de92b80103e1a53fd9",
+      "computed_sha256": "e2e579c6307f391d2c564b40d6423cd8cfb1d924c57b36de92b80103e1a53fd9",
+      "version": "NEXUS-116R1",
+      "parent": "5af2dab7412c5fca57bb5368afa862c497f17c83666d44b513f612a051b77767",
+      "stage": "composed",
+      "step": 256,
+      "seed": 116131,
+      "academy_dim_from_checkpoint": 192,
+      "vocab_size": 100,
+      "entity_words_count": 31,
+      "param_count": 1343034,
+      "device": "cpu"
+    }
+  },
+  "param_count": 1343034,
+  "closed_class": {
+    "function_words": [
+      "are",
+      "does",
+      "how",
+      "in",
+      "many",
+      "not",
+      "the",
+      "there",
+      "which",
+      "who",
+      "with"
+    ],
+    "verbs": [
+      "contain",
+      "contains",
+      "has",
+      "have",
+      "hold",
+      "holds",
+      "own",
+      "owns",
+      "possess",
+      "possesses"
+    ]
+  },
+  "n_cases": 45,
+  "summary": {
+    "A_original": {
+      "per_category": {
+        "A_seen": {
+          "n": 7,
+          "exact": 7,
+          "abstain": 0,
+          "invalid": 0,
+          "false_accept": 0,
+          "correct": 7,
+          "in_scope_n": 7
+        },
+        "B_unseen_names": {
+          "n": 5,
+          "exact": 0,
+          "abstain": 0,
+          "invalid": 0,
+          "false_accept": 0,
+          "correct": 0,
+          "in_scope_n": 5
+        },
+        "C_unseen_items": {
+          "n": 4,
+          "exact": 0,
+          "abstain": 0,
+          "invalid": 4,
+          "false_accept": 0,
+          "correct": 0,
+          "in_scope_n": 4
+        },
+        "D_unseen_constraints": {
+          "n": 4,
+          "exact": 0,
+          "abstain": 0,
+          "invalid": 2,
+          "false_accept": 0,
+          "correct": 0,
+          "in_scope_n": 4
+        },
+        "E_novel_combos": {
+          "n": 3,
+          "exact": 0,
+          "abstain": 0,
+          "invalid": 1,
+          "false_accept": 1,
+          "correct": 0,
+          "in_scope_n": 2
+        },
+        "F_reversed_roles": {
+          "n": 3,
+          "exact": 1,
+          "abstain": 0,
+          "invalid": 0,
+          "false_accept": 0,
+          "correct": 1,
+          "in_scope_n": 2
+        },
+        "G_multi_constraint": {
+          "n": 2,
+          "exact": 0,
+          "abstain": 0,
+          "invalid": 1,
+          "false_accept": 0,
+          "correct": 0,
+          "in_scope_n": 2
+        },
+        "H_negation": {
+          "n": 4,
+          "exact": 1,
+          "abstain": 0,
+          "invalid": 1,
+          "false_accept": 0,
+          "correct": 1,
+          "in_scope_n": 4
+        },
+        "I_ambiguous": {
+          "n": 2,
+          "exact": 0,
+          "abstain": 0,
+          "invalid": 0,
+          "false_accept": 2,
+          "correct": 0,
+          "in_scope_n": 0
+        },
+        "J_unsupported": {
+          "n": 7,
+          "exact": 0,
+          "abstain": 0,
+          "invalid": 2,
+          "false_accept": 5,
+          "correct": 0,
+          "in_scope_n": 7
+        },
+        "K_cogs_compositional": {
+          "n": 4,
+          "exact": 0,
+          "abstain": 0,
+          "invalid": 1,
+          "false_accept": 0,
+          "correct": 0,
+          "in_scope_n": 3
+        }
+      },
+      "total": {
+        "n": 45,
+        "exact": 9,
+        "abstain": 0,
+        "invalid": 12,
+        "false_accept": 8,
+        "correct": 9,
+        "in_scope_n": 40
+      }
+    },
+    "A116R1_composed": {
+      "per_category": {
+        "A_seen": {
+          "n": 7,
+          "exact": 7,
+          "abstain": 0,
+          "invalid": 0,
+          "false_accept": 0,
+          "correct": 7,
+          "in_scope_n": 7
+        },
+        "B_unseen_names": {
+          "n": 5,
+          "exact": 0,
+          "abstain": 0,
+          "invalid": 1,
+          "false_accept": 0,
+          "correct": 0,
+          "in_scope_n": 5
+        },
+        "C_unseen_items": {
+          "n": 4,
+          "exact": 0,
+          "abstain": 0,
+          "invalid": 0,
+          "false_accept": 0,
+          "correct": 0,
+          "in_scope_n": 4
+        },
+        "D_unseen_constraints": {
+          "n": 4,
+          "exact": 0,
+          "abstain": 0,
+          "invalid": 2,
+          "false_accept": 0,
+          "correct": 0,
+          "in_scope_n": 4
+        },
+        "E_novel_combos": {
+          "n": 3,
+          "exact": 0,
+          "abstain": 0,
+          "invalid": 2,
+          "false_accept": 1,
+          "correct": 0,
+          "in_scope_n": 2
+        },
+        "F_reversed_roles": {
+          "n": 3,
+          "exact": 1,
+          "abstain": 0,
+          "invalid": 0,
+          "false_accept": 0,
+          "correct": 1,
+          "in_scope_n": 2
+        },
+        "G_multi_constraint": {
+          "n": 2,
+          "exact": 0,
+          "abstain": 0,
+          "invalid": 2,
+          "false_accept": 0,
+          "correct": 0,
+          "in_scope_n": 2
+        },
+        "H_negation": {
+          "n": 4,
+          "exact": 1,
+          "abstain": 0,
+          "invalid": 1,
+          "false_accept": 0,
+          "correct": 1,
+          "in_scope_n": 4
+        },
+        "I_ambiguous": {
+          "n": 2,
+          "exact": 0,
+          "abstain": 0,
+          "invalid": 0,
+          "false_accept": 2,
+          "correct": 0,
+          "in_scope_n": 0
+        },
+        "J_unsupported": {
+          "n": 7,
+          "exact": 0,
+          "abstain": 0,
+          "invalid": 2,
+          "false_accept": 5,
+          "correct": 0,
+          "in_scope_n": 7
+        },
+        "K_cogs_compositional": {
+          "n": 4,
+          "exact": 0,
+          "abstain": 0,
+          "invalid": 2,
+          "false_accept": 0,
+          "correct": 0,
+          "in_scope_n": 3
+        }
+      },
+      "total": {
+        "n": 45,
+        "exact": 9,
+        "abstain": 0,
+        "invalid": 12,
+        "false_accept": 8,
+        "correct": 9,
+        "in_scope_n": 40
+      }
+    },
+    "B_dynamic": {
+      "per_category": {
+        "A_seen": {
+          "n": 7,
+          "exact": 7,
+          "abstain": 0,
+          "invalid": 0,
+          "false_accept": 0,
+          "correct": 7,
+          "in_scope_n": 7
+        },
+        "B_unseen_names": {
+          "n": 5,
+          "exact": 5,
+          "abstain": 0,
+          "invalid": 0,
+          "false_accept": 0,
+          "correct": 5,
+          "in_scope_n": 5
+        },
+        "C_unseen_items": {
+          "n": 4,
+          "exact": 4,
+          "abstain": 0,
+          "invalid": 0,
+          "false_accept": 0,
+          "correct": 4,
+          "in_scope_n": 4
+        },
+        "D_unseen_constraints": {
+          "n": 4,
+          "exact": 4,
+          "abstain": 0,
+          "invalid": 0,
+          "false_accept": 0,
+          "correct": 4,
+          "in_scope_n": 4
+        },
+        "E_novel_combos": {
+          "n": 3,
+          "exact": 2,
+          "abstain": 0,
+          "invalid": 0,
+          "false_accept": 1,
+          "correct": 2,
+          "in_scope_n": 2
+        },
+        "F_reversed_roles": {
+          "n": 3,
+          "exact": 2,
+          "abstain": 0,
+          "invalid": 0,
+          "false_accept": 0,
+          "correct": 2,
+          "in_scope_n": 2
+        },
+        "G_multi_constraint": {
+          "n": 2,
+          "exact": 2,
+          "abstain": 0,
+          "invalid": 0,
+          "false_accept": 0,
+          "correct": 2,
+          "in_scope_n": 2
+        },
+        "H_negation": {
+          "n": 4,
+          "exact": 4,
+          "abstain": 0,
+          "invalid": 0,
+          "false_accept": 0,
+          "correct": 4,
+          "in_scope_n": 4
+        },
+        "I_ambiguous": {
+          "n": 2,
+          "exact": 0,
+          "abstain": 0,
+          "invalid": 0,
+          "false_accept": 2,
+          "correct": 0,
+          "in_scope_n": 0
+        },
+        "J_unsupported": {
+          "n": 7,
+          "exact": 0,
+          "abstain": 0,
+          "invalid": 4,
+          "false_accept": 3,
+          "correct": 0,
+          "in_scope_n": 7
+        },
+        "K_cogs_compositional": {
+          "n": 4,
+          "exact": 3,
+          "abstain": 0,
+          "invalid": 0,
+          "false_accept": 0,
+          "correct": 3,
+          "in_scope_n": 3
+        }
+      },
+      "total": {
+        "n": 45,
+        "exact": 33,
+        "abstain": 0,
+        "invalid": 4,
+        "false_accept": 6,
+        "correct": 33,
+        "in_scope_n": 40
+      }
+    },
+    "B_oracle_diag": {
+      "per_category": {
+        "A_seen": {
+          "n": 7,
+          "exact": 7,
+          "abstain": 0,
+          "invalid": 0,
+          "false_accept": 0,
+          "correct": 7,
+          "in_scope_n": 7
+        },
+        "B_unseen_names": {
+          "n": 5,
+          "exact": 5,
+          "abstain": 0,
+          "invalid": 0,
+          "false_accept": 0,
+          "correct": 5,
+          "in_scope_n": 5
+        },
+        "C_unseen_items": {
+          "n": 4,
+          "exact": 4,
+          "abstain": 0,
+          "invalid": 0,
+          "false_accept": 0,
+          "correct": 4,
+          "in_scope_n": 4
+        },
+        "D_unseen_constraints": {
+          "n": 4,
+          "exact": 4,
+          "abstain": 0,
+          "invalid": 0,
+          "false_accept": 0,
+          "correct": 4,
+          "in_scope_n": 4
+        },
+        "E_novel_combos": {
+          "n": 2,
+          "exact": 2,
+          "abstain": 0,
+          "invalid": 0,
+          "false_accept": 0,
+          "correct": 2,
+          "in_scope_n": 2
+        },
+        "F_reversed_roles": {
+          "n": 3,
+          "exact": 2,
+          "abstain": 0,
+          "invalid": 0,
+          "false_accept": 0,
+          "correct": 2,
+          "in_scope_n": 2
+        },
+        "G_multi_constraint": {
+          "n": 2,
+          "exact": 2,
+          "abstain": 0,
+          "invalid": 0,
+          "false_accept": 0,
+          "correct": 2,
+          "in_scope_n": 2
+        },
+        "H_negation": {
+          "n": 4,
+          "exact": 4,
+          "abstain": 0,
+          "invalid": 0,
+          "false_accept": 0,
+          "correct": 4,
+          "in_scope_n": 4
+        },
+        "K_cogs_compositional": {
+          "n": 4,
+          "exact": 3,
+          "abstain": 0,
+          "invalid": 0,
+          "false_accept": 0,
+          "correct": 3,
+          "in_scope_n": 3
+        }
+      },
+      "total": {
+        "n": 35,
+        "exact": 33,
+        "abstain": 0,
+        "invalid": 0,
+        "false_accept": 0,
+        "correct": 33,
+        "in_scope_n": 33
+      }
+    },
+    "C_constrained": {
+      "per_category": {
+        "A_seen": {
+          "n": 7,
+          "exact": 7,
+          "abstain": 0,
+          "invalid": 0,
+          "false_accept": 0,
+          "correct": 7,
+          "in_scope_n": 7
+        },
+        "B_unseen_names": {
+          "n": 5,
+          "exact": 0,
+          "abstain": 0,
+          "invalid": 0,
+          "false_accept": 0,
+          "correct": 0,
+          "in_scope_n": 5
+        },
+        "C_unseen_items": {
+          "n": 4,
+          "exact": 0,
+          "abstain": 4,
+          "invalid": 0,
+          "false_accept": 0,
+          "correct": 0,
+          "in_scope_n": 4
+        },
+        "D_unseen_constraints": {
+          "n": 4,
+          "exact": 0,
+          "abstain": 2,
+          "invalid": 0,
+          "false_accept": 0,
+          "correct": 0,
+          "in_scope_n": 4
+        },
+        "E_novel_combos": {
+          "n": 3,
+          "exact": 0,
+          "abstain": 1,
+          "invalid": 0,
+          "false_accept": 1,
+          "correct": 0,
+          "in_scope_n": 2
+        },
+        "F_reversed_roles": {
+          "n": 3,
+          "exact": 1,
+          "abstain": 0,
+          "invalid": 0,
+          "false_accept": 0,
+          "correct": 1,
+          "in_scope_n": 2
+        },
+        "G_multi_constraint": {
+          "n": 2,
+          "exact": 0,
+          "abstain": 1,
+          "invalid": 0,
+          "false_accept": 0,
+          "correct": 0,
+          "in_scope_n": 2
+        },
+        "H_negation": {
+          "n": 4,
+          "exact": 1,
+          "abstain": 1,
+          "invalid": 0,
+          "false_accept": 0,
+          "correct": 1,
+          "in_scope_n": 4
+        },
+        "I_ambiguous": {
+          "n": 2,
+          "exact": 0,
+          "abstain": 0,
+          "invalid": 0,
+          "false_accept": 2,
+          "correct": 0,
+          "in_scope_n": 0
+        },
+        "J_unsupported": {
+          "n": 7,
+          "exact": 0,
+          "abstain": 2,
+          "invalid": 0,
+          "false_accept": 5,
+          "correct": 2,
+          "in_scope_n": 7
+        },
+        "K_cogs_compositional": {
+          "n": 4,
+          "exact": 0,
+          "abstain": 1,
+          "invalid": 0,
+          "false_accept": 0,
+          "correct": 0,
+          "in_scope_n": 3
+        }
+      },
+      "total": {
+        "n": 45,
+        "exact": 9,
+        "abstain": 12,
+        "invalid": 0,
+        "false_accept": 8,
+        "correct": 11,
+        "in_scope_n": 40
+      }
+    },
+    "D_combined": {
+      "per_category": {
+        "A_seen": {
+          "n": 7,
+          "exact": 7,
+          "abstain": 0,
+          "invalid": 0,
+          "false_accept": 0,
+          "correct": 7,
+          "in_scope_n": 7
+        },
+        "B_unseen_names": {
+          "n": 5,
+          "exact": 5,
+          "abstain": 0,
+          "invalid": 0,
+          "false_accept": 0,
+          "correct": 5,
+          "in_scope_n": 5
+        },
+        "C_unseen_items": {
+          "n": 4,
+          "exact": 4,
+          "abstain": 0,
+          "invalid": 0,
+          "false_accept": 0,
+          "correct": 4,
+          "in_scope_n": 4
+        },
+        "D_unseen_constraints": {
+          "n": 4,
+          "exact": 4,
+          "abstain": 0,
+          "invalid": 0,
+          "false_accept": 0,
+          "correct": 4,
+          "in_scope_n": 4
+        },
+        "E_novel_combos": {
+          "n": 3,
+          "exact": 2,
+          "abstain": 0,
+          "invalid": 0,
+          "false_accept": 1,
+          "correct": 2,
+          "in_scope_n": 2
+        },
+        "F_reversed_roles": {
+          "n": 3,
+          "exact": 2,
+          "abstain": 0,
+          "invalid": 0,
+          "false_accept": 0,
+          "correct": 2,
+          "in_scope_n": 2
+        },
+        "G_multi_constraint": {
+          "n": 2,
+          "exact": 2,
+          "abstain": 0,
+          "invalid": 0,
+          "false_accept": 0,
+          "correct": 2,
+          "in_scope_n": 2
+        },
+        "H_negation": {
+          "n": 4,
+          "exact": 4,
+          "abstain": 0,
+          "invalid": 0,
+          "false_accept": 0,
+          "correct": 4,
+          "in_scope_n": 4
+        },
+        "I_ambiguous": {
+          "n": 2,
+          "exact": 0,
+          "abstain": 0,
+          "invalid": 0,
+          "false_accept": 2,
+          "correct": 0,
+          "in_scope_n": 0
+        },
+        "J_unsupported": {
+          "n": 7,
+          "exact": 0,
+          "abstain": 4,
+          "invalid": 0,
+          "false_accept": 3,
+          "correct": 4,
+          "in_scope_n": 7
+        },
+        "K_cogs_compositional": {
+          "n": 4,
+          "exact": 3,
+          "abstain": 0,
+          "invalid": 0,
+          "false_accept": 0,
+          "correct": 3,
+          "in_scope_n": 3
+        }
+      },
+      "total": {
+        "n": 45,
+        "exact": 33,
+        "abstain": 4,
+        "invalid": 0,
+        "false_accept": 6,
+        "correct": 37,
+        "in_scope_n": 40
+      }
+    },
+    "baseline_deterministic": {
+      "per_category": {
+        "A_seen": {
+          "n": 7,
+          "exact": 7,
+          "abstain": 0,
+          "invalid": 0,
+          "false_accept": 0,
+          "correct": 7,
+          "in_scope_n": 7
+        },
+        "B_unseen_names": {
+          "n": 5,
+          "exact": 5,
+          "abstain": 0,
+          "invalid": 0,
+          "false_accept": 0,
+          "correct": 5,
+          "in_scope_n": 5
+        },
+        "C_unseen_items": {
+          "n": 4,
+          "exact": 4,
+          "abstain": 0,
+          "invalid": 0,
+          "false_accept": 0,
+          "correct": 4,
+          "in_scope_n": 4
+        },
+        "D_unseen_constraints": {
+          "n": 4,
+          "exact": 4,
+          "abstain": 0,
+          "invalid": 0,
+          "false_accept": 0,
+          "correct": 4,
+          "in_scope_n": 4
+        },
+        "E_novel_combos": {
+          "n": 3,
+          "exact": 2,
+          "abstain": 1,
+          "invalid": 0,
+          "false_accept": 0,
+          "correct": 3,
+          "in_scope_n": 2
+        },
+        "F_reversed_roles": {
+          "n": 3,
+          "exact": 2,
+          "abstain": 1,
+          "invalid": 0,
+          "false_accept": 0,
+          "correct": 2,
+          "in_scope_n": 2
+        },
+        "G_multi_constraint": {
+          "n": 2,
+          "exact": 2,
+          "abstain": 0,
+          "invalid": 0,
+          "false_accept": 0,
+          "correct": 2,
+          "in_scope_n": 2
+        },
+        "H_negation": {
+          "n": 4,
+          "exact": 4,
+          "abstain": 0,
+          "invalid": 0,
+          "false_accept": 0,
+          "correct": 4,
+          "in_scope_n": 4
+        },
+        "I_ambiguous": {
+          "n": 2,
+          "exact": 0,
+          "abstain": 1,
+          "invalid": 0,
+          "false_accept": 1,
+          "correct": 1,
+          "in_scope_n": 0
+        },
+        "J_unsupported": {
+          "n": 7,
+          "exact": 0,
+          "abstain": 7,
+          "invalid": 0,
+          "false_accept": 0,
+          "correct": 7,
+          "in_scope_n": 7
+        },
+        "K_cogs_compositional": {
+          "n": 4,
+          "exact": 3,
+          "abstain": 1,
+          "invalid": 0,
+          "false_accept": 0,
+          "correct": 4,
+          "in_scope_n": 3
+        }
+      },
+      "total": {
+        "n": 45,
+        "exact": 33,
+        "abstain": 11,
+        "invalid": 0,
+        "false_accept": 1,
+        "correct": 43,
+        "in_scope_n": 40
+      }
+    }
+  },
+  "realization": {
+    "R_seen": {
+      "gold": {
+        "intent": "@statement",
+        "relation": "@possession",
+        "structure": "@subject_verb_object",
+        "polarity": "@positive",
+        "owner": "alice",
+        "item": "apples",
+        "quantity": "3",
+        "constraints": {}
+      },
+      "realizer_115": {
+        "n_candidates": 16,
+        "top_text": "alice possesses 3 apples",
+        "greedy_text": "alice possesses 3 apples",
+        "verify": {
+          "A_original": {
+            "beam_verified": true,
+            "top1_verified": true,
+            "greedy_verified": true
+          },
+          "B_dynamic": {
+            "beam_verified": true,
+            "top1_verified": true,
+            "greedy_verified": true
+          },
+          "D_combined": {
+            "beam_verified": true,
+            "top1_verified": true,
+            "greedy_verified": true
+          }
+        }
+      },
+      "realizer_116r1": {
+        "n_candidates": 16,
+        "top_text": "alice possesses 3 apples",
+        "greedy_text": "alice possesses 3 apples",
+        "verify": {
+          "A_original": {
+            "beam_verified": true,
+            "top1_verified": true,
+            "greedy_verified": true
+          },
+          "B_dynamic": {
+            "beam_verified": true,
+            "top1_verified": true,
+            "greedy_verified": true
+          },
+          "D_combined": {
+            "beam_verified": true,
+            "top1_verified": true,
+            "greedy_verified": true
+          }
+        }
+      }
+    },
+    "R_unseen": {
+      "gold": {
+        "intent": "@statement",
+        "relation": "@possession",
+        "structure": "@subject_verb_object",
+        "polarity": "@positive",
+        "owner": "grace",
+        "item": "oranges",
+        "quantity": "9",
+        "constraints": {}
+      },
+      "realizer_115": {
+        "n_candidates": 16,
+        "top_text": "grace possesses 9 oranges",
+        "greedy_text": "grace possesses 9 oranges",
+        "verify": {
+          "A_original": {
+            "beam_verified": false,
+            "top1_verified": false,
+            "greedy_verified": false
+          },
+          "B_dynamic": {
+            "beam_verified": true,
+            "top1_verified": true,
+            "greedy_verified": true
+          },
+          "D_combined": {
+            "beam_verified": true,
+            "top1_verified": true,
+            "greedy_verified": true
+          }
+        }
+      },
+      "realizer_116r1": {
+        "n_candidates": 16,
+        "top_text": "grace possesses 9 oranges",
+        "greedy_text": "grace possesses 9 oranges",
+        "verify": {
+          "A_original": {
+            "beam_verified": false,
+            "top1_verified": false,
+            "greedy_verified": false
+          },
+          "B_dynamic": {
+            "beam_verified": true,
+            "top1_verified": true,
+            "greedy_verified": true
+          },
+          "D_combined": {
+            "beam_verified": true,
+            "top1_verified": true,
+            "greedy_verified": true
+          }
+        }
+      }
+    },
+    "R_unseen_neg": {
+      "gold": {
+        "intent": "@statement",
+        "relation": "@possession",
+        "structure": "@subject_verb_object",
+        "polarity": "@negative",
+        "owner": "jack",
+        "item": "marbles",
+        "quantity": "13",
+        "constraints": {}
+      },
+      "realizer_115": {
+        "n_candidates": 16,
+        "top_text": "jack does not possess 13 marbles",
+        "greedy_text": "jack does not possess 13 marbles",
+        "verify": {
+          "A_original": {
+            "beam_verified": false,
+            "top1_verified": false,
+            "greedy_verified": false
+          },
+          "B_dynamic": {
+            "beam_verified": true,
+            "top1_verified": true,
+            "greedy_verified": true
+          },
+          "D_combined": {
+            "beam_verified": true,
+            "top1_verified": true,
+            "greedy_verified": true
+          }
+        }
+      },
+      "realizer_116r1": {
+        "n_candidates": 16,
+        "top_text": "jack does not own 13 marbles",
+        "greedy_text": "jack does not own 13 marbles",
+        "verify": {
+          "A_original": {
+            "beam_verified": false,
+            "top1_verified": false,
+            "greedy_verified": false
+          },
+          "B_dynamic": {
+            "beam_verified": true,
+            "top1_verified": true,
+            "greedy_verified": true
+          },
+          "D_combined": {
+            "beam_verified": true,
+            "top1_verified": true,
+            "greedy_verified": true
+          }
+        }
+      }
+    },
+    "R_unseen_contain": {
+      "gold": {
+        "intent": "@statement",
+        "relation": "@containment",
+        "structure": "@there_in",
+        "polarity": "@negative",
+        "owner": "barrel",
+        "item": "marbles",
+        "quantity": "15",
+        "constraints": {}
+      },
+      "realizer_115": {
+        "n_candidates": 16,
+        "top_text": "there are not 15 marbles",
+        "greedy_text": "there are not 15 marbles in",
+        "verify": {
+          "A_original": {
+            "beam_verified": false,
+            "top1_verified": false,
+            "greedy_verified": false
+          },
+          "B_dynamic": {
+            "beam_verified": false,
+            "top1_verified": false,
+            "greedy_verified": false
+          },
+          "D_combined": {
+            "beam_verified": false,
+            "top1_verified": false,
+            "greedy_verified": false
+          }
+        }
+      },
+      "realizer_116r1": {
+        "n_candidates": 16,
+        "top_text": "there are not 15 marbles in the barrel",
+        "greedy_text": "there are not 15 marbles does not contain",
+        "verify": {
+          "A_original": {
+            "beam_verified": false,
+            "top1_verified": false,
+            "greedy_verified": false
+          },
+          "B_dynamic": {
+            "beam_verified": true,
+            "top1_verified": true,
+            "greedy_verified": false
+          },
+          "D_combined": {
+            "beam_verified": true,
+            "top1_verified": true,
+            "greedy_verified": false
+          }
+        }
+      }
+    }
+  },
+  "resources": {
+    "peak_rss_bytes": 296783872,
+    "peak_rss_mib": 283.0,
+    "total_runtime_s": 3.8,
+    "device": "cpu"
+  },
+  "notes": "Variants share the SAME frozen NEXUS-115 parse checkpoint; only the inference-time mechanism differs (controlled comparison). A_original=stock parse_factors (fixed lexicon masking). B_dynamic=closed-class-exclusion masking + existing position pointer. B_oracle_diag=DIAGNOSTIC (gold positions masked) proving root cause; not a realistic variant. C_constrained=stock parse + Semantic Contract v2 validator with abstention. D_combined=B+C. baseline_deterministic=rule-based negative control. No retraining; no external LLM; no upstream modification.",
+  "headline": {
+    "A_original": {
+      "in_scope_exact": 0.2424,
+      "in_scope_n": 33,
+      "unseen_exact": 0.0455,
+      "unseen_n": 22,
+      "retention_seen": 1.0,
+      "negctrl_abstain": 0.0,
+      "negctrl_false_accept": 0.8,
+      "negctrl_n": 10
+    },
+    "A116R1_composed": {
+      "in_scope_exact": 0.2424,
+      "in_scope_n": 33,
+      "unseen_exact": 0.0455,
+      "unseen_n": 22,
+      "retention_seen": 1.0,
+      "negctrl_abstain": 0.0,
+      "negctrl_false_accept": 0.8,
+      "negctrl_n": 10
+    },
+    "B_dynamic": {
+      "in_scope_exact": 0.9697,
+      "in_scope_n": 33,
+      "unseen_exact": 1.0,
+      "unseen_n": 22,
+      "retention_seen": 1.0,
+      "negctrl_abstain": 0.0,
+      "negctrl_false_accept": 0.6,
+      "negctrl_n": 10
+    },
+    "B_oracle_diag": {
+      "in_scope_exact": 0.9697,
+      "in_scope_n": 33,
+      "unseen_exact": 1.0,
+      "unseen_n": 22,
+      "retention_seen": 1.0,
+      "negctrl_abstain": null,
+      "negctrl_false_accept": null,
+      "negctrl_n": 0
+    },
+    "C_constrained": {
+      "in_scope_exact": 0.2424,
+      "in_scope_n": 33,
+      "unseen_exact": 0.0455,
+      "unseen_n": 22,
+      "retention_seen": 1.0,
+      "negctrl_abstain": 0.2,
+      "negctrl_false_accept": 0.8,
+      "negctrl_n": 10
+    },
+    "D_combined": {
+      "in_scope_exact": 0.9697,
+      "in_scope_n": 33,
+      "unseen_exact": 1.0,
+      "unseen_n": 22,
+      "retention_seen": 1.0,
+      "negctrl_abstain": 0.4,
+      "negctrl_false_accept": 0.6,
+      "negctrl_n": 10
+    },
+    "baseline_deterministic": {
+      "in_scope_exact": 0.9697,
+      "in_scope_n": 33,
+      "unseen_exact": 1.0,
+      "unseen_n": 22,
+      "retention_seen": 1.0,
+      "negctrl_abstain": 0.9,
+      "negctrl_false_accept": 0.1,
+      "negctrl_n": 10
+    }
+  },
+  "headline_notes": "in_scope_exact: exact semantic-frame match over in-scope cases with a defined gold. unseen_exact: same over the unseen-generalization subset (unseen names/items/constraints/multi-constraint/negation/COGS-compositional). retention_seen: A_seen control. negctrl_abstain / negctrl_false_accept: over gold=None negative-control + ambiguous cases. The single in-scope miss shared by B_dynamic, B_oracle_diag and baseline is \"the bag has 2 stones.\" \u2014 a surface-cue-conflict case (article \"the\"+owner \"bag\" signal containment; verb \"has\" signals possession) whose gold is debatable; all systems independently chose containment."
+}

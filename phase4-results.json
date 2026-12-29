@@ -1,0 +1,328 @@
+{
+  "phase": "Phase 4 \u2014 incremental concept learning (A/B/C comparison)",
+  "systems": {
+    "A": {
+      "name": "A_original",
+      "native": true
+    },
+    "B": {
+      "name": "B_native",
+      "native": true
+    },
+    "C": {
+      "name": "C_reference",
+      "native": false
+    }
+  },
+  "aggregates": {
+    "A_original": {
+      "acquisition+association": {
+        "n": 1,
+        "success": 0,
+        "kind": "positive"
+      },
+      "inheritance (daxu->container)": {
+        "n": 1,
+        "success": 0,
+        "kind": "positive"
+      },
+      "class/instance + inheritance": {
+        "n": 1,
+        "success": 0,
+        "kind": "positive"
+      },
+      "transfer to instance": {
+        "n": 1,
+        "success": 0,
+        "kind": "positive"
+      },
+      "instance fact retrieval": {
+        "n": 1,
+        "success": 0,
+        "kind": "positive"
+      },
+      "transfer + transitive inheritance": {
+        "n": 1,
+        "success": 0,
+        "kind": "positive"
+      },
+      "combine acquired + existing competency": {
+        "n": 1,
+        "success": 0,
+        "kind": "positive"
+      },
+      "negative: untaught relation": {
+        "n": 1,
+        "success": 1,
+        "kind": "negative"
+      },
+      "negative: untaught capability": {
+        "n": 1,
+        "success": 1,
+        "kind": "negative"
+      },
+      "negative: unknown entity": {
+        "n": 1,
+        "success": 1,
+        "kind": "negative"
+      },
+      "contradiction handling": {
+        "n": 1,
+        "success": 1,
+        "kind": "contradiction"
+      },
+      "contradiction propagates": {
+        "n": 1,
+        "success": 1,
+        "kind": "contradiction"
+      },
+      "retention of existing fact": {
+        "n": 1,
+        "success": 0,
+        "kind": "positive"
+      }
+    },
+    "B_native": {
+      "acquisition+association": {
+        "n": 1,
+        "success": 1,
+        "kind": "positive"
+      },
+      "inheritance (daxu->container)": {
+        "n": 1,
+        "success": 0,
+        "kind": "positive"
+      },
+      "class/instance + inheritance": {
+        "n": 1,
+        "success": 0,
+        "kind": "positive"
+      },
+      "transfer to instance": {
+        "n": 1,
+        "success": 0,
+        "kind": "positive"
+      },
+      "instance fact retrieval": {
+        "n": 1,
+        "success": 1,
+        "kind": "positive"
+      },
+      "transfer + transitive inheritance": {
+        "n": 1,
+        "success": 0,
+        "kind": "positive"
+      },
+      "combine acquired + existing competency": {
+        "n": 1,
+        "success": 0,
+        "kind": "positive"
+      },
+      "negative: untaught relation": {
+        "n": 1,
+        "success": 1,
+        "kind": "negative"
+      },
+      "negative: untaught capability": {
+        "n": 1,
+        "success": 1,
+        "kind": "negative"
+      },
+      "negative: unknown entity": {
+        "n": 1,
+        "success": 1,
+        "kind": "negative"
+      },
+      "contradiction handling": {
+        "n": 1,
+        "success": 0,
+        "kind": "contradiction"
+      },
+      "contradiction propagates": {
+        "n": 1,
+        "success": 1,
+        "kind": "contradiction"
+      },
+      "retention of existing fact": {
+        "n": 1,
+        "success": 1,
+        "kind": "positive"
+      }
+    },
+    "C_reference": {
+      "acquisition+association": {
+        "n": 1,
+        "success": 1,
+        "kind": "positive"
+      },
+      "inheritance (daxu->container)": {
+        "n": 1,
+        "success": 1,
+        "kind": "positive"
+      },
+      "class/instance + inheritance": {
+        "n": 1,
+        "success": 1,
+        "kind": "positive"
+      },
+      "transfer to instance": {
+        "n": 1,
+        "success": 1,
+        "kind": "positive"
+      },
+      "instance fact retrieval": {
+        "n": 1,
+        "success": 1,
+        "kind": "positive"
+      },
+      "transfer + transitive inheritance": {
+        "n": 1,
+        "success": 1,
+        "kind": "positive"
+      },
+      "combine acquired + existing competency": {
+        "n": 1,
+        "success": 1,
+        "kind": "positive"
+      },
+      "negative: untaught relation": {
+        "n": 1,
+        "success": 1,
+        "kind": "negative"
+      },
+      "negative: untaught capability": {
+        "n": 1,
+        "success": 1,
+        "kind": "negative"
+      },
+      "negative: unknown entity": {
+        "n": 1,
+        "success": 1,
+        "kind": "negative"
+      },
+      "contradiction handling": {
+        "n": 1,
+        "success": 1,
+        "kind": "contradiction"
+      },
+      "contradiction propagates": {
+        "n": 1,
+        "success": 1,
+        "kind": "contradiction"
+      },
+      "retention of existing fact": {
+        "n": 1,
+        "success": 1,
+        "kind": "positive"
+      }
+    }
+  },
+  "persistence": {
+    "B": {
+      "fresh_process": {
+        "isa?(daxu, container)": {
+          "answer": true,
+          "abstained": false,
+          "via": "native_exact",
+          "system": "B_native"
+        },
+        "contains?(fido, apples)": {
+          "answer": true,
+          "abstained": false,
+          "via": "native_exact",
+          "system": "B_native"
+        },
+        "can?(container, contain)": {
+          "answer": true,
+          "abstained": false,
+          "via": "native_exact",
+          "system": "B_native"
+        }
+      },
+      "correct": 3,
+      "n": 3,
+      "detail": {
+        "isa?(daxu, container)": {
+          "expected": true,
+          "got": true,
+          "ok": true
+        },
+        "contains?(fido, apples)": {
+          "expected": true,
+          "got": true,
+          "ok": true
+        },
+        "can?(container, contain)": {
+          "expected": true,
+          "got": true,
+          "ok": true
+        }
+      }
+    },
+    "C": {
+      "fresh_process": {
+        "isa?(daxu, container)": {
+          "answer": true,
+          "abstained": false,
+          "via": "inheritance",
+          "uncertainty": false,
+          "system": "C_reference"
+        },
+        "contains?(fido, apples)": {
+          "answer": true,
+          "abstained": false,
+          "qty": "3",
+          "via": "direct",
+          "system": "C_reference"
+        },
+        "can?(container, contain)": {
+          "answer": true,
+          "abstained": false,
+          "via": "direct",
+          "system": "C_reference"
+        }
+      },
+      "correct": 3,
+      "n": 3,
+      "detail": {
+        "isa?(daxu, container)": {
+          "expected": true,
+          "got": true,
+          "ok": true
+        },
+        "contains?(fido, apples)": {
+          "expected": true,
+          "got": true,
+          "ok": true
+        },
+        "can?(container, contain)": {
+          "expected": true,
+          "got": true,
+          "ok": true
+        }
+      }
+    }
+  },
+  "integration": {
+    "status": "ok",
+    "sentence": "the daxu contains 3 apples.",
+    "parsed_frame": {
+      "intent": "@statement",
+      "relation": "@containment",
+      "structure": "@subject_verb_object",
+      "owner": "daxu",
+      "item": "apples",
+      "quantity": "3"
+    },
+    "parser_bound_owner": "daxu",
+    "concept_isa_container": true,
+    "combined": true,
+    "note": "Phase 3 dynamic-binding parser binds the OOV concept word \"daxu\" into a containment frame; the concept store supplies class knowledge (daxu isa container). Parser=native TRIL checkpoint; concept store=CUSTOM reference."
+  },
+  "resources": {
+    "peak_rss_mib": 255.1,
+    "total_runtime_s": 5.71,
+    "device": "cpu"
+  },
+  "notes": "A_original: no acquisition (abstains). B_native: native nexus010 episodic memory storage/exact-retrieval/persistence, NO inheritance inference. C_reference: CUSTOM deterministic symbolic concept store (NOT native TRIL) with isa-transitive inheritance. Distinguishes storing an assertion from demonstrating behavioral competence (inheritance/transfer)."
+}

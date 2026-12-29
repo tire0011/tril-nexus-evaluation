@@ -1,0 +1,125 @@
+{
+  "cold_abstention": {
+    "mul_3_4_before": {
+      "answer": null,
+      "reason": "missing definition notation:*"
+    },
+    "mem_keys_before": [],
+    "dub_direct": "Missing (OK): missing definition dub"
+  },
+  "acquisition": {
+    "objective": "3*4",
+    "answer_after": "12",
+    "expected": "12",
+    "acquired_procedures": [
+      "add",
+      "mul"
+    ],
+    "mem_before": {},
+    "mem_after": {
+      "add": {
+        "deps": [],
+        "def_sha": "4ea99ce4ad7a"
+      },
+      "mul": {
+        "deps": [
+          "add"
+        ],
+        "def_sha": "9bfcedd45e3d"
+      }
+    },
+    "prerequisite_discovered": true,
+    "correct": true
+  },
+  "transfer": {
+    "mul_5_6": "30",
+    "expected_5_6": "30",
+    "add_7_8": "15",
+    "expected_7_8": "15",
+    "new_store_events_during_transfer": 0,
+    "correct": true
+  },
+  "composition": {
+    "dub_5": 10,
+    "expected_dub_5": 10,
+    "iszero_0": 1,
+    "expected_iszero_0": 1,
+    "iszero_3": 0,
+    "expected_iszero_3": 0,
+    "mul_uses_add": true,
+    "correct": true
+  },
+  "persistence": {
+    "saved_keys": [
+      "add",
+      "dub",
+      "iszero",
+      "mul"
+    ],
+    "fresh_process": {
+      "mul_4_5": 20,
+      "dub_6": 12,
+      "keys": [
+        "add",
+        "dub",
+        "iszero",
+        "mul"
+      ]
+    },
+    "expected_mul_4_5": 20,
+    "expected_dub_6": 12,
+    "keys_match": true,
+    "correct": true
+  },
+  "reuse": {
+    "objective": "2+9",
+    "answer": "11",
+    "expected": "11",
+    "acquired": [],
+    "no_reacquisition": true
+  },
+  "counterfactual_ablation": {
+    "inverted_selector_answer": null,
+    "invalid_selector_answer": null,
+    "expected_when_working": "12",
+    "abstains_not_fabricates": true
+  },
+  "recovery_gates": {
+    "missing_prerequisite_answer": null,
+    "budget_exhausted_answer": null,
+    "both_abstain": true
+  },
+  "negative_controls": {
+    "unknown_operator_mod": null,
+    "unknown_operator_minus": null,
+    "unsafe_syntax": "rejected (OK)"
+  },
+  "baseline_python": {
+    "mul_3_4": 12,
+    "mul_5_6": 30,
+    "add_7_8": 15,
+    "dub_5": 10,
+    "note": "trivially correct; VM matches it via ACQUIRED procedures, not hardcoded answers"
+  },
+  "vm_matches_baseline": true,
+  "final_mem_state": {
+    "add": {
+      "deps": [],
+      "def_sha": "4ea99ce4ad7a"
+    },
+    "dub": {
+      "deps": [],
+      "def_sha": "9bdee1a6ab73"
+    },
+    "iszero": {
+      "deps": [],
+      "def_sha": "52ff9ac9eae5"
+    },
+    "mul": {
+      "deps": [
+        "add"
+      ],
+      "def_sha": "9bfcedd45e3d"
+    }
+  }
+}

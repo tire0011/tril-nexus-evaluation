@@ -1,0 +1,78 @@
+{
+  "NEXUS-015H-CURRICULUM-DISCOVERY": {
+    "summary_status": "SYSTEM_CURRICULUM_DISCOVERY_PASS",
+    "protected_unchanged": true,
+    "files": {
+      "formal_memory.json": {
+        "recorded_summary": "5f6aeefccc078e21fb887d5e5ec1d104254e2c91f3ac147cf6d32f344a27561a",
+        "actual_workingtree_sha256": "e83d71aa68e2a2cf8459142acd7d9dc899b0b989e20621d9a90a4b330e86b7c1",
+        "workingtree_is_lfs_pointer": false,
+        "git_blob_is_lfs_pointer": true,
+        "lfs_oid": "e83d71aa68e2a2cf8459142acd7d9dc899b0b989e20621d9a90a4b330e86b7c1",
+        "lfs_oid_equals_actual": true,
+        "pointer_text_hashes": {
+          "pointer_LF_as_in_git": "c349876bdcb1addf530a6d2e681f6fb25105bd73cb7822aa096257332200cf17",
+          "pointer_CRLF": "cfe93073e1a7d06a9329a34cf26080dd344cad8217416c4239f540d2fdaf8d6c",
+          "pointer_LF_no_trailing": "06d50b36f0d58f6a111a5aae9035257db239279ef5dce1b4b91534d07a7be78c",
+          "pointer_CRLF_no_trailing": "ebde56385d45dab3c009a2c7d04a9f6cbbab6f3f79b5b82e3f44d95a0ca62f70"
+        },
+        "recorded_equals_any_pointer_variant": false,
+        "recorded_equals_actual": false
+      },
+      "notation_map.json": {
+        "recorded_summary": "a4386f19e52fb5cb8f624a4707a231a4041bb18328f9fb090a63c2f23451e73b",
+        "actual_workingtree_sha256": "cd7ecb03f5027bfd5c12596b6d3179d10841bb0daeaa4b63e2086497c51203c2",
+        "workingtree_is_lfs_pointer": false,
+        "git_blob_is_lfs_pointer": true,
+        "lfs_oid": "cd7ecb03f5027bfd5c12596b6d3179d10841bb0daeaa4b63e2086497c51203c2",
+        "lfs_oid_equals_actual": true,
+        "pointer_text_hashes": {
+          "pointer_LF_as_in_git": "1d06c43b77d18a0c71348b3e733d3a796a7d0f61214aacd9c5f26387f63c0de9",
+          "pointer_CRLF": "c29181882ca5efa1895427e9d03fa6fe641e87c3de73890d6d91018eade6551c",
+          "pointer_LF_no_trailing": "5199ff0a6bbb89153c4988e4981559d185d321fb03a81a2de6f375a5c08a257f",
+          "pointer_CRLF_no_trailing": "279d842bda8af99526ba887c5726aab82fe71f875bd885d557d72c6415acf516"
+        },
+        "recorded_equals_any_pointer_variant": false,
+        "recorded_equals_actual": false
+      }
+    }
+  },
+  "NEXUS-015IR2-PERSISTENT-INVESTIGATION": {
+    "summary_status": "SYSTEM_PERSISTENT_INVESTIGATION_PASS",
+    "protected_unchanged": true,
+    "files": {
+      "formal_memory.json": {
+        "recorded_summary": "d71d4a7f791eff6b54a5a7fa1ea6ea742d8ef07214cb2b8b27a190806cea9410",
+        "actual_workingtree_sha256": "c5c6e3ef2bed0f8090c40949f0974f44e0e347630950e7f8e4fd6e091d9ab2ce",
+        "workingtree_is_lfs_pointer": false,
+        "git_blob_is_lfs_pointer": true,
+        "lfs_oid": "c5c6e3ef2bed0f8090c40949f0974f44e0e347630950e7f8e4fd6e091d9ab2ce",
+        "lfs_oid_equals_actual": true,
+        "pointer_text_hashes": {
+          "pointer_LF_as_in_git": "43dd70f4480ccaab858111818278e8dfe5cd7a778f63965015d9db99ef22816c",
+          "pointer_CRLF": "9fb564c2d968430e7603a9a62de9dc46f8b86fdf041f08b45094fdcfbc272078",
+          "pointer_LF_no_trailing": "8789bb780d262052edd8d780b58d01207651ec642ae870822e4cb9c3bd0f0251",
+          "pointer_CRLF_no_trailing": "196d7666a5b3551f322f33924182e2262e9b2fe04478b463b596d27d6d183167"
+        },
+        "recorded_equals_any_pointer_variant": false,
+        "recorded_equals_actual": false
+      },
+      "notation_map.json": {
+        "recorded_summary": "a4386f19e52fb5cb8f624a4707a231a4041bb18328f9fb090a63c2f23451e73b",
+        "actual_workingtree_sha256": "cd7ecb03f5027bfd5c12596b6d3179d10841bb0daeaa4b63e2086497c51203c2",
+        "workingtree_is_lfs_pointer": false,
+        "git_blob_is_lfs_pointer": true,
+        "lfs_oid": "cd7ecb03f5027bfd5c12596b6d3179d10841bb0daeaa4b63e2086497c51203c2",
+        "lfs_oid_equals_actual": true,
+        "pointer_text_hashes": {
+          "pointer_LF_as_in_git": "1d06c43b77d18a0c71348b3e733d3a796a7d0f61214aacd9c5f26387f63c0de9",
+          "pointer_CRLF": "c29181882ca5efa1895427e9d03fa6fe641e87c3de73890d6d91018eade6551c",
+          "pointer_LF_no_trailing": "5199ff0a6bbb89153c4988e4981559d185d321fb03a81a2de6f375a5c08a257f",
+          "pointer_CRLF_no_trailing": "279d842bda8af99526ba887c5726aab82fe71f875bd885d557d72c6415acf516"
+        },
+        "recorded_equals_any_pointer_variant": false,
+        "recorded_equals_actual": false
+      }
+    }
+  }
+}

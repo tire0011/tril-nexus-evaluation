@@ -1,0 +1,69 @@
+{
+  "built_records": 64,
+  "active_records": 64,
+  "persistence": {
+    "saved_bytes": 49768,
+    "fresh_process_restore_ok": true,
+    "fresh_process_active": 64,
+    "inprocess_exact_match": true
+  },
+  "retrieval": {
+    "clean": {
+      "total": 64,
+      "top1_nearest": 64,
+      "exact_get": 64
+    },
+    "partial": {
+      "total": 64,
+      "top1_nearest": 64,
+      "exact_get": 0
+    },
+    "noisy": {
+      "total": 64,
+      "top1_nearest": 64,
+      "exact_get": 0
+    },
+    "severe": {
+      "total": 64,
+      "top1_nearest": 64,
+      "exact_get": 0
+    }
+  },
+  "validation_gates": {
+    "duplicate_revision": "rejected (OK)",
+    "revision_skip": "rejected (OK)",
+    "key_mutation": "rejected (OK)",
+    "duplicate_key": "rejected (OK)",
+    "tombstone_with_payload_empty_ok": "NOT-REJECTED (BAD)",
+    "tombstone_with_payload": "rejected (OK)",
+    "empty_payload": "rejected (OK)",
+    "bad_key_length": "rejected (OK)",
+    "bad_key_values": "rejected (OK)"
+  },
+  "negative_controls": {
+    "known_clean": {
+      "label": "known_clean",
+      "total": 32,
+      "mean_top1_score": 1.0,
+      "mean_margin": 0.8081,
+      "accepted_at_strict_threshold": 32
+    },
+    "unknown": {
+      "label": "unknown",
+      "total": 32,
+      "mean_top1_score": 0.2051,
+      "mean_margin": 0.0273,
+      "accepted_at_strict_threshold": 0
+    },
+    "deleted_not_active": true
+  },
+  "exact_vs_hybrid": {
+    "exact_get_on_complete": true,
+    "exact_get_on_partial_is_none": true
+  },
+  "baseline_exact_dict": {
+    "clean": 64,
+    "noisy": 0,
+    "total": 64
+  }
+}

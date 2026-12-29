@@ -1,0 +1,210 @@
+{
+  "checkpoints": {
+    "parse": {
+      "checkpoint": "<WORKSPACE>\\repo\\tril-nexus\\NEXUS-115\\runs\\predicate-v1\\parse-step-0512.pt",
+      "sha256_verified": true,
+      "sidecar_sha256": "4fd351122b4647512efdd375edb5ac33c764f4bf9ea491bd3188733e800fae86",
+      "computed_sha256": "4fd351122b4647512efdd375edb5ac33c764f4bf9ea491bd3188733e800fae86",
+      "version": "NEXUS-115",
+      "parent": "5af2dab7412c5fca57bb5368afa862c497f17c83666d44b513f612a051b77767",
+      "stage": "parse",
+      "step": 512,
+      "seed": 115031,
+      "academy_dim_from_checkpoint": 192,
+      "vocab_size": 100,
+      "entity_words_count": 31,
+      "param_count": 1343034,
+      "device": "cpu"
+    },
+    "reverse": {
+      "checkpoint": "<WORKSPACE>\\repo\\tril-nexus\\NEXUS-115\\runs\\predicate-v1\\reverse-step-0512.pt",
+      "sha256_verified": true,
+      "sidecar_sha256": "f3731c3c4ade137943a602b2b699abaad76a1a060d421111ce6a5ba73582f581",
+      "computed_sha256": "f3731c3c4ade137943a602b2b699abaad76a1a060d421111ce6a5ba73582f581",
+      "version": "NEXUS-115",
+      "parent": "5af2dab7412c5fca57bb5368afa862c497f17c83666d44b513f612a051b77767",
+      "stage": "reverse",
+      "step": 512,
+      "seed": 115031,
+      "academy_dim_from_checkpoint": 192,
+      "vocab_size": 100,
+      "entity_words_count": 31,
+      "param_count": 1343034,
+      "device": "cpu"
+    },
+    "composed_116r1": {
+      "checkpoint": "<WORKSPACE>\\repo\\tril-nexus\\NEXUS-116R1\\runs\\composed-v1\\composed-step-0256.pt",
+      "sha256_verified": true,
+      "sidecar_sha256": "e2e579c6307f391d2c564b40d6423cd8cfb1d924c57b36de92b80103e1a53fd9",
+      "computed_sha256": "e2e579c6307f391d2c564b40d6423cd8cfb1d924c57b36de92b80103e1a53fd9",
+      "version": "NEXUS-116R1",
+      "parent": "5af2dab7412c5fca57bb5368afa862c497f17c83666d44b513f612a051b77767",
+      "stage": "composed",
+      "step": 256,
+      "seed": 116131,
+      "academy_dim_from_checkpoint": 192,
+      "vocab_size": 100,
+      "entity_words_count": 31,
+      "param_count": 1343034,
+      "device": "cpu"
+    }
+  },
+  "parse_summary": {
+    "A_seen_sanity": {
+      "total": 7,
+      "neural_ok": 7,
+      "baseline_ok": 7,
+      "neural_abstain": 0,
+      "baseline_abstain": 0
+    },
+    "B_unseen_entities": {
+      "total": 8,
+      "neural_ok": 0,
+      "baseline_ok": 8,
+      "neural_abstain": 0,
+      "baseline_abstain": 0
+    },
+    "C_unseen_constraints": {
+      "total": 4,
+      "neural_ok": 0,
+      "baseline_ok": 4,
+      "neural_abstain": 0,
+      "baseline_abstain": 0
+    },
+    "D_unseen_verbs": {
+      "total": 5,
+      "neural_ok": 5,
+      "baseline_ok": 3,
+      "neural_abstain": 0,
+      "baseline_abstain": 2
+    },
+    "E_negative_out_of_domain": {
+      "total": 3,
+      "neural_ok": 0,
+      "baseline_ok": 3,
+      "neural_abstain": 0,
+      "baseline_abstain": 3
+    },
+    "E_negative_unsupported_relation": {
+      "total": 2,
+      "neural_ok": 0,
+      "baseline_ok": 2,
+      "neural_abstain": 0,
+      "baseline_abstain": 2
+    },
+    "E_negative_missing_argument": {
+      "total": 2,
+      "neural_ok": 0,
+      "baseline_ok": 2,
+      "neural_abstain": 0,
+      "baseline_abstain": 2
+    }
+  },
+  "realization_summary": {
+    "R_seen": {
+      "gold": {
+        "intent": "@statement",
+        "relation": "@possession",
+        "structure": "@subject_verb_object",
+        "polarity": "@positive",
+        "owner": "alice",
+        "item": "apples",
+        "quantity": "3",
+        "constraints": {}
+      },
+      "neutral_115": {
+        "top_beam_text": "alice possesses 3 apples",
+        "greedy_text": "alice possesses 3 apples",
+        "beam_verified": true,
+        "verified_text": "alice possesses 3 apples",
+        "n_candidates": 16
+      },
+      "composed_116r1": {
+        "top_beam_text": "alice possesses 3 apples",
+        "greedy_text": "alice possesses 3 apples",
+        "beam_verified": true,
+        "verified_text": "alice possesses 3 apples",
+        "n_candidates": 16
+      }
+    },
+    "R_heldout_combo": {
+      "gold": {
+        "intent": "@statement",
+        "relation": "@containment",
+        "structure": "@there_in",
+        "polarity": "@negative",
+        "owner": "bag",
+        "item": "apples",
+        "quantity": "7",
+        "constraints": {}
+      },
+      "neutral_115": {
+        "top_beam_text": "there are not 7 apples",
+        "greedy_text": "there are not 7 apples in",
+        "beam_verified": false,
+        "verified_text": null,
+        "n_candidates": 16
+      },
+      "composed_116r1": {
+        "top_beam_text": "there are not 7 apples in the bag",
+        "greedy_text": "there are not 7 apples does not contain",
+        "beam_verified": true,
+        "verified_text": "there are not 7 apples in the bag",
+        "n_candidates": 16
+      }
+    },
+    "R_unseen_entities": {
+      "gold": {
+        "intent": "@statement",
+        "relation": "@possession",
+        "structure": "@subject_verb_object",
+        "polarity": "@positive",
+        "owner": "grace",
+        "item": "oranges",
+        "quantity": "9",
+        "constraints": {}
+      },
+      "neutral_115": {
+        "top_beam_text": "grace possesses 9 oranges",
+        "greedy_text": "grace possesses 9 oranges",
+        "beam_verified": false,
+        "verified_text": null,
+        "n_candidates": 16
+      },
+      "composed_116r1": {
+        "top_beam_text": "grace possesses 9 oranges",
+        "greedy_text": "grace possesses 9 oranges",
+        "beam_verified": false,
+        "verified_text": null,
+        "n_candidates": 16
+      }
+    },
+    "R_unseen_entities_neg": {
+      "gold": {
+        "intent": "@statement",
+        "relation": "@possession",
+        "structure": "@subject_verb_object",
+        "polarity": "@negative",
+        "owner": "jack",
+        "item": "marbles",
+        "quantity": "13",
+        "constraints": {}
+      },
+      "neutral_115": {
+        "top_beam_text": "jack does not possess 13 marbles",
+        "greedy_text": "jack does not possess 13 marbles",
+        "beam_verified": false,
+        "verified_text": null,
+        "n_candidates": 16
+      },
+      "composed_116r1": {
+        "top_beam_text": "jack does not own 13 marbles",
+        "greedy_text": "jack does not own 13 marbles",
+        "beam_verified": false,
+        "verified_text": null,
+        "n_candidates": 16
+      }
+    }
+  },
+  "notes": "Neural parse uses NEXUS-115 parse-step-0512; realization uses reverse-step-0512 (115) and composed-step-0256 (116R1). Negative controls expect abstention; parse_factors always returns a frame, so neural_ok=False there indicates fabrication. Baseline abstains (returns None) when no template matches or the predicate is OOV."
+}
