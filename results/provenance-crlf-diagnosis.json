@@ -1,0 +1,177 @@
+{
+  "repo": "<WORKSPACE>\\repo\\tril-nexus",
+  "artifacts": [
+    {
+      "artifact": "runs/NEXUS-015H-CURRICULUM-DISCOVERY/formal_memory.json",
+      "recorded_hash_source": "runs/NEXUS-015H-CURRICULUM-DISCOVERY/summary.json (workingtree-fallback:d0432c3b89562c21f584e3d4acc0985c6c1954eb2e3b316311ab46abc1291e66) key=memory_sha256",
+      "recorded_sha256": "5f6aeefccc078e21fb887d5e5ec1d104254e2c91f3ac147cf6d32f344a27561a",
+      "lfs_oid": "e83d71aa68e2a2cf8459142acd7d9dc899b0b989e20621d9a90a4b330e86b7c1",
+      "content_source": "lfs-object:e83d71aa68e2a2cf8459142acd7d9dc899b0b989e20621d9a90a4b330e86b7c1",
+      "size_bytes": 10418,
+      "byte_stats": {
+        "CR": 0,
+        "LF": 566,
+        "CRLF": 0
+      },
+      "hashes": {
+        "original_as_stored": "e83d71aa68e2a2cf8459142acd7d9dc899b0b989e20621d9a90a4b330e86b7c1",
+        "LF_normalized": "e83d71aa68e2a2cf8459142acd7d9dc899b0b989e20621d9a90a4b330e86b7c1",
+        "CRLF_normalized": "5f6aeefccc078e21fb887d5e5ec1d104254e2c91f3ac147cf6d32f344a27561a",
+        "LF_no_trailing": "e83d71aa68e2a2cf8459142acd7d9dc899b0b989e20621d9a90a4b330e86b7c1",
+        "CRLF_no_trailing": "5f6aeefccc078e21fb887d5e5ec1d104254e2c91f3ac147cf6d32f344a27561a"
+      },
+      "original_equals_lfs_oid": true,
+      "recorded_matches": [
+        "CRLF_normalized",
+        "CRLF_no_trailing"
+      ],
+      "crlf_reproduces_recorded": true,
+      "logical_content": "json",
+      "logical_equal_across_line_endings": true,
+      "status": "PASS_CRLF"
+    },
+    {
+      "artifact": "runs/NEXUS-015H-CURRICULUM-DISCOVERY/notation_map.json",
+      "recorded_hash_source": "runs/NEXUS-015H-CURRICULUM-DISCOVERY/summary.json (workingtree-fallback:d0432c3b89562c21f584e3d4acc0985c6c1954eb2e3b316311ab46abc1291e66) key=notation_sha256",
+      "recorded_sha256": "a4386f19e52fb5cb8f624a4707a231a4041bb18328f9fb090a63c2f23451e73b",
+      "lfs_oid": "cd7ecb03f5027bfd5c12596b6d3179d10841bb0daeaa4b63e2086497c51203c2",
+      "content_source": "lfs-object:cd7ecb03f5027bfd5c12596b6d3179d10841bb0daeaa4b63e2086497c51203c2",
+      "size_bytes": 91,
+      "byte_stats": {
+        "CR": 0,
+        "LF": 7,
+        "CRLF": 0
+      },
+      "hashes": {
+        "original_as_stored": "cd7ecb03f5027bfd5c12596b6d3179d10841bb0daeaa4b63e2086497c51203c2",
+        "LF_normalized": "cd7ecb03f5027bfd5c12596b6d3179d10841bb0daeaa4b63e2086497c51203c2",
+        "CRLF_normalized": "a4386f19e52fb5cb8f624a4707a231a4041bb18328f9fb090a63c2f23451e73b",
+        "LF_no_trailing": "cd7ecb03f5027bfd5c12596b6d3179d10841bb0daeaa4b63e2086497c51203c2",
+        "CRLF_no_trailing": "a4386f19e52fb5cb8f624a4707a231a4041bb18328f9fb090a63c2f23451e73b"
+      },
+      "original_equals_lfs_oid": true,
+      "recorded_matches": [
+        "CRLF_normalized",
+        "CRLF_no_trailing"
+      ],
+      "crlf_reproduces_recorded": true,
+      "logical_content": "json",
+      "logical_equal_across_line_endings": true,
+      "status": "PASS_CRLF"
+    },
+    {
+      "artifact": "runs/NEXUS-015IR2-PERSISTENT-INVESTIGATION/formal_memory.json",
+      "recorded_hash_source": "runs/NEXUS-015IR2-PERSISTENT-INVESTIGATION/summary.json (lfs-object:2a9bdc60c5cb88388365843f43f3772050f89b6d90b27984bf357d54cc86a5bc) key=memory_sha256",
+      "recorded_sha256": "d71d4a7f791eff6b54a5a7fa1ea6ea742d8ef07214cb2b8b27a190806cea9410",
+      "lfs_oid": "c5c6e3ef2bed0f8090c40949f0974f44e0e347630950e7f8e4fd6e091d9ab2ce",
+      "content_source": "lfs-object:c5c6e3ef2bed0f8090c40949f0974f44e0e347630950e7f8e4fd6e091d9ab2ce",
+      "size_bytes": 28500,
+      "byte_stats": {
+        "CR": 0,
+        "LF": 1534,
+        "CRLF": 0
+      },
+      "hashes": {
+        "original_as_stored": "c5c6e3ef2bed0f8090c40949f0974f44e0e347630950e7f8e4fd6e091d9ab2ce",
+        "LF_normalized": "c5c6e3ef2bed0f8090c40949f0974f44e0e347630950e7f8e4fd6e091d9ab2ce",
+        "CRLF_normalized": "d71d4a7f791eff6b54a5a7fa1ea6ea742d8ef07214cb2b8b27a190806cea9410",
+        "LF_no_trailing": "c5c6e3ef2bed0f8090c40949f0974f44e0e347630950e7f8e4fd6e091d9ab2ce",
+        "CRLF_no_trailing": "d71d4a7f791eff6b54a5a7fa1ea6ea742d8ef07214cb2b8b27a190806cea9410"
+      },
+      "original_equals_lfs_oid": true,
+      "recorded_matches": [
+        "CRLF_normalized",
+        "CRLF_no_trailing"
+      ],
+      "crlf_reproduces_recorded": true,
+      "logical_content": "json",
+      "logical_equal_across_line_endings": true,
+      "status": "PASS_CRLF"
+    },
+    {
+      "artifact": "runs/NEXUS-015IR2-PERSISTENT-INVESTIGATION/notation_map.json",
+      "recorded_hash_source": "runs/NEXUS-015IR2-PERSISTENT-INVESTIGATION/summary.json (lfs-object:2a9bdc60c5cb88388365843f43f3772050f89b6d90b27984bf357d54cc86a5bc) key=notation_sha256",
+      "recorded_sha256": "a4386f19e52fb5cb8f624a4707a231a4041bb18328f9fb090a63c2f23451e73b",
+      "lfs_oid": "cd7ecb03f5027bfd5c12596b6d3179d10841bb0daeaa4b63e2086497c51203c2",
+      "content_source": "lfs-object:cd7ecb03f5027bfd5c12596b6d3179d10841bb0daeaa4b63e2086497c51203c2",
+      "size_bytes": 91,
+      "byte_stats": {
+        "CR": 0,
+        "LF": 7,
+        "CRLF": 0
+      },
+      "hashes": {
+        "original_as_stored": "cd7ecb03f5027bfd5c12596b6d3179d10841bb0daeaa4b63e2086497c51203c2",
+        "LF_normalized": "cd7ecb03f5027bfd5c12596b6d3179d10841bb0daeaa4b63e2086497c51203c2",
+        "CRLF_normalized": "a4386f19e52fb5cb8f624a4707a231a4041bb18328f9fb090a63c2f23451e73b",
+        "LF_no_trailing": "cd7ecb03f5027bfd5c12596b6d3179d10841bb0daeaa4b63e2086497c51203c2",
+        "CRLF_no_trailing": "a4386f19e52fb5cb8f624a4707a231a4041bb18328f9fb090a63c2f23451e73b"
+      },
+      "original_equals_lfs_oid": true,
+      "recorded_matches": [
+        "CRLF_normalized",
+        "CRLF_no_trailing"
+      ],
+      "crlf_reproduces_recorded": true,
+      "logical_content": "json",
+      "logical_equal_across_line_endings": true,
+      "status": "PASS_CRLF"
+    },
+    {
+      "artifact": "NEXUS-086R1/runs/1797858871160117600/operations.jsonl",
+      "recorded_hash_source": "NEXUS-086R1/runs/1797858871160117600/operations.seal.json (lfs-object:7a6aa9430234e8e6035da8b78687f2fa535ee078de911443e022f4c127e36889) key=sha256",
+      "recorded_sha256": "1511c45a0714a497bfc3854812216c5ddbe3ffed4c333f643dce7a0a874e7c82",
+      "lfs_oid": "889920d803745cb46872531ca929d9e7905af5a6f34b19f05ff66aafd76fc39c",
+      "content_source": "lfs-object:889920d803745cb46872531ca929d9e7905af5a6f34b19f05ff66aafd76fc39c",
+      "size_bytes": 1407481,
+      "byte_stats": {
+        "CR": 0,
+        "LF": 146,
+        "CRLF": 0
+      },
+      "hashes": {
+        "original_as_stored": "889920d803745cb46872531ca929d9e7905af5a6f34b19f05ff66aafd76fc39c",
+        "LF_normalized": "889920d803745cb46872531ca929d9e7905af5a6f34b19f05ff66aafd76fc39c",
+        "CRLF_normalized": "1511c45a0714a497bfc3854812216c5ddbe3ffed4c333f643dce7a0a874e7c82",
+        "LF_no_trailing": "3c99fc06ddcc5c8e6b86103b76925549c2977888d632f2982c678135bcc10a74",
+        "CRLF_no_trailing": "7f100bbc32772383eb088e94692ada2a88ec7c3f0929874e125c3a37adfbb41e"
+      },
+      "original_equals_lfs_oid": true,
+      "recorded_matches": [
+        "CRLF_normalized"
+      ],
+      "crlf_reproduces_recorded": true,
+      "logical_content": "jsonl",
+      "logical_equal_across_line_endings": true,
+      "status": "PASS_CRLF"
+    },
+    {
+      "artifact": "NEXUS-088/runs/1797871399427487700/transformations.jsonl",
+      "recorded_hash_source": "NEXUS-088/runs/1797871399427487700/transformations.seal.json (lfs-object:3153c14eb589895e799ca30a37b49a77c1e4e65908ef0f0eb66127c02a267302) key=sha256",
+      "recorded_sha256": "5a0dd2bb20b4cf7fe7fbb97c53e91d3d35328e349447f0c194599350b156b761",
+      "lfs_oid": "51f3fbf759065765799e47b1e918c5cc5a13ecca9a6958e2fef1fb2bf1cd09c8",
+      "content_source": "lfs-object:51f3fbf759065765799e47b1e918c5cc5a13ecca9a6958e2fef1fb2bf1cd09c8",
+      "size_bytes": 3273016,
+      "byte_stats": {
+        "CR": 0,
+        "LF": 272,
+        "CRLF": 0
+      },
+      "hashes": {
+        "original_as_stored": "51f3fbf759065765799e47b1e918c5cc5a13ecca9a6958e2fef1fb2bf1cd09c8",
+        "LF_normalized": "51f3fbf759065765799e47b1e918c5cc5a13ecca9a6958e2fef1fb2bf1cd09c8",
+        "CRLF_normalized": "5a0dd2bb20b4cf7fe7fbb97c53e91d3d35328e349447f0c194599350b156b761",
+        "LF_no_trailing": "321d8e8f81d3cea12b1ae8fccbe9b3e8f65417179776c51fbb24b5515dd80d4d",
+        "CRLF_no_trailing": "14026f2f7a1a5f9e0da1b0b3127f1d364c1b693c64d8b4b3f3605a2d293f33b9"
+      },
+      "original_equals_lfs_oid": true,
+      "recorded_matches": [
+        "CRLF_normalized"
+      ],
+      "crlf_reproduces_recorded": true,
+      "logical_content": "jsonl",
+      "logical_equal_across_line_endings": true,
+      "status": "PASS_CRLF"
+    }
+  ]
+}

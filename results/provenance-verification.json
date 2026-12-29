@@ -1,0 +1,251 @@
+{
+  "task": "Task 2 \u2014 Independent Provenance Verification (CRLF/LF hypothesis, upstream Issue #8)",
+  "evaluated_commit_pinned": "91e14de5a00123b599ab3a6c4228b9351dd6d887",
+  "correction_commit": "9f7b6c44c44ffafa1aca1590526f924d7aa84767",
+  "correction_commit_subject": "9f7b6c44 Fix provenance: restore original CRLF bytes and document related discussion",
+  "hypothesis": "Historical recorded SHA-256 hashes were computed over original Windows CRLF bytes; the published Git LFS blobs contain LF-normalized bytes. Converting the stored LF bytes back to CRLF reproduces the recorded hashes.",
+  "hypothesis_result": "CONFIRMED",
+  "mechanistic_root_cause": {
+    "module": "nexus015c.py",
+    "write": "def write(p,x): Path(p).write_text(json.dumps(x,indent=2,ensure_ascii=False),encoding='utf-8')",
+    "write_note": "Path.write_text uses text mode with newline=None; on Windows this translates every \\n to \\r\\n, so the original run wrote CRLF bytes to disk.",
+    "sha": "def sha(p): opens Path(p).open('rb') and hashes the RAW bytes",
+    "sha_note": "sha() hashes raw file bytes, so the recorded hash is the hash of the CRLF bytes originally written on Windows.",
+    "read": "def read(p): return json.loads(Path(p).read_text(encoding='utf-8'))",
+    "read_note": "read_text performs universal-newline translation on read, so logical content is line-ending agnostic \u2014 the data itself was never corrupted.",
+    "gate": "nexus015h.py:149 CHECK(c.sha(mp)==prev['memory_sha256'] and c.sha(np)==prev['notation_sha256'], ...)"
+  },
+  "task1_audit": {
+    "prior_conclusion": "Task 1 concluded a \"stale-provenance packaging bug\" (summary.json generated from a different local artifact state).",
+    "prior_conclusion_correct": false,
+    "corrected_conclusion": "The mismatch is caused by CRLF->LF line-ending normalization between the original Windows runs and the published LFS blobs. Content is logically intact; only the byte-level line endings differ.",
+    "why_task1_missed_it": [
+      "investigate_provenance.py computed LF/CRLF variants of the Git LFS POINTER TEXT (the small pointer file), not of the actual artifact CONTENT bytes. No variant of the pointer text could match the recorded content hash.",
+      "investigate_provenance2.py tested JSON RE-SERIALIZATION (json.dumps with various formats), which both changes formatting and emits LF line endings; it never tested simple line-ending conversion (LF->CRLF) of the actual stored bytes.",
+      "The decisive operation \u2014 sha256(content_bytes.replace(LF, CRLF)) \u2014 was never computed in Task 1. These are three distinct operations: hashing pointer text, JSON reserialization, and converting the line endings of the actual artifact bytes; only the third reproduces the recorded hash."
+    ]
+  },
+  "correction_validation": {
+    "method": "Separate fresh clone of upstream at correction commit 9f7b6c4, GIT_LFS_SKIP_SMUDGE=1, then targeted git lfs pull of only the affected artifacts; working-tree bytes hashed and compared to the recorded hashes.",
+    "fresh_clone_head": "9f7b6c44 Fix provenance: restore original CRLF bytes and document related discussion",
+    "core_autocrlf_on_workstation": "true",
+    "all_six_reproduce_recorded": true,
+    "files_changed_by_correction_commit": [
+      "A  DOCS/docs/TRAINING_ORDER_PRINCIPLE.md (new documentation)",
+      "M  NEXUS-086R1/runs/1797858871160117600/operations.jsonl",
+      "M  NEXUS-088/runs/1797871399427487700/transformations.jsonl",
+      "M  runs/NEXUS-015H-CURRICULUM-DISCOVERY/formal_memory.json",
+      "M  runs/NEXUS-015H-CURRICULUM-DISCOVERY/notation_map.json",
+      "M  runs/NEXUS-015IR2-PERSISTENT-INVESTIGATION/formal_memory.json",
+      "M  runs/NEXUS-015IR2-PERSISTENT-INVESTIGATION/notation_map.json"
+    ],
+    "no_source_checkpoint_or_manifest_modified": true,
+    "new_lfs_oids_equal_recorded_hashes": true
+  },
+  "artifacts": [
+    {
+      "artifact": "runs/NEXUS-015H-CURRICULUM-DISCOVERY/formal_memory.json",
+      "recorded_sha256": "5f6aeefccc078e21fb887d5e5ec1d104254e2c91f3ac147cf6d32f344a27561a",
+      "recorded_hash_source": "runs/NEXUS-015H-CURRICULUM-DISCOVERY/summary.json (workingtree-fallback:d0432c3b89562c21f584e3d4acc0985c6c1954eb2e3b316311ab46abc1291e66) key=memory_sha256",
+      "diagnosis_on_pinned_91e14de": {
+        "lfs_oid": "e83d71aa68e2a2cf8459142acd7d9dc899b0b989e20621d9a90a4b330e86b7c1",
+        "original_as_stored_sha256": "e83d71aa68e2a2cf8459142acd7d9dc899b0b989e20621d9a90a4b330e86b7c1",
+        "original_equals_lfs_oid": true,
+        "crlf_normalized_sha256": "5f6aeefccc078e21fb887d5e5ec1d104254e2c91f3ac147cf6d32f344a27561a",
+        "crlf_reproduces_recorded": true,
+        "byte_stats": {
+          "CR": 0,
+          "LF": 566,
+          "CRLF": 0
+        },
+        "logical_content": "json",
+        "logical_equal_across_line_endings": true,
+        "raw_byte_gate_would": "FAIL",
+        "status": "PASS_CRLF"
+      },
+      "correction_validation_on_9f7b6c4": {
+        "workingtree_sha256": "5f6aeefccc078e21fb887d5e5ec1d104254e2c91f3ac147cf6d32f344a27561a",
+        "reproduces_recorded": true,
+        "byte_stats": {
+          "CR": 566,
+          "LF": 566,
+          "CRLF": 566,
+          "size": 10984
+        },
+        "status": "PASS"
+      },
+      "final_classification": "PASS"
+    },
+    {
+      "artifact": "runs/NEXUS-015H-CURRICULUM-DISCOVERY/notation_map.json",
+      "recorded_sha256": "a4386f19e52fb5cb8f624a4707a231a4041bb18328f9fb090a63c2f23451e73b",
+      "recorded_hash_source": "runs/NEXUS-015H-CURRICULUM-DISCOVERY/summary.json (workingtree-fallback:d0432c3b89562c21f584e3d4acc0985c6c1954eb2e3b316311ab46abc1291e66) key=notation_sha256",
+      "diagnosis_on_pinned_91e14de": {
+        "lfs_oid": "cd7ecb03f5027bfd5c12596b6d3179d10841bb0daeaa4b63e2086497c51203c2",
+        "original_as_stored_sha256": "cd7ecb03f5027bfd5c12596b6d3179d10841bb0daeaa4b63e2086497c51203c2",
+        "original_equals_lfs_oid": true,
+        "crlf_normalized_sha256": "a4386f19e52fb5cb8f624a4707a231a4041bb18328f9fb090a63c2f23451e73b",
+        "crlf_reproduces_recorded": true,
+        "byte_stats": {
+          "CR": 0,
+          "LF": 7,
+          "CRLF": 0
+        },
+        "logical_content": "json",
+        "logical_equal_across_line_endings": true,
+        "raw_byte_gate_would": "FAIL",
+        "status": "PASS_CRLF"
+      },
+      "correction_validation_on_9f7b6c4": {
+        "workingtree_sha256": "a4386f19e52fb5cb8f624a4707a231a4041bb18328f9fb090a63c2f23451e73b",
+        "reproduces_recorded": true,
+        "byte_stats": {
+          "CR": 7,
+          "LF": 7,
+          "CRLF": 7,
+          "size": 98
+        },
+        "status": "PASS"
+      },
+      "final_classification": "PASS"
+    },
+    {
+      "artifact": "runs/NEXUS-015IR2-PERSISTENT-INVESTIGATION/formal_memory.json",
+      "recorded_sha256": "d71d4a7f791eff6b54a5a7fa1ea6ea742d8ef07214cb2b8b27a190806cea9410",
+      "recorded_hash_source": "runs/NEXUS-015IR2-PERSISTENT-INVESTIGATION/summary.json (lfs-object:2a9bdc60c5cb88388365843f43f3772050f89b6d90b27984bf357d54cc86a5bc) key=memory_sha256",
+      "diagnosis_on_pinned_91e14de": {
+        "lfs_oid": "c5c6e3ef2bed0f8090c40949f0974f44e0e347630950e7f8e4fd6e091d9ab2ce",
+        "original_as_stored_sha256": "c5c6e3ef2bed0f8090c40949f0974f44e0e347630950e7f8e4fd6e091d9ab2ce",
+        "original_equals_lfs_oid": true,
+        "crlf_normalized_sha256": "d71d4a7f791eff6b54a5a7fa1ea6ea742d8ef07214cb2b8b27a190806cea9410",
+        "crlf_reproduces_recorded": true,
+        "byte_stats": {
+          "CR": 0,
+          "LF": 1534,
+          "CRLF": 0
+        },
+        "logical_content": "json",
+        "logical_equal_across_line_endings": true,
+        "raw_byte_gate_would": "FAIL",
+        "status": "PASS_CRLF"
+      },
+      "correction_validation_on_9f7b6c4": {
+        "workingtree_sha256": "d71d4a7f791eff6b54a5a7fa1ea6ea742d8ef07214cb2b8b27a190806cea9410",
+        "reproduces_recorded": true,
+        "byte_stats": {
+          "CR": 1534,
+          "LF": 1534,
+          "CRLF": 1534,
+          "size": 30034
+        },
+        "status": "PASS"
+      },
+      "final_classification": "PASS"
+    },
+    {
+      "artifact": "runs/NEXUS-015IR2-PERSISTENT-INVESTIGATION/notation_map.json",
+      "recorded_sha256": "a4386f19e52fb5cb8f624a4707a231a4041bb18328f9fb090a63c2f23451e73b",
+      "recorded_hash_source": "runs/NEXUS-015IR2-PERSISTENT-INVESTIGATION/summary.json (lfs-object:2a9bdc60c5cb88388365843f43f3772050f89b6d90b27984bf357d54cc86a5bc) key=notation_sha256",
+      "diagnosis_on_pinned_91e14de": {
+        "lfs_oid": "cd7ecb03f5027bfd5c12596b6d3179d10841bb0daeaa4b63e2086497c51203c2",
+        "original_as_stored_sha256": "cd7ecb03f5027bfd5c12596b6d3179d10841bb0daeaa4b63e2086497c51203c2",
+        "original_equals_lfs_oid": true,
+        "crlf_normalized_sha256": "a4386f19e52fb5cb8f624a4707a231a4041bb18328f9fb090a63c2f23451e73b",
+        "crlf_reproduces_recorded": true,
+        "byte_stats": {
+          "CR": 0,
+          "LF": 7,
+          "CRLF": 0
+        },
+        "logical_content": "json",
+        "logical_equal_across_line_endings": true,
+        "raw_byte_gate_would": "FAIL",
+        "status": "PASS_CRLF"
+      },
+      "correction_validation_on_9f7b6c4": {
+        "workingtree_sha256": "a4386f19e52fb5cb8f624a4707a231a4041bb18328f9fb090a63c2f23451e73b",
+        "reproduces_recorded": true,
+        "byte_stats": {
+          "CR": 7,
+          "LF": 7,
+          "CRLF": 7,
+          "size": 98
+        },
+        "status": "PASS"
+      },
+      "final_classification": "PASS"
+    },
+    {
+      "artifact": "NEXUS-086R1/runs/1797858871160117600/operations.jsonl",
+      "recorded_sha256": "1511c45a0714a497bfc3854812216c5ddbe3ffed4c333f643dce7a0a874e7c82",
+      "recorded_hash_source": "NEXUS-086R1/runs/1797858871160117600/operations.seal.json (lfs-object:7a6aa9430234e8e6035da8b78687f2fa535ee078de911443e022f4c127e36889) key=sha256",
+      "diagnosis_on_pinned_91e14de": {
+        "lfs_oid": "889920d803745cb46872531ca929d9e7905af5a6f34b19f05ff66aafd76fc39c",
+        "original_as_stored_sha256": "889920d803745cb46872531ca929d9e7905af5a6f34b19f05ff66aafd76fc39c",
+        "original_equals_lfs_oid": true,
+        "crlf_normalized_sha256": "1511c45a0714a497bfc3854812216c5ddbe3ffed4c333f643dce7a0a874e7c82",
+        "crlf_reproduces_recorded": true,
+        "byte_stats": {
+          "CR": 0,
+          "LF": 146,
+          "CRLF": 0
+        },
+        "logical_content": "jsonl",
+        "logical_equal_across_line_endings": true,
+        "raw_byte_gate_would": "FAIL",
+        "status": "PASS_CRLF"
+      },
+      "correction_validation_on_9f7b6c4": {
+        "workingtree_sha256": "1511c45a0714a497bfc3854812216c5ddbe3ffed4c333f643dce7a0a874e7c82",
+        "reproduces_recorded": true,
+        "byte_stats": {
+          "CR": 146,
+          "LF": 146,
+          "CRLF": 146,
+          "size": 1407627
+        },
+        "status": "PASS"
+      },
+      "final_classification": "PASS"
+    },
+    {
+      "artifact": "NEXUS-088/runs/1797871399427487700/transformations.jsonl",
+      "recorded_sha256": "5a0dd2bb20b4cf7fe7fbb97c53e91d3d35328e349447f0c194599350b156b761",
+      "recorded_hash_source": "NEXUS-088/runs/1797871399427487700/transformations.seal.json (lfs-object:3153c14eb589895e799ca30a37b49a77c1e4e65908ef0f0eb66127c02a267302) key=sha256",
+      "diagnosis_on_pinned_91e14de": {
+        "lfs_oid": "51f3fbf759065765799e47b1e918c5cc5a13ecca9a6958e2fef1fb2bf1cd09c8",
+        "original_as_stored_sha256": "51f3fbf759065765799e47b1e918c5cc5a13ecca9a6958e2fef1fb2bf1cd09c8",
+        "original_equals_lfs_oid": true,
+        "crlf_normalized_sha256": "5a0dd2bb20b4cf7fe7fbb97c53e91d3d35328e349447f0c194599350b156b761",
+        "crlf_reproduces_recorded": true,
+        "byte_stats": {
+          "CR": 0,
+          "LF": 272,
+          "CRLF": 0
+        },
+        "logical_content": "jsonl",
+        "logical_equal_across_line_endings": true,
+        "raw_byte_gate_would": "FAIL",
+        "status": "PASS_CRLF"
+      },
+      "correction_validation_on_9f7b6c4": {
+        "workingtree_sha256": "5a0dd2bb20b4cf7fe7fbb97c53e91d3d35328e349447f0c194599350b156b761",
+        "reproduces_recorded": true,
+        "byte_stats": {
+          "CR": 272,
+          "LF": 272,
+          "CRLF": 272,
+          "size": 3273288
+        },
+        "status": "PASS"
+      },
+      "final_classification": "PASS"
+    }
+  ],
+  "engine_readiness": {
+    "provenance_blocker": "RESOLVED by correction commit 9f7b6c4 (independently validated).",
+    "remaining_blocker": "The full integrated Engine (NEXUS-078) had a SECOND, independent blocker from Phase 2: undeclared spacy/transformers module-level dependencies (ModuleNotFoundError on boot). The provenance correction did not address this.",
+    "ready_for_end_to_end": false,
+    "summary": "The provenance gate can now pass from a fresh clone at 9f7b6c4. However, full integrated-Engine end-to-end testing is NOT yet ready: the separate undeclared spacy/transformers dependency blocker remains and was not part of the provenance correction. We no longer need to wait for the provenance correction (it is published and validated), but Engine boot additionally requires resolving/declaring those dependencies (owner action or a documented install)."
+  }
+}

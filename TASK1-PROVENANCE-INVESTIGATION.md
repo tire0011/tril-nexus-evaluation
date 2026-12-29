@@ -1,5 +1,19 @@
 # Task 1 — Investigation of the 015H/015IR2 provenance hash mismatch
 
+> [!IMPORTANT]
+> **CORRECTION (Task 2, 2026-12-29):** the root-cause conclusion in this report ("stale-provenance
+> packaging bug") is **incorrect** and is hereby corrected. Independent verification
+> (`PROVENANCE-VERIFICATION.md`) **confirmed the maintainer's CRLF/LF hypothesis**: the recorded
+> hashes are the SHA-256 of the original Windows **CRLF** bytes, while the published Git LFS blobs
+> contain **LF** bytes. CRLF-normalizing the stored content bytes reproduces every recorded hash and
+> the logical content is identical. Mechanism: `nexus015c.write` uses `Path.write_text` (text mode ->
+> CRLF on Windows) and `nexus015c.sha` hashes raw bytes. Upstream correction commit `9f7b6c4` restored
+> the original CRLF bytes; a fresh clone + `git lfs pull` now reproduces all recorded hashes
+> (independently validated). Task 1 missed this because it hashed LF/CRLF variants of the LFS
+> **pointer text** and tested JSON **re-serialization**, but never converted the line endings of the
+> actual **content** bytes. The original analysis below is **preserved unchanged** for the record.
+
+
 **Hypothesis (from maintainer):** the mismatch is caused by Git LFS *pointer files* being hashed instead of the actual JSON artifacts.
 **Verdict:** **DISPROVEN.** The mismatch is a genuine **stale-provenance / packaging inconsistency** in the upstream public release — the committed `summary.json` files record hashes of artifact content that **differs from the committed artifacts**. It is not an LFS-pointer artifact issue.
 

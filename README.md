@@ -45,10 +45,16 @@ or its model checkpoints.
   **adapter** adds hypothesis generation + search, letting the native formal VM **induce, verify,
   persist, compose, and actively learn** rules (5/5, holdout 1.0), with memory O(N) and ~O(1)
   retrieval/acquisition up to N=1000. Hypothesis generation remains adapter-provided, not native.
-- **Task 1 (provenance investigation):** the maintainer's hypothesis that the 015H/015IR2 mismatch
-  is caused by **Git LFS pointer files is disproven**. The committed `summary.json` files record
-  hashes of artifact content that **differs from the committed artifacts** — a stale-provenance
-  packaging bug. The gate correctly fails closed; resolving it requires an upstream (owner) change.
+- **Task 1 (provenance investigation):** the maintainer's initial hypothesis that the 015H/015IR2
+  mismatch is caused by **Git LFS pointer files was disproven** (the files are real JSON, byte-identical
+  to the committed LFS objects). The root cause was initially mis-diagnosed as a stale-provenance
+  packaging bug — **corrected by Task 2** (below); the original report is preserved.
+- **Task 2 (provenance verification):** the mismatch is caused by **CRLF→LF line-ending normalization**
+  between the original Windows runs and the published LFS blobs — **content is intact** (CRLF-normalizing
+  the stored bytes reproduces every recorded hash; logical content identical). Root cause: `write_text`
+  (text mode → CRLF on Windows) + raw-byte `sha`. Upstream correction commit **`9f7b6c4`** restored the
+  original CRLF bytes; a fresh clone + `git lfs pull` now reproduces all recorded hashes (independently
+  validated). See `PROVENANCE-VERIFICATION.md`.
 
 **Bottom line:** TRIL-Nexus is a substantial, well-documented body of work, but its *demonstrated*
 capabilities are narrow and domain-bound; the integrated general-cognitive claim is not reproduced
@@ -64,7 +70,8 @@ tril-nexus-evaluation/
 ├── PHASE4-INCREMENTAL-CONCEPT-LEARNING.md# Phase 4 report
 ├── PHASE4-EXAMPLE-SCENARIOS.md           # playground scenarios/instructions
 ├── PHASE5-AUTONOMOUS-COMPETENCY-ACQUISITION.md  # Phase 5 report
-├── TASK1-PROVENANCE-INVESTIGATION.md     # Task 1 findings (LFS hypothesis disproven)
+├── TASK1-PROVENANCE-INVESTIGATION.md     # Task 1 (LFS-pointer hypothesis disproven; Task 2 correction)
+├── PROVENANCE-VERIFICATION.md            # Task 2 (CRLF/LF root cause; correction 9f7b6c4 validated)
 ├── Start-CognitivePlayground.ps1         # one-command playground launcher
 ├── phase3-results.json / phase3-evidence.jsonl   # Phase 3 evidence (as produced)
 ├── phase4-results.json / phase4-evidence.jsonl   # Phase 4 evidence (as produced)
@@ -75,7 +82,7 @@ tril-nexus-evaluation/
 │   ├── PHASE4-CONCEPT-R1/    # Phase 4 versioned code + playground + frozen tests
 │   └── PHASE5-ACQUISITION-R1/ # Phase 5 versioned code + frozen tests
 ├── scripts/                  # reproducible PowerShell/bash scripts (01–06 + owner-run)
-├── results/                  # Phase 1/2 + Task 1 evidence (JSON/JSONL)
+├── results/                  # Phase 1/2 + Task 1/2 evidence (JSON/JSONL)
 └── repo/tril-nexus/          # ← clone upstream HERE (gitignored; not included)
 ```
 
@@ -137,6 +144,13 @@ bypassed.
 # Task 1 — provenance investigation
 .\venv\Scripts\python.exe -B .\harness\investigate_provenance.py
 .\venv\Scripts\python.exe -B .\harness\investigate_provenance2.py
+
+# Task 2 — provenance verification (CRLF/LF diagnosis on the pinned commit)
+.\venv\Scripts\python.exe -B .\harness\verify_provenance_crlf.py --out .\results\provenance-crlf-diagnosis.json
+# Task 2 — validate the upstream correction from a separate fresh clone (9f7b6c4)
+.\venv\Scripts\python.exe -B .\harness\verify_provenance_freshclone.py --repo .\repo\tril-nexus-fresh-9f7b6c4
+# Task 2 — consolidated result
+.\venv\Scripts\python.exe -B .\harness\consolidate_provenance_verification.py
 ```
 
 Owner-run steps (training / sealed examinations / full Engine boot) are **not** executed here;
@@ -144,9 +158,10 @@ exact commands are provided in `scripts/04-owner-run-commands.ps1`.
 
 ## Limitations and remaining blockers (preserved)
 
-- The **full integrated Engine** is not reproduced from the public snapshot: the 015H/015IR2
-  provenance mismatch (root cause: stale summary hashes — see Task 1) and undeclared
-  `spacy`/`transformers` dependencies block it. Both require **owner** action.
+- The **full integrated Engine** is not yet reproduced end-to-end. The 015H/015IR2 provenance
+  mismatch is **resolved** upstream in commit `9f7b6c4` (CRLF/LF root cause — see Task 2; use that
+  commit). The remaining blocker is the undeclared `spacy`/`transformers` dependencies, which require
+  **owner** action or a documented install.
 - All executed neural results concern a **narrow synthetic possession/containment microworld**;
   no claim is made about open-domain language.
 - Phase 5 hypothesis generation + search orchestration are **adapter-provided**, not native;

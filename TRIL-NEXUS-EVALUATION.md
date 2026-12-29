@@ -236,12 +236,24 @@ The system is genuinely **compact and cheap to run** — consistent with its "ac
 | 005R6 soft_corrupt vs `nexus005r7_reference.json` | match |
 | 012R6 premise_verifier vs hardcoded pin | match |
 | 071R4R13 academy vs `ACADEMY_SHA` | match |
-| **015H + 015IR2 formal-memory provenance** (summary.json recorded hash vs data file) | **MISMATCH — fails closed** |
+| **015H + 015IR2 formal-memory provenance** (summary.json recorded hash vs data file) | **MISMATCH on 91e14de — root cause CRLF/LF (Task 2); RESOLVED upstream in `9f7b6c4`** |
 
 Every *model* checkpoint is intact. The **only** failures are the formal-memory *provenance* gates: both `015H` and `015IR2` `summary.json` files record `memory_sha256`/`notation_sha256` values that **do not match the committed data files** (e.g. 015H formal_memory recorded `5f6aeefc…` vs actual `e83d71aa…`). The gate **correctly fails closed** — evidence the validation mechanism is genuine — but the **full integrated runtime is not reproducible from the public snapshot alone** (the owner's local artifacts presumably match).
 
-### 10.3 Full Engine (078) boot — BLOCKED (two independent reasons)
-1. **Integrity:** the 015H/015IR2 formal-memory provenance mismatch above (gate fails closed; not bypassed).
+> **Task 2 correction (2026-12-29) — provenance root cause & resolution.** Independent verification
+> (`PROVENANCE-VERIFICATION.md`, `results/provenance-verification.json`) **confirmed the maintainer's
+> CRLF/LF hypothesis** for all six affected artifacts (015H/015IR2 formal_memory.json + notation_map.json,
+> 086R1 operations.jsonl, 088 transformations.jsonl): the recorded hashes are the SHA-256 of the original
+> Windows **CRLF** bytes; the published LFS blobs contain **LF** bytes; CRLF-normalizing the stored bytes
+> reproduces every recorded hash and the logical content is identical (content intact, nothing corrupted).
+> Mechanism: `nexus015c.write`=`Path.write_text` (text mode -> CRLF on Windows); `nexus015c.sha` hashes raw
+> bytes. Upstream correction commit **`9f7b6c4`** restored the original CRLF bytes — a fresh clone +
+> `git lfs pull` now reproduces all recorded hashes (independently validated; only the 6 data artifacts + 1
+> doc changed, no source/checkpoint/manifest touched). This **corrects** the Task 1 "stale-provenance
+> packaging bug" conclusion (original preserved in `TASK1-PROVENANCE-INVESTIGATION.md`).
+
+### 10.3 Full Engine (078) boot — BLOCKED (provenance now RESOLVED in `9f7b6c4`; dependency blocker remains)
+1. **Integrity:** the 015H/015IR2 formal-memory provenance mismatch above — **RESOLVED** upstream in commit `9f7b6c4` (CRLF/LF root cause; independently validated — see Task 2). On the pinned `91e14de` the gate still fails closed (not bypassed).
 2. **Undeclared heavy dependencies:** the Engine import chain pulls in **spacy** and **transformers/HuggingFace (DeBERTa, AutoModelForQuestionAnswering)** via `nexus075r3_core → nexus075r2_core → nexus069_general_causal → … → nexus047_brave_search → nexus045_safe_search → nexus031_research → nexus028r1x_model`. This **contradicts** the repo's "torch+numpy only" `requirements.txt` and its "no external LLM" invariant **at the import level**. Both are lazy (loaded inside functions). I used transparent fail-loud shims (that *raise* on any real NLP/model use) to pass the imports — then hit the real 015H integrity gate. **The clean core (nexus009/010/015g/005r*) imports neither spacy nor transformers** — contamination is isolated to the full Engine wrapper.
 
 ### 10.4 Does the failure originate in the language interface or the cognitive core?
@@ -317,7 +329,7 @@ Every *model* checkpoint is intact. The **only** failures are the formal-memory 
 .\venv\Scripts\python.exe -B .\harness\consolidate_phase2.py
 ```
 
-**Owner-run experiments (not executed here):** see `scripts/04-owner-run-commands.ps1`. The full integrated Engine boot additionally requires the owner's local formal-memory artifacts that match the 015H/015IR2 summary provenance hashes (the public snapshot's do not), and declared spacy/transformers dependencies.
+**Owner-run experiments (not executed here):** see `scripts/04-owner-run-commands.ps1`. The full integrated Engine boot requires declared spacy/transformers dependencies. The 015H/015IR2 provenance blocker is **resolved** upstream in commit `9f7b6c4` (use that commit; a fresh clone + `git lfs pull` reproduces the recorded hashes — see Task 2 / `PROVENANCE-VERIFICATION.md`).
 
 ---
 

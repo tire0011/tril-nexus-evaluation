@@ -1,0 +1,80 @@
+{
+  "repo": "<WORKSPACE>\\repo\\tril-nexus-fresh-9f7b6c4",
+  "head": "9f7b6c44 Fix provenance: restore original CRLF bytes and document related discussion",
+  "core_autocrlf": "true",
+  "artifacts": [
+    {
+      "artifact": "runs/NEXUS-015H-CURRICULUM-DISCOVERY/formal_memory.json",
+      "recorded_sha256": "5f6aeefccc078e21fb887d5e5ec1d104254e2c91f3ac147cf6d32f344a27561a",
+      "workingtree_sha256": "5f6aeefccc078e21fb887d5e5ec1d104254e2c91f3ac147cf6d32f344a27561a",
+      "byte_stats": {
+        "CR": 566,
+        "LF": 566,
+        "CRLF": 566,
+        "size": 10984
+      },
+      "status": "PASS"
+    },
+    {
+      "artifact": "runs/NEXUS-015H-CURRICULUM-DISCOVERY/notation_map.json",
+      "recorded_sha256": "a4386f19e52fb5cb8f624a4707a231a4041bb18328f9fb090a63c2f23451e73b",
+      "workingtree_sha256": "a4386f19e52fb5cb8f624a4707a231a4041bb18328f9fb090a63c2f23451e73b",
+      "byte_stats": {
+        "CR": 7,
+        "LF": 7,
+        "CRLF": 7,
+        "size": 98
+      },
+      "status": "PASS"
+    },
+    {
+      "artifact": "runs/NEXUS-015IR2-PERSISTENT-INVESTIGATION/formal_memory.json",
+      "recorded_sha256": "d71d4a7f791eff6b54a5a7fa1ea6ea742d8ef07214cb2b8b27a190806cea9410",
+      "workingtree_sha256": "d71d4a7f791eff6b54a5a7fa1ea6ea742d8ef07214cb2b8b27a190806cea9410",
+      "byte_stats": {
+        "CR": 1534,
+        "LF": 1534,
+        "CRLF": 1534,
+        "size": 30034
+      },
+      "status": "PASS"
+    },
+    {
+      "artifact": "runs/NEXUS-015IR2-PERSISTENT-INVESTIGATION/notation_map.json",
+      "recorded_sha256": "a4386f19e52fb5cb8f624a4707a231a4041bb18328f9fb090a63c2f23451e73b",
+      "workingtree_sha256": "a4386f19e52fb5cb8f624a4707a231a4041bb18328f9fb090a63c2f23451e73b",
+      "byte_stats": {
+        "CR": 7,
+        "LF": 7,
+        "CRLF": 7,
+        "size": 98
+      },
+      "status": "PASS"
+    },
+    {
+      "artifact": "NEXUS-086R1/runs/1797858871160117600/operations.jsonl",
+      "recorded_sha256": "1511c45a0714a497bfc3854812216c5ddbe3ffed4c333f643dce7a0a874e7c82",
+      "workingtree_sha256": "1511c45a0714a497bfc3854812216c5ddbe3ffed4c333f643dce7a0a874e7c82",
+      "byte_stats": {
+        "CR": 146,
+        "LF": 146,
+        "CRLF": 146,
+        "size": 1407627
+      },
+      "status": "PASS"
+    },
+    {
+      "artifact": "NEXUS-088/runs/1797871399427487700/transformations.jsonl",
+      "recorded_sha256": "5a0dd2bb20b4cf7fe7fbb97c53e91d3d35328e349447f0c194599350b156b761",
+      "workingtree_sha256": "5a0dd2bb20b4cf7fe7fbb97c53e91d3d35328e349447f0c194599350b156b761",
+      "byte_stats": {
+        "CR": 272,
+        "LF": 272,
+        "CRLF": 272,
+        "size": 3273288
+      },
+      "status": "PASS"
+    }
+  ],
+  "all_reproduce_recorded": true
+}
