@@ -57,6 +57,7 @@
       <button id="modeTell" onclick="setMode('tell')">Teach (structured)</button>
       <button id="modeAsk" onclick="setMode('ask')">Ask (structured)</button>
       <button id="modeVm" onclick="setMode('vm')">Formal VM (native)</button>
+      <button id="modeInduce" onclick="setMode('induce')">Induce rule (adapter+native)</button>
     </div>
     <div id="log"></div>
     <div class="row">
@@ -94,10 +95,11 @@ const HINTS = {
   chat: 'Native parser (NEXUS-115 + dynamic entity binding). Try: "the daxu contains 3 apples." or "grace has 9 oranges." — possession/containment only.',
   tell: 'Structured concept teaching (ADAPTER concept store + NATIVE memory). Try: isa(daxu, container)  ·  can(container, contain)  ·  instance(fido, daxu)  ·  contains(fido, apples, 3)',
   ask:  'Structured question. Try: isa?(daxu, container)  ·  can?(daxu, contain)  ·  isa?(fido, container)  ·  contains?(fido, apples)',
-  vm:   'Native formal VM (nexus015g). Arithmetic over acquired procedures, e.g. "3 * 4" (abstains if not acquired).'
+  vm:   'Native formal VM (nexus015g). Arithmetic over acquired procedures, e.g. "3 * 4" (abstains if not acquired).',
+  induce: 'Induce a rule from I/O examples (ADAPTER hypothesis generation + NATIVE VM verification). Format: x->y, x->y, ... e.g. "0->1, 1->2, 2->3" (succ) or "0->0, 1->2, 2->4" (double). Ambiguous sets trigger a disambiguation query.'
 };
 function setMode(m){ mode=m;
-  for (const k of ['Chat','Tell','Ask','Vm']) document.getElementById('mode'+k).classList.toggle('active', k.toLowerCase()===m);
+  for (const k of ['Chat','Tell','Ask','Vm','Induce']) document.getElementById('mode'+k).classList.toggle('active', k.toLowerCase()===m);
   document.getElementById('hint').textContent = HINTS[m]; }
 function esc(s){ return String(s).replace(/[&<>]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
 function addMsg(who, html){
@@ -129,7 +131,17 @@ async function send(){
       addMsg('sys', tag('adapter','adapter')+'concept store: '+esc(JSON.stringify(a))+'\n'+tag('native','native')+'native memory: '+esc(JSON.stringify(n))+'\n<small>'+esc(res.note||'')+'</small>'); }
     else addMsg('sys', tag('warn','warn')+esc(res.reason||res.status));
   } else if(mode==='vm'){ res=await post('/api/vm',{expression:text});
-    addMsg('sys', tag('native','native')+'VM '+esc(text)+' => '+esc(JSON.stringify(res.result))+(res.error?'\n'+esc(res.error):'')+'\n<small>acquired: '+esc((res.acquired||[]).join(', '))+'</small>'); }
+    addMsg('sys', tag('native','native')+'VM '+esc(text)+' => '+esc(JSON.stringify(res.result))+(res.error?'\n'+esc(res.error):'')+'\n<small>acquired: '+esc((res.acquired||[]).join(', '))+'</small>');
+  } else if(mode==='induce'){
+    // parse "x->y, x->y, ..." into [[x,y],...]
+    let ex=[]; try { ex = text.split(',').map(s=>s.trim()).filter(Boolean).map(p=>{const [a,b]=p.split('->').map(Number); return [a,b];}); }
+    catch(e){ addMsg('sys', tag('warn','warn')+'bad format, use x->y, x->y'); refresh(); return; }
+    res=await post('/api/induce',{examples:ex});
+    if(res.error){ addMsg('sys', tag('warn','warn')+esc(res.error)); }
+    else if(res.acquired){ addMsg('sys', tag('adapter','adapter')+tag('native','native')+'induced rule: '+esc(res.acquired)+'\n<small>consistent='+esc(JSON.stringify(res.consistent))+' · persisted in native mem='+esc(res.persisted_in_native_mem)+' (adapter hypothesis generation; native VM execution/verification)</small>'); }
+    else if(res.ambiguous){ addMsg('sys', tag('adapter','adapter')+'ambiguous: '+esc(JSON.stringify(res.consistent))+'\n<small>'+esc(res.note)+'</small>'); }
+    else { addMsg('sys', tag('warn','warn')+'abstained: '+esc(res.note||'no consistent hypothesis')); }
+  }
   refresh();
 }
 async function session(action){ const r=await post('/api/session',{action});

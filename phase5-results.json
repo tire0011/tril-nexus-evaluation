@@ -1,0 +1,276 @@
+{
+  "phase": "Phase 5 \u2014 autonomous competency acquisition & continual learning",
+  "systems": {
+    "A": "native only (no inducer)",
+    "B": "native VM + minimal adapter",
+    "C": "pure-Python reference (no TRIL)",
+    "D": "ablations of B"
+  },
+  "scenario_A": [
+    {
+      "target": "succ",
+      "n_train": 3,
+      "n_holdout": 5,
+      "B": {
+        "acquired": "succ",
+        "abstained": false,
+        "holdout_accuracy": 1.0,
+        "correct": true,
+        "n_consistent": 1
+      },
+      "C": {
+        "acquired": "succ",
+        "holdout_accuracy": 1.0,
+        "correct": true
+      },
+      "A_induce": {
+        "acquired": false,
+        "holdout_accuracy": 0.0
+      }
+    },
+    {
+      "target": "add2",
+      "n_train": 3,
+      "n_holdout": 4,
+      "B": {
+        "acquired": "add2",
+        "abstained": false,
+        "holdout_accuracy": 1.0,
+        "correct": true,
+        "n_consistent": 1
+      },
+      "C": {
+        "acquired": "add2",
+        "holdout_accuracy": 1.0,
+        "correct": true
+      },
+      "A_induce": {
+        "acquired": false,
+        "holdout_accuracy": 0.0
+      }
+    },
+    {
+      "target": "double",
+      "n_train": 3,
+      "n_holdout": 4,
+      "B": {
+        "acquired": "double",
+        "abstained": false,
+        "holdout_accuracy": 1.0,
+        "correct": true,
+        "n_consistent": 1
+      },
+      "C": {
+        "acquired": "double",
+        "holdout_accuracy": 1.0,
+        "correct": true
+      },
+      "A_induce": {
+        "acquired": false,
+        "holdout_accuracy": 0.0
+      }
+    },
+    {
+      "target": "mul3",
+      "n_train": 3,
+      "n_holdout": 4,
+      "B": {
+        "acquired": "mul3",
+        "abstained": false,
+        "holdout_accuracy": 1.0,
+        "correct": true,
+        "n_consistent": 1
+      },
+      "C": {
+        "acquired": "mul3",
+        "holdout_accuracy": 1.0,
+        "correct": true
+      },
+      "A_induce": {
+        "acquired": false,
+        "holdout_accuracy": 0.0
+      }
+    },
+    {
+      "target": "const2",
+      "n_train": 3,
+      "n_holdout": 4,
+      "B": {
+        "acquired": "const2",
+        "abstained": false,
+        "holdout_accuracy": 1.0,
+        "correct": true,
+        "n_consistent": 1
+      },
+      "C": {
+        "acquired": "const2",
+        "holdout_accuracy": 1.0,
+        "correct": true
+      },
+      "A_induce": {
+        "acquired": false,
+        "holdout_accuracy": 0.0
+      }
+    }
+  ],
+  "scenario_A_import_demo": {
+    "imported": true,
+    "holdout_accuracy": 1.0,
+    "bad": [],
+    "note": "native IMPORT of a pre-written definition (not induction)"
+  },
+  "scenario_A_negative": {
+    "B": {
+      "acquired": null,
+      "abstained": true,
+      "reason": "no consistent hypothesis"
+    },
+    "C": {
+      "acquired": null,
+      "abstained": true
+    },
+    "correct_abstention": true
+  },
+  "scenario_D1": {
+    "initial_consistent": [
+      "const1",
+      "id"
+    ],
+    "ambiguous": true,
+    "query_x": 0,
+    "query_predictions": {
+      "const1": 1,
+      "id": 0
+    },
+    "resolve_a": {
+      "target": "id",
+      "answer": [
+        0,
+        0
+      ],
+      "consistent": [
+        "id"
+      ],
+      "acquired": "id",
+      "correct": true,
+      "holdout_accuracy": 1.0
+    },
+    "resolve_b": {
+      "target": "const1",
+      "answer": [
+        0,
+        1
+      ],
+      "consistent": [
+        "const1"
+      ],
+      "acquired": "const1",
+      "correct": true,
+      "holdout_accuracy": 1.0
+    },
+    "ablation_no_ambiguity_check": {
+      "acquired": "const1",
+      "holdout_accuracy": 0.0
+    }
+  },
+  "scenario_D2": {
+    "initial_acquired": "double",
+    "revised_acquired": "mul3",
+    "revised_correct": true,
+    "holdout_accuracy_after_revision": 1.0,
+    "revised": true
+  },
+  "scenario_D3": {
+    "consistent": [],
+    "abstained": true,
+    "correct_abstention": true
+  },
+  "ablation_broken_selector": {
+    "target": "double",
+    "consistent": [],
+    "abstained": true,
+    "double_detail": {
+      "consistent": false,
+      "reason": "native abstain on x=0: HLR branch unresolved"
+    },
+    "note": "broken native Selector -> recursive candidate abstains (Blocked); no fabrication"
+  },
+  "scenario_C": {
+    "target": "succ__o__double",
+    "base_hypotheses_that_fit": [],
+    "composition_required": true,
+    "compositions_that_fit": [
+      "succ__o__double"
+    ],
+    "acquired_composition": "succ__o__double",
+    "correct": true,
+    "holdout_accuracy": 1.0,
+    "negative_3n_abstained": true
+  },
+  "scenario_E": [
+    {
+      "N": 10,
+      "mem_bytes": 1270,
+      "retrieval_ms": 0.0022,
+      "acquisition_ms": 0.06,
+      "retention_ok": true
+    },
+    {
+      "N": 100,
+      "mem_bytes": 12880,
+      "retrieval_ms": 0.0022,
+      "acquisition_ms": 0.06,
+      "retention_ok": true
+    },
+    {
+      "N": 1000,
+      "mem_bytes": 130780,
+      "retrieval_ms": 0.0024,
+      "acquisition_ms": 0.07,
+      "retention_ok": true
+    }
+  ],
+  "persistence": {
+    "acquired": "double",
+    "fresh_process": {
+      "3": 6,
+      "4": 8,
+      "6": 12
+    },
+    "holdout": [
+      [
+        3,
+        6
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        6,
+        12
+      ]
+    ],
+    "correct_after_restart": true
+  },
+  "metrics": {
+    "scenario_A": {
+      "B_acquisition_success": "5/5",
+      "C_acquisition_success": "5/5",
+      "A_induce_acquisition_success": "0/5 (native cannot induce)",
+      "B_mean_holdout_accuracy": 1.0,
+      "negative_control_abstained": true
+    },
+    "scenario_D": {
+      "D1_ambiguity_detected": true,
+      "D2_revision_correct": true,
+      "D3_abstained_on_conflict": true
+    },
+    "persistence_correct_after_restart": true
+  },
+  "resources": {
+    "peak_rss_mib": 189.2,
+    "total_runtime_s": 2.33,
+    "device": "cpu"
+  }
+}

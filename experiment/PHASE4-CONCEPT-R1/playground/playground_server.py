@@ -173,6 +173,38 @@ class Backend:
                         error=str(e)[:200],
                         note='VM abstains (None) when a procedure is not acquired — it does not fabricate')
 
+    # ---- Phase 5: inductive competency acquisition (ADAPTER hypothesis generation,
+    #      NATIVE VM execution/verification, NATIVE mem persistence) ----
+    def induce(self, examples):
+        try:
+            p5src = str(WS / 'experiment' / 'PHASE5-ACQUISITION-R1' / 'src')
+            if p5src not in sys.path:
+                sys.path.insert(0, p5src)
+            import synthesis as S
+            eng = S.NativeEngine()
+            cons, detail = S.induce(examples, eng)
+            res = {'examples': examples, 'consistent': cons, 'n_consistent': len(cons),
+                   'component': 'ADAPTER induction + NATIVE VM execution'}
+            if len(cons) == 1:
+                key = cons[0]
+                S.acquire_into_mem(self.vm_mem, key, examples)  # native mem persistence
+                res['acquired'] = key
+                res['persisted_in_native_mem'] = key in self.vm_mem
+                self.trace.append(dict(kind='induce', examples=examples, acquired=key,
+                                       component='adapter hypothesis gen + native VM'))
+            elif len(cons) > 1:
+                q = S.disagree_query(cons)
+                res['ambiguous'] = True
+                res['query'] = q
+                res['note'] = ('ambiguous: %d hypotheses fit. Provide the output at input x=%s '
+                               'to disambiguate.' % (len(cons), q[0] if q else '?'))
+            else:
+                res['abstained'] = True
+                res['note'] = 'no consistent hypothesis in the (adapter) hypothesis space'
+            return res
+        except Exception as e:
+            return {'error': str(e)[:200]}
+
     # ---- state / inspectors ----
     def state(self):
         with self.lock:
@@ -271,6 +303,9 @@ class Handler(BaseHTTPRequestHandler):
             self._json(BACKEND.ask(data.get('text', '')))
         elif path == '/api/vm':
             self._json(BACKEND.vm(data.get('expression', '')))
+        elif path == '/api/induce':
+            # body: {"examples": [[x,y],...]}  (I/O examples of an unknown transformation)
+            self._json(BACKEND.induce(data.get('examples', [])))
         elif path == '/api/session':
             self._json(BACKEND.session(data.get('action', '')))
         else:

@@ -40,6 +40,11 @@ or its model checkpoints.
   perform **no inheritance/transfer/reconsideration** — *storing an assertion is not demonstrated
   semantic learning*. Full concept inheritance is shown only by a clearly-labeled **adapter**
   reference, not a native capability. Includes a component-level interactive playground.
+- **Phase 5 (autonomous competency acquisition):** native TRIL **cannot induce** new
+  competencies from examples (0/5) — its acquisition is **import-based**. A minimal, clearly-labeled
+  **adapter** adds hypothesis generation + search, letting the native formal VM **induce, verify,
+  persist, compose, and actively learn** rules (5/5, holdout 1.0), with memory O(N) and ~O(1)
+  retrieval/acquisition up to N=1000. Hypothesis generation remains adapter-provided, not native.
 - **Task 1 (provenance investigation):** the maintainer's hypothesis that the 015H/015IR2 mismatch
   is caused by **Git LFS pointer files is disproven**. The committed `summary.json` files record
   hashes of artifact content that **differs from the committed artifacts** — a stale-provenance
@@ -54,19 +59,22 @@ from the public snapshot. All negative findings and limitations are preserved in
 ```
 tril-nexus-evaluation/
 ├── README.md, LICENSE, THIRD-PARTY-NOTICES.md, .gitignore
-├── TRIL-NEXUS-EVALUATION.md              # consolidated report (Phases 1–4 + Task 1)
+├── TRIL-NEXUS-EVALUATION.md              # consolidated report (Phases 1–5 + Task 1)
 ├── PHASE3-LANGUAGE-GENERALIZATION.md     # Phase 3 report
 ├── PHASE4-INCREMENTAL-CONCEPT-LEARNING.md# Phase 4 report
 ├── PHASE4-EXAMPLE-SCENARIOS.md           # playground scenarios/instructions
+├── PHASE5-AUTONOMOUS-COMPETENCY-ACQUISITION.md  # Phase 5 report
 ├── TASK1-PROVENANCE-INVESTIGATION.md     # Task 1 findings (LFS hypothesis disproven)
 ├── Start-CognitivePlayground.ps1         # one-command playground launcher
 ├── phase3-results.json / phase3-evidence.jsonl   # Phase 3 evidence (as produced)
 ├── phase4-results.json / phase4-evidence.jsonl   # Phase 4 evidence (as produced)
+├── phase5-results.json / phase5-evidence.jsonl   # Phase 5 evidence (as produced)
 ├── harness/                  # Phase 1/2 + Task 1 harness code, LFS manifests, stubs/shims
 ├── experiment/
 │   ├── PHASE3-LANGGEN-R1/    # Phase 3 versioned code + frozen tests
-│   └── PHASE4-CONCEPT-R1/    # Phase 4 versioned code + playground + frozen tests
-├── scripts/                  # reproducible PowerShell/bash scripts (01–05 + owner-run)
+│   ├── PHASE4-CONCEPT-R1/    # Phase 4 versioned code + playground + frozen tests
+│   └── PHASE5-ACQUISITION-R1/ # Phase 5 versioned code + frozen tests
+├── scripts/                  # reproducible PowerShell/bash scripts (01–06 + owner-run)
 ├── results/                  # Phase 1/2 + Task 1 evidence (JSON/JSONL)
 └── repo/tril-nexus/          # ← clone upstream HERE (gitignored; not included)
 ```
@@ -120,6 +128,12 @@ bypassed.
 # Phase 4 — interactive playground (component-level)
 .\Start-CognitivePlayground.ps1     # → http://127.0.0.1:8137/
 
+# Phase 5 — autonomous competency acquisition (native vs +adapter vs reference)
+.\scripts\06-run-phase5.ps1
+
+# Phase 5 — playground rule-induction endpoint (component-level)
+#   POST http://127.0.0.1:8137/api/induce  body: {"examples":[[0,1],[1,2],[2,3]]}
+
 # Task 1 — provenance investigation
 .\venv\Scripts\python.exe -B .\harness\investigate_provenance.py
 .\venv\Scripts\python.exe -B .\harness\investigate_provenance2.py
@@ -135,6 +149,8 @@ exact commands are provided in `scripts/04-owner-run-commands.ps1`.
   `spacy`/`transformers` dependencies block it. Both require **owner** action.
 - All executed neural results concern a **narrow synthetic possession/containment microworld**;
   no claim is made about open-domain language.
+- Phase 5 hypothesis generation + search orchestration are **adapter-provided**, not native;
+  native TRIL acquisition is import-based and cannot induce rules from examples.
 - Phase 3/4 improvements are **inference-time** and domain-bound; open-vocabulary semantic
   *meaning*, multi-turn understanding, and fabrication on well-formed-but-unsupported input
   remain unsolved.
