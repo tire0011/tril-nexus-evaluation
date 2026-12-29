@@ -6,9 +6,8 @@ evaluator's *original* reports, experimental harnesses, frozen test sets, reprod
 scripts, and evidence. It does **not** redistribute the upstream project, its source code,
 or its model checkpoints.
 
-> **Status:** prepared locally for review. **Not yet published.** See "License" and
-> "Sensitive-information sanitization" below — both require the reviewer's confirmation
-> before publishing under `tire0011/tril-nexus-evaluation`.
+> **Status:** Published in `tire0011/tril-nexus-evaluation`. The independent evaluation, experimental
+> implementations and evidence are available for review and reproduction.
 
 ---
 
@@ -84,8 +83,10 @@ tril-nexus-evaluation/
 
 ```powershell
 # 1. Clone this repository, then clone upstream INTO repo/tril-nexus (not redistributed):
+git clone https://github.com/tire0011/tril-nexus-evaluation
+cd tril-nexus-evaluation
 git clone https://github.com/DragOOneD01/TRIL-Nexus repo/tril-nexus
-cd repo/tril-nexus; git checkout 91e14de5a00123b599ab3a6c4228b9351dd6d887; cd ....
+cd repo/tril-nexus; git checkout 91e14de5a00123b599ab3a6c4228b9351dd6d887; cd ../..
 
 # 2. Create an isolated venv and install pinned deps (CPU wheel used for the bounded eval):
 .\scripts\01-setup-environment.ps1
@@ -146,12 +147,12 @@ Local absolute paths (e.g. the evaluator's workspace root) and machine-specific 
 replaced with placeholders (`<WORKSPACE>`, `<OWNER-MACHINE>`, `<OWNER-PROJECT>`, `<USER>`)
 throughout the published files. No credentials, tokens, or usernames are present. The upstream
 project's own artifacts embed absolute paths from the maintainer's machine; those are described
-generically. Verify the sanitization meets your requirements before publishing.
+generically. Contributors should verify sanitization before publishing additional evidence.
 
 ## License
 
 The evaluator's original code, reports, and evidence in this repository are provided under the
-license in `LICENSE` (**proposed: MIT — pending reviewer confirmation**). The upstream TRIL-Nexus
+MIT license in `LICENSE`. The upstream TRIL-Nexus
 project is **AGPL-3.0-only** and is **not** redistributed here; see `THIRD-PARTY-NOTICES.md`.
 Because the harness loads upstream modules at runtime, reviewers should confirm the chosen
 license is appropriate for their intended distribution.
