@@ -1,0 +1,505 @@
+{
+  "phase": "PHASE6-NATIVE-COGNITIVE-LEARNING",
+  "generated_utc": "2026-12-30T08:01:49.048092Z",
+  "tested_revision": "06fea2940a991c0231ee3426b346e583097cd8bc",
+  "previous_evaluated_revisions": [
+    "91e14de5a00123b599ab3a6c4228b9351dd6d887",
+    "9f7b6c44c44ffafa1aca1590526f924d7aa84767"
+  ],
+  "taxonomy": {
+    "capability_status": [
+      "PASS",
+      "PARTIAL",
+      "FAIL",
+      "BLOCKED",
+      "NOT_RUN",
+      "UNSUPPORTED"
+    ],
+    "provenance_status": [
+      "VERIFIED",
+      "UNKNOWN",
+      "MISMATCH"
+    ],
+    "note": "An unresolved provenance issue is not a failed cognitive capability. Results with UNKNOWN or MISMATCH provenance are non-promotable until resolved."
+  },
+  "summary": {
+    "executed_native_probe": {
+      "PASS": 12,
+      "NOT_RUN": 1
+    },
+    "native_vm_self_test": "17/17 PASS (nexus015g.py --self-test)",
+    "scalability": "memory O(N) at 226 bytes/procedure; acquisition & retrieval O(1); reload O(N); retention intact to N=10000"
+  },
+  "results": [
+    {
+      "id": "A1_prerequisite_discovery",
+      "tested_revision": "06fea2940a991c0231ee3426b346e583097cd8bc",
+      "hypothesis": "A1_prerequisite_discovery",
+      "setup": "independent fixture; native nexus015g VM; isolated memory; read-only",
+      "observed_outcome": {
+        "imported": [
+          "accumulate",
+          "choosebase"
+        ],
+        "newly_discovered": [
+          "accumulate",
+          "choosebase"
+        ],
+        "events": [
+          "ACQUIRE_SOURCE",
+          "DISCOVER_PREREQUISITES",
+          "DISCOVER_PREREQUISITES",
+          "STORE_PROCEDURE",
+          "STORE_PROCEDURE"
+        ]
+      },
+      "capability_status": "PASS",
+      "provenance_status": "VERIFIED",
+      "capability_attribution": "native symbolic (Library.import_def recursive prerequisite discovery)",
+      "evidence_ref": "experiment/PHASE6-NATIVE-BASELINE-R1/phase6-native-probe-evidence.jsonl",
+      "execution": "EXECUTED"
+    },
+    {
+      "id": "B1_execution_transfer",
+      "tested_revision": "06fea2940a991c0231ee3426b346e583097cd8bc",
+      "hypothesis": "B1_execution_transfer",
+      "setup": "independent fixture; native nexus015g VM; isolated memory; read-only",
+      "observed_outcome": {
+        "cases": [
+          {
+            "expr": "choosebase 0 5",
+            "got": 5,
+            "expected": 5
+          },
+          {
+            "expr": "choosebase 3 4",
+            "got": 5,
+            "expected": 5
+          },
+          {
+            "expr": "choosebase 7 0",
+            "got": 7,
+            "expected": 7
+          },
+          {
+            "expr": "choosebase 0 9",
+            "got": 9,
+            "expected": 9
+          }
+        ]
+      },
+      "capability_status": "PASS",
+      "provenance_status": "VERIFIED",
+      "capability_attribution": "native symbolic (VM.run execution; transfer to unseen inputs)",
+      "evidence_ref": "experiment/PHASE6-NATIVE-BASELINE-R1/phase6-native-probe-evidence.jsonl",
+      "execution": "EXECUTED"
+    },
+    {
+      "id": "B2_expand_transfer",
+      "tested_revision": "06fea2940a991c0231ee3426b346e583097cd8bc",
+      "hypothesis": "B2_expand_transfer",
+      "setup": "independent fixture; native nexus015g VM; isolated memory; read-only",
+      "observed_outcome": {
+        "expand 6": 12,
+        "expected": 12
+      },
+      "capability_status": "PASS",
+      "provenance_status": "VERIFIED",
+      "capability_attribution": "native symbolic (VM.run)",
+      "evidence_ref": "experiment/PHASE6-NATIVE-BASELINE-R1/phase6-native-probe-evidence.jsonl",
+      "execution": "EXECUTED"
+    },
+    {
+      "id": "C1_composition_execution",
+      "tested_revision": "06fea2940a991c0231ee3426b346e583097cd8bc",
+      "hypothesis": "C1_composition_execution",
+      "setup": "independent fixture; native nexus015g VM; isolated memory; read-only",
+      "observed_outcome": {
+        "accumulate(expand 3, 4)": 10,
+        "expected": 10,
+        "note": "composition AST supplied by evaluator; VM executes it. Composition DISCOVERY is not native."
+      },
+      "capability_status": "PASS",
+      "provenance_status": "VERIFIED",
+      "capability_attribution": "native symbolic execution of supplied composition; discovery not native",
+      "evidence_ref": "experiment/PHASE6-NATIVE-BASELINE-R1/phase6-native-probe-evidence.jsonl",
+      "execution": "EXECUTED"
+    },
+    {
+      "id": "D1_missing_procedure_abstains",
+      "tested_revision": "06fea2940a991c0231ee3426b346e583097cd8bc",
+      "hypothesis": "D1_missing_procedure_abstains",
+      "setup": "independent fixture; native nexus015g VM; isolated memory; read-only",
+      "observed_outcome": {
+        "attempt 3+4 empty mem": {
+          "answer": null,
+          "reason": "missing definition notation:+"
+        }
+      },
+      "capability_status": "PASS",
+      "provenance_status": "VERIFIED",
+      "capability_attribution": "native symbolic (Missing/Blocked -> abstain)",
+      "evidence_ref": "experiment/PHASE6-NATIVE-BASELINE-R1/phase6-native-probe-evidence.jsonl",
+      "execution": "EXECUTED"
+    },
+    {
+      "id": "D2_unsafe_syntax_rejected",
+      "tested_revision": "06fea2940a991c0231ee3426b346e583097cd8bc",
+      "hypothesis": "D2_unsafe_syntax_rejected",
+      "setup": "independent fixture; native nexus015g VM; isolated memory; read-only",
+      "observed_outcome": {
+        "blocked": "unconsumed input ("
+      },
+      "capability_status": "PASS",
+      "provenance_status": "VERIFIED",
+      "capability_attribution": "native symbolic (Parser rejects unsafe syntax)",
+      "evidence_ref": "experiment/PHASE6-NATIVE-BASELINE-R1/phase6-native-probe-evidence.jsonl",
+      "execution": "EXECUTED"
+    },
+    {
+      "id": "D3_budget_abstention",
+      "tested_revision": "06fea2940a991c0231ee3426b346e583097cd8bc",
+      "hypothesis": "D3_budget_abstention",
+      "setup": "independent fixture; native nexus015g VM; isolated memory; read-only",
+      "observed_outcome": {
+        "tiny-budget attempt": {
+          "answer": null,
+          "reason": "execution budget exhausted"
+        }
+      },
+      "capability_status": "PASS",
+      "provenance_status": "VERIFIED",
+      "capability_attribution": "native symbolic (Blocked budget -> abstain)",
+      "evidence_ref": "experiment/PHASE6-NATIVE-BASELINE-R1/phase6-native-probe-evidence.jsonl",
+      "execution": "EXECUTED"
+    },
+    {
+      "id": "D4_unknown_notation_abstains",
+      "tested_revision": "06fea2940a991c0231ee3426b346e583097cd8bc",
+      "hypothesis": "D4_unknown_notation_abstains",
+      "setup": "independent fixture; native nexus015g VM; isolated memory; read-only",
+      "observed_outcome": {
+        "attempt 3-2 no notation": {
+          "answer": null,
+          "reason": "missing definition notation:-"
+        }
+      },
+      "capability_status": "PASS",
+      "provenance_status": "VERIFIED",
+      "capability_attribution": "native symbolic (Missing notation -> abstain)",
+      "evidence_ref": "experiment/PHASE6-NATIVE-BASELINE-R1/phase6-native-probe-evidence.jsonl",
+      "execution": "EXECUTED"
+    },
+    {
+      "id": "E1_no_native_induction",
+      "tested_revision": "06fea2940a991c0231ee3426b346e583097cd8bc",
+      "hypothesis": "E1_no_native_induction",
+      "setup": "independent fixture; native nexus015g VM; isolated memory; read-only",
+      "observed_outcome": {
+        "attempt_without_definition": {
+          "answer": null,
+          "reason": "missing definition notation:*"
+        },
+        "native_induction_functions_present": false,
+        "note": "native VM cannot induce a rule from examples; acquisition=import only"
+      },
+      "capability_status": "PASS",
+      "provenance_status": "VERIFIED",
+      "capability_attribution": "native symbolic - CONFIRMED ABSENT (induction boundary)",
+      "evidence_ref": "experiment/PHASE6-NATIVE-BASELINE-R1/phase6-native-probe-evidence.jsonl",
+      "execution": "EXECUTED"
+    },
+    {
+      "id": "E2_study_is_import_not_induction",
+      "tested_revision": "06fea2940a991c0231ee3426b346e583097cd8bc",
+      "hypothesis": "E2_study_is_import_not_induction",
+      "setup": "independent fixture; native nexus015g VM; isolated memory; read-only",
+      "observed_outcome": {
+        "acquired": [],
+        "before_answer": null,
+        "after_answer": null,
+        "note": "study() resolves objectives by importing definitions from a trusted source text, not by inducing from examples"
+      },
+      "capability_status": "PASS",
+      "provenance_status": "VERIFIED",
+      "capability_attribution": "native symbolic (Library.import_def) - import, not induction",
+      "evidence_ref": "experiment/PHASE6-NATIVE-BASELINE-R1/phase6-native-probe-evidence.jsonl",
+      "execution": "EXECUTED"
+    },
+    {
+      "id": "F1_no_native_revision",
+      "tested_revision": "06fea2940a991c0231ee3426b346e583097cd8bc",
+      "hypothesis": "F1_no_native_revision",
+      "setup": "independent fixture; native nexus015g VM; isolated memory; read-only",
+      "observed_outcome": {
+        "bubble 5": 5,
+        "native_revision_functions_present": false,
+        "note": "no native revise/retract/correct mechanism on stored procedures; correction requires external re-import"
+      },
+      "capability_status": "PASS",
+      "provenance_status": "VERIFIED",
+      "capability_attribution": "native symbolic - CONFIRMED ABSENT (revision boundary)",
+      "evidence_ref": "experiment/PHASE6-NATIVE-BASELINE-R1/phase6-native-probe-evidence.jsonl",
+      "execution": "EXECUTED"
+    },
+    {
+      "id": "G1_persistence_restart",
+      "tested_revision": "06fea2940a991c0231ee3426b346e583097cd8bc",
+      "hypothesis": "G1_persistence_restart",
+      "setup": "independent fixture; native nexus015g VM; isolated memory; read-only",
+      "observed_outcome": {
+        "reloaded_choosebase 3 4": 5,
+        "expected": 5,
+        "mem_sha256": "5a07559c5c93ab9844f6aa7fab96e12c754b32036f40ccb146cafbf166831e40",
+        "stderr": ""
+      },
+      "capability_status": "PASS",
+      "provenance_status": "VERIFIED",
+      "capability_attribution": "native symbolic (JSON serialization + fresh-process reload + re-execution)",
+      "evidence_ref": "experiment/PHASE6-NATIVE-BASELINE-R1/phase6-native-probe-evidence.jsonl",
+      "execution": "EXECUTED"
+    },
+    {
+      "id": "H1_episodic_journal",
+      "tested_revision": "06fea2940a991c0231ee3426b346e583097cd8bc",
+      "hypothesis": "H1_episodic_journal",
+      "setup": "independent fixture; native nexus015g VM; isolated memory; read-only",
+      "observed_outcome": {
+        "note": "nexus010 module-level imports require torch+nexus009+LFS reference json; Journal core logic (revision rules, tombstones, duplicate-key rejection) reviewed statically in source. Full pipeline blocked on LFS artifacts."
+      },
+      "capability_status": "NOT_RUN",
+      "provenance_status": "UNKNOWN",
+      "capability_attribution": "native symbolic (Journal) - static review only",
+      "evidence_ref": "experiment/PHASE6-NATIVE-BASELINE-R1/phase6-native-probe-evidence.jsonl",
+      "execution": "EXECUTED"
+    },
+    {
+      "id": "SA-120-124_hypothesis_generation_external",
+      "tested_revision": "06fea2940a991c0231ee3426b346e583097cd8bc",
+      "hypothesis": "NEXUS-120..124",
+      "setup": "independent read-only static code review of upstream source",
+      "observed_outcome": "100% of hypothesis generation, candidate ordering, selection, library management and commit/abstain decisions are external deterministic Python (synth120.py/tasks*.py/run.py). Native nexus015g VM used only as executor (VM.run) and deterministic branch selector (Selector solver=None). Base grammar <=size5 = 308 ASTs / 16 distinct functions.",
+      "capability_status": "FAIL",
+      "provenance_status": "VERIFIED",
+      "capability_attribution": "external deterministic Python harness (generation/selection); native symbolic (execution only)",
+      "evidence_ref": "repo/tril-nexus-phase6 (source); subagent code analysis",
+      "execution": "STATIC_CODE_REVIEW"
+    },
+    {
+      "id": "SA-120-124_holdout_no_independent_evidence",
+      "tested_revision": "06fea2940a991c0231ee3426b346e583097cd8bc",
+      "hypothesis": "NEXUS-120..124",
+      "setup": "independent read-only static code review of upstream source",
+      "observed_outcome": "All tasks affine; 5 visible points uniquely determine an affine function, so holdout cannot fail for any accepted candidate. Acceptance/library admission is NOT gated on holdout. Holdout adds no independent evidence in this domain.",
+      "capability_status": "PARTIAL",
+      "provenance_status": "VERIFIED",
+      "capability_attribution": "external harness protocol property",
+      "evidence_ref": "repo/tril-nexus-phase6 (source); subagent code analysis",
+      "execution": "STATIC_CODE_REVIEW"
+    },
+    {
+      "id": "SA-120-124_library_is_memorization",
+      "tested_revision": "06fea2940a991c0231ee3426b346e583097cd8bc",
+      "hypothesis": "NEXUS-120..124",
+      "setup": "independent read-only static code review of upstream source",
+      "observed_outcome": "'Library learning' = whole-root memorization of complete solutions stored as learned_<task>(a) and admitted as size-1 leaves; the size yardstick shrinks as the library grows (definitional advantage). Order effects (121/122) and recovery (123) are prerequisite-availability under memorization with hand-designed 'good' orders.",
+      "capability_status": "PARTIAL",
+      "provenance_status": "VERIFIED",
+      "capability_attribution": "external deterministic Python harness",
+      "evidence_ref": "repo/tril-nexus-phase6 (source); subagent code analysis",
+      "execution": "STATIC_CODE_REVIEW"
+    },
+    {
+      "id": "SA-124_discovery_pool_fixed",
+      "tested_revision": "06fea2940a991c0231ee3426b346e583097cd8bc",
+      "hypothesis": "NEXUS-124",
+      "setup": "independent read-only static code review of upstream source",
+      "observed_outcome": "'Evidence-grounded intermediate competency discovery': evidence = target's own visible examples; candidate pool of 12 behaviors is experimenter-fixed; enabling counts fully determined by pool+task choice. Ablation circular (size limit guarantees failure without h).",
+      "capability_status": "PARTIAL",
+      "provenance_status": "VERIFIED",
+      "capability_attribution": "external deterministic Python harness",
+      "evidence_ref": "repo/tril-nexus-phase6 (source); subagent code analysis",
+      "execution": "STATIC_CODE_REVIEW"
+    },
+    {
+      "id": "SA-125_selection_precomputed",
+      "tested_revision": "06fea2940a991c0231ee3426b346e583097cd8bc",
+      "hypothesis": "NEXUS-125",
+      "setup": "independent read-only static code review of upstream source",
+      "observed_outcome": "Selection = Python sorted(utility_key); graph encodes rank as path length r+2; reported HRL distances [2],[2,3,4],[2,3] are the host encoding read back verbatim. Tie-break by Python rank (best[0]); tie only flagged. DESIGN.md concedes selection 'effectively precomputed by Python'.",
+      "capability_status": "FAIL",
+      "provenance_status": "VERIFIED",
+      "capability_attribution": "external Python ranking; FrozenFrontierEngine = neural readout of host-encoded topology",
+      "evidence_ref": "repo/tril-nexus-phase6 (source); subagent code analysis",
+      "execution": "STATIC_CODE_REVIEW"
+    },
+    {
+      "id": "SA-126_equivalent_to_edge_counting",
+      "tested_revision": "06fea2940a991c0231ee3426b346e583097cd8bc",
+      "hypothesis": "NEXUS-126/126R1",
+      "setup": "independent read-only static code review of upstream source",
+      "observed_outcome": "126R1's own audit claims all_direct_counts_equal=True and all_selections_match=True -> selection observationally equivalent to direct edge counting. candidate->evidence edges drawn iff Python enumeration already found the goal.",
+      "capability_status": "FAIL",
+      "provenance_status": "VERIFIED",
+      "capability_attribution": "external Python graph construction; Frontier = 1-hop neural echo",
+      "evidence_ref": "repo/tril-nexus-phase6 (source); subagent code analysis",
+      "execution": "STATIC_CODE_REVIEW"
+    },
+    {
+      "id": "SA-127_equivalent_to_BFS",
+      "tested_revision": "06fea2940a991c0231ee3426b346e583097cd8bc",
+      "hypothesis": "NEXUS-127",
+      "setup": "independent read-only static code review of upstream source",
+      "observed_outcome": "bfs_counts_equal=True in all reported cases -> HRL multi-hop reachability observationally identical to deterministic Python BFS on Python-defined relation edges. Criterion anti-correlates with transfer (4x wins ten/eleven, scores 0/3).",
+      "capability_status": "FAIL",
+      "provenance_status": "VERIFIED",
+      "capability_attribution": "external Python BFS-equivalent; relation semantics host-defined",
+      "evidence_ref": "repo/tril-nexus-phase6 (source); subagent code analysis",
+      "execution": "STATIC_CODE_REVIEW"
+    },
+    {
+      "id": "SA-128_equivalent_to_counting",
+      "tested_revision": "06fea2940a991c0231ee3426b346e583097cd8bc",
+      "hypothesis": "NEXUS-128",
+      "setup": "independent read-only static code review of upstream source",
+      "observed_outcome": "bfs_counts_equal=True and reachable == B-goal count for every candidate -> selector reduces to counting Python's B-evidence items (same numbers/winner as 126 arm B). Direct witness hardcoded 0 (strawman). Doc/code mismatch: DESIGN claims normalized fraction, code uses raw counts.",
+      "capability_status": "FAIL",
+      "provenance_status": "VERIFIED",
+      "capability_attribution": "external Python counting; Frontier readout matches",
+      "evidence_ref": "repo/tril-nexus-phase6 (source); subagent code analysis",
+      "execution": "STATIC_CODE_REVIEW"
+    },
+    {
+      "id": "SA-frontier_is_real_neural_model",
+      "tested_revision": "06fea2940a991c0231ee3426b346e583097cd8bc",
+      "hypothesis": "nexus039_frontier_core",
+      "setup": "independent read-only static code review of upstream source",
+      "observed_outcome": "FrozenFrontierEngine IS a genuine frozen learned neural model: transformer core (NEXUS-007/replay/selected.pt) + frontier head (NEXUS-005R7) + learned MLP controller 12->48->48->3 (NEXUS-006/controller.pt), BFS-supervised. Frozen, eval(), requires_grad_(False). The engine is neural; the SELECTION pipeline built around it is observationally equivalent to deterministic graph algorithms.",
+      "capability_status": "PARTIAL",
+      "provenance_status": "VERIFIED",
+      "capability_attribution": "learned neural (frozen) engine; deterministic host graph construction supplies the answer structure",
+      "evidence_ref": "repo/tril-nexus-phase6 (source); subagent code analysis",
+      "execution": "STATIC_CODE_REVIEW"
+    },
+    {
+      "id": "SA-136R4-143_hypothesis_external",
+      "tested_revision": "06fea2940a991c0231ee3426b346e583097cd8bc",
+      "hypothesis": "NEXUS-141/142R2/143R1",
+      "setup": "independent read-only static code review of upstream source",
+      "observed_outcome": "Hypothesis enumeration and progressive hypothesis-set update live in external Python (induce141.py/progressive142.py/induce143.py). Own attribution audits state hypothesis_enumeration_owner=external_python_capability_code and native_hrl_did_hypothesis_enumeration=False. Frozen model parses only SUBSTITUTED known-word text; the novel word is never model input in induced mode.",
+      "capability_status": "FAIL",
+      "provenance_status": "VERIFIED",
+      "capability_attribution": "external Python (enumeration/update); frozen neural LM (parse of substituted text); native VM (execute/verify)",
+      "evidence_ref": "repo/tril-nexus-phase6 (source); subagent code analysis",
+      "execution": "STATIC_CODE_REVIEW"
+    },
+    {
+      "id": "SA-139-140_binding_is_rewrite",
+      "tested_revision": "06fea2940a991c0231ee3426b346e583097cd8bc",
+      "hypothesis": "NEXUS-139R1/140",
+      "setup": "independent read-only static code review of upstream source",
+      "observed_outcome": "'Binding' = external dictionary + pre-parse text rewriting (expand_text/replace_surface). Frozen model never processes the novel surface; it parses known-word text produced by a Python lookup. 100% 'bound' measures the rewrite plus an already-saturated template parser.",
+      "capability_status": "FAIL",
+      "provenance_status": "VERIFIED",
+      "capability_attribution": "external Python rewrite + frozen neural parse of known words",
+      "evidence_ref": "repo/tril-nexus-phase6 (source); subagent code analysis",
+      "execution": "STATIC_CODE_REVIEW"
+    },
+    {
+      "id": "SA-142R2_hrl_arm_scheduling_only",
+      "tested_revision": "06fea2940a991c0231ee3426b346e583097cd8bc",
+      "hypothesis": "NEXUS-142R2",
+      "setup": "independent read-only static code review of upstream source",
+      "observed_outcome": "hrl_planned arm differs from external arm ONLY in who selects the next operation (hardcoded vs frozen HRL composer.paths, 72 controller calls). Hypothesis enumeration is byte-identical external Python in BOTH arms; arms_result_match_all=True by construction. 72 calls = planner scheduling, NOT hypothesis generation.",
+      "capability_status": "FAIL",
+      "provenance_status": "VERIFIED",
+      "capability_attribution": "external Python (identical in both arms); frozen HRL planner (operation scheduling only)",
+      "evidence_ref": "repo/tril-nexus-phase6 (source); subagent code analysis",
+      "execution": "STATIC_CODE_REVIEW"
+    },
+    {
+      "id": "SA-136R4_offtemplate_collapse",
+      "tested_revision": "06fea2940a991c0231ee3426b346e583097cd8bc",
+      "hypothesis": "NEXUS-136R4/137/138",
+      "setup": "independent read-only static code review of upstream source",
+      "observed_outcome": "Frozen model genuinely parses but only over a closed micro-grammar (8 templates). Off-template collapse: context_introduced_lexeme 0/4 (137) and 0/8 (138) all arms; multi-clause 0/4-6/8; paraphrase 4/6-7/10. 136R4 100% cold exam = held-out attr x item compositions of the SAME templates. No abstention head; forced commits on ambiguous probes.",
+      "capability_status": "PARTIAL",
+      "provenance_status": "VERIFIED",
+      "capability_attribution": "frozen neural LM (within-grammar); external harness (probes/scoring/abstention accounting)",
+      "evidence_ref": "repo/tril-nexus-phase6 (source); subagent code analysis",
+      "execution": "STATIC_CODE_REVIEW"
+    },
+    {
+      "id": "SA-119_null_result",
+      "tested_revision": "06fea2940a991c0231ee3426b346e583097cd8bc",
+      "hypothesis": "NEXUS-119",
+      "setup": "independent read-only static code review of upstream source",
+      "observed_outcome": "Continual language acquisition = null result: both arms (new_only, replay) selected step 0 (selected_has_real_checkpoint=False); all reported numbers are the frozen baseline's. Recorded honestly as failed/inconclusive.",
+      "capability_status": "FAIL",
+      "provenance_status": "VERIFIED",
+      "capability_attribution": "neural training did not produce an updated checkpoint",
+      "evidence_ref": "repo/tril-nexus-phase6 (source); subagent code analysis",
+      "execution": "STATIC_CODE_REVIEW"
+    },
+    {
+      "id": "SA-118_mask_hardcodes_grammar",
+      "tested_revision": "06fea2940a991c0231ee3426b346e583097cd8bc",
+      "hypothesis": "NEXUS-118",
+      "setup": "independent read-only static code review of upstream source",
+      "observed_outcome": "Dynamic mask proposer hard-codes the template grammar's word order ('predicate = token before quantity'), true by construction for the templates that also generate all probes. No abstention mechanism. Gold frames template-generated, not independent.",
+      "capability_status": "PARTIAL",
+      "provenance_status": "VERIFIED",
+      "capability_attribution": "external deterministic Python heuristic + frozen neural heads",
+      "evidence_ref": "repo/tril-nexus-phase6 (source); subagent code analysis",
+      "execution": "STATIC_CODE_REVIEW"
+    },
+    {
+      "id": "REPRO-136R4-143R1",
+      "tested_revision": "06fea2940a991c0231ee3426b346e583097cd8bc",
+      "hypothesis": "NEXUS-136R4..143R1",
+      "setup": "attempted independent reproduction",
+      "observed_outcome": "No .pt checkpoints published (only .sha256 sidecars); frozen direct-frozen/step-2048.pt and native-core manifest/jsonl artifacts required by run.py are absent. Exact reproduction impossible from published snapshot.",
+      "capability_status": "BLOCKED",
+      "provenance_status": "MISMATCH",
+      "capability_attribution": "n/a (blocked)",
+      "evidence_ref": "repo/tril-nexus-phase6",
+      "execution": "BLOCKED"
+    },
+    {
+      "id": "REPRO-118-119",
+      "tested_revision": "06fea2940a991c0231ee3426b346e583097cd8bc",
+      "hypothesis": "NEXUS-118/119",
+      "setup": "attempted independent reproduction",
+      "observed_outcome": "Require frozen NEXUS-115/116R1 parse checkpoints (absent; sidecars only) and owner .venv-neural. Not reproducible from snapshot.",
+      "capability_status": "BLOCKED",
+      "provenance_status": "MISMATCH",
+      "capability_attribution": "n/a (blocked)",
+      "evidence_ref": "repo/tril-nexus-phase6",
+      "execution": "BLOCKED"
+    },
+    {
+      "id": "REPRO-125-128",
+      "tested_revision": "06fea2940a991c0231ee3426b346e583097cd8bc",
+      "hypothesis": "NEXUS-125..128",
+      "setup": "attempted independent reproduction",
+      "observed_outcome": "Require FrozenFrontierEngine checkpoints (NEXUS-007/005R7/006/008 .pt) and nexus009_reference.json etc. Present in a full LFS clone but bulk LFS pull exceeded local disk budget during this evaluation; code-level attribution completed statically.",
+      "capability_status": "BLOCKED",
+      "provenance_status": "UNKNOWN",
+      "capability_attribution": "n/a (blocked)",
+      "evidence_ref": "repo/tril-nexus-phase6",
+      "execution": "BLOCKED"
+    },
+    {
+      "id": "REPRO-120-124",
+      "tested_revision": "06fea2940a991c0231ee3426b346e583097cd8bc",
+      "hypothesis": "NEXUS-120..124",
+      "setup": "attempted independent reproduction",
+      "observed_outcome": "Pure-Python (native VM only, no checkpoints). Runnable in principle; upstream run artifacts (summary.json/results.json/library.json) not committed (only REPORT.md). Independent re-analysis of the search space reproduced the reported node counts and enabling counts exactly (308 ASTs; 14x->{6x}, 10x->{4x,5x,6x}, 20x->0, x^2->0).",
+      "capability_status": "PARTIAL",
+      "provenance_status": "UNKNOWN",
+      "capability_attribution": "n/a (blocked)",
+      "evidence_ref": "repo/tril-nexus-phase6",
+      "execution": "BLOCKED"
+    }
+  ]
+}
