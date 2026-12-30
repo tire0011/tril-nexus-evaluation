@@ -7,6 +7,12 @@
 
 ---
 
+> **Historical-document notice:** sections 1–23 preserve the original phase narratives. Later reviews
+> corrected scope, attribution, and accounting overstatements. The current consolidated position is in
+> `RESEARCH-FINDINGS.md` and section 24; in particular, component-scoped absence is not architecture-wide
+> absence, missing artifacts are not negative capability results, and Phase 10's original efficiency and
+> environment headlines are superseded by `PHASE10-CORRECTIONS-PHASE11.md`.
+
 ## 1. Executive summary
 
 TRIL-Nexus is a real, substantial, and unusually well-documented body of code — but it is **not** a single integrated general cognitive architecture, and its *learned* components do **not** demonstrate reusable cognitive generalization beyond a narrow synthetic domain.
@@ -207,7 +213,7 @@ The system is genuinely **compact and cheap to run** — consistent with its "ac
 
 ## 9. Limitations of this evaluation
 
-- **Native core (lineage B) not executed.** Its dynamic capabilities (learning, persistence, transfer, contradictions, counterfactual, error recovery, and the HLR/HRL/Frontier/VM core itself) are BLOCKD here by (a) the integrity-gated `setup()` requiring a long Git-LFS artifact chain absent from a fresh clone, (b) absolute `F:\…` paths embedded in `training.json`/`custody.json`, (c) the CUDA/Python-3.10 pin, and (d) the owner-run convention. These are assessed by **code inspection only** and marked BLOCKED; owner-run commands are provided.
+- **Native core (lineage B) not executed.** Its dynamic capabilities (learning, persistence, transfer, contradictions, counterfactual, error recovery, and the HLR/HRL/Frontier/VM core itself) are BLOCKD here by (a) the integrity-gated `setup()` requiring a long Git-LFS artifact chain absent from a fresh clone, (b) absolute `<OWNER-MACHINE>` paths embedded in `training.json`/`custody.json`, (c) the CUDA/Python-3.10 pin, and (d) the owner-run convention. These are assessed by **code inspection only** and marked BLOCKED; owner-run commands are provided.
 - **CPU vs CUDA:** metrics reproduced exactly on CPU; bitwise identity with the owner's CUDA+deterministic run is not claimed.
 - **Synthetic domain:** all executed neural results concern the narrow possession/containment microworld; no claim is made about open-domain language.
 - **Baseline** is a fair but simple rule system; a more sophisticated symbolic system could differ.
@@ -594,6 +600,11 @@ selection/revision demonstrated here are orchestration-level. **Smallest next ex
 
 ## 23. Phase 10 — Autonomous experimental learning (AALpy active automata learning)
 
+> **Phase 11 correction notice:** the remainder of this section is preserved as the original Phase 10
+> record. Its 6–8× efficiency headline, environment blocker classifications, offline-detection framing,
+> and architecture-wide absence wording are **superseded** by `PHASE10-CORRECTIONS-PHASE11.md` and
+> section 24 below. Do not use the original headlines as current conclusions.
+
 **Tested revision `06fea294`.** Full reports: `PHASE10-AUTONOMOUS-EXPERIMENTAL-LEARNING.md`,
 `PHASE10-ENVIRONMENT-MODEL-LEARNING.md`; evidence: `results/phase10-results.json`,
 `results/phase10-evidence.jsonl`; experiment: `experiment/PHASE10-ACTIVE-LEARNING-R1/`; repro: `scripts/13-run-phase10.ps1`.
@@ -649,7 +660,104 @@ flowchart LR
   TRIL["Native TRIL VM nexus015g"] -. "active learning ABSENT<br/>(no query loop / obs table)" .-> Gap["Bottleneck: native<br/>autonomous model learning"]
 ```
 
-**Bottleneck:** native **autonomous model learning** (active induction of environmental dynamics) — absent,
-joining native hypothesis generation and native revision as the recurring gaps. **Smallest next experiment
+**Bottleneck:** native **autonomous model learning** was not exposed in the tested `nexus015g` interface;
+integrated native absence remains UNKNOWN, while related external/hybrid mechanisms are mapped separately.
+**Smallest next experiment
 (Phase 11 candidate):** test whether a learned predictive model can **reduce cvc5 synthesis search cost** by
 generating targeted training examples — only after a concrete task demonstrates such a gap.
+
+## 24. Phase 11 — Cognitive architecture research, corrections, and TRIL improvement
+
+**Current source revision `d4a53b14714d93a7deb8ae14088c5ec6c57d5215`.** Reports:
+`PHASE11-COGNITIVE-ARCHITECTURE-RESEARCH.md`, `PHASE11-TRIL-MECHANISM-MAP.md`,
+`PHASE11-TRIL-IMPROVEMENT-PROPOSAL.md`, `PHASE11-ARCHITECTURE-DIAGRAM.md`, and the authoritative
+Phase 10 addendum `PHASE10-CORRECTIONS-PHASE11.md`. Evidence: `results/phase11-results.json`,
+`results/phase11-evidence.jsonl` and `results/phase11-results.sha256`; frozen-run receipt:
+`experiment/PHASE11-COGNITIVE-ARCH-R1/phase11_run_context.json`; experiment:
+`experiment/PHASE11-COGNITIVE-ARCH-R1/`; repro: `scripts/14-run-phase11.ps1`. **Status: executed source/reference probes locally; local only, not pushed.
+No TRIL improvement was implemented.**
+
+### 24.1 Phase 10 corrections [VERIFIED]
+
+- The original active/passive comparison omitted active conformance actions/resets and compared
+  membership-only active cost with total passive dataset cost. The final paired re-audit counts learning
+  and conformance interactions separately, records whole-query cached queries, collects passive data through the same SUL,
+  and uses identical held-out sequences across arms.
+- At exactly matched total actions/resets, active/passive-total mean accuracy is **0.998125/0.995000** at
+  budget 250 and **1.0/1.0** at budgets 1000 and 5000. Eleven of 12 pairs are exactly equal; one differs
+  by 0.0125. The original **6–8× headline is withdrawn**. This small four-state fixture result does not
+  prove active learning never helps under other scales or oracles.
+- Original adaptation was **complete relearning**. Complete/fresh/reference-assisted Adaptive L# all
+  reached 1.0 on three mutations; complete/adaptive total-action ratios were **0.9835/1.0745/1.0644**,
+  with about 1000 conformance actions per adaptive run. Adaptive L# is not established as incremental
+  revision or as consistently cheaper. A separate online monitor detected mismatches after 15/21/2
+  actions; the original detection was offline evaluator accuracy measurement.
+- **XLand-MiniGrid is executable:** official `xminigrid 0.9.3` CPU smoke passed with 44 environments,
+  6 benchmarks, and valid reset/four-step `[5,5,2]` observations. Dataset SHA-256 was verified before
+  deserialization; ruleset ID 10022/21000 and the Apache-2.0 receipt were recorded without logging
+  ruleset contents (`xland_dataset_provenance.json`).
+- **Symbolic Alchemy is executable:** symbolic Python smoke passed without Unity/Docker. Initial
+  protobuf errors were caused by CRLF expansion of binary checkout bytes, not LFS pointers. Canonical
+  binary recovery plus NumPy 1.23.5/SciPy 1.10.1 produced **88/88 official tests OK**, independently
+  reproduced by the packaged runner; exact times and hashes are in the regenerated audit artifacts. Current NumPy exposes a separate legacy `np.stack`
+  compatibility issue. Smoke JSON contains shapes/hashes only; full-suite fixture/expected-output
+  payloads are redacted in published logs and hidden runtime state is not inferred. These are
+  environment results, not autonomous learning.
+
+### 24.2 Established reference architectures [VERIFIED external / UNKNOWN for ICARUS]
+
+- **Soar** (`6956c1942254c5b3f428bdd634a2a071511fe4c3`, BSD-2-Clause): official `soar-sml 9.6.5`
+  Blocks World ablation produced **1 new production with `chunk always` versus 0 with `chunk never`**,
+  with identical 20 sourced productions, 5 decisions, and 55 firings. Evidence is limited to this demo;
+  Soar semantic/episodic memory and RL were not executed.
+- **OpenNARS for Applications** (`dc4efd0abd520cdb79bf53bfa3c285ebb24f2e8a`, MIT): separate static
+  Linux/musl build under WSL2; C tests and four official NAL examples returned 0 with expected operation
+  traces for goal-directed selection, active questioning, expectation-sensitive choice, and planning.
+- **Hyperon** (`3f76dc460da6961f57f69f6c3e550c59c74ada83`, MIT, pre-alpha): four official Metta scripts
+  and official 5-test/8-test Python suites passed. This is installation/example evidence only.
+- **ICARUS:** official manual retrieval receipt `icarus_manual_receipt.json` records HTTP 200 and
+  285,890 bytes, but no official implementation was
+  obtained; documented URLs returned 404/TLS/403. Hierarchical skill learning and related mechanisms are
+  **author claims only**, status **NOT_RUN / UNKNOWN**, non-promotable.
+
+### 24.3 Current TRIL mechanism map [S/M/NV]
+
+The current sparse/LFS-limited source audit found bounded/external hypothesis proposal, planning,
+memory, verification, and revision mechanisms in several lineages. Therefore **architecture-wide claims
+that no related mechanism exists are unsupported**; narrower integrated-native absence remains UNKNOWN,
+and `nexus015g` findings remain component-scoped. Canonical Git blobs of root Academy modules are
+byte-identical to Phase 6 (the sparse/dirty historical worktree was not used), while newer
+NEXUS-128R1–151A directories require separate classification.
+
+- Engine-078 acquisition is a fixed two-port CATALOG pipeline with external graph/dispatch and frozen
+  HRL path scoring; it is not arbitrary program synthesis.
+- Academy LGG induction/bounded rewriting and active study organization are external Python around frozen
+  models; native symbolic Journal/VM storage coexists with external JSON memory and learned components.
+- Current docs say NEXUS-125–128 are separate/not yet integrated and the next HRL integration is proposed,
+  not implemented (maintainer claims).
+- NEXUS-128R1 and NEXUS-142 reports are explicitly **FAIL** with logging TypeErrors; NEXUS-141 says
+  **IMPLEMENTED_NOT_RUN**; NEXUS-151A is a maintainer audit reporting 1 correct/29 wrong accepted cases
+  and missing semantic-grounding checks. Underlying JSON/checkpoints are unavailable as LFS pointers.
+  These results are non-promotable, not proof of universal cognitive failure.
+
+### 24.4 Recommendation and final assessment
+
+**Smallest next experiment [NOT_RUN / UNKNOWN]:** source-gated **native verified-derivation chunking**
+in the existing formal VM. Gate 0 must first find any equivalent existing mechanism. A native verified
+trace would produce a candidate chunk, followed by independent semantic-equivalence checking, unseen-input
+reuse, real restart persistence, and no-chunk/exact-memoization/supplied-invalid/external-generator
+controls. If chunking already exists, substitute a native revision-provenance experiment using existing
+Journal/EvidenceMemory interfaces. Proposed thresholds are not achieved results.
+
+1. Current TRIL has native symbolic execution/storage and many hybrid/external mechanisms; Phase 11
+   establishes no new integrated native learning capability.
+2. Open-ended native competency discovery remains undemonstrated; bounded external induction exists.
+3. Reliable current integrated revision is unverified, but revision mechanisms are not absent everywhere.
+4. Acquired-knowledge benefits remain phase- and representation-specific; no new scalability claim is made.
+5. The bottleneck is integrated native open-ended generation and provenance-preserving revision.
+6. Prioritize the small native derivation/chunking question over default HRL routing or Adaptive L#;
+   broader native hypothesis generation remains a later option if Gate 0 confirms the gap.
+
+**Attribution:** AALpy, Soar, OpenNARS, Hyperon, Alchemy, and XLand results belong to those external
+implementations. No external LLM, hidden grader, upstream modification, integrity bypass, or unsupported
+general-intelligence claim was used. Original negative and inconclusive evidence is preserved.

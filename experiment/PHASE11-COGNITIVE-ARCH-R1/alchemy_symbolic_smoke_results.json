@@ -1,0 +1,75 @@
+{
+  "phase": 11,
+  "run_id": "86336efa5057420381f625a5bdbcf389",
+  "component": "Symbolic Alchemy official-source smoke test",
+  "package": "dm-alchemy",
+  "package_version": "1.0.0",
+  "source_revision": "68a26254b5c0f15e84fa0c15d66bf0c626ede8e0",
+  "level_name": "perceptual_mapping_randomized_with_random_bottleneck",
+  "seed": 123,
+  "num_trials": 1,
+  "max_steps_per_trial": 5,
+  "checks": {
+    "action_spec": {
+      "minimum": 0,
+      "maximum": 39,
+      "shape": [],
+      "dtype": "int64"
+    },
+    "reset": {
+      "step_type": 0,
+      "observation_shape": [
+        39
+      ],
+      "observation_sha256": "01ca6a63327a593ca75343b94c0ae45893155a05133eb717d12a4ba0649f902b",
+      "finite": true
+    },
+    "steps": [
+      {
+        "action": 0,
+        "step_type": 1,
+        "reward": 0.0,
+        "discount": 1.0,
+        "observation_shape": [
+          39
+        ],
+        "observation_sha256": "01ca6a63327a593ca75343b94c0ae45893155a05133eb717d12a4ba0649f902b",
+        "finite": true
+      },
+      {
+        "action": 1,
+        "step_type": 1,
+        "reward": -1.0,
+        "discount": 1.0,
+        "observation_shape": [
+          39
+        ],
+        "observation_sha256": "b601a65586749f85beefc7fe928f8ee95212e8bbcc2ade4a37069eea33142eea",
+        "finite": true
+      },
+      {
+        "action": 2,
+        "step_type": 1,
+        "reward": 0.0,
+        "discount": 1.0,
+        "observation_shape": [
+          39
+        ],
+        "observation_sha256": "b601a65586749f85beefc7fe928f8ee95212e8bbcc2ade4a37069eea33142eea",
+        "finite": true
+      },
+      {
+        "action": 3,
+        "step_type": 1,
+        "reward": 0.0,
+        "discount": 1.0,
+        "observation_shape": [
+          39
+        ],
+        "observation_sha256": "b601a65586749f85beefc7fe928f8ee95212e8bbcc2ade4a37069eea33142eea",
+        "finite": true
+      }
+    ],
+    "pass": true
+  }
+}

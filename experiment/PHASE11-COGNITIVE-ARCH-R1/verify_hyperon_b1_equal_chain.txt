@@ -1,0 +1,10 @@
+Sanitized evidence copy of verify_hyperon_b1_equal_chain.log. Raw local log SHA-256: e985fdc2b7d3d91bf54161fad36f4d2399e9245925be19ec615d4e42508d2a1d. Local paths/identity strings are replaced; Alchemy fixture and expected-observation payloads are redacted where applicable; generic test-case IDs, counts, and final status are retained; official test identifiers and detailed payloads are redacted.
+
+[()]
+[()]
+[()]
+[()]
+[()]
+[()]
+[()]
+[()]

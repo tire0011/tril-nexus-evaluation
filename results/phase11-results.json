@@ -1,0 +1,2803 @@
+{
+  "phase": 11,
+  "run_id": "86336efa5057420381f625a5bdbcf389",
+  "title": "Cognitive Architecture Research and TRIL Improvement",
+  "date_utc": "2026-12-30T14:25:02.904750+00:00",
+  "status": "EXECUTED_LOCALLY_NOT_PUBLISHED",
+  "tested_revision": "d4a53b14714d93a7deb8ae14088c5ec6c57d5215",
+  "phase10_tested_revision": "06fea2940a991c0231ee3426b346e583097cd8bc",
+  "taxonomy": {
+    "capability_status": [
+      "PASS",
+      "PARTIAL",
+      "FAIL",
+      "BLOCKED",
+      "NOT_RUN",
+      "UNSUPPORTED"
+    ],
+    "provenance_status": [
+      "VERIFIED",
+      "UNKNOWN",
+      "MISMATCH"
+    ],
+    "tril_status": [
+      "already_implemented_natively",
+      "partially_implemented",
+      "external_diagnostic_harness",
+      "previously_investigated_unsuccessful",
+      "missing",
+      "not_independently_verifiable"
+    ],
+    "rule": "UNKNOWN/MISMATCH provenance is non-promotable; negative VERIFIED results remain valid negative evidence. tril_status is a separate source-classification namespace, not a capability result."
+  },
+  "evidence_legend": {
+    "S": "direct source inspection",
+    "E": "independent execution",
+    "M": "maintainer/upstream-authored claim",
+    "NV": "not independently verifiable from available artifacts"
+  },
+  "evidence_tag_namespace": "Mechanism rows use evidence_by_claim with source/executed/maintainer/unverified field mappings; tags are not combined row-level provenance statuses.",
+  "reproducibility": {
+    "runner": "scripts/14-run-phase11.ps1",
+    "run_id": "86336efa5057420381f625a5bdbcf389",
+    "run_context": "experiment/PHASE11-COGNITIVE-ARCH-R1/phase11_run_context.json",
+    "run_context_sha256": "experiment/PHASE11-COGNITIVE-ARCH-R1/phase11_run_context.sha256",
+    "run_status_at_build": "READY_FOR_BUILD",
+    "frozen_input_hash_count": 50,
+    "frozen_input_policy": "Current JSON inputs must carry the active run ID; missing required artifacts and stale sanitized copies fail the build. Historical superseded artifacts are labeled and excluded from current conclusions.",
+    "requirements": [
+      "experiment/PHASE11-COGNITIVE-ARCH-R1/requirements-phase11-direct.txt",
+      "experiment/PHASE11-COGNITIVE-ARCH-R1/requirements-alchemy-build.txt",
+      "experiment/PHASE11-COGNITIVE-ARCH-R1/requirements-alchemy-historical.txt",
+      "experiment/PHASE11-COGNITIVE-ARCH-R1/venv-phase11-freeze.txt",
+      "experiment/PHASE11-COGNITIVE-ARCH-R1/venv-alchemy-freeze.txt",
+      "experiment/PHASE11-COGNITIVE-ARCH-R1/venv-engine-freeze.txt"
+    ],
+    "source_revisions": {
+      "TRIL-Nexus": "d4a53b14714d93a7deb8ae14088c5ec6c57d5215",
+      "Soar": "6956c1942254c5b3f428bdd634a2a071511fe4c3",
+      "OpenNARS-for-Applications": "dc4efd0abd520cdb79bf53bfa3c285ebb24f2e8a",
+      "dm_alchemy": "68a26254b5c0f15e84fa0c15d66bf0c626ede8e0",
+      "xland-minigrid": "0d306d1414dcb6e451358d94e7d9a91879462ee1",
+      "hyperon-experimental": "3f76dc460da6961f57f69f6c3e550c59c74ada83"
+    },
+    "publication": "local only; no push or upstream communication"
+  },
+  "sections": {
+    "1_phase10_review_and_corrections": {
+      "original_headline_withdrawn": "The original 6-8x active-versus-passive interaction-efficiency headline compared active membership-only steps with passive total dataset steps and omitted active conformance actions/resets.",
+      "interaction_reaudit": {
+        "tool": "AALpy 2.1.0",
+        "seeds": [
+          11,
+          22,
+          33,
+          44
+        ],
+        "eq_step_budgets": [
+          250,
+          1000,
+          5000
+        ],
+        "protocol": "400 evaluator-only sequences per model; excluded from interaction totals; identical evaluation seed and sequences across arms within each paired run",
+        "metric_definitions": {
+          "membership_queries": "Whole SUL.query calls reaching the counting SUL (CacheSUL misses); one query can execute multiple environment actions.",
+          "cached_queries": "Whole-query CacheSUL hits (AALpy cache_saved/num_cached_queries); a hit executes no environment action and is not an action count.",
+          "actions": "Input symbols executed by the environment, separated into learning and conformance phases; units are actions, not membership queries.",
+          "resets": "SUL.pre/reset calls, separated into learning and conformance phases.",
+          "conformance": "RandomWalkEqOracle interactions; queries_eq_oracle in AALpy data is reported as conformance resets, not as a perfect equivalence-query count.",
+          "held_out": "400 evaluator-only sequences; identical seed/sequences across arms within each paired run and excluded from learning totals."
+        },
+        "aggregates": [
+          {
+            "eq_step_budget": 250,
+            "active_accuracy": {
+              "n": 4,
+              "mean": 0.998125,
+              "sample_sd": 0.0037499999999999756,
+              "min": 0.9925,
+              "max": 1.0
+            },
+            "passive_total_accuracy": {
+              "n": 4,
+              "mean": 0.995,
+              "sample_sd": 0.010000000000000009,
+              "min": 0.98,
+              "max": 1.0
+            },
+            "passive_learning_only_accuracy": {
+              "n": 4,
+              "mean": 0.8925000000000001,
+              "sample_sd": 0.07300114154358592,
+              "min": 0.8,
+              "max": 0.9675
+            },
+            "paired_accuracy_difference_active_minus_passive": {
+              "n": 4,
+              "mean": 0.0031250000000000167,
+              "sample_sd": 0.006250000000000033,
+              "min": 0.0,
+              "max": 0.012500000000000067
+            },
+            "active_total_actions": [
+              331,
+              469,
+              413,
+              403
+            ],
+            "passive_total_actions": [
+              331,
+              469,
+              413,
+              403
+            ],
+            "active_total_resets": [
+              52,
+              66,
+              65,
+              67
+            ],
+            "passive_total_resets": [
+              52,
+              66,
+              65,
+              67
+            ],
+            "active_learning_membership_queries": [
+              27,
+              49,
+              45,
+              45
+            ],
+            "active_conformance_actions": [
+              250,
+              268,
+              263,
+              256
+            ],
+            "active_conformance_resets": [
+              25,
+              17,
+              20,
+              22
+            ],
+            "active_cached_queries": [
+              3,
+              9,
+              13,
+              12
+            ],
+            "all_action_reset_budgets_match": true,
+            "all_evaluation_seeds_match": true,
+            "exactly_equal_accuracy_pairs": 3
+          },
+          {
+            "eq_step_budget": 1000,
+            "active_accuracy": {
+              "n": 4,
+              "mean": 1.0,
+              "sample_sd": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "passive_total_accuracy": {
+              "n": 4,
+              "mean": 1.0,
+              "sample_sd": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "passive_learning_only_accuracy": {
+              "n": 4,
+              "mean": 0.90125,
+              "sample_sd": 0.060017358600102814,
+              "min": 0.82,
+              "max": 0.9525
+            },
+            "paired_accuracy_difference_active_minus_passive": {
+              "n": 4,
+              "mean": 0.0,
+              "sample_sd": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "active_total_actions": [
+              1439,
+              1188,
+              1209,
+              1184
+            ],
+            "passive_total_actions": [
+              1439,
+              1188,
+              1209,
+              1184
+            ],
+            "active_total_resets": [
+              150,
+              145,
+              143,
+              141
+            ],
+            "passive_total_resets": [
+              150,
+              145,
+              143,
+              141
+            ],
+            "active_learning_membership_queries": [
+              49,
+              48,
+              46,
+              48
+            ],
+            "active_conformance_actions": [
+              1230,
+              1009,
+              1030,
+              1005
+            ],
+            "active_conformance_resets": [
+              101,
+              97,
+              97,
+              93
+            ],
+            "active_cached_queries": [
+              10,
+              8,
+              11,
+              8
+            ],
+            "all_action_reset_budgets_match": true,
+            "all_evaluation_seeds_match": true,
+            "exactly_equal_accuracy_pairs": 4
+          },
+          {
+            "eq_step_budget": 5000,
+            "active_accuracy": {
+              "n": 4,
+              "mean": 1.0,
+              "sample_sd": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "passive_total_accuracy": {
+              "n": 4,
+              "mean": 1.0,
+              "sample_sd": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "passive_learning_only_accuracy": {
+              "n": 4,
+              "mean": 0.85625,
+              "sample_sd": 0.08199339404285366,
+              "min": 0.7525,
+              "max": 0.9525
+            },
+            "paired_accuracy_difference_active_minus_passive": {
+              "n": 4,
+              "mean": 0.0,
+              "sample_sd": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "active_total_actions": [
+              5287,
+              5197,
+              5156,
+              5150
+            ],
+            "passive_total_actions": [
+              5287,
+              5197,
+              5156,
+              5150
+            ],
+            "active_total_resets": [
+              522,
+              515,
+              511,
+              502
+            ],
+            "passive_total_resets": [
+              522,
+              515,
+              511,
+              502
+            ],
+            "active_learning_membership_queries": [
+              44,
+              49,
+              46,
+              45
+            ],
+            "active_conformance_actions": [
+              5121,
+              5011,
+              5006,
+              5004
+            ],
+            "active_conformance_resets": [
+              478,
+              466,
+              465,
+              457
+            ],
+            "active_cached_queries": [
+              14,
+              8,
+              11,
+              11
+            ],
+            "all_action_reset_budgets_match": true,
+            "all_evaluation_seeds_match": true,
+            "exactly_equal_accuracy_pairs": 4
+          }
+        ],
+        "runs": [
+          {
+            "seed": 11,
+            "eq_step_budget": 250,
+            "evaluation_seed": 711250,
+            "active_accuracy": 0.9925,
+            "passive_total_accuracy": 0.98,
+            "passive_learning_only_accuracy": 0.8725,
+            "active_total_actions": 331,
+            "passive_total_actions": 331,
+            "active_total_resets": 52,
+            "passive_total_resets": 52,
+            "active_learning_membership_queries": 27,
+            "active_learning_actions": 81,
+            "active_conformance_actions": 250,
+            "active_conformance_resets": 25,
+            "active_cached_queries": 3,
+            "passive_learning_only_actions": 81,
+            "passive_learning_only_resets": 27,
+            "counter_crosscheck": {
+              "learning_membership_vs_data": [
+                27,
+                27
+              ],
+              "learning_actions_vs_data": [
+                81,
+                81
+              ],
+              "conformance_actions_vs_data": [
+                250,
+                250
+              ],
+              "conformance_resets_vs_data": [
+                25,
+                25
+              ]
+            }
+          },
+          {
+            "seed": 11,
+            "eq_step_budget": 1000,
+            "evaluation_seed": 712000,
+            "active_accuracy": 1.0,
+            "passive_total_accuracy": 1.0,
+            "passive_learning_only_accuracy": 0.9525,
+            "active_total_actions": 1439,
+            "passive_total_actions": 1439,
+            "active_total_resets": 150,
+            "passive_total_resets": 150,
+            "active_learning_membership_queries": 49,
+            "active_learning_actions": 209,
+            "active_conformance_actions": 1230,
+            "active_conformance_resets": 101,
+            "active_cached_queries": 10,
+            "passive_learning_only_actions": 209,
+            "passive_learning_only_resets": 49,
+            "counter_crosscheck": {
+              "learning_membership_vs_data": [
+                49,
+                49
+              ],
+              "learning_actions_vs_data": [
+                209,
+                209
+              ],
+              "conformance_actions_vs_data": [
+                1230,
+                1230
+              ],
+              "conformance_resets_vs_data": [
+                101,
+                101
+              ]
+            }
+          },
+          {
+            "seed": 11,
+            "eq_step_budget": 5000,
+            "evaluation_seed": 716000,
+            "active_accuracy": 1.0,
+            "passive_total_accuracy": 1.0,
+            "passive_learning_only_accuracy": 0.9525,
+            "active_total_actions": 5287,
+            "passive_total_actions": 5287,
+            "active_total_resets": 522,
+            "passive_total_resets": 522,
+            "active_learning_membership_queries": 44,
+            "active_learning_actions": 166,
+            "active_conformance_actions": 5121,
+            "active_conformance_resets": 478,
+            "active_cached_queries": 14,
+            "passive_learning_only_actions": 166,
+            "passive_learning_only_resets": 44,
+            "counter_crosscheck": {
+              "learning_membership_vs_data": [
+                44,
+                44
+              ],
+              "learning_actions_vs_data": [
+                166,
+                166
+              ],
+              "conformance_actions_vs_data": [
+                5121,
+                5121
+              ],
+              "conformance_resets_vs_data": [
+                478,
+                478
+              ]
+            }
+          },
+          {
+            "seed": 22,
+            "eq_step_budget": 250,
+            "evaluation_seed": 722250,
+            "active_accuracy": 1.0,
+            "passive_total_accuracy": 1.0,
+            "passive_learning_only_accuracy": 0.93,
+            "active_total_actions": 469,
+            "passive_total_actions": 469,
+            "active_total_resets": 66,
+            "passive_total_resets": 66,
+            "active_learning_membership_queries": 49,
+            "active_learning_actions": 201,
+            "active_conformance_actions": 268,
+            "active_conformance_resets": 17,
+            "active_cached_queries": 9,
+            "passive_learning_only_actions": 201,
+            "passive_learning_only_resets": 49,
+            "counter_crosscheck": {
+              "learning_membership_vs_data": [
+                49,
+                49
+              ],
+              "learning_actions_vs_data": [
+                201,
+                201
+              ],
+              "conformance_actions_vs_data": [
+                268,
+                268
+              ],
+              "conformance_resets_vs_data": [
+                17,
+                17
+              ]
+            }
+          },
+          {
+            "seed": 22,
+            "eq_step_budget": 1000,
+            "evaluation_seed": 723000,
+            "active_accuracy": 1.0,
+            "passive_total_accuracy": 1.0,
+            "passive_learning_only_accuracy": 0.8925,
+            "active_total_actions": 1188,
+            "passive_total_actions": 1188,
+            "active_total_resets": 145,
+            "passive_total_resets": 145,
+            "active_learning_membership_queries": 48,
+            "active_learning_actions": 179,
+            "active_conformance_actions": 1009,
+            "active_conformance_resets": 97,
+            "active_cached_queries": 8,
+            "passive_learning_only_actions": 179,
+            "passive_learning_only_resets": 48,
+            "counter_crosscheck": {
+              "learning_membership_vs_data": [
+                48,
+                48
+              ],
+              "learning_actions_vs_data": [
+                179,
+                179
+              ],
+              "conformance_actions_vs_data": [
+                1009,
+                1009
+              ],
+              "conformance_resets_vs_data": [
+                97,
+                97
+              ]
+            }
+          },
+          {
+            "seed": 22,
+            "eq_step_budget": 5000,
+            "evaluation_seed": 727000,
+            "active_accuracy": 1.0,
+            "passive_total_accuracy": 1.0,
+            "passive_learning_only_accuracy": 0.7525,
+            "active_total_actions": 5197,
+            "passive_total_actions": 5197,
+            "active_total_resets": 515,
+            "passive_total_resets": 515,
+            "active_learning_membership_queries": 49,
+            "active_learning_actions": 186,
+            "active_conformance_actions": 5011,
+            "active_conformance_resets": 466,
+            "active_cached_queries": 8,
+            "passive_learning_only_actions": 186,
+            "passive_learning_only_resets": 49,
+            "counter_crosscheck": {
+              "learning_membership_vs_data": [
+                49,
+                49
+              ],
+              "learning_actions_vs_data": [
+                186,
+                186
+              ],
+              "conformance_actions_vs_data": [
+                5011,
+                5011
+              ],
+              "conformance_resets_vs_data": [
+                466,
+                466
+              ]
+            }
+          },
+          {
+            "seed": 33,
+            "eq_step_budget": 250,
+            "evaluation_seed": 733250,
+            "active_accuracy": 1.0,
+            "passive_total_accuracy": 1.0,
+            "passive_learning_only_accuracy": 0.9675,
+            "active_total_actions": 413,
+            "passive_total_actions": 413,
+            "active_total_resets": 65,
+            "passive_total_resets": 65,
+            "active_learning_membership_queries": 45,
+            "active_learning_actions": 150,
+            "active_conformance_actions": 263,
+            "active_conformance_resets": 20,
+            "active_cached_queries": 13,
+            "passive_learning_only_actions": 150,
+            "passive_learning_only_resets": 45,
+            "counter_crosscheck": {
+              "learning_membership_vs_data": [
+                45,
+                45
+              ],
+              "learning_actions_vs_data": [
+                150,
+                150
+              ],
+              "conformance_actions_vs_data": [
+                263,
+                263
+              ],
+              "conformance_resets_vs_data": [
+                20,
+                20
+              ]
+            }
+          },
+          {
+            "seed": 33,
+            "eq_step_budget": 1000,
+            "evaluation_seed": 734000,
+            "active_accuracy": 1.0,
+            "passive_total_accuracy": 1.0,
+            "passive_learning_only_accuracy": 0.94,
+            "active_total_actions": 1209,
+            "passive_total_actions": 1209,
+            "active_total_resets": 143,
+            "passive_total_resets": 143,
+            "active_learning_membership_queries": 46,
+            "active_learning_actions": 179,
+            "active_conformance_actions": 1030,
+            "active_conformance_resets": 97,
+            "active_cached_queries": 11,
+            "passive_learning_only_actions": 179,
+            "passive_learning_only_resets": 46,
+            "counter_crosscheck": {
+              "learning_membership_vs_data": [
+                46,
+                46
+              ],
+              "learning_actions_vs_data": [
+                179,
+                179
+              ],
+              "conformance_actions_vs_data": [
+                1030,
+                1030
+              ],
+              "conformance_resets_vs_data": [
+                97,
+                97
+              ]
+            }
+          },
+          {
+            "seed": 33,
+            "eq_step_budget": 5000,
+            "evaluation_seed": 738000,
+            "active_accuracy": 1.0,
+            "passive_total_accuracy": 1.0,
+            "passive_learning_only_accuracy": 0.8675,
+            "active_total_actions": 5156,
+            "passive_total_actions": 5156,
+            "active_total_resets": 511,
+            "passive_total_resets": 511,
+            "active_learning_membership_queries": 46,
+            "active_learning_actions": 150,
+            "active_conformance_actions": 5006,
+            "active_conformance_resets": 465,
+            "active_cached_queries": 11,
+            "passive_learning_only_actions": 150,
+            "passive_learning_only_resets": 46,
+            "counter_crosscheck": {
+              "learning_membership_vs_data": [
+                46,
+                46
+              ],
+              "learning_actions_vs_data": [
+                150,
+                150
+              ],
+              "conformance_actions_vs_data": [
+                5006,
+                5006
+              ],
+              "conformance_resets_vs_data": [
+                465,
+                465
+              ]
+            }
+          },
+          {
+            "seed": 44,
+            "eq_step_budget": 250,
+            "evaluation_seed": 744250,
+            "active_accuracy": 1.0,
+            "passive_total_accuracy": 1.0,
+            "passive_learning_only_accuracy": 0.8,
+            "active_total_actions": 403,
+            "passive_total_actions": 403,
+            "active_total_resets": 67,
+            "passive_total_resets": 67,
+            "active_learning_membership_queries": 45,
+            "active_learning_actions": 147,
+            "active_conformance_actions": 256,
+            "active_conformance_resets": 22,
+            "active_cached_queries": 12,
+            "passive_learning_only_actions": 147,
+            "passive_learning_only_resets": 45,
+            "counter_crosscheck": {
+              "learning_membership_vs_data": [
+                45,
+                45
+              ],
+              "learning_actions_vs_data": [
+                147,
+                147
+              ],
+              "conformance_actions_vs_data": [
+                256,
+                256
+              ],
+              "conformance_resets_vs_data": [
+                22,
+                22
+              ]
+            }
+          },
+          {
+            "seed": 44,
+            "eq_step_budget": 1000,
+            "evaluation_seed": 745000,
+            "active_accuracy": 1.0,
+            "passive_total_accuracy": 1.0,
+            "passive_learning_only_accuracy": 0.82,
+            "active_total_actions": 1184,
+            "passive_total_actions": 1184,
+            "active_total_resets": 141,
+            "passive_total_resets": 141,
+            "active_learning_membership_queries": 48,
+            "active_learning_actions": 179,
+            "active_conformance_actions": 1005,
+            "active_conformance_resets": 93,
+            "active_cached_queries": 8,
+            "passive_learning_only_actions": 179,
+            "passive_learning_only_resets": 48,
+            "counter_crosscheck": {
+              "learning_membership_vs_data": [
+                48,
+                48
+              ],
+              "learning_actions_vs_data": [
+                179,
+                179
+              ],
+              "conformance_actions_vs_data": [
+                1005,
+                1005
+              ],
+              "conformance_resets_vs_data": [
+                93,
+                93
+              ]
+            }
+          },
+          {
+            "seed": 44,
+            "eq_step_budget": 5000,
+            "evaluation_seed": 749000,
+            "active_accuracy": 1.0,
+            "passive_total_accuracy": 1.0,
+            "passive_learning_only_accuracy": 0.8525,
+            "active_total_actions": 5150,
+            "passive_total_actions": 5150,
+            "active_total_resets": 502,
+            "passive_total_resets": 502,
+            "active_learning_membership_queries": 45,
+            "active_learning_actions": 146,
+            "active_conformance_actions": 5004,
+            "active_conformance_resets": 457,
+            "active_cached_queries": 11,
+            "passive_learning_only_actions": 146,
+            "passive_learning_only_resets": 45,
+            "counter_crosscheck": {
+              "learning_membership_vs_data": [
+                45,
+                45
+              ],
+              "learning_actions_vs_data": [
+                146,
+                146
+              ],
+              "conformance_actions_vs_data": [
+                5004,
+                5004
+              ],
+              "conformance_resets_vs_data": [
+                457,
+                457
+              ]
+            }
+          }
+        ],
+        "source_artifact": "experiment/PHASE11-COGNITIVE-ARCH-R1/phase10_interaction_reaudit_results.json",
+        "superseded_unpaired_artifact": "experiment/PHASE11-COGNITIVE-ARCH-R1/phase10_interaction_reaudit_results_initial_unpaired.json"
+      },
+      "revision_reaudit": {
+        "tool": "AALpy 2.1.0",
+        "eq_step_budget": 1000,
+        "protocol": "400 evaluator-only sequences; the same changed-environment evaluation seed is used for old, complete, fresh and adaptive models",
+        "runs": [
+          {
+            "seed": 99,
+            "mutation": {
+              "state_id": "s4",
+              "input": "a",
+              "old_output": 1,
+              "new_output": 0
+            },
+            "original_evaluation_seed": 800990,
+            "changed_evaluation_seed": 800991,
+            "old_model_accuracy_on_changed_env": 0.6975,
+            "detection_monitor": {
+              "detected": true,
+              "monitor_actions": 15,
+              "monitor_resets": 1,
+              "model_errors": 0,
+              "detection_basis": "first old-model/environment output mismatch"
+            },
+            "complete": {
+              "accuracy": 1.0,
+              "learned_states": 4,
+              "learning_membership_queries": 44,
+              "learning_actions": 132,
+              "learning_resets": 44,
+              "conformance_actions": 1003,
+              "conformance_resets": 84,
+              "total_actions": 1135,
+              "total_resets": 128,
+              "cached_queries": 11,
+              "learning_rounds": 2,
+              "evaluation_seed": 800991,
+              "counter_crosscheck": {
+                "learning_membership_vs_data": [
+                  44,
+                  44
+                ],
+                "learning_actions_vs_data": [
+                  132,
+                  132
+                ],
+                "conformance_actions_vs_data": [
+                  1003,
+                  1003
+                ],
+                "conformance_resets_vs_data": [
+                  84,
+                  84
+                ]
+              }
+            },
+            "fresh_lsharp": {
+              "accuracy": 1.0,
+              "learned_states": 4,
+              "learning_membership_queries": 19,
+              "learning_actions": 64,
+              "learning_resets": 22,
+              "conformance_actions": 1010,
+              "conformance_resets": 98,
+              "total_actions": 1074,
+              "total_resets": 120,
+              "cached_queries": 3,
+              "learning_rounds": 4,
+              "evaluation_seed": 800991,
+              "counter_crosscheck": {
+                "learning_membership_vs_data": [
+                  19,
+                  22
+                ],
+                "learning_actions_vs_data": [
+                  64,
+                  64
+                ],
+                "conformance_actions_vs_data": [
+                  1010,
+                  1010
+                ],
+                "conformance_resets_vs_data": [
+                  98,
+                  98
+                ]
+              }
+            },
+            "adaptive_reference": {
+              "accuracy": 1.0,
+              "learned_states": 4,
+              "learning_membership_queries": 34,
+              "learning_actions": 144,
+              "learning_resets": 34,
+              "conformance_actions": 1010,
+              "conformance_resets": 110,
+              "total_actions": 1154,
+              "total_resets": 144,
+              "cached_queries": 4,
+              "learning_rounds": 2,
+              "evaluation_seed": 800991,
+              "counter_crosscheck": {
+                "learning_membership_vs_data": [
+                  34,
+                  34
+                ],
+                "learning_actions_vs_data": [
+                  144,
+                  144
+                ],
+                "conformance_actions_vs_data": [
+                  1010,
+                  1010
+                ],
+                "conformance_resets_vs_data": [
+                  110,
+                  110
+                ]
+              },
+              "reference_assistance": {
+                "rebuilding": true,
+                "state_matching": "Approximate",
+                "previous_model_supplied": true
+              }
+            },
+            "comparison": {
+              "complete_vs_adaptive_total_actions_ratio": 0.9835,
+              "complete_vs_adaptive_learning_actions_ratio": 0.9167,
+              "adaptive_reused_previous_model": "reference supplied; cost comparison reported, not assumed"
+            },
+            "same_changed_environment_evaluation_seed": true,
+            "complete_relearning_fields_populated": true
+          },
+          {
+            "seed": 100,
+            "mutation": {
+              "state_id": "s1",
+              "input": "b",
+              "old_output": 1,
+              "new_output": 0
+            },
+            "original_evaluation_seed": 801000,
+            "changed_evaluation_seed": 801001,
+            "old_model_accuracy_on_changed_env": 0.4475,
+            "detection_monitor": {
+              "detected": true,
+              "monitor_actions": 21,
+              "monitor_resets": 2,
+              "model_errors": 0,
+              "detection_basis": "first old-model/environment output mismatch"
+            },
+            "complete": {
+              "accuracy": 1.0,
+              "learned_states": 4,
+              "learning_membership_queries": 44,
+              "learning_actions": 163,
+              "learning_resets": 44,
+              "conformance_actions": 1005,
+              "conformance_resets": 93,
+              "total_actions": 1168,
+              "total_resets": 137,
+              "cached_queries": 12,
+              "learning_rounds": 2,
+              "evaluation_seed": 801001,
+              "counter_crosscheck": {
+                "learning_membership_vs_data": [
+                  44,
+                  44
+                ],
+                "learning_actions_vs_data": [
+                  163,
+                  163
+                ],
+                "conformance_actions_vs_data": [
+                  1005,
+                  1005
+                ],
+                "conformance_resets_vs_data": [
+                  93,
+                  93
+                ]
+              }
+            },
+            "fresh_lsharp": {
+              "accuracy": 1.0,
+              "learned_states": 4,
+              "learning_membership_queries": 18,
+              "learning_actions": 82,
+              "learning_resets": 23,
+              "conformance_actions": 1044,
+              "conformance_resets": 99,
+              "total_actions": 1126,
+              "total_resets": 122,
+              "cached_queries": 3,
+              "learning_rounds": 4,
+              "evaluation_seed": 801001,
+              "counter_crosscheck": {
+                "learning_membership_vs_data": [
+                  18,
+                  23
+                ],
+                "learning_actions_vs_data": [
+                  82,
+                  82
+                ],
+                "conformance_actions_vs_data": [
+                  1044,
+                  1044
+                ],
+                "conformance_resets_vs_data": [
+                  99,
+                  99
+                ]
+              }
+            },
+            "adaptive_reference": {
+              "accuracy": 1.0,
+              "learned_states": 4,
+              "learning_membership_queries": 25,
+              "learning_actions": 87,
+              "learning_resets": 25,
+              "conformance_actions": 1000,
+              "conformance_resets": 91,
+              "total_actions": 1087,
+              "total_resets": 116,
+              "cached_queries": 4,
+              "learning_rounds": 1,
+              "evaluation_seed": 801001,
+              "counter_crosscheck": {
+                "learning_membership_vs_data": [
+                  25,
+                  25
+                ],
+                "learning_actions_vs_data": [
+                  87,
+                  87
+                ],
+                "conformance_actions_vs_data": [
+                  1000,
+                  1000
+                ],
+                "conformance_resets_vs_data": [
+                  91,
+                  91
+                ]
+              },
+              "reference_assistance": {
+                "rebuilding": true,
+                "state_matching": "Approximate",
+                "previous_model_supplied": true
+              }
+            },
+            "comparison": {
+              "complete_vs_adaptive_total_actions_ratio": 1.0745,
+              "complete_vs_adaptive_learning_actions_ratio": 1.8736,
+              "adaptive_reused_previous_model": "reference supplied; cost comparison reported, not assumed"
+            },
+            "same_changed_environment_evaluation_seed": true,
+            "complete_relearning_fields_populated": true
+          },
+          {
+            "seed": 101,
+            "mutation": {
+              "state_id": "s2",
+              "input": "c",
+              "old_output": 0,
+              "new_output": 1
+            },
+            "original_evaluation_seed": 801010,
+            "changed_evaluation_seed": 801011,
+            "old_model_accuracy_on_changed_env": 0.6575,
+            "detection_monitor": {
+              "detected": true,
+              "monitor_actions": 2,
+              "monitor_resets": 1,
+              "model_errors": 0,
+              "detection_basis": "first old-model/environment output mismatch"
+            },
+            "complete": {
+              "accuracy": 1.0,
+              "learned_states": 4,
+              "learning_membership_queries": 44,
+              "learning_actions": 132,
+              "learning_resets": 44,
+              "conformance_actions": 1008,
+              "conformance_resets": 96,
+              "total_actions": 1140,
+              "total_resets": 140,
+              "cached_queries": 11,
+              "learning_rounds": 2,
+              "evaluation_seed": 801011,
+              "counter_crosscheck": {
+                "learning_membership_vs_data": [
+                  44,
+                  44
+                ],
+                "learning_actions_vs_data": [
+                  132,
+                  132
+                ],
+                "conformance_actions_vs_data": [
+                  1008,
+                  1008
+                ],
+                "conformance_resets_vs_data": [
+                  96,
+                  96
+                ]
+              }
+            },
+            "fresh_lsharp": {
+              "accuracy": 1.0,
+              "learned_states": 4,
+              "learning_membership_queries": 15,
+              "learning_actions": 54,
+              "learning_resets": 17,
+              "conformance_actions": 1009,
+              "conformance_resets": 107,
+              "total_actions": 1063,
+              "total_resets": 124,
+              "cached_queries": 2,
+              "learning_rounds": 3,
+              "evaluation_seed": 801011,
+              "counter_crosscheck": {
+                "learning_membership_vs_data": [
+                  15,
+                  17
+                ],
+                "learning_actions_vs_data": [
+                  54,
+                  54
+                ],
+                "conformance_actions_vs_data": [
+                  1009,
+                  1009
+                ],
+                "conformance_resets_vs_data": [
+                  107,
+                  107
+                ]
+              }
+            },
+            "adaptive_reference": {
+              "accuracy": 1.0,
+              "learned_states": 4,
+              "learning_membership_queries": 26,
+              "learning_actions": 71,
+              "learning_resets": 26,
+              "conformance_actions": 1000,
+              "conformance_resets": 87,
+              "total_actions": 1071,
+              "total_resets": 113,
+              "cached_queries": 3,
+              "learning_rounds": 1,
+              "evaluation_seed": 801011,
+              "counter_crosscheck": {
+                "learning_membership_vs_data": [
+                  26,
+                  26
+                ],
+                "learning_actions_vs_data": [
+                  71,
+                  71
+                ],
+                "conformance_actions_vs_data": [
+                  1000,
+                  1000
+                ],
+                "conformance_resets_vs_data": [
+                  87,
+                  87
+                ]
+              },
+              "reference_assistance": {
+                "rebuilding": true,
+                "state_matching": "Approximate",
+                "previous_model_supplied": true
+              }
+            },
+            "comparison": {
+              "complete_vs_adaptive_total_actions_ratio": 1.0644,
+              "complete_vs_adaptive_learning_actions_ratio": 1.8592,
+              "adaptive_reused_previous_model": "reference supplied; cost comparison reported, not assumed"
+            },
+            "same_changed_environment_evaluation_seed": true,
+            "complete_relearning_fields_populated": true
+          }
+        ],
+        "complete_total_actions": [
+          1135,
+          1168,
+          1140
+        ],
+        "fresh_lsharp_total_actions": [
+          1074,
+          1126,
+          1063
+        ],
+        "adaptive_total_actions": [
+          1154,
+          1087,
+          1071
+        ],
+        "complete_vs_adaptive_total_actions_ratio": [
+          0.9835,
+          1.0745,
+          1.0644
+        ],
+        "complete_vs_adaptive_learning_actions_ratio": [
+          0.9167,
+          1.8736,
+          1.8592
+        ],
+        "source_artifact": "experiment/PHASE11-COGNITIVE-ARCH-R1/phase10_revision_reaudit_results.json",
+        "superseded_unpaired_artifact": "experiment/PHASE11-COGNITIVE-ARCH-R1/phase10_revision_reaudit_results_initial_unpaired.json",
+        "interpretation": "Reference-assisted Adaptive L# is not labeled incremental belief revision. It shows no consistent total-cost advantage and still performs about 1000 conformance actions per run; complete fresh L* remains complete relearning."
+      },
+      "environment_reassessment": {
+        "XLand-MiniGrid": {
+          "package": "xminigrid",
+          "version": "0.9.3",
+          "jax": "0.10.2",
+          "devices": [
+            "cpu:0"
+          ],
+          "registered_environments": 44,
+          "registered_benchmarks": 6,
+          "checks": {
+            "reset": {
+              "step_type": 0,
+              "reward": 0.0,
+              "discount": 1.0,
+              "observation_shape": [
+                5,
+                5,
+                2
+              ],
+              "observation_sha256": "a99f1b51d72b0cba7f1fc2110d8fedd79aa290b5beccc5a9ef58d86c75b0497e",
+              "finite": true,
+              "seconds": 0.352746
+            },
+            "steps": [
+              {
+                "step_type": 1,
+                "reward": 0.0,
+                "discount": 1.0,
+                "observation_shape": [
+                  5,
+                  5,
+                  2
+                ],
+                "observation_sha256": "a99f1b51d72b0cba7f1fc2110d8fedd79aa290b5beccc5a9ef58d86c75b0497e",
+                "finite": true,
+                "action": 0,
+                "seconds": 0.763972
+              },
+              {
+                "step_type": 1,
+                "reward": 0.0,
+                "discount": 1.0,
+                "observation_shape": [
+                  5,
+                  5,
+                  2
+                ],
+                "observation_sha256": "82bdf92b5b09c15ed0abbb11923212c3e782e51378a96368619b982c275a4c5a",
+                "finite": true,
+                "action": 1,
+                "seconds": 0.804281
+              },
+              {
+                "step_type": 1,
+                "reward": 0.0,
+                "discount": 1.0,
+                "observation_shape": [
+                  5,
+                  5,
+                  2
+                ],
+                "observation_sha256": "a99f1b51d72b0cba7f1fc2110d8fedd79aa290b5beccc5a9ef58d86c75b0497e",
+                "finite": true,
+                "action": 2,
+                "seconds": 0.770108
+              },
+              {
+                "step_type": 1,
+                "reward": 0.0,
+                "discount": 1.0,
+                "observation_shape": [
+                  5,
+                  5,
+                  2
+                ],
+                "observation_sha256": "a99f1b51d72b0cba7f1fc2110d8fedd79aa290b5beccc5a9ef58d86c75b0497e",
+                "finite": true,
+                "action": 3,
+                "seconds": 0.818417
+              }
+            ],
+            "environment_pass": true,
+            "provenance_pass": true,
+            "pass": true
+          },
+          "dataset_provenance": {
+            "receipt": "experiment/PHASE11-COGNITIVE-ARCH-R1/xland_dataset_provenance.json",
+            "dataset_url": "https://huggingface.co/datasets/Howuhh/xland_minigrid/resolve/main/trivial_21k",
+            "dataset_filename": "trivial_21k",
+            "cache_relative_path": "external/phase11/xland-cache/trivial_21k",
+            "cache_status": "reused",
+            "dataset_bytes_expected": 134954,
+            "dataset_bytes_observed": 134954,
+            "dataset_sha256_expected": "36b11a3aaec1d00d768283644d978a93897d3bf93f15415dcfa1b1c083878086",
+            "dataset_sha256_observed": "36b11a3aaec1d00d768283644d978a93897d3bf93f15415dcfa1b1c083878086",
+            "hash_verified_before_deserialization": true,
+            "dataset_license": "Apache-2.0",
+            "dataset_license_verified": true,
+            "license_source_url": "https://huggingface.co/datasets/Howuhh/xland_minigrid/raw/main/README.md",
+            "license_source_sha256": "98b45ea81164d1e1a1dd82255207053b15cd6c69d922a1c5cf3387ce604d4b74",
+            "dataset_api_commit_sha": "430ac76a22b99d860c39944d6904d6d4cc2763e4",
+            "provenance_pass": true,
+            "ruleset_content_logging": "only ruleset ID and count are serialized; ruleset contents are not logged",
+            "ruleset_id": 10022,
+            "ruleset_count": 21000
+          },
+          "capability_status": "PASS",
+          "provenance_status": "VERIFIED",
+          "source_artifact": "experiment/PHASE11-COGNITIVE-ARCH-R1/xminigrid_smoke_results.json",
+          "provenance_receipt": "experiment/PHASE11-COGNITIVE-ARCH-R1/xland_dataset_provenance.json"
+        },
+        "Symbolic Alchemy": {
+          "smoke": {
+            "phase": 11,
+            "run_id": "86336efa5057420381f625a5bdbcf389",
+            "component": "Symbolic Alchemy official-source smoke test",
+            "package": "dm-alchemy",
+            "package_version": "1.0.0",
+            "source_revision": "68a26254b5c0f15e84fa0c15d66bf0c626ede8e0",
+            "level_name": "perceptual_mapping_randomized_with_random_bottleneck",
+            "seed": 123,
+            "num_trials": 1,
+            "max_steps_per_trial": 5,
+            "checks": {
+              "action_spec": {
+                "minimum": 0,
+                "maximum": 39,
+                "shape": [],
+                "dtype": "int64"
+              },
+              "reset": {
+                "step_type": 0,
+                "observation_shape": [
+                  39
+                ],
+                "observation_sha256": "01ca6a63327a593ca75343b94c0ae45893155a05133eb717d12a4ba0649f902b",
+                "finite": true
+              },
+              "steps": [
+                {
+                  "action": 0,
+                  "step_type": 1,
+                  "reward": 0.0,
+                  "discount": 1.0,
+                  "observation_shape": [
+                    39
+                  ],
+                  "observation_sha256": "01ca6a63327a593ca75343b94c0ae45893155a05133eb717d12a4ba0649f902b",
+                  "finite": true
+                },
+                {
+                  "action": 1,
+                  "step_type": 1,
+                  "reward": -1.0,
+                  "discount": 1.0,
+                  "observation_shape": [
+                    39
+                  ],
+                  "observation_sha256": "b601a65586749f85beefc7fe928f8ee95212e8bbcc2ade4a37069eea33142eea",
+                  "finite": true
+                },
+                {
+                  "action": 2,
+                  "step_type": 1,
+                  "reward": 0.0,
+                  "discount": 1.0,
+                  "observation_shape": [
+                    39
+                  ],
+                  "observation_sha256": "b601a65586749f85beefc7fe928f8ee95212e8bbcc2ade4a37069eea33142eea",
+                  "finite": true
+                },
+                {
+                  "action": 3,
+                  "step_type": 1,
+                  "reward": 0.0,
+                  "discount": 1.0,
+                  "observation_shape": [
+                    39
+                  ],
+                  "observation_sha256": "b601a65586749f85beefc7fe928f8ee95212e8bbcc2ade4a37069eea33142eea",
+                  "finite": true
+                }
+              ],
+              "pass": true
+            }
+          },
+          "reproduction_audit": {
+            "phase": 11,
+            "run_id": "86336efa5057420381f625a5bdbcf389",
+            "component": "Symbolic Alchemy official-source reproduction audit",
+            "source_revision": "68a26254b5c0f15e84fa0c15d66bf0c626ede8e0",
+            "source_revision_expected": "68a26254b5c0f15e84fa0c15d66bf0c626ede8e0",
+            "source_revision_match": true,
+            "source_git_status": "",
+            "source_modified": false,
+            "package": "dm-alchemy 1.0.0",
+            "binary_checkout_diagnosis": {
+              "file": "dm_alchemy/ideal_observer/data/perceptual_mapping_randomized_with_random_bottleneck/no_effect_from_partial_chem",
+              "canonical_git_blob": {
+                "bytes": 34565,
+                "sha256": "c9b575efd0f0d1c909b7e370886b2b4e0dc6d034c329b6a48eef941cfa5187d4",
+                "first_16_hex": "0a0871706d6c615a57560a08615a5756"
+              },
+              "original_worktree": {
+                "available": true,
+                "bytes": 38021,
+                "sha256": "9f0893776c842292c2f5e906b1646948d173c965d3f3ff985d93f6b668a7403e",
+                "first_16_hex": "0d0a0871706d6c615a57560d0a08615a"
+              },
+              "canonical_archive_copy": {
+                "available": true,
+                "bytes": 34565,
+                "sha256": "c9b575efd0f0d1c909b7e370886b2b4e0dc6d034c329b6a48eef941cfa5187d4",
+                "first_16_hex": "0a0871706d6c615a57560a08615a5756"
+              },
+              "canonical_install_copy": {
+                "available": true,
+                "bytes": 34565,
+                "sha256": "c9b575efd0f0d1c909b7e370886b2b4e0dc6d034c329b6a48eef941cfa5187d4",
+                "first_16_hex": "0a0871706d6c615a57560a08615a5756"
+              },
+              "canonical_copies_match": true,
+              "worktree_has_crlf_expansion": true,
+              "crlf_pairs_in_worktree": 3456,
+              "lf_bytes_in_canonical": 3456,
+              "interpretation": "The original Windows checkout expanded binary 0x0a bytes to 0x0d 0x0a. This corrupted protobuf wire data; it was not an LFS pointer or evidence that the official environment was unavailable.",
+              "canonical_recovery": "git -c core.autocrlf=false archive HEAD, extracted into a separate build copy; no upstream files edited",
+              "diagnosis_pass": true
+            },
+            "runs": {
+              "original_checkout_current_dependencies": {
+                "workspace_source_log": "experiment/PHASE11-COGNITIVE-ARCH-R1/alchemy_official_tests_rerun.log",
+                "sanitized_text_evidence": "experiment/PHASE11-COGNITIVE-ARCH-R1/alchemy_official_tests_rerun.txt",
+                "sanitized_text_sha256": "baa66e39519a16e2f197adae0315bb9781e0b888ad67e60fb77b20e49c1dc405",
+                "available": true,
+                "workspace_source_log_sha256": "610fa7c9ec31c9acb8f518c22f8ef71eb514125b49c27ba4ded1a9ee619cf830",
+                "sanitized_copy_current": true,
+                "tests_run": 88,
+                "seconds": 20.941,
+                "errors": 10,
+                "failures": 0,
+                "ok_test_cases": 78,
+                "final_ok": false,
+                "expected_tests": null,
+                "ok": false,
+                "status": "FAIL",
+                "decode_error": true,
+                "numpy_stack_type_error": false,
+                "numpy_stack_deprecation_warning": false,
+                "missing_numpy_exceptions": false
+              },
+              "canonical_checkout_numpy_2_4_6": {
+                "workspace_source_log": "experiment/PHASE11-COGNITIVE-ARCH-R1/alchemy_official_tests_canonical.log",
+                "sanitized_text_evidence": "experiment/PHASE11-COGNITIVE-ARCH-R1/alchemy_official_tests_canonical.txt",
+                "sanitized_text_sha256": "b3bd25554504f084548c0428f61fdd96e29586d2f302c8df179d842f7c6c857b",
+                "available": true,
+                "workspace_source_log_sha256": "cd148f5cc73f5c2c7e1fda60fb7b82bbf0ae1a53cbd4ee34295d094181576c05",
+                "sanitized_copy_current": true,
+                "tests_run": 88,
+                "seconds": 123.939,
+                "errors": 10,
+                "failures": 0,
+                "ok_test_cases": 78,
+                "final_ok": false,
+                "expected_tests": null,
+                "ok": false,
+                "status": "FAIL",
+                "decode_error": false,
+                "numpy_stack_type_error": true,
+                "numpy_stack_deprecation_warning": false,
+                "missing_numpy_exceptions": false
+              },
+              "canonical_checkout_numpy_1_26_4": {
+                "workspace_source_log": "experiment/PHASE11-COGNITIVE-ARCH-R1/alchemy_official_tests_numpy126_canonical.log",
+                "sanitized_text_evidence": "experiment/PHASE11-COGNITIVE-ARCH-R1/alchemy_official_tests_numpy126_canonical.txt",
+                "sanitized_text_sha256": "8d69a388daee35151eafcdf24fca5cf40f1cde3f97fb357ea1872ff82aa47242",
+                "available": true,
+                "workspace_source_log_sha256": "34b76ebd0664958e8b139b5033bf87230eb07058f49c3de522cd0a8302ba5ead",
+                "sanitized_copy_current": true,
+                "tests_run": 88,
+                "seconds": 139.371,
+                "errors": 10,
+                "failures": 0,
+                "ok_test_cases": 78,
+                "final_ok": false,
+                "expected_tests": null,
+                "ok": false,
+                "status": "FAIL",
+                "decode_error": false,
+                "numpy_stack_type_error": true,
+                "numpy_stack_deprecation_warning": false,
+                "missing_numpy_exceptions": false
+              },
+              "canonical_checkout_numpy_1_23_5_without_compatible_scipy": {
+                "workspace_source_log": "experiment/PHASE11-COGNITIVE-ARCH-R1/alchemy_official_tests_numpy123_canonical.log",
+                "sanitized_text_evidence": "experiment/PHASE11-COGNITIVE-ARCH-R1/alchemy_official_tests_numpy123_canonical.txt",
+                "sanitized_text_sha256": "a240c0165e713f5dc64dab777f9d1559bf4f2e887a8cfca1be694842d5fd45e3",
+                "available": true,
+                "workspace_source_log_sha256": "e5c9eef44bac72bbc85f7452c16f6673e43a9ba9d43e8661b0ee9d96bba301f6",
+                "sanitized_copy_current": true,
+                "tests_run": null,
+                "seconds": null,
+                "errors": 0,
+                "failures": 0,
+                "ok_test_cases": 0,
+                "final_ok": false,
+                "expected_tests": null,
+                "ok": false,
+                "status": "FAIL",
+                "decode_error": false,
+                "numpy_stack_type_error": false,
+                "numpy_stack_deprecation_warning": false,
+                "missing_numpy_exceptions": true
+              },
+              "canonical_checkout_numpy_1_23_5_scipy_1_10_1": {
+                "workspace_source_log": "experiment/PHASE11-COGNITIVE-ARCH-R1/alchemy_official_tests_historical.log",
+                "sanitized_text_evidence": "experiment/PHASE11-COGNITIVE-ARCH-R1/alchemy_official_tests_historical.txt",
+                "sanitized_text_sha256": "0235c5fd1c8fcb2d5907767eaf9644ab1b6b739ae7820eb47b0257abac95a466",
+                "available": true,
+                "workspace_source_log_sha256": "7b725b7327cf12dd757a2c849d7b14c6ddff9c75972d16ea6c6f540915de8072",
+                "sanitized_copy_current": true,
+                "tests_run": 88,
+                "seconds": 139.99,
+                "errors": 0,
+                "failures": 0,
+                "ok_test_cases": 88,
+                "final_ok": true,
+                "expected_tests": 88,
+                "ok": true,
+                "status": "PASS",
+                "decode_error": false,
+                "numpy_stack_type_error": false,
+                "numpy_stack_deprecation_warning": true,
+                "missing_numpy_exceptions": false
+              },
+              "canonical_checkout_historical_runner_verification": {
+                "workspace_source_log": "experiment/PHASE11-COGNITIVE-ARCH-R1/alchemy_official_tests_historical_runner.log",
+                "sanitized_text_evidence": "experiment/PHASE11-COGNITIVE-ARCH-R1/alchemy_official_tests_historical_runner.txt",
+                "sanitized_text_sha256": "a1c6853951862d5af1751782e97fdc9eaa1f6e57d26ef63171b8b1b5984e5086",
+                "available": true,
+                "workspace_source_log_sha256": "c0d4b2c8d765ca1a11408691d5a71d7240efef63fcc84aa6549a9afaac6a006d",
+                "sanitized_copy_current": true,
+                "tests_run": 88,
+                "seconds": 55.584,
+                "errors": 0,
+                "failures": 0,
+                "ok_test_cases": 88,
+                "final_ok": true,
+                "expected_tests": 88,
+                "ok": true,
+                "status": "PASS",
+                "decode_error": false,
+                "numpy_stack_type_error": false,
+                "numpy_stack_deprecation_warning": true,
+                "missing_numpy_exceptions": false
+              }
+            },
+            "runtime_receipt": {
+              "path": "experiment/PHASE11-COGNITIVE-ARCH-R1/alchemy_historical_environment.json",
+              "available": true,
+              "run_id_match": true,
+              "versions_match": true,
+              "module_paths_exist": true,
+              "source_revision_and_status_match": true,
+              "environment_pass": true,
+              "observed": {
+                "artifact": "Symbolic Alchemy historical runtime receipt",
+                "run_id": "86336efa5057420381f625a5bdbcf389",
+                "created_utc": "2026-12-30T14:24:00.670530+00:00",
+                "python": "3.11.9",
+                "numpy": "1.23.5",
+                "scipy": "1.10.1",
+                "dm_alchemy": "1.0.0",
+                "module_paths": {
+                  "numpy": "external/phase11/alchemy-numpy123/numpy/__init__.py",
+                  "scipy": "external/phase11/alchemy-scipy110/scipy/__init__.py",
+                  "dm_alchemy": "external/phase11/alchemy-canonical-site/dm_alchemy/__init__.py"
+                },
+                "dependency_targets": [
+                  "external/phase11/alchemy-canonical-site",
+                  "external/phase11/alchemy-scipy110",
+                  "external/phase11/alchemy-numpy123"
+                ],
+                "canonical_test_copy": "external/phase11/dm_alchemy-build-canonical/dm_alchemy/symbolic_alchemy_test.py",
+                "source_revision": "68a26254b5c0f15e84fa0c15d66bf0c626ede8e0",
+                "source_git_status": ""
+              }
+            },
+            "payload_and_hidden_state_assessment": {
+              "smoke_scope": "serialized symbolic smoke result only",
+              "smoke_sensitive_payload_marker_occurrences": 0,
+              "smoke_hidden_chemistry_or_latent_state_logged": false,
+              "full_suite_official_fixture_or_expected_output_payloads_present": true,
+              "full_suite_payload_marker_occurrences": 3708,
+              "full_suite_payload_marker_occurrence_definition": "Sum of case-sensitive substring counts for each of the seven redaction markers across the six available raw logs; repeated occurrences are counted.",
+              "full_suite_payload_marker_file_categories": 35,
+              "full_suite_payload_marker_file_category_definition": "Sum of distinct marker names present per raw log (maximum seven per file); this is not a substring-occurrence count.",
+              "full_suite_hidden_runtime_state_logged": null,
+              "full_suite_assessment": "Official test fixtures/expected outputs are present in raw logs and redacted in publication; hidden runtime state was not established either way.",
+              "publication_redaction": "Generic test-case IDs and summary/status lines are retained; detailed fixture and expected-observation payloads are omitted from published logs."
+            },
+            "successful_environment": {
+              "python": "3.11.9",
+              "numpy": "1.23.5",
+              "scipy": "1.10.1",
+              "dm_alchemy": "1.0.0",
+              "official_symbolic_alchemy_test": {
+                "tests_run": 88,
+                "seconds": 139.99,
+                "errors": 0,
+                "failures": 0,
+                "ok_test_cases": 88,
+                "final_ok": true,
+                "ok": true
+              },
+              "independent_runner_verification": {
+                "tests_run": 88,
+                "seconds": 55.584,
+                "errors": 0,
+                "failures": 0,
+                "ok_test_cases": 88,
+                "final_ok": true,
+                "ok": true,
+                "sanitized_text_evidence": "experiment/PHASE11-COGNITIVE-ARCH-R1/alchemy_official_tests_historical_runner.txt",
+                "sanitized_copy_current": true
+              },
+              "runner_script": "experiment/PHASE11-COGNITIVE-ARCH-R1/alchemy_run_historical_tests.py",
+              "symbolic_smoke": "experiment/PHASE11-COGNITIVE-ARCH-R1/alchemy_symbolic_smoke_results.json",
+              "unity_or_docker_required_for_symbolic_python": false,
+              "scope": "tested symbolic Python smoke and official suite only"
+            },
+            "capability_status": "PASS",
+            "provenance_status": "VERIFIED",
+            "promotable": true,
+            "capability_attribution": "Official dm-alchemy environment and test suite; this is environment reproduction, not autonomous learning or TRIL capability.",
+            "limitations": [
+              "The successful full-suite run uses historical NumPy/SciPy versions selected for the 2023 codebase; current dependency versions expose legacy API incompatibilities.",
+              "The smoke test and test suite do not train an agent or establish cognitive learning.",
+              "Full-suite raw logs contain official test fixture/expected-output payloads; published copies redact them, and hidden runtime state is not inferred from their presence.",
+              "Build/install copies are experimental artifacts and are not redistributed."
+            ]
+          },
+          "source_artifact": "experiment/PHASE11-COGNITIVE-ARCH-R1/alchemy_reproduction_audit.json"
+        }
+      },
+      "corrected_conclusions": [
+        "At matched total actions and resets, active L* has no demonstrated meaningful accuracy or interaction advantage over passive RPNI on these four-state fixtures; one budget-250 pair differs by 0.0125 and the other pairs are equal.",
+        "The original adaptation experiment was complete relearning, not incremental revision. Reference-assisted Adaptive L# does not show a consistent total-cost advantage in the three tested mutations.",
+        "Symbolic Alchemy and XLand-MiniGrid are executable official environments; absence of a similarly named PyPI package was not a valid impracticality proof.",
+        "Finite-state model acquisition is not general intelligence, and no native TRIL learning contribution is inferred from AALpy results."
+      ],
+      "capability_status": "PARTIAL",
+      "provenance_status": "VERIFIED",
+      "capability_attribution": "AALpy algorithms and independent evaluator accounting; environment results belong to official external packages, not TRIL."
+    },
+    "2_established_cognitive_architectures": {
+      "architectures": {
+        "Soar": {
+          "name": "Soar",
+          "revision": "6956c1942254c5b3f428bdd634a2a071511fe4c3",
+          "license": "BSD-2-Clause",
+          "url": "https://github.com/SoarGroup/Soar",
+          "execution": "official soar-sml 9.6.5; unmodified Blocks World chunking demo and chunk always/never ablation",
+          "capability_status": "PASS",
+          "provenance_status": "VERIFIED",
+          "results": {
+            "source_revision": "6956c1942254c5b3f428bdd634a2a071511fe4c3",
+            "package": "soar-sml 9.6.5",
+            "license": "BSD-2-Clause",
+            "agent": "external/phase11/Soar/UnitTests/SoarTestAgents/Chunking/tests/ChunkingDemoTests_Demo_Blocks_World_Operator_Subgoaling.soar",
+            "official_test_reference": "UnitTests/SoarUnitTests/ChunkingDemoTests.cpp: Demo_Blocks_World_Operator_Subgoaling (6 decisions, 1 expected chunk)",
+            "smoke_pass": true,
+            "ablation_pass": true,
+            "arms": [
+              {
+                "learning_mode": "always",
+                "decision_budget": 6,
+                "productions_after_source": 20,
+                "productions_after_run": 21,
+                "new_productions": 1,
+                "stats_decisions": "5 decisions (0.053 msec/decision)",
+                "stats_firings": "55 production firings (2.750 pf's per ec, 0.005 msec/pf)",
+                "decisions_executed": 5,
+                "production_firings": 55,
+                "source_error": "No Error",
+                "run_error": "No Error",
+                "new_production_lines": [
+                  "sp {chunk*blocks-world*apply*operator*move-block*change-ontop*t4-1"
+                ],
+                "pass": true
+              },
+              {
+                "learning_mode": "never",
+                "decision_budget": 6,
+                "productions_after_source": 20,
+                "productions_after_run": 20,
+                "new_productions": 0,
+                "stats_decisions": "5 decisions (0.037 msec/decision)",
+                "stats_firings": "55 production firings (2.750 pf's per ec, 0.003 msec/pf)",
+                "decisions_executed": 5,
+                "production_firings": 55,
+                "source_error": "No Error",
+                "run_error": "No Error",
+                "new_production_lines": [],
+                "pass": true
+              }
+            ],
+            "comparison": {
+              "new_productions_always": 1,
+              "new_productions_never": 0,
+              "chunking_caused_new_production": true,
+              "control_source_productions_equal": true,
+              "control_decisions_equal": true,
+              "control_firings_equal": true,
+              "expected_official_chunk_difference": true,
+              "acceptance_predicate": "both arms valid; equal source productions/decisions/firings; always=1 and never=0 new productions",
+              "interpretation_limit": "One official demo and one bounded run; evidence for this demo's chunking mechanism only, not general learning or TRIL capability."
+            },
+            "source_artifacts": [
+              "experiment/PHASE11-COGNITIVE-ARCH-R1/soar_smoke_results.json",
+              "experiment/PHASE11-COGNITIVE-ARCH-R1/soar_chunking_ablation_results.json"
+            ],
+            "attribution": "Official Soar mechanism only; not TRIL and not general intelligence."
+          }
+        },
+        "OpenNARS for Applications": {
+          "name": "OpenNARS for Applications",
+          "revision": "dc4efd0abd520cdb79bf53bfa3c285ebb24f2e8a",
+          "license": "MIT",
+          "url": "https://github.com/opennars/OpenNARS-for-Applications",
+          "execution": "official static Linux/musl NAR build under WSL2; C tests and four official NAL examples",
+          "capability_status": "PASS",
+          "provenance_status": "VERIFIED",
+          "results": {
+            "pass": true,
+            "capability_status": "PASS",
+            "provenance_status": "VERIFIED",
+            "runs": {
+              "openars_example2": {
+                "workspace_source_log": "experiment/PHASE11-COGNITIVE-ARCH-R1/verify_openars_example2.log",
+                "workspace_source_log_sha256": "8836f231af2f39faabb5226a2fcc68f740c7215daa5bb9aeff8c94ee4fbe968a",
+                "sanitized_text_evidence": "experiment/PHASE11-COGNITIVE-ARCH-R1/verify_openars_example2.txt",
+                "sanitized_text_sha256": "c0634869e0ff172ca260b353686a8ea09da8dbb3b0c5f9a8996575f58667b6ef",
+                "returncode": 0,
+                "timed_out": false,
+                "output_lines": 48,
+                "expected_checks": {
+                  "pick_operation": {
+                    "pattern": "^[ \\t]*\\^pick\\ executed\\ with\\ args\\ \\(\\{SELF\\}\\ \\*\\ duck\\)[ \\t]*\\r?$",
+                    "expected_count": 1,
+                    "observed_count": 1,
+                    "pass": true
+                  },
+                  "go_operation": {
+                    "pattern": "^[ \\t]*\\^go\\ executed\\ with\\ args\\ \\(\\{SELF\\}\\ \\*\\ away\\)[ \\t]*\\r?$",
+                    "expected_count": 1,
+                    "observed_count": 1,
+                    "pass": true
+                  }
+                },
+                "error_marker_counts": {
+                  "traceback": 0,
+                  "failed_summary": 0,
+                  "error_summary": 0,
+                  "failure_summary": 0,
+                  "error_line": 0
+                },
+                "errors_absent": true,
+                "pass": true,
+                "architecture": "OpenNARS for Applications"
+              },
+              "openars_activequestion": {
+                "workspace_source_log": "experiment/PHASE11-COGNITIVE-ARCH-R1/verify_openars_activequestion.log",
+                "workspace_source_log_sha256": "75270ec228f2824e8262b61312ae4384c606e6f3fea5ad573b753bcf7a60b156",
+                "sanitized_text_evidence": "experiment/PHASE11-COGNITIVE-ARCH-R1/verify_openars_activequestion.txt",
+                "sanitized_text_sha256": "7ecb4affc4afcb51497acfad64a63a252bc565fbe2728501507a834c40f58500",
+                "returncode": 0,
+                "timed_out": false,
+                "output_lines": 61,
+                "expected_checks": {
+                  "go_operation": {
+                    "pattern": "^[ \\t]*\\^go\\ executed\\ with\\ args\\ \\(\\{SELF\\}\\ \\*\\ bedroom\\)[ \\t]*\\r?$",
+                    "expected_count": 1,
+                    "observed_count": 1,
+                    "pass": true
+                  },
+                  "say_operation": {
+                    "pattern": "^[ \\t]*\\^say\\ executed\\ with\\ args\\ \\(\\{SELF\\}\\ \\*\\ bedroom\\)[ \\t]*\\r?$",
+                    "expected_count": 1,
+                    "observed_count": 1,
+                    "pass": true
+                  }
+                },
+                "error_marker_counts": {
+                  "traceback": 0,
+                  "failed_summary": 0,
+                  "error_summary": 0,
+                  "failure_summary": 0,
+                  "error_line": 0
+                },
+                "errors_absent": true,
+                "pass": true,
+                "architecture": "OpenNARS for Applications"
+              },
+              "openars_avoid": {
+                "workspace_source_log": "experiment/PHASE11-COGNITIVE-ARCH-R1/verify_openars_avoid.log",
+                "workspace_source_log_sha256": "89ffb9f3699065d70eb6616df90081f2cb5f252ad6057b08117c6ce263d1607e",
+                "sanitized_text_evidence": "experiment/PHASE11-COGNITIVE-ARCH-R1/verify_openars_avoid.txt",
+                "sanitized_text_sha256": "a891f95e9a2366bbaa123e386f98f8d7cd0bc6267b78df2d1f5d5e3e32170c6c",
+                "returncode": 0,
+                "timed_out": false,
+                "output_lines": 40,
+                "expected_checks": {
+                  "right_operation": {
+                    "pattern": "^[ \\t]*\\^right\\ executed\\ with\\ args[^\\r\\n]*\\r?$",
+                    "expected_count": 1,
+                    "observed_count": 1,
+                    "pass": true
+                  },
+                  "decision_expectation": {
+                    "pattern": "^[ \\t]*decision\\ expectation=0\\.545723\\ (?=[^\\r\\n]*implication:\\ <\\(a\\ \\&/\\ \\^right\\)\\ =/>\\ G>\\.)(?=[^\\r\\n]*Truth:\\ frequency=0\\.700000\\ confidence=0\\.900000)[^\\r\\n]*\\r?$",
+                    "expected_count": 1,
+                    "observed_count": 1,
+                    "pass": true
+                  }
+                },
+                "error_marker_counts": {
+                  "traceback": 0,
+                  "failed_summary": 0,
+                  "error_summary": 0,
+                  "failure_summary": 0,
+                  "error_line": 0
+                },
+                "errors_absent": true,
+                "pass": true,
+                "architecture": "OpenNARS for Applications"
+              },
+              "openars_plandeep": {
+                "workspace_source_log": "experiment/PHASE11-COGNITIVE-ARCH-R1/verify_openars_plandeep.log",
+                "workspace_source_log_sha256": "7dd0d7b9389d4b7ba68dc21ae0417f2f5bf6efc0e89822d1a02b8debfa295d6f",
+                "sanitized_text_evidence": "experiment/PHASE11-COGNITIVE-ARCH-R1/verify_openars_plandeep.txt",
+                "sanitized_text_sha256": "2e2dff15daea06a90d34e8443be8da8d22978b980aff3ebc6b9f0267cee9669e",
+                "returncode": 0,
+                "timed_out": false,
+                "output_lines": 118,
+                "expected_checks": {
+                  "left_operation": {
+                    "pattern": "^[ \\t]*\\^left\\ executed\\ with\\ args[^\\r\\n]*\\r?$",
+                    "expected_count": 1,
+                    "observed_count": 1,
+                    "pass": true
+                  },
+                  "decision_expectation": {
+                    "pattern": "^[ \\t]*decision\\ expectation=0\\.540624\\ (?=[^\\r\\n]*implication:\\ <\\(a\\ \\&/\\ \\^left\\)\\ =/>\\ b>\\.)(?=[^\\r\\n]*Truth:\\ frequency=1\\.000000\\ confidence=0\\.900000)[^\\r\\n]*\\r?$",
+                    "expected_count": 1,
+                    "observed_count": 1,
+                    "pass": true
+                  }
+                },
+                "error_marker_counts": {
+                  "traceback": 0,
+                  "failed_summary": 0,
+                  "error_summary": 0,
+                  "failure_summary": 0,
+                  "error_line": 0
+                },
+                "errors_absent": true,
+                "pass": true,
+                "architecture": "OpenNARS for Applications"
+              },
+              "openars_c_tests": {
+                "workspace_source_log": "experiment/PHASE11-COGNITIVE-ARCH-R1/verify_openars_c_tests.log",
+                "workspace_source_log_sha256": "32c4c2e97ea77723ab7e74ecb051387655e2ff3d582926eae3c9eb4805283a7f",
+                "sanitized_text_evidence": "experiment/PHASE11-COGNITIVE-ARCH-R1/verify_openars_c_tests.txt",
+                "sanitized_text_sha256": "a7ce23c0bbc4d1e1ccfc349a435ff63770e9fa6f9b8ce62fa43e9143865b5848",
+                "returncode": 0,
+                "timed_out": false,
+                "output_lines": 5949,
+                "expected_checks": {
+                  "c_tests_success": {
+                    "pattern": "^[ \\t]*All\\ C\\ tests\\ ran\\ successfully,\\ run\\ python3\\ evaluation\\.py\\ for\\ more\\ comprehensive\\ evaluation![ \\t]*\\r?$",
+                    "expected_count": 1,
+                    "observed_count": 1,
+                    "pass": true
+                  }
+                },
+                "error_marker_counts": {
+                  "traceback": 0,
+                  "failed_summary": 0,
+                  "error_summary": 0,
+                  "failure_summary": 0,
+                  "error_line": 0
+                },
+                "errors_absent": true,
+                "pass": true,
+                "architecture": "OpenNARS for Applications"
+              }
+            },
+            "source_artifact": "experiment/PHASE11-COGNITIVE-ARCH-R1/official_architecture_verify.json",
+            "attribution": "Official OpenNARS-for-Applications C tests and NAL examples only.",
+            "limitations": [
+              "OpenNARS uses a separately built static Linux/musl binary under WSL2; the official source clone is unchanged.",
+              "Hyperon describes itself as pre-alpha; these are smoke/tests of existing examples, not a cognitive evaluation.",
+              "Anchored output/count checks validate these bounded examples only; they do not establish learned cognition or TRIL integration.",
+              "No Soar episodic/semantic-memory or reinforcement-learning behavior is claimed from these runs."
+            ]
+          }
+        },
+        "ICARUS": {
+          "name": "ICARUS",
+          "revision": null,
+          "license": "UNKNOWN",
+          "url": "http://www.isle.org/~langley/papers/manual.pdf",
+          "execution": "official manual retrieved; no official implementation obtained",
+          "capability_status": "NOT_RUN",
+          "provenance_status": "UNKNOWN",
+          "manual": {
+            "url": "http://www.isle.org/~langley/papers/manual.pdf",
+            "retrieval_receipt": "experiment/PHASE11-COGNITIVE-ARCH-R1/icarus_manual_receipt.json",
+            "http_status": 200,
+            "bytes": 285890,
+            "sha256": "cb4a4885698c9b5773f6bb7e41c01ea955ed554e0c46808c658d3fa441684e0e",
+            "retrieval_status": "VERIFIED_RECEIPT",
+            "claims": "Author documentation describes hierarchical concepts/skills, teleoreactive execution, means-ends problem solving, incremental skill learning and monotonic addition of symbolic structures.",
+            "implementation": "No official implementation obtained; documented ZIP URLs returned 404/TLS/403 errors. These are documentation claims, not executed behavior."
+          }
+        },
+        "OpenCog Hyperon": {
+          "name": "OpenCog Hyperon",
+          "revision": "3f76dc460da6961f57f69f6c3e550c59c74ada83",
+          "license": "MIT",
+          "url": "https://github.com/trueagi-io/hyperon-experimental",
+          "execution": "hyperon 0.2.10; four official Metta scripts and two official Python unittest suites",
+          "capability_status": "PASS",
+          "provenance_status": "VERIFIED",
+          "results": {
+            "pass": true,
+            "capability_status": "PASS",
+            "provenance_status": "VERIFIED",
+            "runs": {
+              "hyperon_a1_symbols": {
+                "workspace_source_log": "experiment/PHASE11-COGNITIVE-ARCH-R1/verify_hyperon_a1_symbols.log",
+                "workspace_source_log_sha256": "d74b56487ff7d29882872ebc7850d085d40984555fc99871ec4d448d85034638",
+                "sanitized_text_evidence": "experiment/PHASE11-COGNITIVE-ARCH-R1/verify_hyperon_a1_symbols.txt",
+                "sanitized_text_sha256": "6618b85abbdac3bdf2cbc76102be877f88003f9ffbfa46aba8931cc69cc1c01d",
+                "returncode": 0,
+                "timed_out": false,
+                "output_lines": 7,
+                "expected_checks": {
+                  "unit_result_lines": {
+                    "pattern": "^[ \\t]*\\[\\(\\)\\][ \\t]*\\r?$",
+                    "expected_count": 7,
+                    "observed_count": 7,
+                    "pass": true
+                  }
+                },
+                "error_marker_counts": {
+                  "traceback": 0,
+                  "failed_summary": 0,
+                  "error_summary": 0,
+                  "failure_summary": 0,
+                  "error_line": 0
+                },
+                "errors_absent": true,
+                "pass": true,
+                "architecture": "OpenCog Hyperon"
+              },
+              "hyperon_b1_equal_chain": {
+                "workspace_source_log": "experiment/PHASE11-COGNITIVE-ARCH-R1/verify_hyperon_b1_equal_chain.log",
+                "workspace_source_log_sha256": "e985fdc2b7d3d91bf54161fad36f4d2399e9245925be19ec615d4e42508d2a1d",
+                "sanitized_text_evidence": "experiment/PHASE11-COGNITIVE-ARCH-R1/verify_hyperon_b1_equal_chain.txt",
+                "sanitized_text_sha256": "d2283fa20de88fa62b6667ab3437ef0f7efd31164ddca1678c16c8f66975d96f",
+                "returncode": 0,
+                "timed_out": false,
+                "output_lines": 8,
+                "expected_checks": {
+                  "unit_result_lines": {
+                    "pattern": "^[ \\t]*\\[\\(\\)\\][ \\t]*\\r?$",
+                    "expected_count": 8,
+                    "observed_count": 8,
+                    "pass": true
+                  }
+                },
+                "error_marker_counts": {
+                  "traceback": 0,
+                  "failed_summary": 0,
+                  "error_summary": 0,
+                  "failure_summary": 0,
+                  "error_line": 0
+                },
+                "errors_absent": true,
+                "pass": true,
+                "architecture": "OpenCog Hyperon"
+              },
+              "hyperon_c3_pln_stv": {
+                "workspace_source_log": "experiment/PHASE11-COGNITIVE-ARCH-R1/verify_hyperon_c3_pln_stv.log",
+                "workspace_source_log_sha256": "86127408b7b2eb626dfcb8e5b4a91097501246cd79325c980f64be7dab661340",
+                "sanitized_text_evidence": "experiment/PHASE11-COGNITIVE-ARCH-R1/verify_hyperon_c3_pln_stv.txt",
+                "sanitized_text_sha256": "61ef30a203e303d6bc4cda8c5e63c7af334e8d2ecd6d5ce543760f9d5be97b9c",
+                "returncode": 0,
+                "timed_out": false,
+                "output_lines": 5,
+                "expected_checks": {
+                  "unit_result_lines": {
+                    "pattern": "^[ \\t]*\\[\\(\\)\\][ \\t]*\\r?$",
+                    "expected_count": 5,
+                    "observed_count": 5,
+                    "pass": true
+                  }
+                },
+                "error_marker_counts": {
+                  "traceback": 0,
+                  "failed_summary": 0,
+                  "error_summary": 0,
+                  "failure_summary": 0,
+                  "error_line": 0
+                },
+                "errors_absent": true,
+                "pass": true,
+                "architecture": "OpenCog Hyperon"
+              },
+              "hyperon_e2_states": {
+                "workspace_source_log": "experiment/PHASE11-COGNITIVE-ARCH-R1/verify_hyperon_e2_states.log",
+                "workspace_source_log_sha256": "94f7da23a06ad5c434417a5678b3f027af0a7aa4e7af1db3f5f085c26c880f1a",
+                "sanitized_text_evidence": "experiment/PHASE11-COGNITIVE-ARCH-R1/verify_hyperon_e2_states.txt",
+                "sanitized_text_sha256": "28a011cac8807bdb602509863d0da52a7d0d7fc159a32e0c802cf5a4ed30e542",
+                "returncode": 0,
+                "timed_out": false,
+                "output_lines": 14,
+                "expected_checks": {
+                  "unit_result_lines": {
+                    "pattern": "^[ \\t]*\\[\\(\\)\\][ \\t]*\\r?$",
+                    "expected_count": 14,
+                    "observed_count": 14,
+                    "pass": true
+                  }
+                },
+                "error_marker_counts": {
+                  "traceback": 0,
+                  "failed_summary": 0,
+                  "error_summary": 0,
+                  "failure_summary": 0,
+                  "error_line": 0
+                },
+                "errors_absent": true,
+                "pass": true,
+                "architecture": "OpenCog Hyperon"
+              },
+              "hyperon_test_run_metta": {
+                "workspace_source_log": "experiment/PHASE11-COGNITIVE-ARCH-R1/verify_hyperon_test_run_metta.log",
+                "workspace_source_log_sha256": "fbc27bc0add83acc9eb7accaac875dcd573004f3a54e69220a8a3d89f305d62f",
+                "sanitized_text_evidence": "experiment/PHASE11-COGNITIVE-ARCH-R1/verify_hyperon_test_run_metta.txt",
+                "sanitized_text_sha256": "cf16c81943459fc1b8fd5d8a09ac5e2dad873dc2bf6c3ae20d0c844bab5227e2",
+                "returncode": 0,
+                "timed_out": false,
+                "output_lines": 5,
+                "expected_checks": {
+                  "test_count": {
+                    "pattern": "^Ran 5 tests in [0-9.]+s[ \\t]*\\r?$",
+                    "expected_count": 1,
+                    "observed_count": 1,
+                    "pass": true
+                  },
+                  "final_ok": {
+                    "pattern": "^[ \\t]*OK[ \\t]*\\r?$",
+                    "expected_count": 1,
+                    "observed_count": 1,
+                    "pass": true
+                  }
+                },
+                "error_marker_counts": {
+                  "traceback": 0,
+                  "failed_summary": 0,
+                  "error_summary": 0,
+                  "failure_summary": 0,
+                  "error_line": 0
+                },
+                "errors_absent": true,
+                "pass": true,
+                "architecture": "OpenCog Hyperon"
+              },
+              "hyperon_test_examples": {
+                "workspace_source_log": "experiment/PHASE11-COGNITIVE-ARCH-R1/verify_hyperon_test_examples.log",
+                "workspace_source_log_sha256": "3c36212c3bbbe61a2788d46fe21522927df5a1f9bcf76c0186351d9e79323ad9",
+                "sanitized_text_evidence": "experiment/PHASE11-COGNITIVE-ARCH-R1/verify_hyperon_test_examples.txt",
+                "sanitized_text_sha256": "fd5386b162cb60deea3d7be2ea5af4eb726caf5a29c18ea5a18debd09ca43b9b",
+                "returncode": 0,
+                "timed_out": false,
+                "output_lines": 5,
+                "expected_checks": {
+                  "test_count": {
+                    "pattern": "^Ran 8 tests in [0-9.]+s[ \\t]*\\r?$",
+                    "expected_count": 1,
+                    "observed_count": 1,
+                    "pass": true
+                  },
+                  "final_ok": {
+                    "pattern": "^[ \\t]*OK[ \\t]*\\r?$",
+                    "expected_count": 1,
+                    "observed_count": 1,
+                    "pass": true
+                  }
+                },
+                "error_marker_counts": {
+                  "traceback": 0,
+                  "failed_summary": 0,
+                  "error_summary": 0,
+                  "failure_summary": 0,
+                  "error_line": 0
+                },
+                "errors_absent": true,
+                "pass": true,
+                "architecture": "OpenCog Hyperon"
+              }
+            },
+            "source_artifact": "experiment/PHASE11-COGNITIVE-ARCH-R1/official_architecture_verify.json",
+            "attribution": "Official Hyperon Metta scripts and Python unittest suites only; pre-alpha project.",
+            "limitations": [
+              "OpenNARS uses a separately built static Linux/musl binary under WSL2; the official source clone is unchanged.",
+              "Hyperon describes itself as pre-alpha; these are smoke/tests of existing examples, not a cognitive evaluation.",
+              "Anchored output/count checks validate these bounded examples only; they do not establish learned cognition or TRIL integration.",
+              "No Soar episodic/semantic-memory or reinforcement-learning behavior is claimed from these runs."
+            ]
+          }
+        }
+      },
+      "capability_status": "PARTIAL",
+      "provenance_status": "UNKNOWN",
+      "capability_attribution": "Soar/OpenNARS/Hyperon results are external reference implementations; ICARUS is documentation-only and non-promotable."
+    },
+    "3_current_tril_mechanism_map": {
+      "source_audit": {
+        "current_revision": "d4a53b14714d93a7deb8ae14088c5ec6c57d5215",
+        "previous_revision": "06fea2940a991c0231ee3426b346e583097cd8bc",
+        "comparison_basis": "canonical Git blobs at the pinned HEAD revisions; sparse/dirty worktrees are not used as byte evidence",
+        "phase6_worktree_clean": false,
+        "phase11_worktree_clean": true,
+        "phase6_worktree_status_lines": 49485,
+        "phase11_worktree_status_lines": 0,
+        "clone": "shallow blob:none sparse source clone with Git LFS smudge disabled",
+        "clone_limitations": [
+          "JSON/JSONL/PT files are unfetched LFS pointers in this checkout",
+          "nexus/ and older NEXUS directories absent from the sparse checkout are not evidence of project absence",
+          "Markdown reports are maintainer-authored claims unless independently executed",
+          "The historical Phase 6 worktree is sparse/dirty; only its pinned Git blobs are compared"
+        ],
+        "root_module_comparison": [
+          {
+            "file": "nexus_academy_learn.py",
+            "phase6": {
+              "exists": true,
+              "bytes": 26005,
+              "sha256": "a6adb3aa4c9a4e9160e1a162b889007203fdd477c2c70baad3fc2222a5195ef0"
+            },
+            "phase11": {
+              "exists": true,
+              "bytes": 26005,
+              "sha256": "a6adb3aa4c9a4e9160e1a162b889007203fdd477c2c70baad3fc2222a5195ef0"
+            },
+            "byte_identical": true
+          },
+          {
+            "file": "nexus_academy_procedural.py",
+            "phase6": {
+              "exists": true,
+              "bytes": 24473,
+              "sha256": "4ab7bf75d557ce3f0fe6ba2cd3bf3633d0bac6c1174c26334259f916d08287c0"
+            },
+            "phase11": {
+              "exists": true,
+              "bytes": 24473,
+              "sha256": "4ab7bf75d557ce3f0fe6ba2cd3bf3633d0bac6c1174c26334259f916d08287c0"
+            },
+            "byte_identical": true
+          },
+          {
+            "file": "nexus_academy_compose.py",
+            "phase6": {
+              "exists": true,
+              "bytes": 9362,
+              "sha256": "55ef691461321cb99ea986340f50afa6fee27fce77260384c3db9a250d4c028f"
+            },
+            "phase11": {
+              "exists": true,
+              "bytes": 9362,
+              "sha256": "55ef691461321cb99ea986340f50afa6fee27fce77260384c3db9a250d4c028f"
+            },
+            "byte_identical": true
+          },
+          {
+            "file": "nexus_academy_organize.py",
+            "phase6": {
+              "exists": true,
+              "bytes": 24963,
+              "sha256": "be52b4ebe47b4dc44116fb9b1245897d9d14e49def4b41b90140cecff1224ba0"
+            },
+            "phase11": {
+              "exists": true,
+              "bytes": 24963,
+              "sha256": "be52b4ebe47b4dc44116fb9b1245897d9d14e49def4b41b90140cecff1224ba0"
+            },
+            "byte_identical": true
+          },
+          {
+            "file": "nexus_academy_rules.py",
+            "phase6": {
+              "exists": true,
+              "bytes": 8909,
+              "sha256": "7d1d1e86a348e9f88b4f4fac84d2c9fee04a9e6dae32f7873a076144876e3555"
+            },
+            "phase11": {
+              "exists": true,
+              "bytes": 8909,
+              "sha256": "7d1d1e86a348e9f88b4f4fac84d2c9fee04a9e6dae32f7873a076144876e3555"
+            },
+            "byte_identical": true
+          },
+          {
+            "file": "nexus_academy_compiler.py",
+            "phase6": {
+              "exists": true,
+              "bytes": 25765,
+              "sha256": "9b9a321b8125be5addc70e0dcfc75bf3077036f9aec2ca7725d683eacb8f4180"
+            },
+            "phase11": {
+              "exists": true,
+              "bytes": 25765,
+              "sha256": "9b9a321b8125be5addc70e0dcfc75bf3077036f9aec2ca7725d683eacb8f4180"
+            },
+            "byte_identical": true
+          },
+          {
+            "file": "nexus_academy_math_baseline.py",
+            "phase6": {
+              "exists": true,
+              "bytes": 24061,
+              "sha256": "4fe87d1200bb7ce3376c1f8a22144eaf4453341c452785c5d8af176c098dfe58"
+            },
+            "phase11": {
+              "exists": true,
+              "bytes": 24061,
+              "sha256": "4fe87d1200bb7ce3376c1f8a22144eaf4453341c452785c5d8af176c098dfe58"
+            },
+            "byte_identical": true
+          },
+          {
+            "file": "nexus_academy_a1.py",
+            "phase6": {
+              "exists": true,
+              "bytes": 21394,
+              "sha256": "bae87f4ce605ef518ede418fa352697cd4d0dc5296dd74bc5f1e83c357ff5fb6"
+            },
+            "phase11": {
+              "exists": true,
+              "bytes": 21394,
+              "sha256": "bae87f4ce605ef518ede418fa352697cd4d0dc5296dd74bc5f1e83c357ff5fb6"
+            },
+            "byte_identical": true
+          },
+          {
+            "file": "acl_controller.py",
+            "phase6": {
+              "exists": true,
+              "bytes": 2060,
+              "sha256": "8a8b5774e2eda90b94ec4922cc55034ba82feb54e8a3bff58615602f529edd7b"
+            },
+            "phase11": {
+              "exists": true,
+              "bytes": 2060,
+              "sha256": "8a8b5774e2eda90b94ec4922cc55034ba82feb54e8a3bff58615602f529edd7b"
+            },
+            "byte_identical": true
+          },
+          {
+            "file": "evaluate.py",
+            "phase6": {
+              "exists": true,
+              "bytes": 3053,
+              "sha256": "929e6ae1373a36bec04e16ec8b883bc8648c69f39968e5fed452eaf4ab3ec38e"
+            },
+            "phase11": {
+              "exists": true,
+              "bytes": 3053,
+              "sha256": "929e6ae1373a36bec04e16ec8b883bc8648c69f39968e5fed452eaf4ab3ec38e"
+            },
+            "byte_identical": true
+          },
+          {
+            "file": "train.py",
+            "phase6": {
+              "exists": true,
+              "bytes": 7209,
+              "sha256": "eccffd8aeff2c2e90f9f905397eabe1fe1471931d52cb7bf30e63d26215eda8f"
+            },
+            "phase11": {
+              "exists": true,
+              "bytes": 7209,
+              "sha256": "eccffd8aeff2c2e90f9f905397eabe1fe1471931d52cb7bf30e63d26215eda8f"
+            },
+            "byte_identical": true
+          }
+        ],
+        "all_listed_root_modules_exist": true,
+        "all_listed_root_modules_byte_identical": true
+      },
+      "mechanisms": [
+        {
+          "mechanism": "Language encoding and semantic grounding",
+          "tril_status": "partially_implemented",
+          "class": "hybrid",
+          "source_refs": [
+            "upstream:NEXUS-078/native.py:32-45,81-158",
+            "upstream:nexus_academy_learn.py:120-141",
+            "upstream:DOCS/docs/CURRENT_ARCHITECTURE.md:20-55"
+          ],
+          "finding": "Frozen learned encoders and Academy bindings exist; Engine uses Academy diagnostically. Prior encoding-level execution does not establish current open-domain semantic grounding.",
+          "runtime": "Current integrated behavior not rerun; checkpoints and LFS run artifacts are unavailable in the sparse source clone.",
+          "evidence_by_claim": {
+            "source": [
+              "source_refs",
+              "finding",
+              "tril_status",
+              "class"
+            ],
+            "executed": [
+              "runtime"
+            ],
+            "maintainer": [
+              "runtime"
+            ],
+            "unverified": [
+              "runtime"
+            ]
+          },
+          "evidence_scope": "Field-level mapping; read runtime as separate prior-execution, maintainer, and current-unverified claims."
+        },
+        {
+          "mechanism": "Evidence extraction",
+          "tril_status": "external_diagnostic_harness",
+          "class": "external_deterministic",
+          "source_refs": [
+            "upstream:DOCS/docs/CURRENT_ARCHITECTURE.md:11-18,51-55",
+            "upstream:NEXUS-141/induce141.py:1-155",
+            "upstream:NEXUS-142/progressive142.py:1-142"
+          ],
+          "finding": "Structured observations and hypothesis/evidence updates are owned by external capability code; unconstrained natural-conversation extraction is not demonstrated.",
+          "runtime": "No independent current-runtime extraction evaluation; do not infer absence in every other lineage.",
+          "evidence_by_claim": {
+            "source": [
+              "source_refs",
+              "finding",
+              "tril_status",
+              "class"
+            ],
+            "executed": [],
+            "maintainer": [
+              "runtime"
+            ],
+            "unverified": [
+              "runtime"
+            ]
+          },
+          "evidence_scope": "Field-level mapping; read runtime as separate prior-execution, maintainer, and current-unverified claims."
+        },
+        {
+          "mechanism": "Hypothesis generation and enumeration",
+          "tril_status": "external_diagnostic_harness",
+          "class": "hybrid",
+          "source_refs": [
+            "upstream:nexus_academy_procedural.py:35-98",
+            "upstream:NEXUS-141/induce141.py:26-91",
+            "upstream:NEXUS-078/native.py:160-206"
+          ],
+          "finding": "Bounded LGG/rule induction and fixed-catalog proposal mechanisms exist, but the inspected Academy induction and executor are external Python. Open-ended native induction remains undemonstrated, not proven absent everywhere.",
+          "runtime": "NEXUS-141 has an IMPLEMENTED_NOT_RUN report and a conflicting diagnostic narrative; no independent execution.",
+          "evidence_by_claim": {
+            "source": [
+              "source_refs",
+              "finding",
+              "tril_status",
+              "class"
+            ],
+            "executed": [],
+            "maintainer": [
+              "runtime"
+            ],
+            "unverified": [
+              "runtime"
+            ]
+          },
+          "evidence_scope": "Field-level mapping; read runtime as separate prior-execution, maintainer, and current-unverified claims."
+        },
+        {
+          "mechanism": "Hypothesis selection",
+          "tril_status": "partially_implemented",
+          "class": "hybrid",
+          "source_refs": [
+            "upstream:NEXUS-078/native.py:169-179",
+            "upstream:NEXUS-128R1/selector128r1.py:1-90",
+            "upstream:nexus_academy_organize.py:87-113"
+          ],
+          "finding": "Frozen HLR/HRL reachability or semantic scoring is invoked with external graph construction, shortlists, uniqueness rules and readout. NEXUS-125's external encoding must not be generalized to 126-128.",
+          "runtime": "Prior Phase 7A evidence is reachability-specific; current candidate-local selection artifacts are LFS pointers and NEXUS-128R1's own report is FAIL.",
+          "evidence_by_claim": {
+            "source": [
+              "source_refs",
+              "finding",
+              "tril_status",
+              "class"
+            ],
+            "executed": [
+              "runtime"
+            ],
+            "maintainer": [
+              "runtime"
+            ],
+            "unverified": [
+              "runtime"
+            ]
+          },
+          "evidence_scope": "Field-level mapping; read runtime as separate prior-execution, maintainer, and current-unverified claims."
+        },
+        {
+          "mechanism": "Planning and scheduling",
+          "tril_status": "partially_implemented",
+          "class": "hybrid",
+          "source_refs": [
+            "upstream:NEXUS-078/native.py:21-28,169-202",
+            "upstream:NEXUS-142/progressive142.py:18-22,188-209",
+            "upstream:NEXUS-150/planner150.py:32-75"
+          ],
+          "finding": "A fixed operation DAG and external schedulers coexist with HRL invocation that only schedules operations in the NEXUS-142R2 arm; goal content remains external.",
+          "runtime": "No current end-to-end planning run; a deterministic-Python docstring claiming '100% native' is a maintainer claim, not independent classification.",
+          "evidence_by_claim": {
+            "source": [
+              "source_refs",
+              "finding",
+              "tril_status",
+              "class"
+            ],
+            "executed": [],
+            "maintainer": [
+              "runtime"
+            ],
+            "unverified": [
+              "runtime"
+            ]
+          },
+          "evidence_scope": "Field-level mapping; read runtime as separate prior-execution, maintainer, and current-unverified claims."
+        },
+        {
+          "mechanism": "Verification",
+          "tril_status": "partially_implemented",
+          "class": "hybrid",
+          "source_refs": [
+            "upstream:NEXUS-078/native.py:181-206",
+            "upstream:nexus_academy_procedural.py:190-221",
+            "upstream:NEXUS-151A/runs/audit-v1/REPORT.md:40-58"
+          ],
+          "finding": "Native symbolic replay/checks, frozen neural verifiers and external Python comparisons are separate responsibilities. Structural/executable validity is not necessarily semantic justification.",
+          "runtime": "Prior component tests do not verify every current pipeline; NEXUS-151A is a maintainer audit, not independent execution.",
+          "evidence_by_claim": {
+            "source": [
+              "source_refs",
+              "finding",
+              "tril_status",
+              "class"
+            ],
+            "executed": [
+              "runtime"
+            ],
+            "maintainer": [
+              "runtime"
+            ],
+            "unverified": [
+              "runtime"
+            ]
+          },
+          "evidence_scope": "Field-level mapping; read runtime as separate prior-execution, maintainer, and current-unverified claims."
+        },
+        {
+          "mechanism": "Memory management and persistence",
+          "tril_status": "partially_implemented",
+          "class": "hybrid",
+          "source_refs": [
+            "upstream:NEXUS-078/native.py:12,164,199-203,208-217",
+            "upstream:nexus_academy_organize.py:71-76,157-164,203",
+            "upstream:NEXUS-141/induce141.py:119-135"
+          ],
+          "finding": "Journal/Record and formal AST storage are native symbolic; numeric Index retrieval, JSON study memory and external journals are deterministic/host mechanisms. Full pipelines may invoke frozen learned models.",
+          "runtime": "Source presence does not prove current restart persistence or retrieval accuracy; earlier persistence results are interface-specific.",
+          "evidence_by_claim": {
+            "source": [
+              "source_refs",
+              "finding",
+              "tril_status",
+              "class"
+            ],
+            "executed": [
+              "runtime"
+            ],
+            "maintainer": [
+              "runtime"
+            ],
+            "unverified": [
+              "runtime"
+            ]
+          },
+          "evidence_scope": "Field-level mapping; read runtime as separate prior-execution, maintainer, and current-unverified claims."
+        },
+        {
+          "mechanism": "Competency acquisition and composition",
+          "tril_status": "partially_implemented",
+          "class": "hybrid",
+          "source_refs": [
+            "upstream:NEXUS-078/native.py:21-28,160-206",
+            "upstream:nexus_academy_compose.py:11-61",
+            "upstream:nexus_academy_compiler.py:239-279"
+          ],
+          "finding": "Engine acquisition is a bounded two-port association with a fixed CATALOG, not arbitrary program synthesis. Academy composition is explicit external rule/fact composition.",
+          "runtime": "No current acquisition run; importing or executing a supplied competency is not autonomous discovery.",
+          "evidence_by_claim": {
+            "source": [
+              "source_refs",
+              "finding",
+              "tril_status",
+              "class"
+            ],
+            "executed": [
+              "runtime"
+            ],
+            "maintainer": [
+              "runtime"
+            ],
+            "unverified": [
+              "runtime"
+            ]
+          },
+          "evidence_scope": "Field-level mapping; read runtime as separate prior-execution, maintainer, and current-unverified claims."
+        },
+        {
+          "mechanism": "Learning-objective formulation",
+          "tril_status": "not_independently_verifiable",
+          "class": "hybrid",
+          "source_refs": [
+            "upstream:DOCS/docs/CURRENT_ARCHITECTURE.md:20-55",
+            "upstream:nexus_academy_organize.py:78-100,166-180",
+            "upstream:NEXUS-147B-1/evidence_planning147b.py:17-45"
+          ],
+          "finding": "Documentation says a frozen concept-grounded model supplies candidate objectives; inspected schedulers derive goals from feedback or evidence gaps in external Python.",
+          "runtime": "Autonomous open-ended objective formulation is not independently demonstrated; this is not an architecture-wide absence proof.",
+          "evidence_by_claim": {
+            "source": [
+              "source_refs",
+              "finding",
+              "tril_status",
+              "class"
+            ],
+            "executed": [],
+            "maintainer": [
+              "runtime"
+            ],
+            "unverified": [
+              "runtime"
+            ]
+          },
+          "evidence_scope": "Field-level mapping; read runtime as separate prior-execution, maintainer, and current-unverified claims."
+        },
+        {
+          "mechanism": "Contradiction detection and revision",
+          "tril_status": "partially_implemented",
+          "class": "hybrid",
+          "source_refs": [
+            "upstream:NEXUS-078/native.py:150-158",
+            "upstream:NEXUS-142/progressive142.py:100-123",
+            "upstream:acl_controller.py:19-45",
+            "upstream:nexus_academy_learn.py:201-216"
+          ],
+          "finding": "Revision/tombstone, feedback-route, rollback, retraction-flag and external progressive mechanisms exist in several lineages. Engine acquisition calls feedback_route; the full 075R3 recovery loop was not shown in that path.",
+          "runtime": "NEXUS-142's own run report is FAIL with a logging TypeError; retraction narrative is not executed proof. Earlier absence claims scoped to nexus015g must not be expanded.",
+          "evidence_by_claim": {
+            "source": [
+              "source_refs",
+              "finding",
+              "tril_status",
+              "class"
+            ],
+            "executed": [
+              "runtime"
+            ],
+            "maintainer": [
+              "runtime"
+            ],
+            "unverified": [
+              "runtime"
+            ]
+          },
+          "evidence_scope": "Field-level mapping; read runtime as separate prior-execution, maintainer, and current-unverified claims."
+        },
+        {
+          "mechanism": "Procedural learning and chunking",
+          "tril_status": "external_diagnostic_harness",
+          "class": "hybrid",
+          "source_refs": [
+            "upstream:nexus_academy_procedural.py:1-6,35-98,290-302",
+            "upstream:NEXUS-150/planner150.py:32-75",
+            "upstream:NEXUS-151/slot_runtime151.py:26-70"
+          ],
+          "finding": "Academy LGG induction is external symbolic Python; newer slot/char-model lineages use learned neural candidate generation over fixed signatures plus external execution/verification. No Soar-like native chunk-creation mechanism was verified in the inspected interfaces/revisions; integrated native absence remains UNKNOWN.",
+          "runtime": "No independent current chunking or transfer run; fixed-signature coverage is not open-ended abstraction discovery.",
+          "evidence_by_claim": {
+            "source": [
+              "source_refs",
+              "finding",
+              "tril_status",
+              "class"
+            ],
+            "executed": [],
+            "maintainer": [
+              "runtime"
+            ],
+            "unverified": [
+              "runtime"
+            ]
+          },
+          "evidence_scope": "Field-level mapping; read runtime as separate prior-execution, maintainer, and current-unverified claims."
+        },
+        {
+          "mechanism": "Active experimentation and attention/knowledge selection",
+          "tril_status": "external_diagnostic_harness",
+          "class": "hybrid",
+          "source_refs": [
+            "upstream:nexus_academy_organize.py:87-113,157-180,248-250",
+            "upstream:nexus_academy_procedural.py:200-221",
+            "upstream:NEXUS-149D/active_abstention149d.py:1-19"
+          ],
+          "finding": "Select/acquire/re-probe loops, distractor-containing shortlists, empirical resource utility and abstention taxonomies are external control around frozen networks and native checks.",
+          "runtime": "No independent current active-learning benefit measurement; source existence is not evidence of improvement.",
+          "evidence_by_claim": {
+            "source": [
+              "source_refs",
+              "finding",
+              "tril_status",
+              "class"
+            ],
+            "executed": [],
+            "maintainer": [
+              "runtime"
+            ],
+            "unverified": [
+              "runtime"
+            ]
+          },
+          "evidence_scope": "Field-level mapping; read runtime as separate prior-execution, maintainer, and current-unverified claims."
+        },
+        {
+          "mechanism": "Retention and transfer",
+          "tril_status": "partially_implemented",
+          "class": "hybrid",
+          "source_refs": [
+            "upstream:nexus_academy_learn.py:186-216",
+            "upstream:nexus_academy_compiler.py:264-279",
+            "upstream:nexus_academy_compose.py:55-60",
+            "upstream:NEXUS-150/runs/planning-v1/REPORT.md:31-49"
+          ],
+          "finding": "Replay scheduling, mastery floors, distillation toward a frozen teacher and group/block holdouts are visible in source; reported retention/transfer numbers are maintainer claims with LFS-backed artifacts unavailable here.",
+          "runtime": "No independent current retention or cross-family transfer result; do not promote narrative metrics.",
+          "evidence_by_claim": {
+            "source": [
+              "source_refs",
+              "finding",
+              "tril_status",
+              "class"
+            ],
+            "executed": [
+              "runtime"
+            ],
+            "maintainer": [
+              "runtime"
+            ],
+            "unverified": [
+              "runtime"
+            ]
+          },
+          "evidence_scope": "Field-level mapping; read runtime as separate prior-execution, maintainer, and current-unverified claims."
+        }
+      ],
+      "documentation_status": "CURRENT_ARCHITECTURE.md says external diagnostic harness owns hypothesis enumeration/update; NEXUS-142R2 HRL only schedules external operations; NEXUS-125-128 are separate and not yet integrated; Section 3 is proposed, not implemented.",
+      "upstream_report_conflicts": [
+        "NEXUS-128R1/runs/hrl-selection-v1/REPORT.md is titled FAIL and records a logging TypeError.",
+        "NEXUS-142/runs/progressive-v1/REPORT.md is titled FAIL and records a logging TypeError; retraction text is narrative, not executed proof.",
+        "NEXUS-141/IMPLEMENTATION_REPORT.md says IMPLEMENTED_NOT_RUN while a separate diagnostic REPORT.md exists; underlying JSON is unavailable as an LFS pointer.",
+        "NEXUS-151A/runs/audit-v1/REPORT.md is a maintainer audit reporting 1 correct/29 wrong accepted diagnostic cases and no HRL/associative/epistemic/core calls in the per-answer path; it is not independent execution."
+      ],
+      "capability_status": "PARTIAL",
+      "provenance_status": "UNKNOWN",
+      "capability_attribution": "Source-inspected mechanisms are classified by responsibility; current integrated runtime behavior and maintainer metrics remain unverified."
+    },
+    "4_tril_improvement_proposal": {
+      "recommended_smallest_experiment": "Native verified-derivation chunking in the existing formal VM, gated by a source/interface audit for an existing equivalent mechanism.",
+      "why": "Soar provides executed reference evidence for experience-based procedural chunking; TRIL already has execution, verification and persistence interfaces. The experiment must distinguish genuine trace-derived reusable chunks from supplied rules or exact-input memoization.",
+      "not_recommended_now": [
+        "Routing more acquisition through HRL solely because HRL exists",
+        "Reference-assisted Adaptive L# as a proven incremental-revision win",
+        "A replacement cognitive architecture"
+      ],
+      "capability_status": "NOT_RUN",
+      "provenance_status": "UNKNOWN",
+      "capability_attribution": "Proposal only; no upstream modification or implementation performed."
+    }
+  },
+  "key_findings": [
+    "Phase 10's active-learning efficiency headline was an accounting artifact; paired total-interaction results do not support it on the tested fixtures.",
+    "Phase 10 adaptation was complete relearning; adaptive reference-assisted L# is not established as incremental revision or as consistently cheaper.",
+    "Official Soar chunking, OpenNARS examples, Hyperon tests, XLand-MiniGrid and Symbolic Alchemy were executed locally with bounded probes; these are external reference/environment results.",
+    "Symbolic Alchemy's initial protobuf errors were caused by CRLF expansion of binary checkout data; canonical bytes plus NumPy 1.23.5/SciPy 1.10.1 produced 88/88 official tests OK.",
+    "Current TRIL source contains bounded hybrid/external mechanisms for induction, selection, planning, memory and revision; architecture-wide claims that no related mechanism exists are unsupported, while narrower integrated-native absence remains UNKNOWN.",
+    "No current TRIL improvement is claimed or implemented; the smallest proposed next experiment is native verified-derivation chunking with equivalence, reuse, persistence and negative controls."
+  ],
+  "evidence": [
+    "results/phase11-evidence.jsonl",
+    "experiment/PHASE11-COGNITIVE-ARCH-R1/trace-extracts.jsonl"
+  ],
+  "artifact_hashes": {
+    "experiment/PHASE11-COGNITIVE-ARCH-R1/phase10_interaction_reaudit.py": "f099efda7b39da2d76996ef4efc9d15e02947e34dcf62233bbf62c1db27b8c3b",
+    "experiment/PHASE11-COGNITIVE-ARCH-R1/phase10_interaction_reaudit_results.json": "bf92149355bf3d86f33b7b7ce96ee1067694ad8e4cc060c60160a11fcafbd126",
+    "experiment/PHASE11-COGNITIVE-ARCH-R1/phase10_revision_reaudit.py": "93d027e32e44acbc4fa04469ba1ed5637def3e0f706f903fd9f374d75dfc3b79",
+    "experiment/PHASE11-COGNITIVE-ARCH-R1/phase10_revision_reaudit_results.json": "4d53ccdb6087fea8372ae6486c24a8491c568117c128dd2a48bde7e95854084e",
+    "experiment/PHASE11-COGNITIVE-ARCH-R1/soar_smoke.py": "891d2da22ab6dad5c1d098b845c067a60be09dd770916b9d21439aa321400fc0",
+    "experiment/PHASE11-COGNITIVE-ARCH-R1/soar_smoke_results.json": "c3f4eb84fba472839036266319b306541cfe7fdf77f979ebf4816a11fe0fd226",
+    "experiment/PHASE11-COGNITIVE-ARCH-R1/soar_chunking_ablation.py": "f141762496645bb19744ea67d692098aff0695f1906cea13459882f8c747b8c8",
+    "experiment/PHASE11-COGNITIVE-ARCH-R1/soar_chunking_ablation_results.json": "0f55c8864db63e7f54fb9783cc75233d7f350f96ba7df386db885385b10f3a14",
+    "experiment/PHASE11-COGNITIVE-ARCH-R1/xminigrid_smoke.py": "1ff0ada482fb93dfaaa4077d673bb1dae9248368784a2e649c0e994eee1a35a7",
+    "experiment/PHASE11-COGNITIVE-ARCH-R1/xminigrid_smoke_results.json": "8e73852c3a01239a73569afdd623ab8ae333b790f78abeb7d9863c439200cba4",
+    "experiment/PHASE11-COGNITIVE-ARCH-R1/xland_dataset_provenance.json": "633719e854e4397c1f0e040e91a783d3c18f04149946ae2e3330224d29e55708",
+    "experiment/PHASE11-COGNITIVE-ARCH-R1/alchemy_symbolic_smoke.py": "7c065e95dd961e84fa7be403f31eddcc42801c4082271ca9909e65495b83a84d",
+    "experiment/PHASE11-COGNITIVE-ARCH-R1/alchemy_symbolic_smoke_results.json": "288c76a4cf0461e4fcf7afceffa3ec595abb952e9a7a10dc26db6eb9fd3181e5",
+    "experiment/PHASE11-COGNITIVE-ARCH-R1/alchemy_reproduction_audit.py": "6ac996f599daba7f01ef7fd0c940e207492508bd4feb37dd01feace8c76516a1",
+    "experiment/PHASE11-COGNITIVE-ARCH-R1/alchemy_reproduction_audit.json": "0c0986d34d41f1216ab447cc5264a45005ce83cf265cfb7fcd2122efbca6e556",
+    "experiment/PHASE11-COGNITIVE-ARCH-R1/alchemy_run_historical_tests.py": "9952aa368ed073c395b3dff014ecdd45b7f8f14a3277cd34f5c98e8a252f8b0f",
+    "experiment/PHASE11-COGNITIVE-ARCH-R1/alchemy_historical_environment.json": "eb0d1c1dc1b2602438f78945a3a56cbc64f1692b8622fcfe3f44b0bd3b33f932",
+    "experiment/PHASE11-COGNITIVE-ARCH-R1/build_phase11_results.py": "2381391af6a85441921f67824d9660134d0011a9675f01f878be7c1614dcc3cf",
+    "experiment/PHASE11-COGNITIVE-ARCH-R1/sanitize_phase11_evidence.py": "0f99cbe99564f2d9c4f110ded287f45dd431558843caba953785302c60ee14ae",
+    "experiment/PHASE11-COGNITIVE-ARCH-R1/icarus_manual_receipt.py": "0a8e57db568af4b528a20a5483cc98d36dfcea8e3e7128a44e8e04b2108804d9",
+    "experiment/PHASE11-COGNITIVE-ARCH-R1/icarus_manual_receipt.json": "dad0aba1e460ca1a1c9003fa365ab44a5529ee262841626162968cf81ac9c810",
+    "experiment/PHASE11-COGNITIVE-ARCH-R1/phase10_interaction_reaudit_results_initial_unpaired.json": "2ec5a7ae8fdb3373986e51d72d94dbaa23509d04e4fa7dd936bc90cf9eed49ef",
+    "experiment/PHASE11-COGNITIVE-ARCH-R1/phase10_revision_reaudit_results_initial_unpaired.json": "95555533160e5bae369e7cc614481e9267dff700bfc5787a72745a16ec596483",
+    "experiment/PHASE11-COGNITIVE-ARCH-R1/official_architecture_verify.py": "ba672c4e435a5b7313a33a253be76ae6acf2e1d6e0cfca62bf50e239c7cd3831",
+    "experiment/PHASE11-COGNITIVE-ARCH-R1/official_architecture_verify.json": "ef86884fa70ca3e5fb61472e98964976655c144f0607aefc589d4abff3e12a25",
+    "experiment/PHASE11-COGNITIVE-ARCH-R1/phase11_mechanism_map.py": "7129e467bb654f8982b1abf38ec6ee029d8fb321b6b91ecce000f64bc06fb37e",
+    "experiment/PHASE11-COGNITIVE-ARCH-R1/requirements-phase11-direct.txt": "ce3ce2b80b3468ce250ed2cd6a29e12f402b0aa510e80a31d31cb42af54834f8",
+    "experiment/PHASE11-COGNITIVE-ARCH-R1/requirements-alchemy-build.txt": "1a7f9bff18dfc33415ed8778eb2089bd5626cd63af19f19e3011510575410cc6",
+    "experiment/PHASE11-COGNITIVE-ARCH-R1/requirements-alchemy-historical.txt": "31e1c2224cca404eb7d052c38283ba9075fee644fb97a000a863a7260647765d",
+    "experiment/PHASE11-COGNITIVE-ARCH-R1/venv-phase11-freeze.txt": "840d62d09889fad650ccf6f9d811f56b00056f6b8b595d4edefb1e16e56b2742",
+    "experiment/PHASE11-COGNITIVE-ARCH-R1/venv-alchemy-freeze.txt": "014e3e9bc4d006b826375674227a0664101bcb92cda20cadea10c30c53dd4e01",
+    "experiment/PHASE11-COGNITIVE-ARCH-R1/venv-engine-freeze.txt": "cdf4b54d93e98b88776da5a38e02c617ba1336ae288fc008121c4b8d3e4dc8aa",
+    "experiment/PHASE11-COGNITIVE-ARCH-R1/trace-extracts.jsonl": "711b193ed9daad352ce48d5f434a267b66d967f382d05d9dc5cd686fab97fabd",
+    "results/phase11-evidence.jsonl": "d5da4eb8c556d00507d17a982741143702f2ad821f623bb9926c809cc28b5a4e",
+    "PHASE11-COGNITIVE-ARCHITECTURE-RESEARCH.md": "eb938ed7bf59333c142e32bcad69a95a4121a747bfc5507dbaa4556e4d717c3b",
+    "PHASE11-TRIL-MECHANISM-MAP.md": "071d7ca3245ac72bc161768f0a3fcfc1be47ba467af48537d165f3766c398f97",
+    "PHASE11-TRIL-IMPROVEMENT-PROPOSAL.md": "1440e16243334212e637bf412607c38dd3ea7ef2e96f4d196f22705a1421fe8b",
+    "PHASE11-ARCHITECTURE-DIAGRAM.md": "080d49b384e1d78fae3f59f8e526e9991c9702c3355e2d505faf89a4a1e2bf57",
+    "PHASE10-CORRECTIONS-PHASE11.md": "3ebf6e535fe4736154875c95ab16c21e8459188700c4d3b04f937377f9224d37",
+    "RESEARCH-JOURNAL.md": "89455e7ae3f6e1951e7d4ac9bcaa42ccca45bc212d3dcfe0f9e71c90b4c04613",
+    "RESEARCH-FINDINGS.md": "a08ed21d7d7af25d9c075841a1a56f5a3e6e9bf1f3a445ba82779c3551e08052",
+    "RESEARCH-ROADMAP.md": "763a73c6c395c82966e192dd2bbfb265eebf02b2a2605a9fba4b797ac205122a",
+    "TRIL-NEXUS-EVALUATION.md": "2e597e6c10fee35a327bc57b14a32c1078810a56897192f89a5ca5e34660dfbe",
+    "README.md": "50a6127d2d18defc850d6663a1d18b7d831b0d9e0cb4b6f3eb15ee450fa9e169",
+    "THIRD-PARTY-NOTICES.md": "b7f2c6764fe3c7af987490f0856035e35197b3f216c7279f255ba06b37af3c36",
+    "scripts/14-run-phase11.ps1": "9fe0c8392cb712e9d89d01d86e8271c59e727a7dfb6e08e5e8deb6dad42c3858",
+    "experiment/PHASE11-COGNITIVE-ARCH-R1/phase11_run_context.py": "b2b979c466e105849697bddd2ac51de8a750a0741015bf83b75c5c3802c89adf",
+    "experiment/PHASE11-COGNITIVE-ARCH-R1/alchemy_official_tests_canonical.txt": "b3bd25554504f084548c0428f61fdd96e29586d2f302c8df179d842f7c6c857b",
+    "experiment/PHASE11-COGNITIVE-ARCH-R1/alchemy_official_tests_historical.txt": "0235c5fd1c8fcb2d5907767eaf9644ab1b6b739ae7820eb47b0257abac95a466",
+    "experiment/PHASE11-COGNITIVE-ARCH-R1/alchemy_official_tests_historical_runner.txt": "a1c6853951862d5af1751782e97fdc9eaa1f6e57d26ef63171b8b1b5984e5086",
+    "experiment/PHASE11-COGNITIVE-ARCH-R1/alchemy_official_tests_numpy123_canonical.txt": "a240c0165e713f5dc64dab777f9d1559bf4f2e887a8cfca1be694842d5fd45e3",
+    "experiment/PHASE11-COGNITIVE-ARCH-R1/alchemy_official_tests_numpy126_canonical.txt": "8d69a388daee35151eafcdf24fca5cf40f1cde3f97fb357ea1872ff82aa47242",
+    "experiment/PHASE11-COGNITIVE-ARCH-R1/alchemy_official_tests_rerun.txt": "baa66e39519a16e2f197adae0315bb9781e0b888ad67e60fb77b20e49c1dc405",
+    "experiment/PHASE11-COGNITIVE-ARCH-R1/phase10_interaction_reaudit_paired.txt": "11a9be7e2f5a0e37bd3826822b90c507125066f046100f587418ac16d77b409b",
+    "experiment/PHASE11-COGNITIVE-ARCH-R1/phase10_revision_reaudit_paired.txt": "7130099f514751492cad1ef6195b50e9dd88c6ef7a9565ae674ba17fda8b8484",
+    "experiment/PHASE11-COGNITIVE-ARCH-R1/verify_hyperon_a1_symbols.txt": "6618b85abbdac3bdf2cbc76102be877f88003f9ffbfa46aba8931cc69cc1c01d",
+    "experiment/PHASE11-COGNITIVE-ARCH-R1/verify_hyperon_b1_equal_chain.txt": "d2283fa20de88fa62b6667ab3437ef0f7efd31164ddca1678c16c8f66975d96f",
+    "experiment/PHASE11-COGNITIVE-ARCH-R1/verify_hyperon_c3_pln_stv.txt": "61ef30a203e303d6bc4cda8c5e63c7af334e8d2ecd6d5ce543760f9d5be97b9c",
+    "experiment/PHASE11-COGNITIVE-ARCH-R1/verify_hyperon_e2_states.txt": "28a011cac8807bdb602509863d0da52a7d0d7fc159a32e0c802cf5a4ed30e542",
+    "experiment/PHASE11-COGNITIVE-ARCH-R1/verify_hyperon_test_examples.txt": "fd5386b162cb60deea3d7be2ea5af4eb726caf5a29c18ea5a18debd09ca43b9b",
+    "experiment/PHASE11-COGNITIVE-ARCH-R1/verify_hyperon_test_run_metta.txt": "cf16c81943459fc1b8fd5d8a09ac5e2dad873dc2bf6c3ae20d0c844bab5227e2",
+    "experiment/PHASE11-COGNITIVE-ARCH-R1/verify_openars_activequestion.txt": "7ecb4affc4afcb51497acfad64a63a252bc565fbe2728501507a834c40f58500",
+    "experiment/PHASE11-COGNITIVE-ARCH-R1/verify_openars_avoid.txt": "a891f95e9a2366bbaa123e386f98f8d7cd0bc6267b78df2d1f5d5e3e32170c6c",
+    "experiment/PHASE11-COGNITIVE-ARCH-R1/verify_openars_c_tests.txt": "a7ce23c0bbc4d1e1ccfc349a435ff63770e9fa6f9b8ce62fa43e9143865b5848",
+    "experiment/PHASE11-COGNITIVE-ARCH-R1/verify_openars_example2.txt": "c0634869e0ff172ca260b353686a8ea09da8dbb3b0c5f9a8996575f58667b6ef",
+    "experiment/PHASE11-COGNITIVE-ARCH-R1/verify_openars_plandeep.txt": "2e2dff15daea06a90d34e8443be8da8d22978b980aff3ebc6b9f0267cee9669e"
+  },
+  "historical_artifact_hashes": {
+    "PHASE10-AUTONOMOUS-EXPERIMENTAL-LEARNING.md": "c723017f6f2ac2a394813142d9896398b015ec41f39c9d60e1922f53ee20b381",
+    "PHASE10-ENVIRONMENT-MODEL-LEARNING.md": "04b588263bc457be7e4ce6b7d87aa7df63b9defad5591475155dcab417e30eec",
+    "results/phase10-results.json": "5827c338b7e43c1843be0ad7289f1eea805c502a0c7a87de42a09e40d2fe2dc7",
+    "results/phase10-evidence.jsonl": "003133499c8ba7070f6f14bc056fc0181bbe7250f522510dc8f4fd68fc2edf80"
+  }
+}

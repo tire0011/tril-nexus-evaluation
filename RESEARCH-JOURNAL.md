@@ -15,10 +15,12 @@ duplicated**.
 
 **Tested upstream revisions:** `91e14de5a00123b599ab3a6c4228b9351dd6d887` (Phases 1–5, pinned) ·
 `9f7b6c44c44ffafa1aca1590526f924d7aa84767` (Task 2/3 provenance fix; Phase 7A checkpoints) ·
-`06fea2940a991c0231ee3426b346e583097cd8bc` (Phases 6, 7B, 8).
+`06fea2940a991c0231ee3426b346e583097cd8bc` (Phases 6–10) ·
+`d4a53b14714d93a7deb8ae14088c5ec6c57d5215` (Phase 11 current-source audit).
 
-**Publication commits (evaluation repo):** Phase 6 = `27c942e` · Phase 7A = `fe1897d` ·
-Phase 7B + Phase 8 = staged, uncommitted (held for review).
+**Publication state (evaluation repo):** Phase 6 = `27c942e` · Phase 7A = `fe1897d` ·
+Phase 7B–9 = published in reviewed history · Phase 10 = local `31515dfb70f1cbc1106b65448b2586cb39266d12`
+(not pushed) · Phase 11 = local only (not pushed).
 
 ---
 
@@ -248,6 +250,69 @@ Phase 7B + Phase 8 = staged, uncommitted (held for review).
 
 ---
 
+## Phase 11 — Cognitive architecture research and TRIL improvement (2026-12-30, current source `d4a53b1`)
+- **Phase 10 review [CORRECTION/VERIFIED]:** the original active-learning efficiency comparison omitted
+  active conformance actions/resets and compared membership-only active cost with total passive data cost.
+  A counting-SUL re-audit recorded learning/conformance actions, resets, explicit membership queries and
+  cache hits. After also correcting an initial unpaired evaluator-seed issue, final arms use identical
+  held-out sequences. At matched total actions/resets, active/passive-total mean accuracy is **0.998125/
+  0.995000** at budget 250 and **1.0/1.0** at 1000/5000; 11/12 pairs are exactly equal. The 6–8× headline
+  is withdrawn, without claiming active learning never helps elsewhere.
+- **Revision [CORRECTION/VERIFIED]:** original Phase 10 adaptation was complete relearning. Across seeds
+  99/100/101, complete/fresh/reference-assisted Adaptive L# all reached 1.0; complete/adaptive total-action
+  ratios were 0.9835/1.0745/1.0644 and adaptive still used about 1000 conformance actions. A separate
+  online monitor detected mismatches after 15/21/2 actions; this is diagnostic detection, not autonomous
+  incremental revision.
+- **Soar [VERIFIED external reference]:** official `soar-sml 9.6.5` and unmodified Blocks World agent;
+  `chunk always` produced 1 new production versus 0 for `chunk never`, with identical 20 sourced
+  productions, 5 decisions and 55 firings. Official source `6956c194…`, BSD-2-Clause. One demo only.
+- **OpenNARS [VERIFIED external reference]:** separate static Linux/musl build under WSL2; official C tests
+  and `example2`, `activequestion`, `avoid`, `plandeep` all returned 0 with expected operation traces.
+  Source `dc4efd0a…`, MIT. These examples do not establish general cognition or TRIL capability.
+- **Hyperon [VERIFIED external reference]:** `hyperon 0.2.10`; four official Metta scripts and official
+  5-test/8-test Python suites passed. Source `3f76dc46…`, MIT; project is pre-alpha.
+- **ICARUS [NOT_RUN/UNKNOWN]:** official manual retrieval receipt staged as `icarus_manual_receipt.json` (HTTP 200, 285890 bytes, SHA-256 `cb4a4885…`);
+  hierarchical skills, teleoreactive execution, means-ends learning and incremental symbolic acquisition
+  are author claims only. Documented implementation URLs returned 404/TLS/403; no official implementation
+  or unofficial substitute was used.
+- **XLand-MiniGrid [CORRECTION/VERIFIED]:** official package is `xminigrid 0.9.3`; CPU smoke test passed
+  with 44 environments, 6 benchmarks and valid reset/four-step observations. Dataset bytes were pinned
+  by SHA-256 before deserialization; ruleset ID 10022/21000 and the Apache-2.0 dataset receipt were
+  recorded without logging ruleset contents (`xland_dataset_provenance.json`). The earlier PyPI-name
+  blocker was insufficient.
+- **Symbolic Alchemy [CORRECTION/VERIFIED]:** official symbolic Python smoke passed without Unity/Docker.
+  Initial 10 protobuf errors were root-caused to Windows CRLF expansion of binary `0x0a` bytes (38021-byte
+  worktree versus 34565-byte canonical blob; CRLF→LF reproduces the canonical SHA exactly). Canonical
+  archive plus NumPy 1.23.5/SciPy 1.10.1 produced **Ran 88 tests … OK**. Current NumPy exposed a separate
+  legacy `np.stack(generator)` incompatibility. The serialized smoke result contains shapes/hashes only;
+  full-suite raw logs contain official fixture/expected-output payloads, which are redacted in published
+  copies. Hidden runtime state is not inferred either way.
+- **Current TRIL map [S/M/NV]:** revision `d4a53b14714d93a7deb8ae14088c5ec6c57d5215` inspected in a clean
+  sparse/LFS-limited clone. Canonical Git blobs of root Academy modules are byte-identical to Phase 6;
+  the sparse/dirty historical worktree was not used as byte evidence. Newer NEXUS-128R1–151A
+  directories exist. Bounded/external induction, planning, memory, verification and revision mechanisms
+  are present in several lineages, so claims that no related mechanism exists anywhere are unsupported;
+  narrower integrated-native absence remains UNKNOWN. NEXUS-128R1/142
+  reports are explicitly FAIL, NEXUS-141 says IMPLEMENTED_NOT_RUN, and NEXUS-151A is a maintainer audit;
+  underlying JSON/checkpoints remain unavailable as LFS pointers.
+- **Improvement proposal [HYPOTHESIS/NOT_RUN]:** smallest candidate is source-gated native
+  verified-derivation chunking in the existing formal VM, with independent equivalence, unseen-input reuse,
+  restart persistence and no-chunk/exact-memoization/invalid/external-generator controls. If an equivalent
+  mechanism exists, test native revision provenance instead. No TRIL improvement was implemented or claimed.
+- **Evidence-pipeline correction [CORRECTION]:** independent review found that central sanitization could
+  change official `.txt` bytes after standalone JSON recorded their nested hashes; file-level manifests
+  did not detect that stale reference. The sanitizer now refreshes standalone nested hashes before freezing,
+  the builder rejects mismatches, and publication validation recursively checks nested path/digest pairs.
+  A final context SHA-256 sidecar was added. Alchemy payload metrics now distinguish substring occurrences
+  from distinct marker-file categories, official test IDs are described as redacted/generic, and ICARUS is
+  consistently NOT_RUN/UNKNOWN. The new full frozen run and independent re-review are acceptance gates.
+- Detail: `PHASE11-COGNITIVE-ARCHITECTURE-RESEARCH.md`, `PHASE11-TRIL-MECHANISM-MAP.md`,
+  `PHASE11-TRIL-IMPROVEMENT-PROPOSAL.md`, `PHASE11-ARCHITECTURE-DIAGRAM.md`,
+  `PHASE10-CORRECTIONS-PHASE11.md`; `results/phase11-results.json`, `results/phase11-evidence.jsonl`;
+  `experiment/PHASE11-COGNITIVE-ARCH-R1/`; `scripts/14-run-phase11.ps1`.
+
+---
+
 ## Cross-cutting corrections & dead ends (to prevent repeated work)
 - **[DISPROVEN] "cvc5 is blocked (no standalone binary)."** → Python API works; use
   `cvc5.Solver(cvc5.TermManager())` (no-arg constructor raises TypeError), `mkGrammar` 2-arg + `addRules`,
@@ -264,3 +329,12 @@ Phase 7B + Phase 8 = staged, uncommitted (held for review).
 - **[CORRECTION] Phase 7B premature "blocked" labels** for cvc5/DreamCoder corrected on reassessment.
 - **[DISPROVEN] "the ~800× library speedup = automatic library learning."** → Phase 8 B-vs-C control:
   mostly the obvious primitive; automatic discovery is genuine but ~5× less efficient than hand-selection.
+- **[DO NOT REPEAT] Phase 10 membership-only versus total-data accounting.** Always count learning and
+  conformance actions/resets, explicit queries, cache effects and evaluator-only queries separately; pair
+  held-out evaluator sequences across arms.
+- **[DO NOT REPEAT] PyPI-name absence as an environment impracticality proof.** Test official source,
+  distribution names, symbolic interfaces and historical dependencies before assigning BLOCKED.
+- **[DO NOT REPEAT] architecture-wide absence from one file or sparse clone.** Record S/E/M/NV evidence
+  and artifact limitations independently.
+- **[DO NOT REUSE] stale Alchemy protobuf logs as a project failure.** Check binary checkout bytes first;
+  canonical archive + compatible historical NumPy/SciPy passed all 88 official tests.

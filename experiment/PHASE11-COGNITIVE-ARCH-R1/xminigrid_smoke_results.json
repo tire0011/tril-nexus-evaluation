@@ -1,0 +1,116 @@
+{
+  "phase": 11,
+  "run_id": "86336efa5057420381f625a5bdbcf389",
+  "component": "XLand-MiniGrid official API smoke test",
+  "package": "xminigrid",
+  "package_version": "0.9.3",
+  "source_revision": "0d306d1414dcb6e451358d94e7d9a91879462ee1",
+  "jax_version": "0.10.2",
+  "devices": [
+    "cpu:0"
+  ],
+  "registered_environment_count": 44,
+  "registered_benchmark_count": 6,
+  "benchmark": "trivial-21k",
+  "environment": "XLand-MiniGrid-R9-25x25",
+  "dataset_provenance": {
+    "receipt": "experiment/PHASE11-COGNITIVE-ARCH-R1/xland_dataset_provenance.json",
+    "dataset_url": "https://huggingface.co/datasets/Howuhh/xland_minigrid/resolve/main/trivial_21k",
+    "dataset_filename": "trivial_21k",
+    "cache_relative_path": "external/phase11/xland-cache/trivial_21k",
+    "cache_status": "reused",
+    "dataset_bytes_expected": 134954,
+    "dataset_bytes_observed": 134954,
+    "dataset_sha256_expected": "36b11a3aaec1d00d768283644d978a93897d3bf93f15415dcfa1b1c083878086",
+    "dataset_sha256_observed": "36b11a3aaec1d00d768283644d978a93897d3bf93f15415dcfa1b1c083878086",
+    "hash_verified_before_deserialization": true,
+    "dataset_license": "Apache-2.0",
+    "dataset_license_verified": true,
+    "license_source_url": "https://huggingface.co/datasets/Howuhh/xland_minigrid/raw/main/README.md",
+    "license_source_sha256": "98b45ea81164d1e1a1dd82255207053b15cd6c69d922a1c5cf3387ce604d4b74",
+    "dataset_api_commit_sha": "430ac76a22b99d860c39944d6904d6d4cc2763e4",
+    "provenance_pass": true,
+    "ruleset_content_logging": "only ruleset ID and count are serialized; ruleset contents are not logged",
+    "ruleset_id": 10022,
+    "ruleset_count": 21000
+  },
+  "checks": {
+    "reset": {
+      "step_type": 0,
+      "reward": 0.0,
+      "discount": 1.0,
+      "observation_shape": [
+        5,
+        5,
+        2
+      ],
+      "observation_sha256": "a99f1b51d72b0cba7f1fc2110d8fedd79aa290b5beccc5a9ef58d86c75b0497e",
+      "finite": true,
+      "seconds": 0.352746
+    },
+    "steps": [
+      {
+        "step_type": 1,
+        "reward": 0.0,
+        "discount": 1.0,
+        "observation_shape": [
+          5,
+          5,
+          2
+        ],
+        "observation_sha256": "a99f1b51d72b0cba7f1fc2110d8fedd79aa290b5beccc5a9ef58d86c75b0497e",
+        "finite": true,
+        "action": 0,
+        "seconds": 0.763972
+      },
+      {
+        "step_type": 1,
+        "reward": 0.0,
+        "discount": 1.0,
+        "observation_shape": [
+          5,
+          5,
+          2
+        ],
+        "observation_sha256": "82bdf92b5b09c15ed0abbb11923212c3e782e51378a96368619b982c275a4c5a",
+        "finite": true,
+        "action": 1,
+        "seconds": 0.804281
+      },
+      {
+        "step_type": 1,
+        "reward": 0.0,
+        "discount": 1.0,
+        "observation_shape": [
+          5,
+          5,
+          2
+        ],
+        "observation_sha256": "a99f1b51d72b0cba7f1fc2110d8fedd79aa290b5beccc5a9ef58d86c75b0497e",
+        "finite": true,
+        "action": 2,
+        "seconds": 0.770108
+      },
+      {
+        "step_type": 1,
+        "reward": 0.0,
+        "discount": 1.0,
+        "observation_shape": [
+          5,
+          5,
+          2
+        ],
+        "observation_sha256": "a99f1b51d72b0cba7f1fc2110d8fedd79aa290b5beccc5a9ef58d86c75b0497e",
+        "finite": true,
+        "action": 3,
+        "seconds": 0.818417
+      }
+    ],
+    "environment_pass": true,
+    "provenance_pass": true,
+    "pass": true
+  },
+  "capability_status": "PASS",
+  "provenance_status": "VERIFIED",
+  "promotable": true
+}

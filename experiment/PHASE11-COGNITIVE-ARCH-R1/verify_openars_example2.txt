@@ -1,0 +1,50 @@
+Sanitized evidence copy of verify_openars_example2.log. Raw local log SHA-256: 8836f231af2f39faabb5226a2fcc68f740c7215daa5bb9aeff8c94ee4fbe968a. Local paths/identity strings are replaced; Alchemy fixture and expected-observation payloads are redacted where applicable; generic test-case IDs, counts, and final status are retained; official test identifiers and detailed payloads are redacted.
+
+Comment: if a duck is seen, and pick is executed, I feel good
+Input: dt=0.000000 <(<duck --> [seen]> &/ <({SELF} * duck) --> ^pick>) =/> <{SELF} --> [good]>>. Priority=1.000000 Stamp=[1] Truth: frequency=1.000000, confidence=0.900000
+Comment: if a wolf is seen, and go (run away) is executed, I feel good
+Input: dt=0.000000 <(<wolf --> [seen]> &/ <({SELF} * away) --> ^go>) =/> <{SELF} --> [good]>>. Priority=1.000000 Stamp=[2] Truth: frequency=1.000000, confidence=0.900000
+Comment: tim is a duck
+Input: <{tim} --> duck>. Priority=1.000000 Stamp=[3] Truth: frequency=1.000000, confidence=0.900000
+Comment: sam is a dog
+Input: <{sam} --> wolf>. Priority=1.000000 Stamp=[4] Truth: frequency=1.000000, confidence=0.900000
+performing 100 inference steps:
+done with 100 additional inference steps.
+Comment: tim is seen now
+Input: <{tim} --> [seen]>. :|: occurrenceTime=105 Priority=1.000000 Stamp=[5] Truth: frequency=1.000000, confidence=0.900000
+Comment: I want to be good now
+Input: <{SELF} --> [good]>! :|: occurrenceTime=106 Priority=1.000000 Stamp=[6] Truth: frequency=1.000000, confidence=0.900000
+decision expectation=0.644994 implication: <(<duck --> [seen]> &/ <({SELF} * duck) --> ^pick>) =/> <{SELF} --> [good]>>. Stamp=[1] Truth: frequency=1.000000 confidence=0.900000 dt=0.000000 precondition: <duck --> [seen]>. :|: Stamp=[5,3] Truth: frequency=1.000000 confidence=0.447514 occurrenceTime=105
+^pick executed with args ({SELF} * duck)
+Input: <({SELF} * duck) --> ^pick>. :|: occurrenceTime=106 Priority=1.000000 Stamp=[7] Truth: frequency=1.000000, confidence=0.900000
+Comment: expected: ^pick executed with args ({SELF} * duck)
+performing 100 inference steps:
+done with 100 additional inference steps.
+Comment: sam is seen
+Input: <{sam} --> [seen]>. :|: occurrenceTime=208 Priority=1.000000 Stamp=[8] Truth: frequency=1.000000, confidence=0.900000
+Comment: I want to be good now
+Input: <{SELF} --> [good]>! :|: occurrenceTime=209 Priority=1.000000 Stamp=[9] Truth: frequency=1.000000, confidence=0.900000
+decision expectation=0.644994 implication: <(<wolf --> [seen]> &/ <({SELF} * away) --> ^go>) =/> <{SELF} --> [good]>>. Stamp=[2] Truth: frequency=1.000000 confidence=0.900000 dt=0.000000 precondition: <wolf --> [seen]>. :|: Stamp=[8,4] Truth: frequency=1.000000 confidence=0.447514 occurrenceTime=208
+^go executed with args ({SELF} * away)
+Input: <({SELF} * away) --> ^go>. :|: occurrenceTime=209 Priority=1.000000 Stamp=[10] Truth: frequency=1.000000, confidence=0.900000
+Comment: expected: ^go executed with args ({SELF} * away)
+performing 100 inference steps:
+done with 100 additional inference steps.
+Statistics
+----------
+countConceptsMatchedTotal:	108
+countConceptsMatchedMax:	11
+countConceptsMatchedAverage:	0
+currentTime:			311
+total concepts:			16
+DeclarativeImplicationTableMaxItems:	0
+TemporalImplicationTableMaxItems:	1
+current average concept priority:	0.000000
+current average concept usefulness:	0.001477
+current belief events cnt:		0
+current goal events cnt:		0
+Count atomic terms used:		80
+current average belief event priority:	0.000000
+current average goal event priority:	0.000000
+Maximum chain length in concept hashtable: 1
+Maximum chain length in atoms hashtable: 2

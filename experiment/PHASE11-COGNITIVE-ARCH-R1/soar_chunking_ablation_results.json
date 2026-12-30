@@ -1,0 +1,71 @@
+{
+  "phase": 11,
+  "run_id": "86336efa5057420381f625a5bdbcf389",
+  "component": "Soar official chunking ablation",
+  "soar_source_revision": "6956c1942254c5b3f428bdd634a2a071511fe4c3",
+  "soar_python_package": "soar-sml 9.6.5",
+  "agent_relative_path": "external/phase11/Soar/UnitTests/SoarTestAgents/Chunking/tests/ChunkingDemoTests_Demo_Blocks_World_Operator_Subgoaling.soar",
+  "official_test_reference": "UnitTests/SoarUnitTests/ChunkingDemoTests.cpp: Demo_Blocks_World_Operator_Subgoaling (6 decisions, 1 expected chunk)",
+  "arms": [
+    {
+      "learning_mode": "always",
+      "decision_budget": 6,
+      "source_result": "Learns rules in states: always\nadd-osk is now on\n**\n*\n****\n*\n**\n*****\n****\n*\nTotal: 20 productions sourced.\n",
+      "source_error": "No Error",
+      "learning_setting": "Learns rules in states: always\n",
+      "source_ok": true,
+      "productions_after_source": 20,
+      "run_result": "\n\n--> 5 decision cycles executed. 55 rules fired. 1 new rule learned.\nAn agent halted during the run.",
+      "run_error": "No Error",
+      "elapsed_seconds": 0.000457,
+      "productions_after_run": 21,
+      "new_productions": 1,
+      "new_production_lines": [
+        "sp {chunk*blocks-world*apply*operator*move-block*change-ontop*t4-1"
+      ],
+      "stats": "Soar 9.6.50 on <HOST> at <TIMESTAMP>\n\n21 productions (0 default, 20 user, 1 chunks)\n   + 0 justifications\n                                                        |   Computed\nPhases:      Input   Propose   Decide   Apply    Output |     Totals\n========================================================|===========\nKernel:      0.000    0.000    0.000    0.000    0.000  |      0.000\n========================================================|===========\nInput fn:    0.000                                      |      0.000\n========================================================|===========\nOutpt fn:                                        0.000  |      0.000\n========================================================|===========\nCallbcks:    0.000    0.000    0.000    0.000    0.000  |      0.000\n========================================================|===========\nComputed------------------------------------------------+-----------\nTotals:      0.000    0.000    0.000    0.000    0.000  |      0.000\n\nValues from single timers:\n Kernel CPU Time:       0.000 sec. \n Total  CPU Time:       0.000 sec.\n\n5 decisions (0.053 msec/decision)\n20 elaboration cycles (4.000 ec's per dc, 0.013 msec/ec)\n24 inner elaboration cycles\n4 p-elaboration cycles (0.800 pe's per dc, 0.067 msec/pe)\n55 production firings (2.750 pf's per ec, 0.005 msec/pf)\n190 wme changes (122 additions, 68 removals)\nWM size: 54 current, 62.083 mean, 97 maximum\n\n",
+      "stats_production_summary": "21 productions (0 default, 20 user, 1 chunks)",
+      "stats_decisions": "5 decisions (0.053 msec/decision)",
+      "stats_firings": "55 production firings (2.750 pf's per ec, 0.005 msec/pf)",
+      "decisions_executed": 5,
+      "production_firings": 55,
+      "chunk_stats": "===========================================================================\n                  Explanation-Based Chunking Statistics\n===========================================================================\nRules learned                                                          1\nJustifications learned                                                 0\n\n---------------------------------------------------------------------------\n                               Work Performed\n---------------------------------------------------------------------------\nSub-states analyzed                                                    1\nNumber of rules fired in substates analyzed                            56\nNumber of rule firings analyzed during backtracing                     9\n\nConditions merged                                                      3\nDisjunction tests merged                                               0\nOperational constraints                                                3\nNon-operational constraints detected                                   1\nNon-operational constraints enforced                                   1\n\n---------------------------------------------------------------------------\n                     Problem-Solving Characteristics\n---------------------------------------------------------------------------\nRules repaired that had unconnected conditions or actions              0\nChunk used negated reasoning about sub-state                           0\nChunk tested knowledge retrieved from long-term memory                 0\nJustification used negated reasoning about sub-state                   0\nJustification tested knowledge retrieved from long-term memory         0\n\n---------------------------------------------------------------------------\n                           Identity Analysis\n---------------------------------------------------------------------------\nIdentities created                                                     46\nDistinct identities in learned rules                                   0\nIdentity propagations                                                  56\nIdentity propagations blocked                                          52\nIdentities joined                                                      5\nIdentities literalized                                                 0\n\n---------------------------------------------------------------------------\n                      Learning Skipped or Unsuccessful\n---------------------------------------------------------------------------\nIgnored duplicate of existing rule                                     0\nSkipped because problem-solving tested ^quiescence true                0\nSkipped because no super-state knowledge tested                        0\nSkipped because MAX-CHUNKS exceeded in a decision cycle                0\nSkipped because MAX-DUPES exceeded for rule this decision cycle        0\n",
+      "pass": true
+    },
+    {
+      "learning_mode": "never",
+      "decision_budget": 6,
+      "source_result": "Learns rules in states: always\nadd-osk is now on\n**\n*\n****\n*\n**\n*****\n****\n*\nTotal: 20 productions sourced.\n",
+      "source_error": "No Error",
+      "learning_setting": "Learns rules in states: never\n",
+      "source_ok": true,
+      "productions_after_source": 20,
+      "run_result": "\n\n--> 5 decision cycles executed. 55 rules fired. \nAn agent halted during the run.",
+      "run_error": "No Error",
+      "elapsed_seconds": 0.000259,
+      "productions_after_run": 20,
+      "new_productions": 0,
+      "new_production_lines": [],
+      "stats": "Soar 9.6.50 on <HOST> at <TIMESTAMP>\n\n20 productions (0 default, 20 user, 0 chunks)\n   + 0 justifications\n                                                        |   Computed\nPhases:      Input   Propose   Decide   Apply    Output |     Totals\n========================================================|===========\nKernel:      0.000    0.000    0.000    0.000    0.000  |      0.000\n========================================================|===========\nInput fn:    0.000                                      |      0.000\n========================================================|===========\nOutpt fn:                                        0.000  |      0.000\n========================================================|===========\nCallbcks:    0.000    0.000    0.000    0.000    0.000  |      0.000\n========================================================|===========\nComputed------------------------------------------------+-----------\nTotals:      0.000    0.000    0.000    0.000    0.000  |      0.000\n\nValues from single timers:\n Kernel CPU Time:       0.000 sec. \n Total  CPU Time:       0.000 sec.\n\n5 decisions (0.037 msec/decision)\n20 elaboration cycles (4.000 ec's per dc, 0.009 msec/ec)\n24 inner elaboration cycles\n4 p-elaboration cycles (0.800 pe's per dc, 0.046 msec/pe)\n55 production firings (2.750 pf's per ec, 0.003 msec/pf)\n190 wme changes (122 additions, 68 removals)\nWM size: 54 current, 62.083 mean, 97 maximum\n\n",
+      "stats_production_summary": "20 productions (0 default, 20 user, 0 chunks)",
+      "stats_decisions": "5 decisions (0.037 msec/decision)",
+      "stats_firings": "55 production firings (2.750 pf's per ec, 0.003 msec/pf)",
+      "decisions_executed": 5,
+      "production_firings": 55,
+      "chunk_stats": "===========================================================================\n                  Explanation-Based Chunking Statistics\n===========================================================================\nRules learned                                                          0\nJustifications learned                                                 1\n\n---------------------------------------------------------------------------\n                               Work Performed\n---------------------------------------------------------------------------\nSub-states analyzed                                                    1\nNumber of rules fired in substates analyzed                            56\nNumber of rule firings analyzed during backtracing                     9\n\nConditions merged                                                      0\nDisjunction tests merged                                               0\nOperational constraints                                                0\nNon-operational constraints detected                                   0\nNon-operational constraints enforced                                   0\n\n---------------------------------------------------------------------------\n                     Problem-Solving Characteristics\n---------------------------------------------------------------------------\nRules repaired that had unconnected conditions or actions              0\nChunk used negated reasoning about sub-state                           0\nChunk tested knowledge retrieved from long-term memory                 0\nJustification used negated reasoning about sub-state                   0\nJustification tested knowledge retrieved from long-term memory         0\n\n---------------------------------------------------------------------------\n                           Identity Analysis\n---------------------------------------------------------------------------\nIdentities created                                                     0\nDistinct identities in learned rules                                   0\nIdentity propagations                                                  0\nIdentity propagations blocked                                          0\nIdentities joined                                                      0\nIdentities literalized                                                 0\n\n---------------------------------------------------------------------------\n                      Learning Skipped or Unsuccessful\n---------------------------------------------------------------------------\nIgnored duplicate of existing rule                                     0\nSkipped because problem-solving tested ^quiescence true                0\nSkipped because no super-state knowledge tested                        0\nSkipped because MAX-CHUNKS exceeded in a decision cycle                0\nSkipped because MAX-DUPES exceeded for rule this decision cycle        0\n",
+      "pass": true
+    }
+  ],
+  "comparison": {
+    "new_productions_always": 1,
+    "new_productions_never": 0,
+    "chunking_caused_new_production": true,
+    "control_source_productions_equal": true,
+    "control_decisions_equal": true,
+    "control_firings_equal": true,
+    "expected_official_chunk_difference": true,
+    "acceptance_predicate": "both arms valid; equal source productions/decisions/firings; always=1 and never=0 new productions",
+    "interpretation_limit": "One official demo and one bounded run; evidence for this demo's chunking mechanism only, not general learning or TRIL capability."
+  },
+  "pass": true
+}

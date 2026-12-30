@@ -1,0 +1,7 @@
+Sanitized evidence copy of alchemy_official_tests_numpy123_canonical.log. Raw local log SHA-256: e5c9eef44bac72bbc85f7452c16f6673e43a9ba9d43e8661b0ee9d96bba301f6. Local paths/identity strings are replaced; Alchemy fixture and expected-observation payloads are redacted where applicable; generic test-case IDs, counts, and final status are retained; official test identifiers and detailed payloads are redacted.
+
+numpy 1.23.5 <WORKSPACE>\external\phase11\alchemy-numpy123\numpy\__init__.py
+dm_alchemy <WORKSPACE>\external\phase11\alchemy-canonical-site\dm_alchemy\__init__.py
+Traceback (most recent call last):
+    from numpy.exceptions import AxisError
+ModuleNotFoundError: No module named 'numpy.exceptions'

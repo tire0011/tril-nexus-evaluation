@@ -1,0 +1,22 @@
+{
+  "artifact": "Symbolic Alchemy historical runtime receipt",
+  "run_id": "86336efa5057420381f625a5bdbcf389",
+  "created_utc": "2026-12-30T14:24:00.670530+00:00",
+  "python": "3.11.9",
+  "numpy": "1.23.5",
+  "scipy": "1.10.1",
+  "dm_alchemy": "1.0.0",
+  "module_paths": {
+    "numpy": "external/phase11/alchemy-numpy123/numpy/__init__.py",
+    "scipy": "external/phase11/alchemy-scipy110/scipy/__init__.py",
+    "dm_alchemy": "external/phase11/alchemy-canonical-site/dm_alchemy/__init__.py"
+  },
+  "dependency_targets": [
+    "external/phase11/alchemy-canonical-site",
+    "external/phase11/alchemy-scipy110",
+    "external/phase11/alchemy-numpy123"
+  ],
+  "canonical_test_copy": "external/phase11/dm_alchemy-build-canonical/dm_alchemy/symbolic_alchemy_test.py",
+  "source_revision": "68a26254b5c0f15e84fa0c15d66bf0c626ede8e0",
+  "source_git_status": ""
+}

@@ -13,39 +13,49 @@ Detailed proposals are **linked, not duplicated**.
 
 - The **native symbolic core executes, verifies, abstains, persists, and transfers** procedures
   (formal VM `nexus015g`; episodic memory `nexus010`; learned HLR core within domain) — [VERIFIED].
-- The native core **cannot generate hypotheses (induce), formulate learning objectives, or revise
-  knowledge** — [VERIFIED absent]. Every cognitively loaded step in upstream "learning" results is
-  delegated to **external Python** — [VERIFIED as code fact].
-- The **principal architectural bottleneck is native hypothesis generation + revision** — [VERIFIED].
+- The `nexus015g` interface **does not provide the tested induction/revision operations** — [VERIFIED
+  component-scoped]. Current source nevertheless contains bounded/external hypothesis proposal, planning,
+  memory, verification and revision mechanisms in several other lineages — [VERIFIED source / runtime NV].
+  Architecture-wide absence must not be inferred.
+- The **principal bottleneck is an integrated, independently demonstrated native path for open-ended
+  hypothesis generation and provenance-preserving revision**, not the total absence of mechanisms —
+  [VERIFIED as the Phase 11 evidence boundary].
 - The learned **HRL Frontier is a genuine reasoner but computationally dominated by BFS** for
   reachability — [VERIFIED]; routing acquisition through HRL selection is **not justified now**.
 - An **external pipeline (cvc5 synthesis + Stitch abstraction discovery + native VM
   execution/verification/persistence) forms a viable continual-learning foundation**, but discovery
   remains external and automatic abstraction discovery is ~5× less efficient than hand-selection —
   [VERIFIED].
-- **Autonomous environmental model learning is achievable with an established external active-learner
-  (AALpy L\*)** — active learning is ~6–8× more interaction-efficient than passive/random; models persist
-  across restarts; rule changes are detected and corrected by re-learning; **no cross-environment transfer**
-  (memorization ≠ meta-learning). **Native TRIL has no active-learning capability** — [VERIFIED] (Phase 10).
+- **Autonomous finite-state model learning is achievable with external AALpy**, but Phase 11 corrected the
+  efficiency claim: at matched total actions/resets and identical held-out sequences, active and passive
+  accuracy are near-equivalent on the tested four-state fixtures (budget-250 means 0.998125/0.995000;
+  budgets 1000/5000 both 1.0). Models persist; original adaptation was complete relearning; reference-
+  assisted Adaptive L# showed no consistent savings; no cross-environment transfer was observed.
+  `nexus015g` lacks the tested active-learning interface, but this is not an architecture-wide absence
+  proof — [VERIFIED corrected Phase 10/11 evidence].
 
 ## 2. Architectural hypotheses (the live Option A vs Option B debate)
 
 | Option | Hypothesis | Current evidence | Verdict so far |
 |---|---|---|---|
 | **A** — Route newer progressive acquisition/induction through the NEXUS-128 candidate-local **HRL selection** architecture. | Learned selection could cut search cost / improve generalization. | Frontier ≈ BFS in accuracy but ~1000–1500× slower and size-capped **for reachability** [VERIFIED]. Non-reachability (utility/ranking) selection **untested** [UNRESOLVED E6]. | **Not justified now** for reachability-based selection. Keep open only for non-reachability utility scoring. |
-| **B** — Develop a **native, revisable hypothesis-generation** mechanism inside the core. | Directly targets the two confirmed-absent capabilities (induction + revision). | Absence confirmed [VERIFIED]; no native mechanism exists. External cvc5/Stitch prove the capability is achievable and valuable [VERIFIED]. | **Favored.** The bottleneck is generation, not selection. |
+| **B** — Develop or integrate a **native, revisable hypothesis-generation** mechanism inside the core. | Targets the integrated native generation/revision gap without assuming other lineages are empty. | `nexus015g` interface gaps verified; bounded/external mechanisms exist elsewhere [S/E/NV]. External cvc5/Stitch prove reference value, not native discovery. | **Favored only after Gate-0 source/interface audit.** Smallest current candidate is native verified-derivation chunking; broader induction remains a later option. |
 
-**Recommendation [HYPOTHESIS]:** prioritize **Option B** (native hypothesis generation + revision),
-using cvc5/Stitch as **baselines and oracles**, not as permanent runtime dependencies. Revisit
-Option A only if a non-reachability selection task shows a learned advantage.
+**Recommendation [HYPOTHESIS]:** prioritize a **source-gated native verified-derivation chunking**
+experiment using existing TRIL execution/verification/persistence interfaces, with independent equivalence
+and negative controls. Use cvc5/Stitch/Soar/OpenNARS as **references and oracles**, not as permanent
+runtime dependencies or evidence of native discovery. Revisit Option A only if a non-reachability
+selection task shows a learned advantage; do not prioritize Adaptive L# as a proven revision win.
 
 ## 3. Open research questions [UNRESOLVED]
 
 Cross-reference `RESEARCH-FINDINGS.md` §E. The highest-value open questions:
 
-1. **E1 — Native hypothesis generation (induction).** Can the core synthesize a procedure from
-   examples natively? *The* central gap.
-2. **E2 — Native revision/retraction.** Can it reliably retract incorrect knowledge with provenance?
+1. **E1 — Integrated native hypothesis generation (induction).** Can the core synthesize a procedure from
+   examples natively when bounded/external mechanisms in other lineages are accounted for? Component-scoped
+   absence is verified; open-ended integrated generation remains open.
+2. **E2 — Integrated native revision/retraction.** Can existing native/hybrid revision mechanisms reliably
+   retract incorrect knowledge with dependency provenance across a real integrated path?
 3. **E3 — Autonomous learning-objective formulation.** Can it decide *what* to learn next?
 4. **E4 — Reproducibility of maintainer claims.** Do NEXUS-118–143R1 metrics reproduce given the
    artifacts? (Blocked on published checkpoints — see §4.)
@@ -53,6 +63,10 @@ Cross-reference `RESEARCH-FINDINGS.md` §E. The highest-value open questions:
 6. **E6 — Learned selection on non-reachability tasks** (does the Frontier ever beat classical?).
 7. **E7 — End-to-end semantic grounding** of unseen entities (beyond encoding-level).
 8. **E8 — Asymptotic scalability** of semantic retrieval / competency discovery (vs exact-key).
+9. **E9 — Native verified-derivation chunking.** Can a native trace produce a semantically equivalent,
+   reusable procedure that beats no-chunk and exact-memoization controls on unseen inputs?
+10. **E10 — Scale/oracle dependence of active and adaptive learning.** Do benefits appear on larger
+    structured environments or with other conformance oracles when total interactions are counted?
 
 ## 4. Dependencies
 
@@ -68,13 +82,31 @@ Cross-reference `RESEARCH-FINDINGS.md` §E. The highest-value open questions:
 
 Ordered by (scientific value × feasibility). Each lists acceptance criteria and negative controls.
 
+### P0 — Native verified-derivation chunking  *(Phase 11 proposal; smallest next experiment / NOT_RUN)*
+- **Goal:** determine whether an existing native TRIL interface can turn a verified multi-step derivation
+  into a reusable procedure that improves unseen-input execution, without external generation or answer
+  leakage. Complete Gate 0 in `PHASE11-TRIL-IMPROVEMENT-PROPOSAL.md` first; if an equivalent mechanism
+  exists, test it rather than implementing a duplicate.
+- **Method:** native trace → candidate chunk → independent semantic-equivalence proof → unseen-input reuse
+  → real restart persistence. Compare no-chunk, exact-input memoization, supplied/invalid chunks, and an
+  explicitly labeled external-generator control. If chunking already exists, substitute the native
+  revision-provenance experiment in proposal §8.
+- **Acceptance (proposed, not achieved):** independent equivalence on all eligible development/held-out
+  inputs; zero false acceptance of invalid chunks; trace/proof/dependency provenance and unchanged
+  integrity gates; suggested ≥30% median native-step reduction at equal correctness on ≥20 held-out
+  fixtures per family; benefit must exceed exact memoization; unrelated knowledge preserved.
+- **Resource/scalability:** frozen CPU/time/memory budgets; separate trace/chunk/verification/execution/
+  retrieval costs; initial library sizes 10/100/1000; no asymptotic claim beyond measurements.
+- **Linked:** `PHASE11-TRIL-IMPROVEMENT-PROPOSAL.md`; `PHASE11-TRIL-MECHANISM-MAP.md`;
+  `PHASE11-ARCHITECTURE-DIAGRAM.md`; `results/phase11-results.json`.
+
 ### P1 — Utility-based adaptive abstraction selection  *(EXECUTED in Phase 9 — Sec 2/4)*
 - **Result [VERIFIED]:** adaptive utility-based selection **prevents degradation** as the library grows
   (complete library 15× slower, adaptive flat); **random selection can catastrophically fail** (timeout);
   **type-only filtering == complete** within one sort (type ≠ utility). Persistence across restart verified.
 - **Linked:** `PHASE9-ADAPTIVE-KNOWLEDGE-SELECTION.md`; `experiment/PHASE9-ADAPTIVE-LEARNING-R1/phase9_select.py`.
 
-### P1b — Spec-conditioned utility selector  *(smallest meaningful next step)*
+### P1b — Spec-conditioned utility selector  *(later follow-up; Phase 11 P0 is now the smallest candidate)*
 - **Goal:** test whether weighting utility by **task-spec similarity** (relevance) beats global-utility
   selection on cross-family probes (Hypothesis C5). Phase 9 showed global utility is good-enough but not
   perfectly relevance-aware.
@@ -115,7 +147,7 @@ Ordered by (scientific value × feasibility). Each lists acceptance criteria and
 - **Blocked on:** legacy-deps environment setup (WSL2/Docker).
 - **Linked:** `PHASE7B-ESTABLISHED-BENCHMARKS.md` Task 4.
 
-### P6 — Model-guided synthesis: does a learned predictive model reduce cvc5 search cost?  *(Phase 11 candidate; smallest next step from Phase 10)*
+### P6 — Model-guided synthesis: does a learned predictive model reduce cvc5 search cost?  *(deferred hypothesis; not the Phase 11 priority)*
 - **Goal:** test whether an AALpy-learned predictive model of an environment can **generate targeted
   training examples** that reduce cvc5 synthesis search cost (Phase 10 Sec 6 hypothesis). Only pursue if a
   concrete task demonstrates the gap — do not force integration (Phase 10 constraint).
@@ -124,13 +156,17 @@ Ordered by (scientific value × feasibility). Each lists acceptance criteria and
   random examples vs no model, at matched example budgets.
 - **Acceptance:** model-generated examples reduce cvc5 search effort (time or candidate evaluations) vs
   random examples at matched budget on held-out tasks; negative control = random-example budget matched.
-- **Linked:** `PHASE10-AUTONOMOUS-EXPERIMENTAL-LEARNING.md` §6/§10; `RESEARCH-FINDINGS.md` A11.1–A11.5.
+- **Caution:** Phase 11 withdrew the original active-efficiency headline; this hypothesis must stand on a
+  newly demonstrated synthesis gap, not on the superseded 6–8× claim.
+- **Linked:** `PHASE10-AUTONOMOUS-EXPERIMENTAL-LEARNING.md` §6/§10 (historical);
+  `PHASE10-CORRECTIONS-PHASE11.md`; `RESEARCH-FINDINGS.md` A11.7–A11.8.
 
 ### P6b — Active learning scale-up  *(extends Phase 10 to larger state spaces)*
-- **Goal:** measure how active-vs-passive interaction efficiency scales with state-space size (Phase 10 used
-  only 4-state machines). Test whether active learning's advantage grows with state count, and measure
-  memory/time scaling.
-- **Linked:** `PHASE10-AUTONOMOUS-EXPERIMENTAL-LEARNING.md` §8 limitations.
+- **Goal:** measure how active-vs-passive interaction efficiency scales with state-space size and oracle
+  choice (Phase 10/11 used only 4-state machines). Test whether any advantage appears at larger scale;
+  do not assume one. Count total actions, resets, whole membership/cached queries (not action units),
+  conformance interactions and cache effects, with paired held-out sequences and memory/time scaling.
+- **Linked:** `PHASE10-CORRECTIONS-PHASE11.md` §2 and §8 limitations; `RESEARCH-FINDINGS.md` E11.
 
 ## 6. Dead ends & approaches NOT to repeat  [DISPROVEN]
 
@@ -143,6 +179,13 @@ See `RESEARCH-FINDINGS.md` §D for the full list. Key ones:
   control (it is mostly the obvious primitive).
 - Do **not** count externally synthesized/imported procedures as native discovery (attribution rule
   applied throughout).
+- Do **not** reuse Phase 10's 6–8× active-learning headline or call its fresh relearning incremental
+  revision; use `PHASE10-CORRECTIONS-PHASE11.md` and the final paired JSON.
+- Do **not** classify Alchemy/XLand as blocked solely from a PyPI name/import failure; official executions
+  and the 88-test Alchemy suite are now recorded.
+- Do **not** infer current TRIL architecture-wide absence from `nexus015g`, one report, or the sparse clone.
+  Conversely, external/hybrid mechanisms do not disprove a narrower integrated-native absence claim;
+  that claim remains UNKNOWN until tested through the relevant integrated interface.
 
 ## 7. Standing constraints (apply to all future work)
 
@@ -151,5 +194,5 @@ source/checkpoint modification · no checkpoint retraining during baseline eval 
 bypasses · no sealed exams/hidden graders/answer keys · no task-specific intelligence disguised as
 infrastructure · observation callbacks expose only legitimate evidence · executing a supplied
 procedure ≠ autonomous discovery · preserve negative/inconclusive results · dual-axis taxonomy
-(capability × provenance) on every result · local commits permitted for history; **no push/publish
-without explicit approval**.
+(capability × provenance) on every result · frozen run ID/input hashes and sanitized evidence required
+for promotion · local commits permitted for history; **no push/publish without explicit approval**.

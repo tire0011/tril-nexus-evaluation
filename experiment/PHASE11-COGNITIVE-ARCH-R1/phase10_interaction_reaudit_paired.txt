@@ -1,0 +1,15 @@
+Sanitized evidence copy of phase10_interaction_reaudit_paired.log. Raw local log SHA-256: 1d763e49a7c99fd61eed6ae47587a55818106f9e56f97ca34d70e019c7a0647d. Local paths/identity strings are replaced; Alchemy fixture and expected-observation payloads are redacted where applicable; generic test-case IDs, counts, and final status are retained; official test identifiers and detailed payloads are redacted.
+
+seed=11 eq=250 active_acc=0.9925 total_actions=331 resets=52 | passive_total_acc=0.98 actions=331 resets=52 | passive_learning_acc=0.8725 actions=81
+seed=11 eq=1000 active_acc=1.0 total_actions=1439 resets=150 | passive_total_acc=1.0 actions=1439 resets=150 | passive_learning_acc=0.9525 actions=209
+seed=11 eq=5000 active_acc=1.0 total_actions=5287 resets=522 | passive_total_acc=1.0 actions=5287 resets=522 | passive_learning_acc=0.9525 actions=166
+seed=22 eq=250 active_acc=1.0 total_actions=469 resets=66 | passive_total_acc=1.0 actions=469 resets=66 | passive_learning_acc=0.93 actions=201
+seed=22 eq=1000 active_acc=1.0 total_actions=1188 resets=145 | passive_total_acc=1.0 actions=1188 resets=145 | passive_learning_acc=0.8925 actions=179
+seed=22 eq=5000 active_acc=1.0 total_actions=5197 resets=515 | passive_total_acc=1.0 actions=5197 resets=515 | passive_learning_acc=0.7525 actions=186
+seed=33 eq=250 active_acc=1.0 total_actions=413 resets=65 | passive_total_acc=1.0 actions=413 resets=65 | passive_learning_acc=0.9675 actions=150
+seed=33 eq=1000 active_acc=1.0 total_actions=1209 resets=143 | passive_total_acc=1.0 actions=1209 resets=143 | passive_learning_acc=0.94 actions=179
+seed=33 eq=5000 active_acc=1.0 total_actions=5156 resets=511 | passive_total_acc=1.0 actions=5156 resets=511 | passive_learning_acc=0.8675 actions=150
+seed=44 eq=250 active_acc=1.0 total_actions=403 resets=67 | passive_total_acc=1.0 actions=403 resets=67 | passive_learning_acc=0.8 actions=147
+seed=44 eq=1000 active_acc=1.0 total_actions=1184 resets=141 | passive_total_acc=1.0 actions=1184 resets=141 | passive_learning_acc=0.82 actions=179
+seed=44 eq=5000 active_acc=1.0 total_actions=5150 resets=502 | passive_total_acc=1.0 actions=5150 resets=502 | passive_learning_acc=0.8525 actions=146
+WROTE <WORKSPACE>\experiment\PHASE11-COGNITIVE-ARCH-R1\phase10_interaction_reaudit_results.json

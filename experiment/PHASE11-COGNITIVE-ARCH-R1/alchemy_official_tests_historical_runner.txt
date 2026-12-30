@@ -1,0 +1,194 @@
+Sanitized evidence copy of alchemy_official_tests_historical_runner.log. Raw local log SHA-256: c0d4b2c8d765ca1a11408691d5a71d7240efef63fcc84aa6549a9afaac6a006d. Local paths/identity strings are replaced; Alchemy fixture and expected-observation payloads are redacted where applicable; generic test-case IDs, counts, and final status are retained; official test identifiers and detailed payloads are redacted.
+
+numpy 1.23.5
+scipy 1.10.1
+dm_alchemy <WORKSPACE>\external\phase11\alchemy-canonical-site\dm_alchemy\__init__.py
+Running tests under Python 3.11.9: <WORKSPACE>\venv-alchemy\Scripts\python.exe
+Running tests under Python 3.11.9: <WORKSPACE>\venv-alchemy\Scripts\python.exe
+[ RUN      ] test-case-0001 <official test parameters redacted>
+[       OK ] test-case-0001 <official test parameters redacted>
+[ RUN      ] test-case-0002 <official test parameters redacted>
+[       OK ] test-case-0002 <official test parameters redacted>
+[ RUN      ] test-case-0003 <official test parameters redacted>
+[       OK ] test-case-0003 <official test parameters redacted>
+[ RUN      ] test-case-0004 <official test parameters redacted>
+[       OK ] test-case-0004 <official test parameters redacted>
+[ RUN      ] test-case-0005 <official test parameters redacted>
+[       OK ] test-case-0005 <official test parameters redacted>
+[ RUN      ] test-case-0006 <official test parameters redacted>
+[       OK ] test-case-0006 <official test parameters redacted>
+[ RUN      ] test-case-0007 <official test parameters redacted>
+[       OK ] test-case-0007 <official test parameters redacted>
+[ RUN      ] test-case-0008 <official test parameters redacted>
+[       OK ] test-case-0008 <official test parameters redacted>
+[ RUN      ] test-case-0009 <official test parameters redacted>
+[       OK ] test-case-0009 <official test parameters redacted>
+[ RUN      ] test-case-0010 <official test parameters redacted>
+[       OK ] test-case-0010 <official test parameters redacted>
+[ RUN      ] test-case-0011 <official test parameters redacted>
+[       OK ] test-case-0011 <official test parameters redacted>
+[ RUN      ] test-case-0012 <official test parameters redacted>
+[       OK ] test-case-0012 <official test parameters redacted>
+[ RUN      ] test-case-0013 <official test parameters redacted>
+[       OK ] test-case-0013 <official test parameters redacted>
+[ RUN      ] test-case-0014 <official test parameters redacted>
+[       OK ] test-case-0014 <official test parameters redacted>
+[ RUN      ] test-case-0015 <official test parameters redacted>
+[       OK ] test-case-0015 <official test parameters redacted>
+[ RUN      ] test-case-0016 <official test parameters redacted>
+[       OK ] test-case-0016 <official test parameters redacted>
+[ RUN      ] test-case-0017 <official test parameters redacted>
+[       OK ] test-case-0017 <official test parameters redacted>
+[ RUN      ] test-case-0018 <official test parameters redacted>
+[       OK ] test-case-0018 <official test parameters redacted>
+[ RUN      ] test-case-0019 <official test parameters redacted>
+[       OK ] test-case-0019 <official test parameters redacted>
+[ RUN      ] test-case-0020 <official test parameters redacted>
+[       OK ] test-case-0020 <official test parameters redacted>
+[ RUN      ] test-case-0021 <official test parameters redacted>
+[       OK ] test-case-0021 <official test parameters redacted>
+[ RUN      ] test-case-0022 <official test parameters redacted>
+[       OK ] test-case-0022 <official test parameters redacted>
+[ RUN      ] test-case-0023 <official test parameters redacted>
+[       OK ] test-case-0023 <official test parameters redacted>
+[ RUN      ] test-case-0024 <official test parameters redacted>
+[       OK ] test-case-0024 <official test parameters redacted>
+[ RUN      ] test-case-0025 <official test parameters redacted>
+[       OK ] test-case-0025 <official test parameters redacted>
+[ RUN      ] test-case-0026 <official test parameters redacted>
+[       OK ] test-case-0026 <official test parameters redacted>
+[ RUN      ] test-case-0027 <official test parameters redacted>
+[       OK ] test-case-0027 <official test parameters redacted>
+[ RUN      ] test-case-0028 <official test parameters redacted>
+[       OK ] test-case-0028 <official test parameters redacted>
+[ RUN      ] test-case-0029 <official test parameters redacted>
+[       OK ] test-case-0029 <official test parameters redacted>
+[ RUN      ] test-case-0030 <official test parameters redacted>
+[       OK ] test-case-0030 <official test parameters redacted>
+[ RUN      ] test-case-0031 <official test parameters redacted>
+[       OK ] test-case-0031 <official test parameters redacted>
+[ RUN      ] test-case-0032 <official test parameters redacted>
+[       OK ] test-case-0032 <official test parameters redacted>
+[ RUN      ] test-case-0033 <official test parameters redacted>
+[       OK ] test-case-0033 <official test parameters redacted>
+[ RUN      ] test-case-0034 <official test parameters redacted>
+[       OK ] test-case-0034 <official test parameters redacted>
+[ RUN      ] test-case-0035 <official test parameters redacted>
+[       OK ] test-case-0035 <official test parameters redacted>
+[ RUN      ] test-case-0036 <official test parameters redacted>
+[       OK ] test-case-0036 <official test parameters redacted>
+[ RUN      ] test-case-0037 <official test parameters redacted>
+[       OK ] test-case-0037 <official test parameters redacted>
+[ RUN      ] test-case-0038 <official test parameters redacted>
+[       OK ] test-case-0038 <official test parameters redacted>
+[ RUN      ] test-case-0039 <official test parameters redacted>
+[       OK ] test-case-0039 <official test parameters redacted>
+[ RUN      ] test-case-0040 <official test parameters redacted>
+[       OK ] test-case-0040 <official test parameters redacted>
+[ RUN      ] test-case-0041 <official test parameters redacted>
+[       OK ] test-case-0041 <official test parameters redacted>
+[ RUN      ] test-case-0042 <official test parameters redacted>
+[       OK ] test-case-0042 <official test parameters redacted>
+[ RUN      ] test-case-0043 <official test parameters redacted>
+[       OK ] test-case-0043 <official test parameters redacted>
+[ RUN      ] test-case-0044 <official test parameters redacted>
+[       OK ] test-case-0044 <official test parameters redacted>
+[ RUN      ] test-case-0045 <official test parameters redacted>
+[       OK ] test-case-0045 <official test parameters redacted>
+[ RUN      ] test-case-0046 <official test parameters redacted>
+[       OK ] test-case-0046 <official test parameters redacted>
+[ RUN      ] test-case-0047 <official test parameters redacted>
+[       OK ] test-case-0047 <official test parameters redacted>
+[ RUN      ] test-case-0048 <official test parameters redacted>
+[       OK ] test-case-0048 <official test parameters redacted>
+[ RUN      ] test-case-0049 <official test parameters redacted>
+[       OK ] test-case-0049 <official test parameters redacted>
+[ RUN      ] test-case-0050 <official test parameters redacted>
+[       OK ] test-case-0050 <official test parameters redacted>
+[ RUN      ] test-case-0051 <official test parameters redacted>
+[       OK ] test-case-0051 <official test parameters redacted>
+[ RUN      ] test-case-0052 <official test parameters redacted>
+[       OK ] test-case-0052 <official test parameters redacted>
+[ RUN      ] test-case-0053 <official test parameters redacted>
+[       OK ] test-case-0053 <official test parameters redacted>
+[ RUN      ] test-case-0054 <official test parameters redacted>
+[       OK ] test-case-0054 <official test parameters redacted>
+[ RUN      ] test-case-0055 <official test parameters redacted>
+[       OK ] test-case-0055 <official test parameters redacted>
+[ RUN      ] test-case-0056 <official test parameters redacted>
+[       OK ] test-case-0056 <official test parameters redacted>
+[ RUN      ] test-case-0057 <official test parameters redacted>
+[       OK ] test-case-0057 <official test parameters redacted>
+[ RUN      ] test-case-0058 <official test parameters redacted>
+[       OK ] test-case-0058 <official test parameters redacted>
+[ RUN      ] test-case-0059 <official test parameters redacted>
+[       OK ] test-case-0059 <official test parameters redacted>
+[ RUN      ] test-case-0060 <official test parameters redacted>
+[       OK ] test-case-0060 <official test parameters redacted>
+[ RUN      ] test-case-0061 <official test parameters redacted>
+[       OK ] test-case-0061 <official test parameters redacted>
+[ RUN      ] test-case-0062 <official test parameters redacted>
+[       OK ] test-case-0062 <official test parameters redacted>
+[ RUN      ] test-case-0063 <official test parameters redacted>
+[       OK ] test-case-0063 <official test parameters redacted>
+[ RUN      ] test-case-0064 <official test parameters redacted>
+[       OK ] test-case-0064 <official test parameters redacted>
+[ RUN      ] test-case-0065 <official test parameters redacted>
+[       OK ] test-case-0065 <official test parameters redacted>
+[ RUN      ] test-case-0066 <official test parameters redacted>
+[       OK ] test-case-0066 <official test parameters redacted>
+[ RUN      ] test-case-0067 <official test parameters redacted>
+[       OK ] test-case-0067 <official test parameters redacted>
+[ RUN      ] test-case-0068 <official test parameters redacted>
+[       OK ] test-case-0068 <official test parameters redacted>
+[ RUN      ] test-case-0069 <official test parameters redacted>
+[       OK ] test-case-0069 <official test parameters redacted>
+[ RUN      ] test-case-0070 <official test parameters redacted>
+[       OK ] test-case-0070 <official test parameters redacted>
+[ RUN      ] test-case-0071 <official test parameters redacted>
+[       OK ] test-case-0071 <official test parameters redacted>
+[ RUN      ] test-case-0072 <official test parameters redacted>
+[       OK ] test-case-0072 <official test parameters redacted>
+[ RUN      ] test-case-0073 <official test parameters redacted>
+[       OK ] test-case-0073 <official test parameters redacted>
+[ RUN      ] test-case-0074 <official test parameters redacted>
+[       OK ] test-case-0074 <official test parameters redacted>
+<redacted official test fixture/expected-observation payload>
+[ RUN      ] test-case-0075 <official test parameters redacted>
+[       OK ] test-case-0075 <official test parameters redacted>
+<redacted official test fixture/expected-observation payload>
+[ RUN      ] test-case-0076 <official test parameters redacted>
+[       OK ] test-case-0076 <official test parameters redacted>
+<redacted official test fixture/expected-observation payload>
+[ RUN      ] test-case-0077 <official test parameters redacted>
+[       OK ] test-case-0077 <official test parameters redacted>
+<redacted official test fixture/expected-observation payload>
+[ RUN      ] test-case-0078 <official test parameters redacted>
+[       OK ] test-case-0078 <official test parameters redacted>
+<redacted official test fixture/expected-observation payload>
+[ RUN      ] test-case-0079 <official test parameters redacted>
+[       OK ] test-case-0079 <official test parameters redacted>
+<redacted official test fixture/expected-observation payload>
+[ RUN      ] test-case-0080 <official test parameters redacted>
+[       OK ] test-case-0080 <official test parameters redacted>
+<redacted official test fixture/expected-observation payload>
+[ RUN      ] test-case-0081 <official test parameters redacted>
+[       OK ] test-case-0081 <official test parameters redacted>
+[ RUN      ] test-case-0082 <official test parameters redacted>
+[       OK ] test-case-0082 <official test parameters redacted>
+[ RUN      ] test-case-0083 <official test parameters redacted>
+[       OK ] test-case-0083 <official test parameters redacted>
+[ RUN      ] test-case-0084 <official test parameters redacted>
+[       OK ] test-case-0084 <official test parameters redacted>
+[ RUN      ] test-case-0085 <official test parameters redacted>
+[       OK ] test-case-0085 <official test parameters redacted>
+[ RUN      ] test-case-0086 <official test parameters redacted>
+[       OK ] test-case-0086 <official test parameters redacted>
+[ RUN      ] test-case-0087 <official test parameters redacted>
+[       OK ] test-case-0087 <official test parameters redacted>
+[ RUN      ] test-case-0088 <official test parameters redacted>
+[       OK ] test-case-0088 <official test parameters redacted>
+----------------------------------------------------------------------
+Ran 88 tests in 55.584s
+
+OK

@@ -1,0 +1,479 @@
+{
+  "phase": 11,
+  "run_id": "86336efa5057420381f625a5bdbcf389",
+  "component": "Phase 10 adaptation/revision re-audit",
+  "tool": "AALpy 2.1.0",
+  "eq_step_budget": 1000,
+  "metric_definitions": {
+    "cached_queries": "whole-query CacheSUL hits (AALpy cache_saved), not environment actions",
+    "actions": "environment input symbols"
+  },
+  "held_out_evaluation": "400 evaluator-only sequences; the same changed-environment evaluation seed is used for old, complete, fresh and adaptive models",
+  "runs": [
+    {
+      "seed": 99,
+      "mutation": {
+        "state_id": "s4",
+        "input": "a",
+        "old_output": 1,
+        "new_output": 0
+      },
+      "original_evaluation_seed": 800990,
+      "changed_evaluation_seed": 800991,
+      "original_accuracy": 1.0,
+      "old_model_accuracy_on_changed_env": 0.6975,
+      "detection_monitor": {
+        "detected": true,
+        "monitor_actions": 15,
+        "monitor_resets": 1,
+        "model_errors": 0,
+        "detection_basis": "first old-model/environment output mismatch"
+      },
+      "complete_relearning": {
+        "counts": {
+          "learning": {
+            "membership_queries": 44,
+            "actions": 132,
+            "resets": 44,
+            "posts": 44
+          },
+          "conformance": {
+            "membership_queries": 0,
+            "actions": 1003,
+            "resets": 84,
+            "posts": 83
+          },
+          "passive": {
+            "membership_queries": 0,
+            "actions": 0,
+            "resets": 0,
+            "posts": 0
+          }
+        },
+        "total_actions": 1135,
+        "total_resets": 128,
+        "learning_actions": 132,
+        "learning_resets": 44,
+        "conformance_actions": 1003,
+        "conformance_resets": 84,
+        "elapsed_seconds": 0.001678,
+        "cache_saved": 11,
+        "cached_queries": 11,
+        "accuracy": 1.0,
+        "evaluation_seed": 800991,
+        "counter_crosscheck": {
+          "learning_membership_vs_data": [
+            44,
+            44
+          ],
+          "learning_actions_vs_data": [
+            132,
+            132
+          ],
+          "conformance_actions_vs_data": [
+            1003,
+            1003
+          ],
+          "conformance_resets_vs_data": [
+            84,
+            84
+          ]
+        },
+        "algorithm": "complete_fresh_Lstar",
+        "learned_states": 4,
+        "learning_membership_queries": 44,
+        "learning_rounds": 2
+      },
+      "fresh_lsharp": {
+        "algorithm": "fresh_Lsharp",
+        "accuracy": 1.0,
+        "evaluation_seed": 800991,
+        "learned_states": 4,
+        "learning_membership_queries": 19,
+        "learning_actions": 64,
+        "learning_resets": 22,
+        "conformance_actions": 1010,
+        "conformance_resets": 98,
+        "total_actions": 1074,
+        "total_resets": 120,
+        "cache_saved": 3,
+        "cached_queries": 3,
+        "learning_rounds": 4,
+        "elapsed_seconds": 0.002255,
+        "counter_crosscheck": {
+          "learning_membership_vs_data": [
+            19,
+            22
+          ],
+          "learning_actions_vs_data": [
+            64,
+            64
+          ],
+          "conformance_actions_vs_data": [
+            1010,
+            1010
+          ],
+          "conformance_resets_vs_data": [
+            98,
+            98
+          ]
+        }
+      },
+      "adaptive_reference": {
+        "algorithm": "adaptive_Lsharp_previous_reference",
+        "accuracy": 1.0,
+        "evaluation_seed": 800991,
+        "learned_states": 4,
+        "learning_membership_queries": 34,
+        "learning_actions": 144,
+        "learning_resets": 34,
+        "conformance_actions": 1010,
+        "conformance_resets": 110,
+        "total_actions": 1154,
+        "total_resets": 144,
+        "cache_saved": 4,
+        "cached_queries": 4,
+        "learning_rounds": 2,
+        "elapsed_seconds": 0.005269,
+        "counter_crosscheck": {
+          "learning_membership_vs_data": [
+            34,
+            34
+          ],
+          "learning_actions_vs_data": [
+            144,
+            144
+          ],
+          "conformance_actions_vs_data": [
+            1010,
+            1010
+          ],
+          "conformance_resets_vs_data": [
+            110,
+            110
+          ]
+        },
+        "reference_assistance": {
+          "rebuilding": true,
+          "state_matching": "Approximate",
+          "previous_model_supplied": true
+        }
+      },
+      "comparison": {
+        "complete_vs_adaptive_total_actions_ratio": 0.9835,
+        "complete_vs_adaptive_learning_actions_ratio": 0.9167,
+        "adaptive_reused_previous_model": "reference supplied; cost comparison reported, not assumed"
+      }
+    },
+    {
+      "seed": 100,
+      "mutation": {
+        "state_id": "s1",
+        "input": "b",
+        "old_output": 1,
+        "new_output": 0
+      },
+      "original_evaluation_seed": 801000,
+      "changed_evaluation_seed": 801001,
+      "original_accuracy": 1.0,
+      "old_model_accuracy_on_changed_env": 0.4475,
+      "detection_monitor": {
+        "detected": true,
+        "monitor_actions": 21,
+        "monitor_resets": 2,
+        "model_errors": 0,
+        "detection_basis": "first old-model/environment output mismatch"
+      },
+      "complete_relearning": {
+        "counts": {
+          "learning": {
+            "membership_queries": 44,
+            "actions": 163,
+            "resets": 44,
+            "posts": 44
+          },
+          "conformance": {
+            "membership_queries": 0,
+            "actions": 1005,
+            "resets": 93,
+            "posts": 92
+          },
+          "passive": {
+            "membership_queries": 0,
+            "actions": 0,
+            "resets": 0,
+            "posts": 0
+          }
+        },
+        "total_actions": 1168,
+        "total_resets": 137,
+        "learning_actions": 163,
+        "learning_resets": 44,
+        "conformance_actions": 1005,
+        "conformance_resets": 93,
+        "elapsed_seconds": 0.001182,
+        "cache_saved": 12,
+        "cached_queries": 12,
+        "accuracy": 1.0,
+        "evaluation_seed": 801001,
+        "counter_crosscheck": {
+          "learning_membership_vs_data": [
+            44,
+            44
+          ],
+          "learning_actions_vs_data": [
+            163,
+            163
+          ],
+          "conformance_actions_vs_data": [
+            1005,
+            1005
+          ],
+          "conformance_resets_vs_data": [
+            93,
+            93
+          ]
+        },
+        "algorithm": "complete_fresh_Lstar",
+        "learned_states": 4,
+        "learning_membership_queries": 44,
+        "learning_rounds": 2
+      },
+      "fresh_lsharp": {
+        "algorithm": "fresh_Lsharp",
+        "accuracy": 1.0,
+        "evaluation_seed": 801001,
+        "learned_states": 4,
+        "learning_membership_queries": 18,
+        "learning_actions": 82,
+        "learning_resets": 23,
+        "conformance_actions": 1044,
+        "conformance_resets": 99,
+        "total_actions": 1126,
+        "total_resets": 122,
+        "cache_saved": 3,
+        "cached_queries": 3,
+        "learning_rounds": 4,
+        "elapsed_seconds": 0.002137,
+        "counter_crosscheck": {
+          "learning_membership_vs_data": [
+            18,
+            23
+          ],
+          "learning_actions_vs_data": [
+            82,
+            82
+          ],
+          "conformance_actions_vs_data": [
+            1044,
+            1044
+          ],
+          "conformance_resets_vs_data": [
+            99,
+            99
+          ]
+        }
+      },
+      "adaptive_reference": {
+        "algorithm": "adaptive_Lsharp_previous_reference",
+        "accuracy": 1.0,
+        "evaluation_seed": 801001,
+        "learned_states": 4,
+        "learning_membership_queries": 25,
+        "learning_actions": 87,
+        "learning_resets": 25,
+        "conformance_actions": 1000,
+        "conformance_resets": 91,
+        "total_actions": 1087,
+        "total_resets": 116,
+        "cache_saved": 4,
+        "cached_queries": 4,
+        "learning_rounds": 1,
+        "elapsed_seconds": 0.003058,
+        "counter_crosscheck": {
+          "learning_membership_vs_data": [
+            25,
+            25
+          ],
+          "learning_actions_vs_data": [
+            87,
+            87
+          ],
+          "conformance_actions_vs_data": [
+            1000,
+            1000
+          ],
+          "conformance_resets_vs_data": [
+            91,
+            91
+          ]
+        },
+        "reference_assistance": {
+          "rebuilding": true,
+          "state_matching": "Approximate",
+          "previous_model_supplied": true
+        }
+      },
+      "comparison": {
+        "complete_vs_adaptive_total_actions_ratio": 1.0745,
+        "complete_vs_adaptive_learning_actions_ratio": 1.8736,
+        "adaptive_reused_previous_model": "reference supplied; cost comparison reported, not assumed"
+      }
+    },
+    {
+      "seed": 101,
+      "mutation": {
+        "state_id": "s2",
+        "input": "c",
+        "old_output": 0,
+        "new_output": 1
+      },
+      "original_evaluation_seed": 801010,
+      "changed_evaluation_seed": 801011,
+      "original_accuracy": 1.0,
+      "old_model_accuracy_on_changed_env": 0.6575,
+      "detection_monitor": {
+        "detected": true,
+        "monitor_actions": 2,
+        "monitor_resets": 1,
+        "model_errors": 0,
+        "detection_basis": "first old-model/environment output mismatch"
+      },
+      "complete_relearning": {
+        "counts": {
+          "learning": {
+            "membership_queries": 44,
+            "actions": 132,
+            "resets": 44,
+            "posts": 44
+          },
+          "conformance": {
+            "membership_queries": 0,
+            "actions": 1008,
+            "resets": 96,
+            "posts": 95
+          },
+          "passive": {
+            "membership_queries": 0,
+            "actions": 0,
+            "resets": 0,
+            "posts": 0
+          }
+        },
+        "total_actions": 1140,
+        "total_resets": 140,
+        "learning_actions": 132,
+        "learning_resets": 44,
+        "conformance_actions": 1008,
+        "conformance_resets": 96,
+        "elapsed_seconds": 0.001152,
+        "cache_saved": 11,
+        "cached_queries": 11,
+        "accuracy": 1.0,
+        "evaluation_seed": 801011,
+        "counter_crosscheck": {
+          "learning_membership_vs_data": [
+            44,
+            44
+          ],
+          "learning_actions_vs_data": [
+            132,
+            132
+          ],
+          "conformance_actions_vs_data": [
+            1008,
+            1008
+          ],
+          "conformance_resets_vs_data": [
+            96,
+            96
+          ]
+        },
+        "algorithm": "complete_fresh_Lstar",
+        "learned_states": 4,
+        "learning_membership_queries": 44,
+        "learning_rounds": 2
+      },
+      "fresh_lsharp": {
+        "algorithm": "fresh_Lsharp",
+        "accuracy": 1.0,
+        "evaluation_seed": 801011,
+        "learned_states": 4,
+        "learning_membership_queries": 15,
+        "learning_actions": 54,
+        "learning_resets": 17,
+        "conformance_actions": 1009,
+        "conformance_resets": 107,
+        "total_actions": 1063,
+        "total_resets": 124,
+        "cache_saved": 2,
+        "cached_queries": 2,
+        "learning_rounds": 3,
+        "elapsed_seconds": 0.001647,
+        "counter_crosscheck": {
+          "learning_membership_vs_data": [
+            15,
+            17
+          ],
+          "learning_actions_vs_data": [
+            54,
+            54
+          ],
+          "conformance_actions_vs_data": [
+            1009,
+            1009
+          ],
+          "conformance_resets_vs_data": [
+            107,
+            107
+          ]
+        }
+      },
+      "adaptive_reference": {
+        "algorithm": "adaptive_Lsharp_previous_reference",
+        "accuracy": 1.0,
+        "evaluation_seed": 801011,
+        "learned_states": 4,
+        "learning_membership_queries": 26,
+        "learning_actions": 71,
+        "learning_resets": 26,
+        "conformance_actions": 1000,
+        "conformance_resets": 87,
+        "total_actions": 1071,
+        "total_resets": 113,
+        "cache_saved": 3,
+        "cached_queries": 3,
+        "learning_rounds": 1,
+        "elapsed_seconds": 0.002769,
+        "counter_crosscheck": {
+          "learning_membership_vs_data": [
+            26,
+            26
+          ],
+          "learning_actions_vs_data": [
+            71,
+            71
+          ],
+          "conformance_actions_vs_data": [
+            1000,
+            1000
+          ],
+          "conformance_resets_vs_data": [
+            87,
+            87
+          ]
+        },
+        "reference_assistance": {
+          "rebuilding": true,
+          "state_matching": "Approximate",
+          "previous_model_supplied": true
+        }
+      },
+      "comparison": {
+        "complete_vs_adaptive_total_actions_ratio": 1.0644,
+        "complete_vs_adaptive_learning_actions_ratio": 1.8592,
+        "adaptive_reused_previous_model": "reference supplied; cost comparison reported, not assumed"
+      }
+    }
+  ]
+}

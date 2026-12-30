@@ -17,7 +17,12 @@ Low = code-inspection only or single-source.
 **Capability attribution:** who/what causally produces the behavior —
 `native` (TRIL core) · `external` (outside Python/tool) · `hybrid` · `adapter` (custom eval code) · `absent`.
 
-**Tested revisions:** `91e14de` (Phases 1–5) · `9f7b6c4` (Task 2/3, 7A) · `06fea294` (Phases 6, 7B, 8).
+**Tested revisions:** `91e14de` (Phases 1–5) · `9f7b6c4` (Task 2/3, 7A) · `06fea294` (Phases 6–10) · `d4a53b14714d93a7deb8ae14088c5ec6c57d5215` (Phase 11 current-source audit).
+
+> **Current-review scope:** earlier rows preserve phase-specific evidence and wording. Any absence claim
+> applies only to the explicitly tested component/interface/revision, not automatically to the complete
+> architecture; see A12.1–A12.2. Fixture-bound comparisons are not universal, missing artifacts are not
+> negative capability results, and the Phase 10 corrections in A11.7–A11.12 govern current conclusions.
 
 ---
 
@@ -34,8 +39,8 @@ Low = code-inspection only or single-source.
 | # | Finding | Confidence | Attribution | Evidence | Limitations |
 |---|---------|-----------|-------------|----------|-------------|
 | A2.1 | The formal VM **acquires procedures with recursive prerequisite discovery**, executes, **transfers to unseen inputs**, composes, **abstains** (missing/unsafe/budget/unknown), and **persists across a real process restart**. Self-test 17/17; independent probe 12 PASS / 1 NOT_RUN. | High | `native` (deterministic symbolic) | `PHASE6-NATIVE-COGNITIVE-LEARNING.md`; `results/phase6-results.json`; `experiment/PHASE6-NATIVE-BASELINE-R1/` | Symbolic import, not neural weight learning; non-negative Peano fragment only. |
-| A2.2 | Native **induction is absent** — the VM cannot synthesize a rule from examples (executed E1/E2; confirmed again on SyGuS tasks and Phase 8 config E). | High | `absent` | `PHASE6-…`; `PHASE7B-…`; `PHASE8-INTEGRATED-LEARNING.md`; `results/phase8-results.json` | Absence scoped to `nexus015g`/tested interfaces; integrated architecture untested (Phase 7A correction). |
-| A2.3 | Native **revision/retraction is absent** — no revise/retract mechanism (executed F1). | High | `absent` | `PHASE6-…`; `results/phase6-results.json` | Same scoping caveat as A2.2. |
+| A2.2 | In the tested `nexus015g` interface, **induction was not exposed** — the VM did not synthesize a rule from examples (executed E1/E2; confirmed again on SyGuS tasks and Phase 8 config E). | High | `absent` (tested interface); integrated `UNKNOWN` | `PHASE6-…`; `PHASE7B-…`; `PHASE8-INTEGRATED-LEARNING.md`; `results/phase8-results.json` | Absence is scoped to `nexus015g`/tested interfaces and revisions; related mechanisms elsewhere do not prove an integrated native path. |
+| A2.3 | In the tested `nexus015g` interface, **revision/retraction was not exposed** (executed F1). | High | `absent` (tested interface); integrated `UNKNOWN` | `PHASE6-…`; `results/phase6-results.json` | Same scoping caveat as A2.2; external/hybrid revision mechanisms are classified separately. |
 | A2.4 | Native-store **scalability**: memory **O(N)** @226 B/procedure; acquisition & exact-key retrieval **O(1)**; JSON reload **O(N)**; retention intact to **N=10,000**. | Medium | `native` | `PHASE6-SCALABILITY.md`; `results/phase6-scalability.json` | "Consistent with" over measured range, **not proven asymptotic** (Phase 7A correction); exact-key retrieval only, not semantic retrieval. |
 
 ### A.3 Memory & learned core
@@ -56,8 +61,8 @@ Low = code-inspection only or single-source.
 ### A.5 Concept learning & acquisition
 | # | Finding | Confidence | Attribution | Evidence | Limitations |
 |---|---------|-----------|-------------|----------|-------------|
-| A5.1 | **Storage ≠ learning:** native memory stores/retrieves/persists concept assertions but performs **no inheritance, no transfer-via-inference, no contradiction reconsideration**. No native class-level isa/inheritance mechanism exists. | High | `absent` (native); full concept learning shown only via `adapter` | `PHASE4-INCREMENTAL-CONCEPT-LEARNING.md`; `phase4-results.json` (workspace root) | Adapter result is custom code, not a native capability. |
-| A5.2 | Native TRIL **cannot autonomously induce** new competencies from examples (0/5 native-only); induction is **adapter-provided** (5/5 with holdout 1.0). Native provides execution, verification, abstention, provenance persistence. | High | induction `adapter`/`absent` (native); exec/verify `native` | `PHASE5-AUTONOMOUS-COMPETENCY-ACQUISITION.md`; `phase5-results.json` (workspace root) | Adapter is minimal custom code; not a native mechanism. |
+| A5.1 | **Storage ≠ learning in the tested Phase 4 interface:** native memory stored/retrieved/persisted concept assertions but did not expose **inheritance, transfer-via-inference, or contradiction reconsideration** there. | High | `absent` (tested interface); integrated `UNKNOWN`; full concept learning shown only via `adapter` | `PHASE4-INCREMENTAL-CONCEPT-LEARNING.md`; `phase4-results.json` (workspace root) | Adapter result is custom code, not a native capability; related mechanisms in other lineages do not prove an integrated native path. |
+| A5.2 | In the Phase 5 native-only test, TRIL **did not autonomously induce** new competencies from examples (0/5); induction was **adapter-provided** (5/5 with holdout 1.0). The tested native interface provided execution, verification, abstention, and provenance persistence. | High | induction `adapter`/`absent` (tested interface); integrated `UNKNOWN`; exec/verify `native` | `PHASE5-AUTONOMOUS-COMPETENCY-ACQUISITION.md`; `phase5-results.json` (workspace root) | Adapter is minimal custom code; absence is limited to the tested interface/revision. |
 
 ### A.6 Upstream "learning" results are externally driven
 | # | Finding | Confidence | Attribution | Evidence | Limitations |
@@ -97,12 +102,38 @@ Low = code-inspection only or single-source.
 | A10.4 | **Revision is achievable at orchestration level** (JTMS-inspired): contradiction → detection, retraction-with-archive (not overwrite), dependent cascade, reverification, preservation of unrelated knowledge; empirical-hypothesis correction distinguished from verified-procedure context-invalidation. **Not native** (native revision absent). | High | revision `orchestration` (NOT native) | `PHASE9-KNOWLEDGE-REVISION.md`; `experiment/PHASE9-ADAPTIVE-LEARNING-R1/phase9_revision_results.json` | minimal JTMS; small scenario set |
 | A10.5 | **Cross-domain transfer is bounded by sort/representation**: within-sort (Int) transfer positive (`double` reused for `x+2y`); cross-sort (Int→BV) rejected; recursive/list **not representable** in the native Peano fragment. | High | synthesis `external` (cvc5); representability `native` limit | `PHASE9-CROSS-DOMAIN-TRANSFER.md`; `phase9_crossdomain_results.json` | BV used base grammar; list not executed |
 | A10.6 | **TRIL contribution (objective):** native VM verifies/persists correctly, but a plain **Python evaluator is ~92× faster** (0.000038 s vs 0.0035 s; Peano add O(n) steps); both persist across restart. Native synthesis/revision absent. | High | execution/verification `native` (correct, slower); synthesis/revision `absent` | `PHASE9-ADAPTIVE-KNOWLEDGE-SELECTION.md` §6; `phase9_tril_contribution_results.json` | single procedure; Peano fragment |
+
+### A.11 Phase 10 — historical rows and Phase 11 corrections
+
+> **Correction notice (Phase 11):** A11.1–A11.6 are preserved as the original Phase 10 record, but
+> A11.1's efficiency headline and A11.6's environment blockers are **superseded** by A11.7–A11.12.
+> A11.3's original detection was offline evaluator measurement, and A11.5 is component-scoped rather
+> than proof of architecture-wide absence. Use the corrected rows and `PHASE10-CORRECTIONS-PHASE11.md`
+> for current conclusions.
+
+| # | Finding | Confidence | Attribution | Evidence | Limitations |
+|---|---------|-----------|-------------|----------|-------------|
 | A11.1 | **Active learning is ~6–8× more interaction-efficient than passive/random** (AALpy): on random 4-state Mealy machines, active **L\*** reached a fully correct model (held-out acc 1.00 on all 4 seeds) with **43–48 membership queries**; passive **RPNI** at matched budget reached only **0.69–0.99** and needed **~272–376 traces (~958–1264 steps)** for 1.00; random exploration covered 0.75–1.00 of transitions. | High | learning `external` (AALpy L*/RPNI); harness `orchestration` | `PHASE10-AUTONOMOUS-EXPERIMENTAL-LEARNING.md`; `experiment/PHASE10-ACTIVE-LEARNING-R1/phase10_aalpy_results.json` | small 4-state machines; random benchmarks; equivalence oracle is random-walk (not perfect) |
 | A11.2 | **Established active learner autonomously builds predictive models of unknown stateful systems** (AALpy Angluin DFA + random Mealy reproduced): discovers action consequences, selects informative interactions, refines via counterexamples (2–3 rounds). | High | learning `external` (AALpy) | `PHASE10-AUTONOMOUS-EXPERIMENTAL-LEARNING.md` §3; `phase10_aalpy_results.json` | deterministic+resettable SUL assumed; complete output observation assumed |
 | A11.3 | **Learned models persist across real process restarts; rule changes are detected via misprediction and corrected by re-learning** (acc 1.00→0.565 on rule change; re-learn 46 queries → 1.00). Correction is by re-learning, not incremental patching. | High | persistence/relearning `external` (AALpy) | `PHASE10-AUTONOMOUS-EXPERIMENTAL-LEARNING.md` §3.3; `phase10_aalpy_results.json` | one mutation type (output flip); re-learn from scratch |
 | A11.4 | **No cross-environment transfer (acc 0.00)** — memorizing one environment is **not** meta-learning. | High | transfer `none observed` | `PHASE10-AUTONOMOUS-EXPERIMENTAL-LEARNING.md` §3.3; `phase10_aalpy_results.json` | independent random machines share no structure; transfer with shared sub-structure untested |
 | A11.5 | **Native TRIL has no active automata-learning capability** — native VM `nexus015g` has no membership/equivalence query loop, observation table, or active-learning mechanism. All Phase 10 learning is AALpy's (external); TRIL incremental contribution to autonomous model learning is **absent**. Integrating AALpy models with cvc5/Stitch is **not currently justified** (representation mismatch; no demonstrated gap). | High | capability `absent` in native TRIL; assessment `orchestration` | `PHASE10-AUTONOMOUS-EXPERIMENTAL-LEARNING.md` §6; `repo/tril-nexus-phase6/nexus015g.py` | absence in nexus015g by code inspection; integrated-architecture absence from Phase 6 responsibility map |
 | A11.6 | **Symbolic Alchemy & XLand-MiniGrid are not on PyPI** (source builds need DeepMind dm-env/dm-tree and JAX); MiniGrid 3.4.0 runs but is a partially-observable visual RL env unsuited to discrete active automata learning without a disallowed adapter. Selected environment: AALpy established benchmark SULs. | High | environment availability `external` | `PHASE10-ENVIRONMENT-MODEL-LEARNING.md`; `experiment/PHASE10-ACTIVE-LEARNING-R1/phase10_env_probe.json` | blockers recorded, not reconstructed |
+| A11.7 | **Phase 10 efficiency headline corrected:** with exact total action/reset matching and identical held-out sequences, active versus passive-total mean accuracy is **0.998125 vs 0.995000** at budget 250 and **1.0 vs 1.0** at budgets 1000/5000. Eleven of 12 pairs are exactly equal; one differs by 0.0125. The original 6–8× claim is withdrawn, not generalized to all active learning. | High (paired re-audit; narrow fixtures) | learning `external` (AALpy); accounting `orchestration` | `PHASE10-CORRECTIONS-PHASE11.md` §2; `experiment/PHASE11-COGNITIVE-ARCH-R1/phase10_interaction_reaudit_results.json` | four seeds, four-state machines, random-walk oracle; no universal or asymptotic claim |
+| A11.8 | **Adaptation is not proven incremental revision:** complete fresh L*, fresh L#, and reference-assisted Adaptive L# all reached 1.0 on three mutations; complete/adaptive total-action ratios were 0.9835/1.0745/1.0644 and adaptive still used about 1000 conformance actions. A separate online monitor detected mismatches after 15/21/2 actions. | High (executed; three mutations) | learning/relearning `external` (AALpy); monitor `orchestration` | `PHASE10-CORRECTIONS-PHASE11.md` §3; `experiment/PHASE11-COGNITIVE-ARCH-R1/phase10_revision_reaudit_results.json` | no consistent adaptive savings; detection is not autonomous rule correction; L# counter semantics preserved raw |
+| A11.9 | **Environment blockers corrected:** official `xminigrid 0.9.3` CPU reset/step smoke passed (44 environments, 6 benchmarks); official Symbolic Alchemy symbolic smoke and **88/88 tests OK** were reproduced after canonical binary recovery and NumPy 1.23.5/SciPy 1.10.1 setup. | High (executed official packages) | environment `external`; no TRIL learning attribution | `PHASE10-CORRECTIONS-PHASE11.md` §4; `xminigrid_smoke_results.json`; `alchemy_reproduction_audit.json` | smoke/environment reproduction only; historical dependencies and binary checkout caveat; no agent training |
+| A11.10 | **Soar chunking causal ablation passed:** official Blocks World demo produced 1 new production with `chunk always` and 0 with `chunk never`, with identical 20 sourced productions, 5 decisions and 55 firings. | Medium (one official demo) | `external` reference architecture (Soar) | `PHASE11-COGNITIVE-ARCHITECTURE-RESEARCH.md` §3; `soar_chunking_ablation_results.json` | not TRIL, not general intelligence; justifications not counted as productions |
+| A11.11 | **OpenNARS and Hyperon official smoke/tests passed:** OpenNARS C tests plus four NAL examples returned 0 with expected operations; Hyperon four Metta scripts and 5+8 unittest cases returned 0/OK. | Medium (official examples only) | `external` reference architectures | `PHASE11-COGNITIVE-ARCHITECTURE-RESEARCH.md` §4–5; `official_architecture_verify.json` | OpenNARS examples are not independent cognitive benchmarks; Hyperon is pre-alpha; no TRIL integration |
+| A11.12 | **ICARUS remains documentation-only:** official manual retrieved (HTTP 200, 285890 bytes), but no official implementation was obtained; documented URLs returned 404/TLS/403. | Low (author manual only) | `external` author claims (M), execution `absent`/NV | `PHASE11-COGNITIVE-ARCHITECTURE-RESEARCH.md` §6 | **NOT_RUN / UNKNOWN**, non-promotable; no unofficial mirror substituted |
+
+### A.12 Phase 11 — current TRIL map and improvement position
+
+| # | Finding | Confidence | Attribution | Evidence | Limitations |
+|---|---------|-----------|-------------|----------|-------------|
+| A12.1 | **Architecture-wide absence claims are unsupported.** Current source contains bounded/external hypothesis proposal, planning/scheduling, memory, verification and revision mechanisms in several lineages; `nexus015g` findings remain component-scoped. | High for inspected source; runtime NV | `hybrid`/`external`/`native symbolic` by mechanism | `PHASE11-TRIL-MECHANISM-MAP.md`; `results/phase11-results.json` §3; revision `d4a53b1` | sparse/LFS clone; no current end-to-end run; absent sparse directories are not project absence |
+| A12.2 | **Current maintainer metrics are not independently promotable.** NEXUS-128R1 and NEXUS-142 reports are explicitly FAIL with logging TypeErrors; NEXUS-141 says IMPLEMENTED_NOT_RUN; NEXUS-151A is a maintainer audit reporting 1 correct/29 wrong and missing semantic-grounding checks. | High for report inspection; claims M/NV | maintainer reports, not independent execution | `PHASE11-TRIL-MECHANISM-MAP.md` §6; upstream report paths recorded in phase11 evidence | underlying JSON/checkpoints are LFS pointers; no repair/rerun performed |
+| A12.3 | **Recommended smallest next experiment:** source-gated native verified-derivation chunking in the existing formal VM, with independent equivalence, unseen-input reuse, restart persistence, no-chunk/exact-memoization/invalid-chunk/external-generator controls. If chunking already exists, test native revision provenance instead. | Hypothesis/proposal only | `native` proposed; no result yet | `PHASE11-TRIL-IMPROVEMENT-PROPOSAL.md`; `PHASE11-ARCHITECTURE-DIAGRAM.md` | **NOT_RUN / UNKNOWN**; thresholds are proposed, not achieved; no upstream modification |
+| A12.4 | **HRL integration and Adaptive L# are not default priorities.** Current docs call HRL integration proposed/not implemented; prior HRL evidence is reachability-specific; Adaptive L# showed no consistent total-cost advantage in the re-audit. | Medium (bounded evidence) | comparative assessment | `PHASE11-TRIL-IMPROVEMENT-PROPOSAL.md` §9; Phase 7A and Phase 11 re-audit | does not prove HRL or adaptive methods can never help under other tasks/oracles |
 
 ---
 
@@ -111,6 +142,10 @@ Low = code-inspection only or single-source.
 Source: Discussion #6, comments `20882173` (Dec 29) and `20899271` (Dec 30); full text in
 `PHASE6-NATIVE-COGNITIVE-LEARNING.md` and evaluation scratchpad. **Confidence: Low–Medium**
 (single-source; many lack published artifacts — see A9.2). **Attribution: as stated by maintainer.**
+
+> Phase 11 scope note: deterministic-equivalence and BFS comparisons are fixture-bound; they do not
+> establish universal HRL uselessness. Current NEXUS-128R1/142/151A reports have the additional
+> provenance limitations recorded in A12.2.
 
 | Claim | Maintainer's framing | Independent status |
 |---|---|---|
@@ -129,7 +164,7 @@ Source: Discussion #6, comments `20882173` (Dec 29) and `20899271` (Dec 30); ful
 | # | Hypothesis | Rationale | How to test | Linked report |
 |---|-----------|-----------|-------------|---------------|
 | C1 | A **utility-based abstraction filter** (keep only Stitch abstractions actually reused / that reduce held-out cost) would close the ~5× gap between automatic (179×) and hand-selected (919×) libraries. | Phase 8 B-vs-C shows bloat is the cause. | Add filter; re-run B-vs-C. | `PHASE8-INTEGRATED-LEARNING.md` §12; `RESEARCH-ROADMAP.md`. |
-| C2 | **Native CEGIS-style induction + revision** over the typed VM grammar could supply the two confirmed-absent capabilities (hypothesis generation + revision) without an external LLM. | Targets A2.2/A2.3 directly; cvc5/Stitch provide baselines. | Implement minimal native CEGIS loop; ablations + negative controls. | `PHASE7B-NATIVE-LEARNING-PROPOSAL.md`; `PHASE8-PROPOSAL.md`. |
+| C2 | **Native CEGIS-style induction + revision** over the typed VM grammar could address component-scoped hypothesis-generation and revision gaps without an external LLM; architecture-wide presence is mixed (see A12.1). | Targets A2.2/A2.3 directly; cvc5/Stitch provide baselines. | Implement minimal native CEGIS loop; ablations + negative controls. | `PHASE7B-NATIVE-LEARNING-PROPOSAL.md`; `PHASE8-PROPOSAL.md`. |
 | C3 | Automatic abstraction discovery would generalize to a **second, structurally distinct** task family (conditionals / multi-variable), not just c·x. | Phase 8 tested only c·x. | Re-run B-vs-C on a new family. | `PHASE8-INTEGRATED-LEARNING.md` §11. |
 | C4 | Routing progressive acquisition through **candidate-local HRL selection** (Option A) could reduce search cost IF selection moves beyond reachability to utility scoring. | Phase 7A only tested reachability (where BFS dominates). | Test Frontier on utility/ranking tasks, not reachability. | `PHASE7A-HRL-CAUSAL-EVALUATION.md` Task 4. |
 | C5 | A **spec-conditioned utility selector** (weight utility by task-spec similarity, not just global) would beat global-utility selection on cross-family probes by picking family-relevant abstractions. | Phase 9 showed global utility is "good enough" but not perfectly relevance-aware (a mul-distractor entered top-2 yet quad carried the solve). | Implement spec-similarity weighting; compare vs global on cross-family probes. | `PHASE9-ADAPTIVE-KNOWLEDGE-SELECTION.md` final assessment. |
@@ -145,12 +180,15 @@ Source: Discussion #6, comments `20882173` (Dec 29) and `20899271` (Dec 30); ful
 | D2 | "The learned HRL Frontier gives a computational advantage over classical algorithms." | **False for reachability** — BFS ~1000–1500× faster at equal accuracy. | `PHASE7A-HRL-CAUSAL-EVALUATION.md`; `results/phase7a-results.json`. |
 | D3 | "The ~800× library speedup demonstrates automatic library learning." | **Mostly false** — magnitude is mostly the obvious `double` primitive; automatic discovery is genuine but ~5× less efficient. | `PHASE8-INTEGRATED-LEARNING.md`; `results/phase8-results.json`. |
 | D4 | "The learned parser generalizes to unseen entities." | **False** — 0/8, 0/4 vs baseline 8/8, 4/4. | `TRIL-NEXUS-EVALUATION.md` §7. |
-| D5 | "Native TRIL can induce/acquire new competencies autonomously." | **False** — induction is absent natively; adapter-provided. | `PHASE5-…`; `PHASE6-…`; `PHASE8-…` (config E). |
-| D6 | "Native memory storing an assertion = semantic concept learning." | **False** — storage ≠ inheritance/inference/revision. | `PHASE4-INCREMENTAL-CONCEPT-LEARNING.md`. |
+| D5 | "Native TRIL can induce/acquire new competencies autonomously." | **False for the tested Phase 5/6/8 interfaces** — induction was not exposed there and was adapter-provided; integrated native absence remains UNKNOWN. | `PHASE5-…`; `PHASE6-…`; `PHASE8-…` (config E). |
+| D6 | "Native memory storing an assertion = semantic concept learning." | **False for the tested Phase 4 interface** — storage did not provide inheritance/inference/revision there. | `PHASE4-INCREMENTAL-CONCEPT-LEARNING.md`. |
 | D7 | "Bulk `git lfs pull` is a feasible way to obtain artifacts." | **False** — filled the 476 GB D: drive to 100%. | `RESEARCH-JOURNAL.md` (Phase 6); use selective retrieval. |
 | D8 | "DreamCoder can be reproduced directly on Windows Python 3.11." | **False** — legacy 2019 pins incompatible; use WSL2/Docker. | `PHASE7B-ESTABLISHED-BENCHMARKS.md` Task 4. |
 | D9 | "External Python in upstream results is inherently task-specific answer-encoding." | **Overstated** — must distinguish general algorithms from task-specific encoding (Phase 7A correction). | `PHASE7A-HRL-CAUSAL-EVALUATION.md` Task 1. |
-| D10 | "Phase 6 absence claims apply to the whole integrated architecture." | **Overstated** — scoped to `nexus015g`/tested interfaces only. | `PHASE7A-HRL-CAUSAL-EVALUATION.md` Task 1. |
+| D10 | "Phase 6 absence claims apply to the whole integrated architecture." | **Overstated** — scoped to `nexus015g`/tested interfaces only; current source audit finds mechanisms in several other lineages. | `PHASE7A-HRL-CAUSAL-EVALUATION.md` Task 1; `PHASE11-TRIL-MECHANISM-MAP.md`. |
+| D11 | "Phase 10 proves a 6–8× active-learning advantage at equal total environment interaction cost." | **False as stated** — active membership-only cost was compared with passive total data cost and conformance actions/resets were omitted. Paired re-audit shows near-equivalence on the tested fixtures. | `PHASE10-CORRECTIONS-PHASE11.md` §2; `phase10_interaction_reaudit_results.json`. |
+| D12 | "Phase 10 adaptation was incremental revision." | **False** — the original arm started fresh learning; reference-assisted Adaptive L# is not proven incremental and showed no consistent total-cost savings. | `PHASE10-CORRECTIONS-PHASE11.md` §3; `phase10_revision_reaudit_results.json`. |
+| D13 | "No similarly named PyPI package proves Symbolic Alchemy or XLand-MiniGrid is impractical." | **False** — official `dm-alchemy` source and `xminigrid` package ran locally; Alchemy's 88 official tests passed after canonical binary/dependency setup. | `PHASE10-CORRECTIONS-PHASE11.md` §4; `alchemy_reproduction_audit.json`; `xminigrid_smoke_results.json`. |
 
 ---
 
@@ -158,21 +196,23 @@ Source: Discussion #6, comments `20882173` (Dec 29) and `20899271` (Dec 30); ful
 
 | # | Question | Why it matters | Blocking dependency | Linked report |
 |---|---------|----------------|---------------------|---------------|
-| E1 | Can the native core **generate hypotheses** (induction) natively? | The principal bottleneck (A2.2). | None technical — needs implementation (Option B). | `PHASE8-PROPOSAL.md`; `RESEARCH-ROADMAP.md`. |
-| E2 | Can the native core **revise/retract** incorrect knowledge reliably? | Second confirmed-absent capability (A2.3). | Needs implementation. | `PHASE8-PROPOSAL.md`. |
+| E1 | Can the native core **generate hypotheses** (induction) natively in an integrated path? | Component-scoped absence is verified, but bounded/external proposal mechanisms exist elsewhere (A12.1); open-ended native generation remains undemonstrated. | Full-current-source interface audit, then a frozen native experiment; do not assume total absence. | `PHASE11-TRIL-MECHANISM-MAP.md`; `PHASE11-TRIL-IMPROVEMENT-PROPOSAL.md`. |
+| E2 | Can the native core **revise/retract** incorrect knowledge reliably across components? | Revision-related mechanisms exist in several lineages; reliable integrated behavior and provenance are not independently verified. | Current artifact-backed contradiction/dependency/reverification experiment. | `PHASE11-TRIL-MECHANISM-MAP.md` §4–6. |
 | E3 | Can it **formulate learning objectives** autonomously? | Maintainer lists as open. | Depends on E1. | `PHASE6-…` (maintainer open questions). |
 | E4 | Do the maintainer's claimed NEXUS-118–143R1 metrics **reproduce**? | Most are non-promotable (A9.2). | **Published checkpoints + run artifacts** (maintainer artifact request drafted, not sent). | `PHASE7A-ARTIFACT-REQUIREMENTS.md`. |
 | E5 | Does automatic abstraction discovery **generalize beyond c·x**? | Phase 8 tested one family. | None — needs a second task family. | `PHASE8-INTEGRATED-LEARNING.md` §11. |
 | E6 | Does the learned Frontier help on **non-reachability** selection (utility/ranking)? | Phase 7A tested reachability only. | Answer-free utility fixtures. | `PHASE7A-HRL-CAUSAL-EVALUATION.md`. |
 | E7 | Can semantic **grounding** of unseen entities be demonstrated end-to-end? | A4.5 is encoding-level only. | Owner-run behavioural eval. | `TASK3-INTEGRATED-ENGINE-VERIFICATION.md`. |
 | E8 | What is the **asymptotic** scalability of semantic retrieval / competency discovery (vs exact-key)? | A2.4 is exact-key only, "consistent with" not proven. | Larger-scale semantic-retrieval benchmarks. | `PHASE6-SCALABILITY.md`. |
-| E9 | Can **native revision** (retraction with justification-tracking over the native competency store) be added inside TRIL? | Orchestration-level revision works (A10.4) but native revision is absent (A2.3). | Implement native justification-tracking over `nexus015g` memory. | `PHASE9-KNOWLEDGE-REVISION.md`. |
+| E9 | Can **native revision** (retraction with justification-tracking over the native competency store) be demonstrated inside TRIL? | Orchestration-level revision works (A10.4); `nexus015g` lacks the tested interface, but other native/hybrid revision mechanisms exist (A12.1). | First map existing Journal/EvidenceMemory/feedback interfaces; then test dependency-aware retraction without duplicating them. | `PHASE9-KNOWLEDGE-REVISION.md`; `PHASE11-TRIL-IMPROVEMENT-PROPOSAL.md` §8. |
+| E10 | Can a native verified derivation be converted into a reusable chunk that improves unseen-input execution without external generation? | Soar supplies an executed reference abstraction; current TRIL interface equivalence is not yet audited completely. | Gate-0 source audit, then the controlled chunking experiment in the Phase 11 proposal. | `PHASE11-TRIL-IMPROVEMENT-PROPOSAL.md`. |
+| E11 | Do active learning or reference-assisted revision provide benefits at larger scales or under other oracles? | Phase 11 found no meaningful advantage on small matched-total fixtures and no consistent Adaptive L# savings; this is not a universal negative. | Larger structured environments, alternative conformance oracles, repeated independent fixtures and total-cost accounting. | `PHASE10-CORRECTIONS-PHASE11.md` §2–3. |
 | E5-status | ~~Does automatic abstraction discovery generalize beyond c·x?~~ | **Partially addressed (Phase 9):** within-sort transfer is positive (A10.5) but cross-sort is rejected and list/recursive is unrepresentable — generality is bounded by sort/representation. | Test on a second same-sort family; add datatypes for lists. | `PHASE9-CROSS-DOMAIN-TRANSFER.md`. |
 
 ---
 
 ## Reproducibility & machine-readable evidence
-- **Consolidated report:** `TRIL-NEXUS-EVALUATION.md` (sections 1–21).
+- **Consolidated report:** `TRIL-NEXUS-EVALUATION.md` (sections 1–24, including Phase 11 corrections).
 - **Per-phase machine-readable evidence:** `results/evaluation-results.json`, `results/evidence.jsonl`,
   `results/independent_results.json`, `results/reproduce_nexus115.json`, `results/phase2_*.json`,
   `phase3-results.json` + `phase3-evidence.jsonl`, `phase4-results.json` + `phase4-evidence.jsonl`,
@@ -180,11 +220,15 @@ Source: Discussion #6, comments `20882173` (Dec 29) and `20899271` (Dec 30); ful
   root, not under `results/`**), `results/phase6-results.json` + `phase6-evidence.jsonl` +
   `phase6-scalability.json`, `results/phase7a-results.json` + `phase7a-evidence.jsonl`,
   `results/phase7b-results.json` + `phase7b-evidence.jsonl`, `results/phase8-results.json` +
-  `phase8-evidence.jsonl`, `results/task3-engine-verification.json`, `results/provenance-verification.json`.
-- **Repro scripts:** `scripts/01…11-*.ps1` (01 setup, 02 fetch, 03 phase1, 04 owner-run, 05 phase3,
-  06 phase5, 08 phase6, 09 phase7a, 10 phase7b, 11 phase8).
+  `phase8-evidence.jsonl`, `results/phase9-results.json` + `phase9-evidence.jsonl`,
+  `results/phase10-results.json` + `phase10-evidence.jsonl` (historical; see Phase 11 corrections),
+  `results/phase11-results.json` + `phase11-evidence.jsonl`, `results/task3-engine-verification.json`,
+  `results/provenance-verification.json`.
+- **Repro scripts:** `scripts/01…14-*.ps1` (01 setup, 02 fetch, 03 phase1, 04 owner-run, 05 phase3,
+  06 phase5, 08 phase6, 09 phase7a, 10 phase7b, 11 phase8, 12 phase9, 13 phase10, 14 phase11).
 - **Versioned experiments:** `experiment/PHASE3-LANGGEN-R1/`, `PHASE4-CONCEPT-R1/`,
   `PHASE5-ACQUISITION-R1/`, `PHASE6-NATIVE-BASELINE-R1/`, `PHASE7A-HRL-CAUSAL-R1/`,
-  `PHASE7B-SYGUS-R1/`, `PHASE8-INTEGRATED-R1/`.
+  `PHASE7B-SYGUS-R1/`, `PHASE8-INTEGRATED-R1/`, `PHASE9-ADAPTIVE-LEARNING-R1/`,
+  `PHASE10-ACTIVE-LEARNING-R1/`, `PHASE11-COGNITIVE-ARCH-R1/`.
 - **Dual-axis taxonomy** (capability × provenance) applied from Phase 6 onward; UNKNOWN/MISMATCH
   provenance is non-promotable. Historical Phase 1–5 verdicts preserved unchanged.

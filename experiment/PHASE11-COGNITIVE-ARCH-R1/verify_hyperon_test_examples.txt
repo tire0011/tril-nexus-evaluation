@@ -1,0 +1,7 @@
+Sanitized evidence copy of verify_hyperon_test_examples.log. Raw local log SHA-256: 3c36212c3bbbe61a2788d46fe21522927df5a1f9bcf76c0186351d9e79323ad9. Local paths/identity strings are replaced; Alchemy fixture and expected-observation payloads are redacted where applicable; generic test-case IDs, counts, and final status are retained; official test identifiers and detailed payloads are redacted.
+
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.306s
+
+OK

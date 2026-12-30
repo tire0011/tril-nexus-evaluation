@@ -1,0 +1,11 @@
+{
+  "artifact": "ICARUS public manual retrieval receipt",
+  "url": "http://www.isle.org/~langley/papers/manual.pdf",
+  "http_status": 200,
+  "bytes": 285890,
+  "sha256": "cb4a4885698c9b5773f6bb7e41c01ea955ed554e0c46808c658d3fa441684e0e",
+  "retrieved_utc": "2026-12-30T13:45:53.437350+00:00",
+  "manual_redistributed": false,
+  "implementation_executed": false,
+  "note": "Receipt records retrieval facts only; author documentation is not independent execution evidence."
+}

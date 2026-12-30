@@ -1,0 +1,5 @@
+# Separate target directories for the successful official Symbolic Alchemy suite.
+# These historical versions are required by the 2023 code's np.stack(generator) usage and by
+# compatibility with the installed SciPy binary; do not substitute them into the main TRIL venv.
+numpy==1.23.5
+scipy==1.10.1

@@ -1,0 +1,16 @@
+# Direct Phase 11 reference packages (Windows Python 3.11, isolated venv-phase11).
+# Install xminigrid with --no-deps first if dependency resolution pulls incompatible latest packages,
+# then install the explicitly recorded runtime dependencies from venv-phase11-freeze.txt as needed.
+soar-sml==9.6.5
+xminigrid==0.9.3
+hyperon==0.2.10
+ziglang==0.17.1
+jax==0.10.2
+jaxlib==0.10.2
+flax==0.12.8
+rich==15.0.0
+tqdm==4.70.2
+chex==0.1.92
+imageio==2.39.0
+imageio-ffmpeg==0.8.2
+optax==0.2.9

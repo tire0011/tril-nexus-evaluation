@@ -1,0 +1,16 @@
+Sanitized evidence copy of verify_hyperon_e2_states.log. Raw local log SHA-256: 94f7da23a06ad5c434417a5678b3f027af0a7aa4e7af1db3f5f085c26c880f1a. Local paths/identity strings are replaced; Alchemy fixture and expected-observation payloads are redacted where applicable; generic test-case IDs, counts, and final status are retained; official test identifiers and detailed payloads are redacted.
+
+[()]
+[()]
+[()]
+[()]
+[()]
+[()]
+[()]
+[()]
+[()]
+[()]
+[()]
+[()]
+[()]
+[()]

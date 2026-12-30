@@ -1,0 +1,6 @@
+Sanitized evidence copy of phase10_revision_reaudit_paired.log. Raw local log SHA-256: 8d894f92cfc375457f8bda0f029fe3bebb4dfd1387218208ab9dc07a81d1a1ed. Local paths/identity strings are replaced; Alchemy fixture and expected-observation payloads are redacted where applicable; generic test-case IDs, counts, and final status are retained; official test identifiers and detailed payloads are redacted.
+
+seed=99 detection=True complete_actions=1135 fresh=1074 adaptive=1154
+seed=100 detection=True complete_actions=1168 fresh=1126 adaptive=1087
+seed=101 detection=True complete_actions=1140 fresh=1063 adaptive=1071
+WROTE <WORKSPACE>\experiment\PHASE11-COGNITIVE-ARCH-R1\phase10_revision_reaudit_results.json

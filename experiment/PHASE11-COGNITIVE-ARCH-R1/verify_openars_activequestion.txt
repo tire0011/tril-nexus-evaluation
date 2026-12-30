@@ -1,0 +1,63 @@
+Sanitized evidence copy of verify_openars_activequestion.log. Raw local log SHA-256: 75270ec228f2824e8262b61312ae4384c606e6f3fea5ad573b753bcf7a60b156. Local paths/identity strings are replaced; Alchemy fixture and expected-observation payloads are redacted where applicable; generic test-case IDs, counts, and final status are retained; official test identifiers and detailed payloads are redacted.
+
+Input: <corridor --> location>. :|: occurrenceTime=1 Priority=1.000000 Stamp=[1] Truth: frequency=1.000000, confidence=0.900000
+Input: <({SELF} * kitchen) --> ^go>. :|: occurrenceTime=2 Priority=1.000000 Stamp=[2] Truth: frequency=1.000000, confidence=0.900000
+Input: <({cat} * kitchen) --> in>. :|: occurrenceTime=3 Priority=1.000000 Stamp=[3] Truth: frequency=1.000000, confidence=0.900000
+performing 120 inference steps:
+done with 120 additional inference steps.
+Input: <corridor --> location>. :|: occurrenceTime=124 Priority=1.000000 Stamp=[4] Truth: frequency=1.000000, confidence=0.900000
+Input: <({SELF} * bedroom) --> ^go>. :|: occurrenceTime=125 Priority=1.000000 Stamp=[5] Truth: frequency=1.000000, confidence=0.900000
+Input: <({cat} * bedroom) --> in>. :|: occurrenceTime=126 Priority=1.000000 Stamp=[6] Truth: frequency=1.000000, confidence=0.900000
+performing 120 inference steps:
+done with 120 additional inference steps.
+Input: <corridor --> location>. :|: occurrenceTime=247 Priority=1.000000 Stamp=[7] Truth: frequency=1.000000, confidence=0.900000
+Input: <({SELF} * livingroom) --> ^go>. :|: occurrenceTime=248 Priority=1.000000 Stamp=[8] Truth: frequency=1.000000, confidence=0.900000
+Comment: no cat this time, it doesn't like the livingroom :)
+performing 120 inference steps:
+done with 120 additional inference steps.
+Input: <corridor --> location>. :|: occurrenceTime=369 Priority=1.000000 Stamp=[9] Truth: frequency=1.000000, confidence=0.900000
+Input: <({SELF} * bedroom) --> ^go>. :|: occurrenceTime=370 Priority=1.000000 Stamp=[10] Truth: frequency=1.000000, confidence=0.900000
+Input: <({cat} * bedroom) --> in>. :|: occurrenceTime=371 Priority=1.000000 Stamp=[11] Truth: frequency=1.000000, confidence=0.900000
+performing 120 inference steps:
+done with 120 additional inference steps.
+Comment: Ok you are in corridor now
+Input: <corridor --> location>. :|: occurrenceTime=492 Priority=1.000000 Stamp=[12] Truth: frequency=1.000000, confidence=0.900000
+Comment: NARS, where is the cat?
+Comment: Passive question <({cat} * ?where) --> in>? :|: wouldn't trigger a decision
+Comment: Active question however does:
+Input: dt=0.000000 <(<({cat} * #1) --> in> &/ <({SELF} * #1) --> ^say>) =/> G>. Priority=1.000000 Stamp=[13] Truth: frequency=1.000000, confidence=0.900000
+Input: G! :|: occurrenceTime=494 Priority=1.000000 Stamp=[14] Truth: frequency=1.000000, confidence=0.900000
+decision expectation=0.556302 implication: <(<corridor --> location> &/ <({SELF} * kitchen) --> ^go>) =/> <({cat} * kitchen) --> in>>. Stamp=[1,3,2] Truth: frequency=1.000000 confidence=0.241351 dt=1.000000 precondition: <corridor --> location>. :|: Stamp=[12] Truth: frequency=1.000000 confidence=0.900000 occurrenceTime=492
+decision expectation=0.587329 implication: <(<corridor --> location> &/ <({SELF} * bedroom) --> ^go>) =/> <({cat} * bedroom) --> in>>. Stamp=[4,9,6,11,5,10] Truth: frequency=0.988890 confidence=0.391510 dt=1.000000 precondition: <corridor --> location>. :|: Stamp=[12] Truth: frequency=1.000000 confidence=0.900000 occurrenceTime=492
+^go executed with args ({SELF} * bedroom)
+Input: <({SELF} * bedroom) --> ^go>. :|: occurrenceTime=494 Priority=1.000000 Stamp=[15] Truth: frequency=1.000000, confidence=0.900000
+performing 120 inference steps:
+done with 120 additional inference steps.
+Comment: expected: ^go executed with args ({SELF} * bedroom)
+Comment: ok, feedback of NARS going to the bedroom, the cat is there!
+Input: <({cat} * bedroom) --> in>. :|: occurrenceTime=617 Priority=1.000000 Stamp=[16] Truth: frequency=1.000000, confidence=0.900000
+Input: G! :|: occurrenceTime=618 Priority=1.000000 Stamp=[17] Truth: frequency=1.000000, confidence=0.900000
+decision expectation=0.791600 implication: <(<({cat} * #1) --> in> &/ <({SELF} * #1) --> ^say>) =/> G>. Stamp=[13] Truth: frequency=1.000000 confidence=0.900000 dt=0.000000 precondition: <({cat} * bedroom) --> in>. :|: Stamp=[16] Truth: frequency=1.000000 confidence=0.900000 occurrenceTime=617
+^say executed with args ({SELF} * bedroom)
+Input: <({SELF} * bedroom) --> ^say>. :|: occurrenceTime=618 Priority=1.000000 Stamp=[18] Truth: frequency=1.000000, confidence=0.900000
+performing 10 inference steps:
+done with 10 additional inference steps.
+Comment: expected: ^say executed with args ({SELF} * bedroom)
+Statistics
+----------
+countConceptsMatchedTotal:	68
+countConceptsMatchedMax:	7
+countConceptsMatchedAverage:	0
+currentTime:			630
+total concepts:			12
+DeclarativeImplicationTableMaxItems:	0
+TemporalImplicationTableMaxItems:	2
+current average concept priority:	0.000131
+current average concept usefulness:	0.001576
+current belief events cnt:		0
+current goal events cnt:		0
+Count atomic terms used:		82
+current average belief event priority:	0.000000
+current average goal event priority:	0.000000
+Maximum chain length in concept hashtable: 1
+Maximum chain length in atoms hashtable: 2

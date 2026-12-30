@@ -1,0 +1,120 @@
+Sanitized evidence copy of verify_openars_plandeep.log. Raw local log SHA-256: 7dd0d7b9389d4b7ba68dc21ae0417f2f5bf6efc0e89822d1a02b8debfa295d6f. Local paths/identity strings are replaced; Alchemy fixture and expected-observation payloads are redacted where applicable; generic test-case IDs, counts, and final status are retained; official test identifiers and detailed payloads are redacted.
+
+Input: dt=0.000000 <(a &/ ^left) =/> b>. Priority=1.000000 Stamp=[1] Truth: frequency=1.000000, confidence=0.900000
+Input: dt=0.000000 <b =/> c>. Priority=1.000000 Stamp=[2] Truth: frequency=1.000000, confidence=0.900000
+Input: dt=0.000000 <c =/> d>. Priority=1.000000 Stamp=[3] Truth: frequency=1.000000, confidence=0.900000
+Input: dt=0.000000 <d =/> e>. Priority=1.000000 Stamp=[4] Truth: frequency=1.000000, confidence=0.900000
+Input: dt=0.000000 <e =/> f>. Priority=1.000000 Stamp=[5] Truth: frequency=1.000000, confidence=0.900000
+Input: dt=0.000000 <f =/> g>. Priority=1.000000 Stamp=[6] Truth: frequency=1.000000, confidence=0.900000
+Input: dt=0.000000 <g =/> h>. Priority=1.000000 Stamp=[7] Truth: frequency=1.000000, confidence=0.900000
+Input: dt=0.000000 <x =/> g>. Priority=1.000000 Stamp=[8] Truth: frequency=1.000000, confidence=0.900000
+Input: dt=0.000000 <y =/> g>. Priority=1.000000 Stamp=[9] Truth: frequency=1.000000, confidence=0.900000
+Input: dt=0.000000 <z =/> g>. Priority=1.000000 Stamp=[10] Truth: frequency=1.000000, confidence=0.900000
+Input: dt=0.000000 <w =/> g>. Priority=1.000000 Stamp=[11] Truth: frequency=1.000000, confidence=0.900000
+Input: dt=0.000000 <x =/> f>. Priority=1.000000 Stamp=[12] Truth: frequency=1.000000, confidence=0.900000
+Input: dt=0.000000 <y =/> f>. Priority=1.000000 Stamp=[13] Truth: frequency=1.000000, confidence=0.900000
+Input: dt=0.000000 <z =/> f>. Priority=1.000000 Stamp=[14] Truth: frequency=1.000000, confidence=0.900000
+Input: dt=0.000000 <w =/> f>. Priority=1.000000 Stamp=[15] Truth: frequency=1.000000, confidence=0.900000
+Input: dt=0.000000 <x =/> e>. Priority=1.000000 Stamp=[16] Truth: frequency=1.000000, confidence=0.900000
+Input: dt=0.000000 <y =/> e>. Priority=1.000000 Stamp=[17] Truth: frequency=1.000000, confidence=0.900000
+Input: dt=0.000000 <z =/> e>. Priority=1.000000 Stamp=[18] Truth: frequency=1.000000, confidence=0.900000
+Input: dt=0.000000 <w =/> e>. Priority=1.000000 Stamp=[19] Truth: frequency=1.000000, confidence=0.900000
+Input: dt=0.000000 <x =/> d>. Priority=1.000000 Stamp=[20] Truth: frequency=1.000000, confidence=0.900000
+Input: dt=0.000000 <y =/> d>. Priority=1.000000 Stamp=[21] Truth: frequency=1.000000, confidence=0.900000
+Input: dt=0.000000 <z =/> d>. Priority=1.000000 Stamp=[22] Truth: frequency=1.000000, confidence=0.900000
+Input: dt=0.000000 <w =/> d>. Priority=1.000000 Stamp=[23] Truth: frequency=1.000000, confidence=0.900000
+Input: dt=0.000000 <x =/> c>. Priority=1.000000 Stamp=[24] Truth: frequency=1.000000, confidence=0.900000
+Input: dt=0.000000 <y =/> c>. Priority=1.000000 Stamp=[25] Truth: frequency=1.000000, confidence=0.900000
+Input: dt=0.000000 <z =/> c>. Priority=1.000000 Stamp=[26] Truth: frequency=1.000000, confidence=0.900000
+Input: dt=0.000000 <w =/> c>. Priority=1.000000 Stamp=[27] Truth: frequency=1.000000, confidence=0.900000
+Input: dt=0.000000 <x =/> b>. Priority=1.000000 Stamp=[28] Truth: frequency=1.000000, confidence=0.900000
+Input: dt=0.000000 <y =/> b>. Priority=1.000000 Stamp=[29] Truth: frequency=1.000000, confidence=0.900000
+Input: dt=0.000000 <z =/> b>. Priority=1.000000 Stamp=[30] Truth: frequency=1.000000, confidence=0.900000
+Input: dt=0.000000 <w =/> b>. Priority=1.000000 Stamp=[31] Truth: frequency=1.000000, confidence=0.900000
+Input: dt=0.000000 <x =/> h>. Priority=1.000000 Stamp=[32] Truth: frequency=1.000000, confidence=0.900000
+Input: dt=0.000000 <y =/> h>. Priority=1.000000 Stamp=[33] Truth: frequency=1.000000, confidence=0.900000
+Input: dt=0.000000 <z =/> h>. Priority=1.000000 Stamp=[34] Truth: frequency=1.000000, confidence=0.900000
+Input: dt=0.000000 <w =/> h>. Priority=1.000000 Stamp=[35] Truth: frequency=1.000000, confidence=0.900000
+Input: a. :|: occurrenceTime=36 Priority=1.000000 Stamp=[36] Truth: frequency=1.000000, confidence=0.900000
+Selected: a. :|: occurrenceTime=36 Priority=1.000000 Stamp=[36] Truth: frequency=1.000000, confidence=0.900000
+Input: h! :|: occurrenceTime=37 Priority=1.000000 Stamp=[37] Truth: frequency=1.000000, confidence=0.900000
+Selected: h! :|: occurrenceTime=37 Priority=1.000000 Stamp=[37] Truth: frequency=1.000000, confidence=0.900000
+Derived: g! :|: occurrenceTime=37 Priority=0.905000 Stamp=[37,7] Truth: frequency=1.000000, confidence=0.810000
+Derived: x! :|: occurrenceTime=37 Priority=0.905000 Stamp=[37,32] Truth: frequency=1.000000, confidence=0.810000
+Derived: y! :|: occurrenceTime=37 Priority=0.905000 Stamp=[37,33] Truth: frequency=1.000000, confidence=0.810000
+Derived: z! :|: occurrenceTime=37 Priority=0.905000 Stamp=[37,34] Truth: frequency=1.000000, confidence=0.810000
+Derived: w! :|: occurrenceTime=37 Priority=0.905000 Stamp=[37,35] Truth: frequency=1.000000, confidence=0.810000
+Selected: x! :|: occurrenceTime=37 Priority=0.905000 Stamp=[37,32] Truth: frequency=1.000000, confidence=0.810000
+performing 20 inference steps:
+Selected: g! :|: occurrenceTime=37 Priority=0.904910 Stamp=[37,7] Truth: frequency=1.000000, confidence=0.810000
+Derived: f! :|: occurrenceTime=38 Priority=0.782294 Stamp=[37,6,7] Truth: frequency=1.000000, confidence=0.729000
+Derived: x! :|: occurrenceTime=38 Priority=0.782294 Stamp=[37,8,7] Truth: frequency=1.000000, confidence=0.729000
+Derived: y! :|: occurrenceTime=38 Priority=0.782294 Stamp=[37,9,7] Truth: frequency=1.000000, confidence=0.729000
+Derived: z! :|: occurrenceTime=38 Priority=0.782294 Stamp=[37,10,7] Truth: frequency=1.000000, confidence=0.729000
+Derived: w! :|: occurrenceTime=38 Priority=0.782294 Stamp=[37,11,7] Truth: frequency=1.000000, confidence=0.729000
+Selected: x! :|: occurrenceTime=38 Priority=0.782294 Stamp=[37,8,7] Truth: frequency=1.000000, confidence=0.729000
+Selected: y! :|: occurrenceTime=37 Priority=0.904819 Stamp=[37,33] Truth: frequency=1.000000, confidence=0.810000
+Selected: f! :|: occurrenceTime=38 Priority=0.782216 Stamp=[37,6,7] Truth: frequency=1.000000, confidence=0.729000
+Derived: e! :|: occurrenceTime=39 Priority=0.647714 Stamp=[37,5,6,7] Truth: frequency=1.000000, confidence=0.656100
+Derived: x! :|: occurrenceTime=39 Priority=0.647714 Stamp=[37,12,6,7] Truth: frequency=1.000000, confidence=0.656100
+Derived: y! :|: occurrenceTime=39 Priority=0.647714 Stamp=[37,13,6,7] Truth: frequency=1.000000, confidence=0.656100
+Derived: z! :|: occurrenceTime=39 Priority=0.647714 Stamp=[37,14,6,7] Truth: frequency=1.000000, confidence=0.656100
+Derived: w! :|: occurrenceTime=39 Priority=0.647714 Stamp=[37,15,6,7] Truth: frequency=1.000000, confidence=0.656100
+Selected: x! :|: occurrenceTime=39 Priority=0.647714 Stamp=[37,12,6,7] Truth: frequency=1.000000, confidence=0.656100
+Selected: z! :|: occurrenceTime=37 Priority=0.904729 Stamp=[37,34] Truth: frequency=1.000000, confidence=0.810000
+Selected: y! :|: occurrenceTime=38 Priority=0.782138 Stamp=[37,9,7] Truth: frequency=1.000000, confidence=0.729000
+Selected: e! :|: occurrenceTime=39 Priority=0.647649 Stamp=[37,5,6,7] Truth: frequency=1.000000, confidence=0.656100
+Derived: d! :|: occurrenceTime=40 Priority=0.515040 Stamp=[37,4,5,6,7] Truth: frequency=1.000000, confidence=0.590490
+Derived: x! :|: occurrenceTime=40 Priority=0.515040 Stamp=[37,16,5,6,7] Truth: frequency=1.000000, confidence=0.590490
+Derived: y! :|: occurrenceTime=40 Priority=0.515040 Stamp=[37,17,5,6,7] Truth: frequency=1.000000, confidence=0.590490
+Derived: z! :|: occurrenceTime=40 Priority=0.515040 Stamp=[37,18,5,6,7] Truth: frequency=1.000000, confidence=0.590490
+Derived: w! :|: occurrenceTime=40 Priority=0.515040 Stamp=[37,19,5,6,7] Truth: frequency=1.000000, confidence=0.590490
+Selected: x! :|: occurrenceTime=40 Priority=0.515040 Stamp=[37,16,5,6,7] Truth: frequency=1.000000, confidence=0.590490
+Selected: w! :|: occurrenceTime=37 Priority=0.904638 Stamp=[37,35] Truth: frequency=1.000000, confidence=0.810000
+Selected: z! :|: occurrenceTime=38 Priority=0.782060 Stamp=[37,10,7] Truth: frequency=1.000000, confidence=0.729000
+Selected: y! :|: occurrenceTime=39 Priority=0.647584 Stamp=[37,13,6,7] Truth: frequency=1.000000, confidence=0.656100
+Selected: d! :|: occurrenceTime=40 Priority=0.514988 Stamp=[37,4,5,6,7] Truth: frequency=1.000000, confidence=0.590490
+Derived: c! :|: occurrenceTime=41 Priority=0.394337 Stamp=[37,3,4,5,6,7] Truth: frequency=1.000000, confidence=0.531441
+Derived: x! :|: occurrenceTime=41 Priority=0.394337 Stamp=[37,20,4,5,6,7] Truth: frequency=1.000000, confidence=0.531441
+Derived: y! :|: occurrenceTime=41 Priority=0.394337 Stamp=[37,21,4,5,6,7] Truth: frequency=1.000000, confidence=0.531441
+Derived: z! :|: occurrenceTime=41 Priority=0.394337 Stamp=[37,22,4,5,6,7] Truth: frequency=1.000000, confidence=0.531441
+Derived: w! :|: occurrenceTime=41 Priority=0.394337 Stamp=[37,23,4,5,6,7] Truth: frequency=1.000000, confidence=0.531441
+Selected: x! :|: occurrenceTime=41 Priority=0.394337 Stamp=[37,20,4,5,6,7] Truth: frequency=1.000000, confidence=0.531441
+Selected: w! :|: occurrenceTime=38 Priority=0.781981 Stamp=[37,11,7] Truth: frequency=1.000000, confidence=0.729000
+Selected: z! :|: occurrenceTime=39 Priority=0.647520 Stamp=[37,14,6,7] Truth: frequency=1.000000, confidence=0.656100
+Selected: y! :|: occurrenceTime=40 Priority=0.514937 Stamp=[37,17,5,6,7] Truth: frequency=1.000000, confidence=0.590490
+Selected: c! :|: occurrenceTime=41 Priority=0.394298 Stamp=[37,3,4,5,6,7] Truth: frequency=1.000000, confidence=0.531441
+Derived: b! :|: occurrenceTime=42 Priority=0.291445 Stamp=[37,2,3,4,5,6,7] Truth: frequency=1.000000, confidence=0.478297
+Derived: x! :|: occurrenceTime=42 Priority=0.291445 Stamp=[37,24,3,4,5,6,7] Truth: frequency=1.000000, confidence=0.478297
+Derived: y! :|: occurrenceTime=42 Priority=0.291445 Stamp=[37,25,3,4,5,6,7] Truth: frequency=1.000000, confidence=0.478297
+Derived: z! :|: occurrenceTime=42 Priority=0.291445 Stamp=[37,26,3,4,5,6,7] Truth: frequency=1.000000, confidence=0.478297
+Derived: w! :|: occurrenceTime=42 Priority=0.291445 Stamp=[37,27,3,4,5,6,7] Truth: frequency=1.000000, confidence=0.478297
+Selected: x! :|: occurrenceTime=42 Priority=0.291445 Stamp=[37,24,3,4,5,6,7] Truth: frequency=1.000000, confidence=0.478297
+Selected: w! :|: occurrenceTime=39 Priority=0.647455 Stamp=[37,15,6,7] Truth: frequency=1.000000, confidence=0.656100
+Selected: z! :|: occurrenceTime=40 Priority=0.514885 Stamp=[37,18,5,6,7] Truth: frequency=1.000000, confidence=0.590490
+Selected: y! :|: occurrenceTime=41 Priority=0.394258 Stamp=[37,21,4,5,6,7] Truth: frequency=1.000000, confidence=0.531441
+Selected: b! :|: occurrenceTime=42 Priority=0.291415 Stamp=[37,2,3,4,5,6,7] Truth: frequency=1.000000, confidence=0.478297
+decision expectation=0.540624 implication: <(a &/ ^left) =/> b>. Stamp=[1] Truth: frequency=1.000000 confidence=0.900000 dt=0.000000 precondition: a. :|: Stamp=[36] Truth: frequency=1.000000 confidence=0.900000 occurrenceTime=36
+^left executed with args 
+Input: ^left. :|: occurrenceTime=43 Priority=1.000000 Stamp=[38] Truth: frequency=1.000000, confidence=0.900000
+Selected: ^left. :|: occurrenceTime=43 Priority=1.000000 Stamp=[38] Truth: frequency=1.000000, confidence=0.900000
+done with 20 additional inference steps.
+Comment: expected: ^left executed with args
+Statistics
+----------
+countConceptsMatchedTotal:	3
+countConceptsMatchedMax:	1
+countConceptsMatchedAverage:	0
+currentTime:			59
+total concepts:			13
+DeclarativeImplicationTableMaxItems:	0
+TemporalImplicationTableMaxItems:	5
+current average concept priority:	0.000067
+current average concept usefulness:	0.002988
+current belief events cnt:		0
+current goal events cnt:		0
+Count atomic terms used:		85
+current average belief event priority:	0.000000
+current average goal event priority:	0.000000
+Maximum chain length in concept hashtable: 1
+Maximum chain length in atoms hashtable: 2

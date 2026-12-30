@@ -1,0 +1,19 @@
+{
+  "artifact": "XLand-MiniGrid trivial-21k dataset provenance receipt",
+  "dataset": "trivial-21k",
+  "dataset_filename": "trivial_21k",
+  "dataset_url": "https://huggingface.co/datasets/Howuhh/xland_minigrid/resolve/main/trivial_21k",
+  "dataset_bytes": 134954,
+  "dataset_sha256": "36b11a3aaec1d00d768283644d978a93897d3bf93f15415dcfa1b1c083878086",
+  "cache_relative_path": "external/phase11/xland-cache/trivial_21k",
+  "dataset_license": "Apache-2.0",
+  "dataset_license_verified": true,
+  "license_source_url": "https://huggingface.co/datasets/Howuhh/xland_minigrid/raw/main/README.md",
+  "license_source_sha256": "98b45ea81164d1e1a1dd82255207053b15cd6c69d922a1c5cf3387ce604d4b74",
+  "license_source_bytes": 28,
+  "dataset_api_url": "https://huggingface.co/api/datasets/Howuhh/xland_minigrid",
+  "dataset_api_commit_sha": "430ac76a22b99d860c39944d6904d6d4cc2763e4",
+  "dataset_api_response_sha256": "451a73067bea7895f15dbbb89cfee57552c92b1e476e0adfe44e830d44ca5f4c",
+  "retrieved_utc": "2026-12-30T13:40:13.351647+00:00",
+  "retrieval_note": "Official README license tag and API metadata were retrieved read-only; dataset bytes were reused from the existing local cache and hashed before any deserialization. Dataset and ruleset contents are not redistributed."
+}

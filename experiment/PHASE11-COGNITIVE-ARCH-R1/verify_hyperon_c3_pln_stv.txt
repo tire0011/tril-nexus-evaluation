@@ -1,0 +1,7 @@
+Sanitized evidence copy of verify_hyperon_c3_pln_stv.log. Raw local log SHA-256: 86127408b7b2eb626dfcb8e5b4a91097501246cd79325c980f64be7dab661340. Local paths/identity strings are replaced; Alchemy fixture and expected-observation payloads are redacted where applicable; generic test-case IDs, counts, and final status are retained; official test identifiers and detailed payloads are redacted.
+
+[()]
+[()]
+[()]
+[()]
+[()]

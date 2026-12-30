@@ -6,8 +6,14 @@ evaluator's *original* reports, experimental harnesses, frozen test sets, reprod
 scripts, and evidence. It does **not** redistribute the upstream project, its source code,
 or its model checkpoints.
 
-> **Status:** Published in `tire0011/tril-nexus-evaluation`. The independent evaluation, experimental
-> implementations and evidence are available for review and reproduction.
+> **Status:** Phases 1–9 are published in `tire0011/tril-nexus-evaluation`; Phase 10 is a local commit
+> pending publication review; **Phase 11 is local only and not pushed**. No push or upstream comment is
+> performed by the Phase 11 runner.
+>
+> **Historical-claim notice:** original phase reports are preserved. Later corrections govern current
+> conclusions: component-scoped absence is not architecture-wide absence, missing artifacts are not
+> negative capability results, fixture-bound comparisons are not universal, and Phase 10's original
+> efficiency/environment headlines are superseded by `PHASE10-CORRECTIONS-PHASE11.md`.
 
 ---
 
@@ -17,7 +23,7 @@ or its model checkpoints.
 |---|---|
 | Project | TRIL-Nexus |
 | Repository | https://github.com/DragOOneD01/TRIL-Nexus |
-| Commit evaluated | `91e14de5a00123b599ab3a6c4228b9351dd6d887` (pinned, Phases 1–5); `9f7b6c44…` (Task 2/3); `06fea2940a991c0231ee3426b346e583097cd8bc` (Phase 6) |
+| Commits evaluated | `91e14de5a00123b599ab3a6c4228b9351dd6d887` (Phases 1–5); `9f7b6c44…` (Task 2/3 and Phase 7A); `06fea2940a991c0231ee3426b346e583097cd8bc` (Phases 6–10); `d4a53b14714d93a7deb8ae14088c5ec6c57d5215` (Phase 11 current-source audit) |
 | Upstream license | **AGPL-3.0-only** (see `THIRD-PARTY-NOTICES.md`) |
 | Redistributed here? | **No.** Upstream source, checkpoints, and LFS artifacts are *not* included. |
 
@@ -36,15 +42,8 @@ or its model checkpoints.
   (inference-time, no retraining) lifts unseen-entity parsing from **0.045 → 1.000**, matching
   the deterministic baseline, with unchanged parameters. Constrained decoding adds only partial
   abstention; fabrication on well-formed-but-unsupported input remains.
-- **Phase 4 (concept learning):** native mechanisms **store/retrieve/persist** assertions but
-  perform **no inheritance/transfer/reconsideration** — *storing an assertion is not demonstrated
-  semantic learning*. Full concept inheritance is shown only by a clearly-labeled **adapter**
-  reference, not a native capability. Includes a component-level interactive playground.
-- **Phase 5 (autonomous competency acquisition):** native TRIL **cannot induce** new
-  competencies from examples (0/5) — its acquisition is **import-based**. A minimal, clearly-labeled
-  **adapter** adds hypothesis generation + search, letting the native formal VM **induce, verify,
-  persist, compose, and actively learn** rules (5/5, holdout 1.0), with memory O(N) and ~O(1)
-  retrieval/acquisition up to N=1000. Hypothesis generation remains adapter-provided, not native.
+- **Phase 4 (concept learning):** in the tested Phase 4 interface, native mechanisms **store/retrieve/persist** assertions but did not expose **inheritance/transfer/reconsideration** — *storing an assertion is not demonstrated semantic learning there*. Integrated native absence remains **UNKNOWN**. Full concept inheritance is shown only by a clearly-labeled **adapter** reference, not a native capability. Includes a component-level interactive playground.
+- **Phase 5 (autonomous competency acquisition):** in the tested Phase 5 native interface, TRIL **did not induce** new competencies from examples (0/5) — its acquisition was **import-based** there; integrated native absence remains **UNKNOWN**. A minimal, clearly-labeled **adapter** adds hypothesis generation + search, letting the native formal VM **induce, verify, persist, compose, and actively learn** rules (5/5, holdout 1.0), with memory O(N) and ~O(1) retrieval/acquisition up to N=1000. Hypothesis generation remains adapter-provided, not native.
 - **Task 1 (provenance investigation):** the maintainer's initial hypothesis that the 015H/015IR2
   mismatch is caused by **Git LFS pointer files was disproven** (the files are real JSON, byte-identical
   to the committed LFS objects). The root cause was initially mis-diagnosed as a stale-provenance
@@ -56,23 +55,27 @@ or its model checkpoints.
   original CRLF bytes; a fresh clone + `git lfs pull` now reproduces all recorded hashes (independently
   validated). See `PROVENANCE-VERIFICATION.md`.
 - **Task 3 (integrated Engine verification):** on the corrected commit `9f7b6c4` the full Engine (NEXUS-078) **now boots and passes its own integrity checks** — both Phase-2 blockers resolved (provenance fixed upstream; undeclared `spacy`/`transformers` installed in a dedicated venv). The cognitive pipeline is **fully native** (no external pretrained model used). Native language encoder is **open-vocabulary** at the encoding level. Behavioural evaluation (acquisition/sealed exams/scoring) remains **owner-run**. See `TASK3-INTEGRATED-ENGINE-VERIFICATION.md`.
-- **Phase 6 (native cognitive learning, integration & scalability; upstream `06fea294`):** the **native symbolic core is genuinely functional** — `nexus015g` formal-VM self-test **17/17 PASS** and an independent probe **12 PASS / 1 NOT_RUN** confirm native prerequisite discovery, execution, transfer to unseen inputs, composition *execution*, abstention, and fresh-process persistence. But **native induction and native revision are confirmed absent** (executed), and every upstream "learning"/"selection"/"binding" result in NEXUS-118–143R1 is **externally driven**: hypothesis generation, selection semantics, graph construction, and retraction are external Python, and the NEXUS-125–128 "HRL Frontier selection" is **observationally equivalent to deterministic graph algorithms** (the frozen Frontier is a real neural model but not causally decisive in any reported case). Native-store **scalability is clean** (memory O(N) at 226 B/procedure; acquisition/retrieval O(1); retention intact to N=10,000). Most upstream quantitative claims are **not independently re-verifiable** from the published snapshot (checkpoints/run artifacts largely unpublished) — marked **BLOCKED / UNKNOWN-provenance**, a provenance gap rather than a failed capability. See `PHASE6-NATIVE-COGNITIVE-LEARNING.md`.
+- **Phase 6 (native cognitive learning, integration & scalability; upstream `06fea294`):** the **native symbolic core is genuinely functional** — `nexus015g` formal-VM self-test **17/17 PASS** and an independent probe **12 PASS / 1 NOT_RUN** confirm native prerequisite discovery, execution, transfer to unseen inputs, composition *execution*, abstention, and fresh-process persistence. But the tested **`nexus015g` induction/revision interfaces are absent** (executed), while related mechanisms exist in other current lineages; many upstream "learning"/"selection"/"binding" result in NEXUS-118–143R1 is **externally driven**: hypothesis generation, selection semantics, graph construction, and retraction are external Python, and the NEXUS-125–128 "HRL Frontier selection" was **observationally equivalent to deterministic graph algorithms on the inspected fixtures** (this does not establish universal uselessness or absence of contribution). Native-store measurements were **consistent with** memory O(N) at 226 B/procedure and exact-key acquisition/retrieval O(1) over the tested range (retention intact to N=10,000), not an asymptotic proof or a semantic-retrieval result. Most upstream quantitative claims are **not independently re-verifiable** from the published snapshot (checkpoints/run artifacts largely unpublished) — marked **BLOCKED / UNKNOWN-provenance**, a provenance gap rather than a failed capability. See `PHASE6-NATIVE-COGNITIVE-LEARNING.md`.
 - **Phase 7A (HRL Frontier causal contribution; frozen checkpoints, hash-verified):** on **answer-free** graph fixtures (ground truth from an independent BFS oracle; no winner encoded into topology), the learned Frontier is a **genuine reasoner** — **100% accuracy (sd 0)** across 8 topologies × 4 sizes × 2 seeds, label-permutation invariant, robust to irrelevant nodes, graceful on incomplete evidence, and far above trivial heuristics — **but it provides no computational advantage over classical BFS** (~1000–1500× slower at equal accuracy, and hard-capped at 16 nodes). Integrating newer acquisition through HRL selection is **not justified now**. Phase 6 was independently reviewed, corrected (scope/fixture-bound/asymptotic caveats), and **published** (`27c942e`). See `PHASE7A-HRL-CAUSAL-EVALUATION.md`.
-- **Phase 7B (established benchmarks — CORRECTED):** an earlier draft prematurely called cvc5/DreamCoder "blocked." Reassessment with official APIs: **cvc5's Python synthesis API works** (`Solver(TermManager())`+`sygus` option) and **Stitch** (`stitch-core`, MIT, Windows wheel) **discovers hierarchical abstractions** (1.60× compression). A **comparative evaluation** shows a Stitch-learned library gives **~800× subsequent-synthesis speedup** on compositional tasks (cvc5 base c=32→~30s vs library c=32→0.037s), while native TRIL **executes/verifies** correctly but **cannot synthesize**. MiniGrid interactive smoke test passes. Phase 6 zero-byte files recovered from git and findings re-verified. See `PHASE7B-ESTABLISHED-BENCHMARKS.md` and `PHASE8-PROPOSAL.md`.
-- **Phase 8 (integrated continual learning — cvc5 + Stitch + native TRIL VM; committed locally `c3c6114`):** the full cycle runs **end-to-end** (cvc5 synthesizes → independent holdout verification → native VM executes/confirms → provenance persistence → Stitch discovers abstractions from solved-so-far → mechanical lambda-lifting conversion, fidelity-checked → later tasks faster). The **B-vs-C control** tempers the Phase-7B claim: hand-supplied `double` alone gives **~919×**, Stitch **autonomously rediscovers `double`** (~179×, genuine automatic learning, no hand-selection), but automatic discovery is **~5× less efficient** than optimal hand-selection because the unfiltered library carries redundant abstractions. Mechanical Stitch→cvc5 conversion is **lossy but sound** (curried/higher-order abstractions rejected; free-var lambda-lifting preserves variable-sharing). Native VM **executes/verifies/persists but cannot synthesize**; discovery stays external. See `PHASE8-INTEGRATED-LEARNING.md`.
-- **Phase 9 (adaptive knowledge selection, transfer & revision; committed locally `c3c6114`):** **adaptive utility-based selection prevents degradation** as the library grows (complete library 15× slower, adaptive flat); **random selection can catastrophically fail** (timeout); **type compatibility ≠ predictive utility**. Orchestration-level **revision** (JTMS-inspired) detects/retracts-archives/cascades/reverifies/preserves, distinguishing empirical-hypothesis correction from verified-procedure context-invalidation. Cross-domain transfer is **bounded by sort/representation** (within-sort positive; cross-sort rejected; list unrepresentable). Objectively, a plain **Python evaluator is ~92× faster** than the native Peano VM; native synthesis/revision remain absent. See `PHASE9-ADAPTIVE-KNOWLEDGE-SELECTION.md`, `PHASE9-CROSS-DOMAIN-TRANSFER.md`, `PHASE9-KNOWLEDGE-REVISION.md`.
-- **Phase 10 (autonomous experimental learning — AALpy active automata learning; committed locally):** reusing the established **AALpy 2.1.0** library (no custom benchmark/algorithm), active **L\*** autonomously learned fully correct predictive models of unknown stateful systems (held-out acc 1.00 on all seeds) with **43–48 membership queries** — **~6–8× more interaction-efficient** than passive RPNI (0.69–0.99 at matched budget) or random exploration. Learned models **persist** across process restarts; **rule changes are detected** via misprediction (acc 1.00→0.565) and **corrected by re-learning**; **no cross-environment transfer (0.00)** — memorization ≠ meta-learning. Symbolic Alchemy / XLand-MiniGrid are **not on PyPI** (blocked). Critically, **all learning is AALpy's (external)** — native TRIL has **no active-learning capability** (UNSUPPORTED). See `PHASE10-AUTONOMOUS-EXPERIMENTAL-LEARNING.md`, `PHASE10-ENVIRONMENT-MODEL-LEARNING.md`.
+- **Phase 7B (established benchmarks — CORRECTED):** an earlier draft prematurely called cvc5/DreamCoder "blocked." Reassessment with official APIs: **cvc5's Python synthesis API works** (`Solver(TermManager())`+`sygus` option) and **Stitch** (`stitch-core`, MIT, Windows wheel) **discovers hierarchical abstractions** (1.60× compression). A **comparative evaluation** shows a Stitch-learned library gives **~800× subsequent-synthesis speedup** on compositional tasks (cvc5 base c=32→~30s vs library c=32→0.037s), while the tested native TRIL VM **executes/verifies** correctly but **does not synthesize through that interface**. MiniGrid interactive smoke test passes. Phase 6 zero-byte files recovered from git and findings re-verified. See `PHASE7B-ESTABLISHED-BENCHMARKS.md` and `PHASE8-PROPOSAL.md`.
+- **Phase 8 (integrated continual learning — cvc5 + Stitch + native TRIL VM; committed locally `c3c6114`):** the full cycle runs **end-to-end** (cvc5 synthesizes → independent holdout verification → native VM executes/confirms → provenance persistence → Stitch discovers abstractions from solved-so-far → mechanical lambda-lifting conversion, fidelity-checked → later tasks faster). The **B-vs-C control** tempers the Phase-7B claim: hand-supplied `double` alone gives **~919×**, Stitch **autonomously rediscovers `double`** (~179×, genuine automatic learning, no hand-selection), but automatic discovery is **~5× less efficient** than optimal hand-selection because the unfiltered library carries redundant abstractions. Mechanical Stitch→cvc5 conversion is **lossy but sound** (curried/higher-order abstractions rejected; free-var lambda-lifting preserves variable-sharing). The tested native VM **executes/verifies/persists but does not synthesize through that interface**; discovery stays external. See `PHASE8-INTEGRATED-LEARNING.md`.
+- **Phase 9 (adaptive knowledge selection, transfer & revision; committed locally `c3c6114`):** **adaptive utility-based selection prevents degradation** as the library grows (complete library 15× slower, adaptive flat); **random selection can catastrophically fail** (timeout); **type compatibility ≠ predictive utility**. Orchestration-level **revision** (JTMS-inspired) detects/retracts-archives/cascades/reverifies/preserves, distinguishing empirical-hypothesis correction from verified-procedure context-invalidation. Cross-domain transfer is **bounded by sort/representation** (within-sort positive; cross-sort rejected; list unrepresentable). Objectively, a plain **Python evaluator is ~92× faster** than the native Peano VM; the tested native VM synthesis/revision interfaces remain absent; other current lineages contain related hybrid/external mechanisms. See `PHASE9-ADAPTIVE-KNOWLEDGE-SELECTION.md`, `PHASE9-CROSS-DOMAIN-TRANSFER.md`, `PHASE9-KNOWLEDGE-REVISION.md`.
+- **Phase 10 (autonomous experimental learning — corrected in Phase 11):** AALpy 2.1.0 learned finite-state models and persisted them, but the original **6–8× active-learning headline is withdrawn**. With total actions/resets matched and identical held-out sequences, active/passive-total mean accuracy was **0.998125/0.995000** at budget 250 and **1.0/1.0** at budgets 1000/5000 (11/12 pairs exactly equal). Original adaptation was complete relearning; Adaptive L# showed no consistent total-cost savings. Official **XLand-MiniGrid (`xminigrid`)** and **Symbolic Alchemy** now run locally; Alchemy passed **88/88 official tests** after canonical binary/dependency setup. All learning remains external to TRIL; `nexus015g` findings are component-scoped. See `PHASE10-CORRECTIONS-PHASE11.md` (authoritative) and the preserved original Phase 10 reports.
+- **Phase 11 (cognitive architectures and current TRIL map; local only, not pushed):** official **Soar** chunking ablation produced 1 versus 0 new productions; **OpenNARS** C tests/four examples and **Hyperon** scripts/tests passed; **ICARUS** remains documentation-only (`NOT_RUN / UNKNOWN`). Current TRIL source `d4a53b1` contains bounded/external/hybrid induction, planning, memory, verification and revision mechanisms, so architecture-wide claims that no related mechanism exists are unsupported; narrower integrated-native absence remains UNKNOWN. Several current upstream reports are explicitly FAIL or artifact-limited and remain non-promotable. The smallest proposed next experiment is source-gated **native verified-derivation chunking** with independent equivalence, reuse, persistence and negative controls — **NOT_RUN**, no TRIL modification. See `PHASE11-COGNITIVE-ARCHITECTURE-RESEARCH.md`, `PHASE11-TRIL-MECHANISM-MAP.md`, and `PHASE11-TRIL-IMPROVEMENT-PROPOSAL.md`.
 
-**Bottom line:** TRIL-Nexus is a substantial, well-documented body of work, but its *demonstrated*
-capabilities are narrow and domain-bound; the integrated general-cognitive claim is not reproduced
-from the public snapshot. All negative findings and limitations are preserved in the reports.
+**Bottom line:** TRIL-Nexus is a substantial body of work with native symbolic execution/storage and many
+bounded, hybrid, and external mechanisms. Current evidence does not reproduce an integrated general-
+cognitive claim or an open-ended native learning path, but it also does not support blanket statements
+that induction, revision, planning, or memory are absent throughout the architecture. Capability and
+provenance are reported independently; missing artifacts remain non-promotable rather than negative
+cognitive results. All positive, negative, historical, and corrected findings are preserved.
 
 ## Repository layout
 
 ```
 tril-nexus-evaluation/
 ├── README.md, LICENSE, THIRD-PARTY-NOTICES.md, .gitignore
-├── TRIL-NEXUS-EVALUATION.md              # consolidated report (Phases 1–5 + Task 1)
+├── TRIL-NEXUS-EVALUATION.md              # consolidated report (Phases 1–24 + historical corrections)
 ├── PHASE3-LANGUAGE-GENERALIZATION.md     # Phase 3 report
 ├── PHASE4-INCREMENTAL-CONCEPT-LEARNING.md# Phase 4 report
 ├── PHASE4-EXAMPLE-SCENARIOS.md           # playground scenarios/instructions
@@ -96,7 +99,12 @@ tril-nexus-evaluation/
 ├── PHASE9-KNOWLEDGE-REVISION.md            # Phase 9: dependency-tracking knowledge revision (JTMS-inspired)
 ├── PHASE10-AUTONOMOUS-EXPERIMENTAL-LEARNING.md  # Phase 10: autonomous active learning (AALpy) + comparative eval
 ├── PHASE10-ENVIRONMENT-MODEL-LEARNING.md       # Phase 10: environment assessment + model-learning details
-├── PHASE10-ARCHITECTURE-DIAGRAM.md             # Phase 10: active-learning execution paths/responsibility boundaries
+├── PHASE10-ARCHITECTURE-DIAGRAM.md             # Phase 10: original active-learning paths (historical)
+├── PHASE10-CORRECTIONS-PHASE11.md           # authoritative Phase 10 accounting/environment corrections
+├── PHASE11-COGNITIVE-ARCHITECTURE-RESEARCH.md # Soar/OpenNARS/ICARUS/Hyperon official-reference research
+├── PHASE11-TRIL-MECHANISM-MAP.md            # current TRIL responsibility/classification/evidence map
+├── PHASE11-TRIL-IMPROVEMENT-PROPOSAL.md     # smallest source-gated native experiment (NOT_RUN)
+├── PHASE11-ARCHITECTURE-DIAGRAM.md          # observed/proposed responsibility and evidence flows
 ├── RESEARCH-JOURNAL.md                     # chronological experiments/discoveries/failures/corrections
 ├── RESEARCH-FINDINGS.md                    # consolidated findings (verified/maintainer/hypotheses/disproven/unresolved)
 ├── RESEARCH-ROADMAP.md                     # open questions, architectural hypotheses, dependencies, next experiments
@@ -109,14 +117,15 @@ tril-nexus-evaluation/
 │   ├── PHASE3-LANGGEN-R1/    # Phase 3 versioned code + frozen tests
 │   ├── PHASE4-CONCEPT-R1/    # Phase 4 versioned code + playground + frozen tests
 │   ├── PHASE5-ACQUISITION-R1/ # Phase 5 versioned code + frozen tests
-│   └── PHASE6-NATIVE-BASELINE-R1/ # Phase 6 native-VM probes + results
-│   └── PHASE7A-HRL-CAUSAL-R1/     # Phase 7A HRL causal-contribution harness + results
-│   └── PHASE7B-SYGUS-R1/          # Phase 7B SyGuS synthesis benchmark harness + results
-│   └── PHASE8-INTEGRATED-R1/      # Phase 8 integrated continual-learning cycle (cvc5+Stitch+native VM) + results
-│   └── PHASE9-ADAPTIVE-LEARNING-R1/ # Phase 9 adaptive selection / cross-domain / revision / TRIL-contribution + results
-│   └── PHASE10-ACTIVE-LEARNING-R1/  # Phase 10 AALpy active-learning harness + env probe + results
-├── scripts/                  # reproducible PowerShell/bash scripts (01–13 + owner-run)
-├── results/                  # Phase 1/2 + Task 1/2 + Phase 6/7A/7B/8 evidence (JSON/JSONL)
+│   ├── PHASE6-NATIVE-BASELINE-R1/ # Phase 6 native-VM probes + results
+│   ├── PHASE7A-HRL-CAUSAL-R1/     # Phase 7A HRL causal-contribution harness + results
+│   ├── PHASE7B-SYGUS-R1/          # Phase 7B SyGuS synthesis benchmark harness + results
+│   ├── PHASE8-INTEGRATED-R1/      # Phase 8 integrated continual-learning cycle + results
+│   ├── PHASE9-ADAPTIVE-LEARNING-R1/ # Phase 9 adaptive selection / transfer / revision + results
+│   ├── PHASE10-ACTIVE-LEARNING-R1/  # Phase 10 original AALpy harness + env probe + results
+│   └── PHASE11-COGNITIVE-ARCH-R1/ # Phase 11 paired re-audits + official reference probes + results
+├── scripts/                  # reproducible PowerShell/bash scripts (01–14 + owner-run)
+├── results/                  # Phase 1/2 + Tasks + Phases 6–11 evidence (JSON/JSONL)
 └── repo/tril-nexus/          # ← clone upstream HERE (gitignored; not included)
 ```
 
@@ -126,8 +135,14 @@ tril-nexus-evaluation/
 - `torch 2.7.1+cpu`, `numpy 2.2.6`, `psutil 7.2.2` (installed into an isolated venv; see
   `scripts/01-setup-environment.ps1`). Licenses: BSD-3-Clause (all three).
 - `cvc5 1.5.0` (BSD-3-Clause) and `stitch-core 0.1.25` (MIT) for Phases 7B–9 synthesis/abstraction.
-- `aalpy 2.1.0` (MIT) for Phase 10 active automata learning (with `pydot`, `pyparsing`, both MIT).
-- `git` + `git-lfs` (tested with git-lfs 3.8.1) to fetch upstream artifacts.
+- `aalpy 2.1.0` (MIT) for Phase 10 and the Phase 11 paired re-audits (with `pydot`, `pyparsing`, both MIT).
+- Phase 11 isolated reference environments: `soar-sml 9.6.5` (BSD-2-Clause), `xminigrid 0.9.3`
+  (Apache-2.0), `hyperon 0.2.10` (MIT), `dm-alchemy 1.0.0` (Apache-2.0), and `ziglang 0.17.1`
+  (MIT/Expat, OpenNARS build tool). OpenNARS itself is MIT and ran as a separate static Linux/musl
+  binary under WSL2. The successful legacy Alchemy suite used NumPy 1.23.5 and SciPy 1.10.1
+  (BSD-3-Clause); these are separate from the main evaluation environment.
+- `git` + `git-lfs` (tested with git-lfs 3.8.1) to fetch upstream artifacts; WSL2 is required only for
+  the optional OpenNARS binary verification.
 - **No external LLM, no Ollama, no network model inference** is used anywhere in this evaluation.
 
 ## Setup
@@ -150,6 +165,58 @@ The harness resolves upstream via relative paths (`Path(__file__)…/repo/tril-n
 layout above is required for reproduction. Checkpoints and LFS artifacts are fetched on demand
 and verified against their committed SHA-256 sidecars / LFS object IDs; no integrity gate is
 bypassed.
+
+## Phase 11 additional setup (isolated; not redistributed)
+
+Use **Python 3.11.9** for the new environments. The exact direct requirements and complete tested
+freeze lists are in `experiment/PHASE11-COGNITIVE-ARCH-R1/requirements-*.txt` and
+`venv-*-freeze.txt`.
+
+```powershell
+py -3.11 -m venv venv-engine
+py -3.11 -m venv venv-phase11
+py -3.11 -m venv venv-alchemy
+.\venv-engine\Scripts\python.exe -m pip install aalpy==2.1.0 psutil==7.2.2
+.\venv-phase11\Scripts\python.exe -m pip install -r .\experiment\PHASE11-COGNITIVE-ARCH-R1\requirements-phase11-direct.txt
+.\venv-alchemy\Scripts\python.exe -m pip install -r .\experiment\PHASE11-COGNITIVE-ARCH-R1\requirements-alchemy-build.txt
+```
+
+If current dependency resolution selects incompatible XLand packages, install `xminigrid==0.9.3`
+with `--no-deps` and then the explicitly recorded dependencies from `venv-phase11-freeze.txt`.
+Official source clones belong under `external/phase11/` at the revisions recorded in
+`results/phase11-results.json`; they are not included in this repository. OpenNARS verification also
+requires WSL2 and the separate static build procedure documented in the Phase 11 report.
+
+For the current TRIL source audit, avoid another full LFS download. In Git Bash, use the proven pattern:
+
+```bash
+GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 --single-branch --no-checkout --filter=blob:none \
+  https://github.com/DragOOneD01/TRIL-Nexus repo/tril-nexus-phase11-src
+GIT_LFS_SKIP_SMUDGE=1 git -C repo/tril-nexus-phase11-src sparse-checkout init --cone
+GIT_LFS_SKIP_SMUDGE=1 git -C repo/tril-nexus-phase11-src sparse-checkout set DOCS/docs NEXUS-078 NEXUS-128R1 NEXUS-141 NEXUS-142 NEXUS-147B-1 NEXUS-149D NEXUS-150 NEXUS-151 NEXUS-151A
+GIT_LFS_SKIP_SMUDGE=1 git -C repo/tril-nexus-phase11-src checkout d4a53b14714d93a7deb8ae14088c5ec6c57d5215
+```
+
+The Phase 11 builder compares canonical Git blobs of root modules with `repo/tril-nexus-phase6` at
+`06fea294`; it does not treat missing files in the sparse/dirty historical worktree as identical.
+For Symbolic Alchemy, start with fresh, non-existent target directories (do not reuse stale build
+trees). In Git Bash, create the canonical archive and isolated targets without modifying the clone:
+
+```bash
+mkdir external/phase11/dm_alchemy-build-canonical
+git -C external/phase11/dm_alchemy -c core.autocrlf=false archive HEAD | tar -x -C external/phase11/dm_alchemy-build-canonical
+```
+
+Then, in PowerShell, install into separate targets:
+
+```powershell
+.\venv-alchemy\Scripts\python.exe -m pip install --no-deps --no-build-isolation --target .\external\phase11\alchemy-canonical-site .\external\phase11\dm_alchemy-build-canonical
+.\venv-alchemy\Scripts\python.exe -m pip install --no-deps --target .\external\phase11\alchemy-numpy123 numpy==1.23.5
+.\venv-alchemy\Scripts\python.exe -m pip install --no-deps --target .\external\phase11\alchemy-scipy110 scipy==1.10.1
+```
+
+`alchemy_run_historical_tests.py` checks those prerequisites, writes an actual interpreter/dependency
+receipt, and never edits the official clone. Full setup details are in `PHASE10-CORRECTIONS-PHASE11.md` §4.2.
 
 ## Reproduce
 
@@ -213,9 +280,14 @@ bypassed.
 # (requires repo/tril-nexus-phase6; cvc5 + stitch-core in venv)
 .\scripts\12-run-phase9.ps1
 
-# Phase 10 — autonomous experimental learning (AALpy active automata learning)
-# (requires aalpy 2.1.0 in venv; the learning harness needs no upstream clone)
+# Phase 10 — ORIGINAL historical harness (retains the superseded accounting protocol;
+# do not use its headline for current conclusions; requires aalpy 2.1.0)
 .\scripts\13-run-phase10.ps1
+
+# Phase 11 — corrected paired re-audits + official reference/environment probes + current source map
+# (requires the isolated environments/source copies above; WSL2 for optional OpenNARS arm)
+.\scripts\14-run-phase11.ps1
+# Optional shortcuts: -SkipOfficialArchitecture and/or -SkipAlchemyFullSuite
 ```
 
 Owner-run steps (training / sealed examinations / full Engine boot) are **not** executed here;
@@ -234,13 +306,19 @@ exact commands are provided in `scripts/04-owner-run-commands.ps1`.
 - Phase 3/4 improvements are **inference-time** and domain-bound; open-vocabulary semantic
   *meaning*, multi-turn understanding, and fabrication on well-formed-but-unsupported input
   remain unsolved.
-- Phase 6 (upstream `06fea294`): native **induction and revision are absent** (executed); all
-  NEXUS-118–143R1 "learning/selection/binding" results are **externally driven** (external Python
-  owns hypothesis generation, selection semantics, graph construction and retraction; the frozen
-  HRL Frontier is a real neural model but **not causally decisive** in any reported case). Most
+- Phase 6 (upstream `06fea294`): the tested `nexus015g` **induction and revision interfaces are absent**
+  (executed), but this is not an architecture-wide absence claim. Many inspected NEXUS-118–143R1
+  "learning/selection/binding" paths are **external or hybrid** (external Python owns important hypothesis
+  generation, selection semantics, graph construction and retraction steps; attribution is lineage-specific).
+  Frontier comparisons are fixture-bound, not proof of universal uselessness. Most
   upstream quantitative claims are **not independently re-verifiable** from the published snapshot
   (checkpoints and machine-readable run artifacts largely unpublished) — tracked as a **provenance
   gap (BLOCKED / UNKNOWN)**, not a failed capability. See `PHASE6-NATIVE-COGNITIVE-LEARNING.md`.
+- Phase 11 current-source conclusions are limited by a sparse/LFS-artifact checkout and by upstream reports
+  that are explicitly FAIL, contradictory, or maintainer-authored. Current integrated runtime behavior is
+  **UNKNOWN** where artifacts are unavailable. The native chunking proposal is **NOT_RUN**, not an
+  implemented improvement. ICARUS is documentation-only; Soar/OpenNARS/Hyperon results are external
+  reference-example evidence, not general-intelligence or TRIL-integration proof.
 - CPU wheels were used for the bounded evaluation; documented CUDA metrics were reproduced
   exactly on CPU, but bitwise identity with the owner's CUDA runs is not claimed.
 
@@ -248,9 +326,12 @@ exact commands are provided in `scripts/04-owner-run-commands.ps1`.
 
 Local absolute paths (e.g. the evaluator's workspace root) and machine-specific strings were
 replaced with placeholders (`<WORKSPACE>`, `<OWNER-MACHINE>`, `<OWNER-PROJECT>`, `<USER>`)
-throughout the published files. No credentials, tokens, or usernames are present. The upstream
-project's own artifacts embed absolute paths from the maintainer's machine; those are described
-generically. Contributors should verify sanitization before publishing additional evidence.
+throughout the published files. No local-machine usernames, credentials, or tokens are present;
+public upstream owner/project names in URLs and citations are explicitly allowlisted. Published
+Alchemy evidence redacts official fixture/expected-output payloads and retains test counts/status;
+raw local logs remain workspace-only. The upstream project's own artifacts embed absolute paths
+from the maintainer's machine; those are described generically. Contributors should verify
+sanitization before publishing additional evidence.
 
 ## License
 

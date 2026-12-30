@@ -1,0 +1,18 @@
+# Build/runtime packages used for the original dm-alchemy 1.0.0 symbolic smoke environment.
+# Install dm-alchemy from a canonical source archive with:
+#   python -m pip install --no-deps --no-build-isolation <canonical-source-copy>
+# The original environment used NumPy 2.4.6/SciPy 1.17.1; the full official suite requires the
+# separate historical target in requirements-alchemy-historical.txt.
+setuptools==80.10.2
+grpcio==1.86.1
+grpcio-tools==1.86.1
+protobuf==7.37.1
+absl-py==2.5.1
+dm-env==2.0
+dm-env-rpc==1.2.0
+dm-tree==0.1.10
+frozendict==2.5.1
+immutabledict==4.3.1
+dataclasses==0.6
+numpy==2.4.6
+scipy==1.17.1

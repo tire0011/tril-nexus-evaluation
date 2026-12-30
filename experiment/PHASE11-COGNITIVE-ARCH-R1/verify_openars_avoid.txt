@@ -1,0 +1,42 @@
+Sanitized evidence copy of verify_openars_avoid.log. Raw local log SHA-256: 89ffb9f3699065d70eb6616df90081f2cb5f252ad6057b08117c6ce263d1607e. Local paths/identity strings are replaced; Alchemy fixture and expected-observation payloads are redacted where applicable; generic test-case IDs, counts, and final status are retained; official test identifiers and detailed payloads are redacted.
+
+Input: dt=0.000000 <(a &/ ^left) =/> T>. Priority=1.000000 Stamp=[1] Truth: frequency=1.000000, confidence=0.900000
+Input: dt=0.000000 <(a &/ ^left) =/> G>. Priority=1.000000 Stamp=[2] Truth: frequency=1.000000, confidence=0.900000
+Input: dt=0.000000 <(a &/ ^right) =/> G>. Priority=1.000000 Stamp=[3] Truth: frequency=0.700000, confidence=0.900000
+Input: G! :|: occurrenceTime=4 Priority=1.000000 Stamp=[4] Truth: frequency=1.000000, confidence=0.900000
+Selected: G! :|: occurrenceTime=4 Priority=1.000000 Stamp=[4] Truth: frequency=1.000000, confidence=0.900000
+Derived: a! :|: occurrenceTime=4 Priority=0.905000 Stamp=[4,2] Truth: frequency=1.000000, confidence=0.810000
+Derived: a! :|: occurrenceTime=4 Priority=0.613400 Stamp=[4,3] Truth: frequency=0.700000, confidence=0.567000
+Selected: a! :|: occurrenceTime=4 Priority=0.905000 Stamp=[4,2] Truth: frequency=1.000000, confidence=0.810000
+Selected: a! :|: occurrenceTime=4 Priority=0.613339 Stamp=[4,3] Truth: frequency=0.700000, confidence=0.567000
+Input: a. :|: occurrenceTime=6 Priority=1.000000 Stamp=[5] Truth: frequency=1.000000, confidence=0.900000
+Selected: a. :|: occurrenceTime=6 Priority=1.000000 Stamp=[5] Truth: frequency=1.000000, confidence=0.900000
+Input: T! :|: occurrenceTime=7 Priority=1.000000 Stamp=[6] Truth: frequency=0.000000, confidence=0.990000
+Selected: T! :|: occurrenceTime=7 Priority=1.000000 Stamp=[6] Truth: frequency=0.000000, confidence=0.990000
+Derived: a! :|: occurrenceTime=7 Priority=0.054500 Stamp=[6,1] Truth: frequency=0.000000, confidence=0.891000
+Selected: a! :|: occurrenceTime=7 Priority=0.054500 Stamp=[6,1] Truth: frequency=0.000000, confidence=0.891000
+Input: G! :|: occurrenceTime=8 Priority=1.000000 Stamp=[7] Truth: frequency=1.000000, confidence=0.900000
+Selected: G! :|: occurrenceTime=8 Priority=1.000000 Stamp=[7] Truth: frequency=1.000000, confidence=0.900000
+decision expectation=0.545723 implication: <(a &/ ^right) =/> G>. Stamp=[3] Truth: frequency=0.700000 confidence=0.900000 dt=0.000000 precondition: a. :|: Stamp=[5] Truth: frequency=1.000000 confidence=0.900000 occurrenceTime=6
+^right executed with args 
+Input: ^right. :|: occurrenceTime=8 Priority=1.000000 Stamp=[8] Truth: frequency=1.000000, confidence=0.900000
+Selected: ^right. :|: occurrenceTime=8 Priority=1.000000 Stamp=[8] Truth: frequency=1.000000, confidence=0.900000
+Comment: expected: ^right executed with args
+Statistics
+----------
+countConceptsMatchedTotal:	3
+countConceptsMatchedMax:	1
+countConceptsMatchedAverage:	0
+currentTime:			11
+total concepts:			4
+DeclarativeImplicationTableMaxItems:	0
+TemporalImplicationTableMaxItems:	1
+current average concept priority:	0.000322
+current average concept usefulness:	0.000885
+current belief events cnt:		0
+current goal events cnt:		0
+Count atomic terms used:		76
+current average belief event priority:	0.000000
+current average goal event priority:	0.000000
+Maximum chain length in concept hashtable: 1
+Maximum chain length in atoms hashtable: 2
