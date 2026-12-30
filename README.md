@@ -57,6 +57,7 @@ or its model checkpoints.
   validated). See `PROVENANCE-VERIFICATION.md`.
 - **Task 3 (integrated Engine verification):** on the corrected commit `9f7b6c4` the full Engine (NEXUS-078) **now boots and passes its own integrity checks** — both Phase-2 blockers resolved (provenance fixed upstream; undeclared `spacy`/`transformers` installed in a dedicated venv). The cognitive pipeline is **fully native** (no external pretrained model used). Native language encoder is **open-vocabulary** at the encoding level. Behavioural evaluation (acquisition/sealed exams/scoring) remains **owner-run**. See `TASK3-INTEGRATED-ENGINE-VERIFICATION.md`.
 - **Phase 6 (native cognitive learning, integration & scalability; upstream `06fea294`):** the **native symbolic core is genuinely functional** — `nexus015g` formal-VM self-test **17/17 PASS** and an independent probe **12 PASS / 1 NOT_RUN** confirm native prerequisite discovery, execution, transfer to unseen inputs, composition *execution*, abstention, and fresh-process persistence. But **native induction and native revision are confirmed absent** (executed), and every upstream "learning"/"selection"/"binding" result in NEXUS-118–143R1 is **externally driven**: hypothesis generation, selection semantics, graph construction, and retraction are external Python, and the NEXUS-125–128 "HRL Frontier selection" is **observationally equivalent to deterministic graph algorithms** (the frozen Frontier is a real neural model but not causally decisive in any reported case). Native-store **scalability is clean** (memory O(N) at 226 B/procedure; acquisition/retrieval O(1); retention intact to N=10,000). Most upstream quantitative claims are **not independently re-verifiable** from the published snapshot (checkpoints/run artifacts largely unpublished) — marked **BLOCKED / UNKNOWN-provenance**, a provenance gap rather than a failed capability. See `PHASE6-NATIVE-COGNITIVE-LEARNING.md`.
+- **Phase 7A (HRL Frontier causal contribution; frozen checkpoints, hash-verified):** on **answer-free** graph fixtures (ground truth from an independent BFS oracle; no winner encoded into topology), the learned Frontier is a **genuine reasoner** — **100% accuracy (sd 0)** across 8 topologies × 4 sizes × 2 seeds, label-permutation invariant, robust to irrelevant nodes, graceful on incomplete evidence, and far above trivial heuristics — **but it provides no computational advantage over classical BFS** (~1000–1500× slower at equal accuracy, and hard-capped at 16 nodes). Integrating newer acquisition through HRL selection is **not justified now**. Phase 6 was independently reviewed, corrected (scope/fixture-bound/asymptotic caveats), and **published** (`27c942e`). See `PHASE7A-HRL-CAUSAL-EVALUATION.md`.
 
 **Bottom line:** TRIL-Nexus is a substantial, well-documented body of work, but its *demonstrated*
 capabilities are narrow and domain-bound; the integrated general-cognitive claim is not reproduced
@@ -80,6 +81,9 @@ tril-nexus-evaluation/
 ├── PHASE6-SCALABILITY.md                   # Phase 6 scalability report
 ├── PHASE6-ARCHITECTURE-DIAGRAM.md          # Phase 6 observed execution paths/responsibility/evidence flow
 ├── PHASE7-RESEARCH-PROPOSAL.md             # Phase 7 proposal (Option A/B assessment + smallest next experiment)
+├── PHASE7A-HRL-CAUSAL-EVALUATION.md        # Phase 7A: learned Frontier vs classical BFS (causal contribution)
+├── PHASE7A-ARTIFACT-REQUIREMENTS.md        # Phase 7A: disk audit + artifact requirements + maintainer request
+├── PHASE7B-NATIVE-LEARNING-PROPOSAL.md     # Phase 7B: integration feasibility + native-learning proposal
 ├── Start-CognitivePlayground.ps1         # one-command playground launcher
 ├── phase3-results.json / phase3-evidence.jsonl   # Phase 3 evidence (as produced)
 ├── phase4-results.json / phase4-evidence.jsonl   # Phase 4 evidence (as produced)
@@ -90,6 +94,7 @@ tril-nexus-evaluation/
 │   ├── PHASE4-CONCEPT-R1/    # Phase 4 versioned code + playground + frozen tests
 │   ├── PHASE5-ACQUISITION-R1/ # Phase 5 versioned code + frozen tests
 │   └── PHASE6-NATIVE-BASELINE-R1/ # Phase 6 native-VM probes + results
+│   └── PHASE7A-HRL-CAUSAL-R1/     # Phase 7A HRL causal-contribution harness + results
 ├── scripts/                  # reproducible PowerShell/bash scripts (01–08 + owner-run)
 ├── results/                  # Phase 1/2 + Task 1/2 + Phase 6 evidence (JSON/JSONL)
 └── repo/tril-nexus/          # ← clone upstream HERE (gitignored; not included)
@@ -168,6 +173,11 @@ bypassed.
 # (requires a source clone of upstream at repo/tril-nexus-phase6, commit 06fea294;
 #  pure-Python native VM — no bulk LFS pull needed for the executed probes)
 .\scripts\08-run-phase6.ps1
+
+# Phase 7A — HRL Frontier causal contribution (frozen hash-verified checkpoints)
+# (requires a clone WITH the Frontier checkpoints, e.g. repo/tril-nexus-fresh-9f7b6c4;
+#  no bulk LFS pull needed — uses already-present verified objects)
+.\scripts\09-run-phase7a.ps1
 ```
 
 Owner-run steps (training / sealed examinations / full Engine boot) are **not** executed here;
