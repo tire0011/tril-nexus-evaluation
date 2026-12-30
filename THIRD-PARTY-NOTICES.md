@@ -25,6 +25,9 @@ Installed into an isolated virtual environment by `scripts/01-setup-environment.
 | cvc5 (`cvc5` Python API) | 1.5.0 | BSD-3-Clause |
 | Stitch (`stitch-core`) | 0.1.25 | MIT |
 | MiniGrid (`minigrid`) | smoke-test only (Phase 7B) | Apache-2.0 |
+| AALpy (`aalpy`) | 2.1.0 (Phase 10 active automata learning) | MIT |
+| pydot (AALpy dep) | 4.0.1 | MIT |
+| pyparsing (AALpy dep) | 3.3.4 | MIT |
 
 Tools: `git`, `git-lfs` (3.8.1) — used to fetch and verify upstream artifacts.
 

@@ -61,6 +61,7 @@ or its model checkpoints.
 - **Phase 7B (established benchmarks — CORRECTED):** an earlier draft prematurely called cvc5/DreamCoder "blocked." Reassessment with official APIs: **cvc5's Python synthesis API works** (`Solver(TermManager())`+`sygus` option) and **Stitch** (`stitch-core`, MIT, Windows wheel) **discovers hierarchical abstractions** (1.60× compression). A **comparative evaluation** shows a Stitch-learned library gives **~800× subsequent-synthesis speedup** on compositional tasks (cvc5 base c=32→~30s vs library c=32→0.037s), while native TRIL **executes/verifies** correctly but **cannot synthesize**. MiniGrid interactive smoke test passes. Phase 6 zero-byte files recovered from git and findings re-verified. See `PHASE7B-ESTABLISHED-BENCHMARKS.md` and `PHASE8-PROPOSAL.md`.
 - **Phase 8 (integrated continual learning — cvc5 + Stitch + native TRIL VM; committed locally `c3c6114`):** the full cycle runs **end-to-end** (cvc5 synthesizes → independent holdout verification → native VM executes/confirms → provenance persistence → Stitch discovers abstractions from solved-so-far → mechanical lambda-lifting conversion, fidelity-checked → later tasks faster). The **B-vs-C control** tempers the Phase-7B claim: hand-supplied `double` alone gives **~919×**, Stitch **autonomously rediscovers `double`** (~179×, genuine automatic learning, no hand-selection), but automatic discovery is **~5× less efficient** than optimal hand-selection because the unfiltered library carries redundant abstractions. Mechanical Stitch→cvc5 conversion is **lossy but sound** (curried/higher-order abstractions rejected; free-var lambda-lifting preserves variable-sharing). Native VM **executes/verifies/persists but cannot synthesize**; discovery stays external. See `PHASE8-INTEGRATED-LEARNING.md`.
 - **Phase 9 (adaptive knowledge selection, transfer & revision; committed locally `c3c6114`):** **adaptive utility-based selection prevents degradation** as the library grows (complete library 15× slower, adaptive flat); **random selection can catastrophically fail** (timeout); **type compatibility ≠ predictive utility**. Orchestration-level **revision** (JTMS-inspired) detects/retracts-archives/cascades/reverifies/preserves, distinguishing empirical-hypothesis correction from verified-procedure context-invalidation. Cross-domain transfer is **bounded by sort/representation** (within-sort positive; cross-sort rejected; list unrepresentable). Objectively, a plain **Python evaluator is ~92× faster** than the native Peano VM; native synthesis/revision remain absent. See `PHASE9-ADAPTIVE-KNOWLEDGE-SELECTION.md`, `PHASE9-CROSS-DOMAIN-TRANSFER.md`, `PHASE9-KNOWLEDGE-REVISION.md`.
+- **Phase 10 (autonomous experimental learning — AALpy active automata learning; committed locally):** reusing the established **AALpy 2.1.0** library (no custom benchmark/algorithm), active **L\*** autonomously learned fully correct predictive models of unknown stateful systems (held-out acc 1.00 on all seeds) with **43–48 membership queries** — **~6–8× more interaction-efficient** than passive RPNI (0.69–0.99 at matched budget) or random exploration. Learned models **persist** across process restarts; **rule changes are detected** via misprediction (acc 1.00→0.565) and **corrected by re-learning**; **no cross-environment transfer (0.00)** — memorization ≠ meta-learning. Symbolic Alchemy / XLand-MiniGrid are **not on PyPI** (blocked). Critically, **all learning is AALpy's (external)** — native TRIL has **no active-learning capability** (UNSUPPORTED). See `PHASE10-AUTONOMOUS-EXPERIMENTAL-LEARNING.md`, `PHASE10-ENVIRONMENT-MODEL-LEARNING.md`.
 
 **Bottom line:** TRIL-Nexus is a substantial, well-documented body of work, but its *demonstrated*
 capabilities are narrow and domain-bound; the integrated general-cognitive claim is not reproduced
@@ -93,6 +94,9 @@ tril-nexus-evaluation/
 ├── PHASE9-ADAPTIVE-KNOWLEDGE-SELECTION.md  # Phase 9: adaptive selection + scalability + TRIL contribution
 ├── PHASE9-CROSS-DOMAIN-TRANSFER.md         # Phase 9: cross-domain transfer across distinct families
 ├── PHASE9-KNOWLEDGE-REVISION.md            # Phase 9: dependency-tracking knowledge revision (JTMS-inspired)
+├── PHASE10-AUTONOMOUS-EXPERIMENTAL-LEARNING.md  # Phase 10: autonomous active learning (AALpy) + comparative eval
+├── PHASE10-ENVIRONMENT-MODEL-LEARNING.md       # Phase 10: environment assessment + model-learning details
+├── PHASE10-ARCHITECTURE-DIAGRAM.md             # Phase 10: active-learning execution paths/responsibility boundaries
 ├── RESEARCH-JOURNAL.md                     # chronological experiments/discoveries/failures/corrections
 ├── RESEARCH-FINDINGS.md                    # consolidated findings (verified/maintainer/hypotheses/disproven/unresolved)
 ├── RESEARCH-ROADMAP.md                     # open questions, architectural hypotheses, dependencies, next experiments
@@ -110,7 +114,8 @@ tril-nexus-evaluation/
 │   └── PHASE7B-SYGUS-R1/          # Phase 7B SyGuS synthesis benchmark harness + results
 │   └── PHASE8-INTEGRATED-R1/      # Phase 8 integrated continual-learning cycle (cvc5+Stitch+native VM) + results
 │   └── PHASE9-ADAPTIVE-LEARNING-R1/ # Phase 9 adaptive selection / cross-domain / revision / TRIL-contribution + results
-├── scripts/                  # reproducible PowerShell/bash scripts (01–12 + owner-run)
+│   └── PHASE10-ACTIVE-LEARNING-R1/  # Phase 10 AALpy active-learning harness + env probe + results
+├── scripts/                  # reproducible PowerShell/bash scripts (01–13 + owner-run)
 ├── results/                  # Phase 1/2 + Task 1/2 + Phase 6/7A/7B/8 evidence (JSON/JSONL)
 └── repo/tril-nexus/          # ← clone upstream HERE (gitignored; not included)
 ```
@@ -120,6 +125,8 @@ tril-nexus-evaluation/
 - Python 3.11 (tested on 3.11.9, Windows).
 - `torch 2.7.1+cpu`, `numpy 2.2.6`, `psutil 7.2.2` (installed into an isolated venv; see
   `scripts/01-setup-environment.ps1`). Licenses: BSD-3-Clause (all three).
+- `cvc5 1.5.0` (BSD-3-Clause) and `stitch-core 0.1.25` (MIT) for Phases 7B–9 synthesis/abstraction.
+- `aalpy 2.1.0` (MIT) for Phase 10 active automata learning (with `pydot`, `pyparsing`, both MIT).
 - `git` + `git-lfs` (tested with git-lfs 3.8.1) to fetch upstream artifacts.
 - **No external LLM, no Ollama, no network model inference** is used anywhere in this evaluation.
 
@@ -197,6 +204,18 @@ bypassed.
 # Phase 7B — established benchmarks (SyGuS synthesis on native VM + DreamCoder assessment)
 # (requires external/sygus-benchmarks and external/dreamcoder-ec clones + repo/tril-nexus-phase6)
 .\scripts\10-run-phase7b.ps1
+
+# Phase 8 — integrated continual learning (cvc5 + Stitch + native VM)
+# (requires repo/tril-nexus-phase6; cvc5 + stitch-core in venv)
+.\scripts\11-run-phase8.ps1
+
+# Phase 9 — adaptive knowledge selection / cross-domain transfer / revision / TRIL contribution
+# (requires repo/tril-nexus-phase6; cvc5 + stitch-core in venv)
+.\scripts\12-run-phase9.ps1
+
+# Phase 10 — autonomous experimental learning (AALpy active automata learning)
+# (requires aalpy 2.1.0 in venv; the learning harness needs no upstream clone)
+.\scripts\13-run-phase10.ps1
 ```
 
 Owner-run steps (training / sealed examinations / full Engine boot) are **not** executed here;

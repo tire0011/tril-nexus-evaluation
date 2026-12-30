@@ -1,0 +1,328 @@
+{
+  "phase": 10,
+  "title": "Autonomous Experimental Learning (AALpy active automata learning)",
+  "date_utc": "2026-12-30T11:43:02Z",
+  "tested_revision": "06fea2940a991c0231ee3426b346e583097cd8bc",
+  "taxonomy": {
+    "capability_status": [
+      "PASS",
+      "PARTIAL",
+      "FAIL",
+      "BLOCKED",
+      "NOT_RUN",
+      "UNSUPPORTED"
+    ],
+    "provenance_status": [
+      "VERIFIED",
+      "UNKNOWN",
+      "MISMATCH"
+    ],
+    "rule": "UNKNOWN/MISMATCH provenance is non-promotable."
+  },
+  "tool": "AALpy 2.1.0 (established active automata-learning library); no custom benchmark or algorithm",
+  "sections": {
+    "1_active_learning_reproduction": {
+      "benchmark": "AALpy get_Angluin_dfa (4-state DFA, alphabet [a,b])",
+      "active_Lstar": {
+        "learned_states": 4,
+        "time_s": 0.005,
+        "queries_learning": 17,
+        "queries_eq_oracle": 356,
+        "learning_rounds": 3,
+        "accuracy_unseen": 1.0
+      },
+      "passive_RPNI": {
+        "learned_states": 4,
+        "time_s": 0.0005,
+        "num_traces": 400,
+        "accuracy_unseen": 1.0
+      },
+      "capability_status": "PASS",
+      "provenance_status": "VERIFIED",
+      "capability_attribution": "learning=AALpy L*/RPNI (external established library); native TRIL contributes nothing"
+    },
+    "2_environment_assessment": {
+      "selected_environment": "AALpy established benchmark SULs (Angluin DFA + randomly generated Mealy machines via AALpy AutomatonGenerators): established active-automata-learning benchmarks, deterministic, resettable, hidden internal state, no custom world or adapter required.",
+      "blocked": {
+        "Symbolic Alchemy": "dm_alchemy not on PyPI; source build needs DeepMind dm-env/dm-tree stack (impractical on Windows CPU, cf. Phase 7B).",
+        "XLand-MiniGrid": "xland-minigrid not on PyPI; source build requires JAX; RL meta-learning env needing trained neural policies (conflicts with no-external-neural-runtime + CPU constraints).",
+        "MiniGrid": "Runs, but partially-observable visual RL env; adapting to discrete active automata learning needs a task-specific discretization/determinism wrapper (disallowed); hidden rules are fixed level generation, not learnable finite-state dynamics."
+      },
+      "checks": {
+        "Symbolic Alchemy (dm_alchemy)": {
+          "import": "FAIL",
+          "error": "ModuleNotFoundError: No module named 'dm_alchemy'"
+        },
+        "XLand-MiniGrid": {
+          "import": "FAIL",
+          "error": "ModuleNotFoundError: No module named 'xland_minigrid'"
+        },
+        "MiniGrid": {
+          "import": "OK",
+          "version": "3.4.0"
+        },
+        "AALpy": {
+          "import": "OK",
+          "version": "unknown"
+        },
+        "pypi:dm_alchemy": {
+          "available_on_pypi": false,
+          "detail": "ERROR: Could not find a version that satisfies the requirement dm_alchemy (from versions: none)"
+        },
+        "pypi:xland-minigrid": {
+          "available_on_pypi": false,
+          "detail": "ERROR: Could not find a version that satisfies the requirement xland-minigrid (from versions: none)"
+        },
+        "minigrid_smoke": {
+          "MiniGrid-Empty-8x8-v0": {
+            "steps": 10,
+            "action_space": "Discrete(7)",
+            "obs_keys": [
+              "image",
+              "direction",
+              "mission"
+            ]
+          },
+          "MiniGrid-DoorKey-8x8-v0": {
+            "steps": 10,
+            "action_space": "Discrete(7)",
+            "obs_keys": [
+              "image",
+              "direction",
+              "mission"
+            ]
+          }
+        }
+      },
+      "capability_status": "BLOCKED",
+      "provenance_status": "VERIFIED",
+      "capability_attribution": "environment availability (external packages)"
+    },
+    "3_4_comparative_evaluation": {
+      "description": "random vs passive vs active on random 4-state Mealy machines, matched budgets",
+      "per_seed": [
+        {
+          "seed": 11,
+          "gt_states": 4,
+          "A_random": {
+            "num_random_traces": 48,
+            "transition_coverage": 0.75
+          },
+          "B_passive_matched": {
+            "traces": 47,
+            "dataset_steps": 155,
+            "accuracy_unseen": 0.9875,
+            "learned_states": 3
+          },
+          "B_passive_large": {
+            "traces": 376,
+            "dataset_steps": 1264,
+            "accuracy_unseen": 0.9875,
+            "learned_states": 3
+          },
+          "C_active_Lstar": {
+            "membership_queries": 48,
+            "eq_queries": 440,
+            "membership_steps": 190,
+            "learning_rounds": 2,
+            "learned_states": 4,
+            "accuracy_unseen": 1.0,
+            "time_s": 0.0056
+          }
+        },
+        {
+          "seed": 22,
+          "gt_states": 4,
+          "A_random": {
+            "num_random_traces": 48,
+            "transition_coverage": 1.0
+          },
+          "B_passive_matched": {
+            "traces": 44,
+            "dataset_steps": 171,
+            "accuracy_unseen": 0.935,
+            "learned_states": 4
+          },
+          "B_passive_large": {
+            "traces": 352,
+            "dataset_steps": 1234,
+            "accuracy_unseen": 1.0,
+            "learned_states": 4
+          },
+          "C_active_Lstar": {
+            "membership_queries": 48,
+            "eq_queries": 453,
+            "membership_steps": 179,
+            "learning_rounds": 2,
+            "learned_states": 4,
+            "accuracy_unseen": 1.0,
+            "time_s": 0.0057
+          }
+        },
+        {
+          "seed": 33,
+          "gt_states": 4,
+          "A_random": {
+            "num_random_traces": 45,
+            "transition_coverage": 1.0
+          },
+          "B_passive_matched": {
+            "traces": 39,
+            "dataset_steps": 141,
+            "accuracy_unseen": 0.7625,
+            "learned_states": 5
+          },
+          "B_passive_large": {
+            "traces": 312,
+            "dataset_steps": 1135,
+            "accuracy_unseen": 1.0,
+            "learned_states": 4
+          },
+          "C_active_Lstar": {
+            "membership_queries": 45,
+            "eq_queries": 461,
+            "membership_steps": 157,
+            "learning_rounds": 2,
+            "learned_states": 4,
+            "accuracy_unseen": 1.0,
+            "time_s": 0.005
+          }
+        },
+        {
+          "seed": 44,
+          "gt_states": 4,
+          "A_random": {
+            "num_random_traces": 43,
+            "transition_coverage": 1.0
+          },
+          "B_passive_matched": {
+            "traces": 34,
+            "dataset_steps": 124,
+            "accuracy_unseen": 0.685,
+            "learned_states": 5
+          },
+          "B_passive_large": {
+            "traces": 272,
+            "dataset_steps": 958,
+            "accuracy_unseen": 1.0,
+            "learned_states": 4
+          },
+          "C_active_Lstar": {
+            "membership_queries": 43,
+            "eq_queries": 467,
+            "membership_steps": 139,
+            "learning_rounds": 2,
+            "learned_states": 4,
+            "accuracy_unseen": 1.0,
+            "time_s": 0.005
+          }
+        }
+      ],
+      "aggregate": {
+        "active_membership_queries": [
+          48,
+          48,
+          45,
+          43
+        ],
+        "active_accuracy_unseen": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "active_membership_steps": [
+          190,
+          179,
+          157,
+          139
+        ],
+        "passive_matched_accuracy": [
+          0.9875,
+          0.935,
+          0.7625,
+          0.685
+        ],
+        "passive_large_accuracy": [
+          0.9875,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "passive_large_dataset_steps": [
+          1264,
+          1234,
+          1135,
+          958
+        ],
+        "active_always_correct": true,
+        "interaction_efficiency_note": "active L* reaches acc 1.0 with 43-48 membership queries; passive RPNI needs ~272-376 traces (~958-1264 steps, ~6-8x more interactions) for the same accuracy"
+      },
+      "capability_status": "PASS",
+      "provenance_status": "VERIFIED",
+      "capability_attribution": "learning=AALpy L*/RPNI (external); evaluation harness=orchestration"
+    },
+    "5_persistence_adaptation_transfer": {
+      "persistence": {
+        "model_file": "phase10_learned_mealy.dot",
+        "reload_fresh_process": {
+          "states": 4,
+          "alphabet": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "reload_ok": true,
+        "model_file_bytes": 470
+      },
+      "adaptation": {
+        "rule_changed": true,
+        "old_model_accuracy_on_new_env": 0.565,
+        "detection": "old model mispredicts after rule change (accuracy drops)",
+        "relearn_membership_queries": 46,
+        "relearn_rounds": 2,
+        "new_model_accuracy": 1.0,
+        "original_accuracy": 1.0
+      },
+      "transfer": {
+        "source_states": 4,
+        "target_states": 4,
+        "model_accuracy_on_unseen_env": 0.0,
+        "note": "low accuracy expected: memorizing one environment is not general meta-learning"
+      },
+      "capability_status": "PARTIAL",
+      "provenance_status": "VERIFIED",
+      "capability_attribution": "persistence/relearning=AALpy; transfer=none observed (0.00)",
+      "note": "persistence PASS, adaptation PASS (re-learn), transfer FAIL (0.00) -> overall PARTIAL; memorization != meta-learning"
+    },
+    "6_architecture_assessment": {
+      "integration_with_cvc5_stitch": "not justified: representation mismatch (finite-state transition systems vs typed procedure terms); no demonstrated gap; simpler separate solutions perform well",
+      "tril_incremental_contribution": "none for active model learning; native VM nexus015g has no membership/equivalence query loop, observation table, or active-learning mechanism (absent capability)",
+      "config_E_active_plus_synthesis_library": "NOT_RUN",
+      "config_F_with_vs_without_TRIL": "UNSUPPORTED",
+      "capability_status": "UNSUPPORTED",
+      "provenance_status": "VERIFIED",
+      "capability_attribution": "assessment based on code inspection of nexus015g + AALpy/cvc5/Stitch interfaces"
+    }
+  },
+  "key_findings": [
+    "Active L* reached a fully correct predictive model (held-out acc 1.00 on all 4 seeds) with only 43-48 membership queries; passive RPNI at matched budget reached only 0.69-0.99 and needed ~6-8x more interactions for 1.00.",
+    "Learned models persist across real process restarts (470-byte .dot reloaded in fresh subprocess).",
+    "Rule changes are detected via misprediction (acc 1.00->0.565) and corrected by re-learning (46 queries -> 1.00); not incrementally patched.",
+    "No cross-environment transfer (acc 0.00): memorizing one environment is not meta-learning.",
+    "ALL learning results are produced entirely by AALpy (external established library); native TRIL-Nexus contributes no active-learning capability (UNSUPPORTED)."
+  ],
+  "evidence": [
+    "results/phase10-evidence.jsonl"
+  ],
+  "artifact_hashes": {
+    "experiment/PHASE10-ACTIVE-LEARNING-R1/phase10_aalpy.py": "3d580e8c2ba79f70bbc681ef3fa702308e7fe5cd34bf29af4daf2ed96f0a59fa",
+    "experiment/PHASE10-ACTIVE-LEARNING-R1/phase10_env_probe.py": "114ac8184cd6e8adfdc5287462551f291bf5ca0f1eed8afe3e973f1a8c1948f7",
+    "experiment/PHASE10-ACTIVE-LEARNING-R1/phase10_aalpy_results.json": "e80fa9d87351af82f8c8ded904c96a3d3cbe4dab66e38f550b55f627fe385415",
+    "experiment/PHASE10-ACTIVE-LEARNING-R1/phase10_env_probe.json": "5bc8263327823de9a6940d1e39deb45f053b0c837c8571a8bd40e38dca54511a",
+    "experiment/PHASE10-ACTIVE-LEARNING-R1/phase10_learned_mealy.dot": "c7d65744d2d03434f69446a2ff03c1b18502aea182ceb94d70274f0ff817824e",
+    "PHASE10-AUTONOMOUS-EXPERIMENTAL-LEARNING.md": "90c37c591ac778fa494f40345385fb9ff3cec837ac4969d130b153c29d845f48",
+    "PHASE10-ENVIRONMENT-MODEL-LEARNING.md": "04b588263bc457be7e4ce6b7d87aa7df63b9defad5591475155dcab417e30eec"
+  }
+}

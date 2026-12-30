@@ -1,0 +1,172 @@
+{
+  "phase": 10,
+  "tool": "AALpy 2.1.0",
+  "sections": {
+    "part1_angluin_dfa": {
+      "ground_truth_states": 4,
+      "active_Lstar": {
+        "learned_states": 4,
+        "time_s": 0.005,
+        "queries_learning": 17,
+        "queries_eq_oracle": 356,
+        "learning_rounds": 3,
+        "accuracy_unseen": 1.0
+      },
+      "passive_RPNI": {
+        "learned_states": 4,
+        "time_s": 0.0005,
+        "num_traces": 400,
+        "accuracy_unseen": 1.0
+      }
+    },
+    "part2_comparative": [
+      {
+        "seed": 11,
+        "gt_states": 4,
+        "A_random": {
+          "num_random_traces": 48,
+          "transition_coverage": 0.75
+        },
+        "B_passive_matched": {
+          "traces": 47,
+          "dataset_steps": 155,
+          "accuracy_unseen": 0.9875,
+          "learned_states": 3
+        },
+        "B_passive_large": {
+          "traces": 376,
+          "dataset_steps": 1264,
+          "accuracy_unseen": 0.9875,
+          "learned_states": 3
+        },
+        "C_active_Lstar": {
+          "membership_queries": 48,
+          "eq_queries": 440,
+          "membership_steps": 190,
+          "learning_rounds": 2,
+          "learned_states": 4,
+          "accuracy_unseen": 1.0,
+          "time_s": 0.0056
+        }
+      },
+      {
+        "seed": 22,
+        "gt_states": 4,
+        "A_random": {
+          "num_random_traces": 48,
+          "transition_coverage": 1.0
+        },
+        "B_passive_matched": {
+          "traces": 44,
+          "dataset_steps": 171,
+          "accuracy_unseen": 0.935,
+          "learned_states": 4
+        },
+        "B_passive_large": {
+          "traces": 352,
+          "dataset_steps": 1234,
+          "accuracy_unseen": 1.0,
+          "learned_states": 4
+        },
+        "C_active_Lstar": {
+          "membership_queries": 48,
+          "eq_queries": 453,
+          "membership_steps": 179,
+          "learning_rounds": 2,
+          "learned_states": 4,
+          "accuracy_unseen": 1.0,
+          "time_s": 0.0057
+        }
+      },
+      {
+        "seed": 33,
+        "gt_states": 4,
+        "A_random": {
+          "num_random_traces": 45,
+          "transition_coverage": 1.0
+        },
+        "B_passive_matched": {
+          "traces": 39,
+          "dataset_steps": 141,
+          "accuracy_unseen": 0.7625,
+          "learned_states": 5
+        },
+        "B_passive_large": {
+          "traces": 312,
+          "dataset_steps": 1135,
+          "accuracy_unseen": 1.0,
+          "learned_states": 4
+        },
+        "C_active_Lstar": {
+          "membership_queries": 45,
+          "eq_queries": 461,
+          "membership_steps": 157,
+          "learning_rounds": 2,
+          "learned_states": 4,
+          "accuracy_unseen": 1.0,
+          "time_s": 0.005
+        }
+      },
+      {
+        "seed": 44,
+        "gt_states": 4,
+        "A_random": {
+          "num_random_traces": 43,
+          "transition_coverage": 1.0
+        },
+        "B_passive_matched": {
+          "traces": 34,
+          "dataset_steps": 124,
+          "accuracy_unseen": 0.685,
+          "learned_states": 5
+        },
+        "B_passive_large": {
+          "traces": 272,
+          "dataset_steps": 958,
+          "accuracy_unseen": 1.0,
+          "learned_states": 4
+        },
+        "C_active_Lstar": {
+          "membership_queries": 43,
+          "eq_queries": 467,
+          "membership_steps": 139,
+          "learning_rounds": 2,
+          "learned_states": 4,
+          "accuracy_unseen": 1.0,
+          "time_s": 0.005
+        }
+      }
+    ],
+    "part3_persistence_adaptation_transfer": {
+      "persistence": {
+        "model_file": "phase10_learned_mealy.dot",
+        "reload_fresh_process": {
+          "states": 4,
+          "alphabet": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "reload_ok": true,
+        "model_file_bytes": 470
+      },
+      "adaptation": {
+        "rule_changed": true,
+        "old_model_accuracy_on_new_env": 0.565,
+        "detection": "old model mispredicts after rule change (accuracy drops)",
+        "relearn_membership_queries": 46,
+        "relearn_rounds": 2,
+        "new_model_accuracy": 1.0,
+        "original_accuracy": 1.0
+      },
+      "transfer": {
+        "source_states": 4,
+        "target_states": 4,
+        "model_accuracy_on_unseen_env": 0.0,
+        "note": "low accuracy expected: memorizing one environment is not general meta-learning"
+      }
+    }
+  },
+  "cpu_rss_mb": 32.8
+}

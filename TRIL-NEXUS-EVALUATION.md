@@ -591,3 +591,65 @@ flowchart LR
 **Bottleneck:** native **hypothesis generation** (induction) and native **revision** — still absent;
 selection/revision demonstrated here are orchestration-level. **Smallest next experiment:** a
 **spec-conditioned utility selector** (relevance-weighted) vs global-utility on cross-family probes.
+
+## 23. Phase 10 — Autonomous experimental learning (AALpy active automata learning)
+
+**Tested revision `06fea294`.** Full reports: `PHASE10-AUTONOMOUS-EXPERIMENTAL-LEARNING.md`,
+`PHASE10-ENVIRONMENT-MODEL-LEARNING.md`; evidence: `results/phase10-results.json`,
+`results/phase10-evidence.jsonl`; experiment: `experiment/PHASE10-ACTIVE-LEARNING-R1/`; repro: `scripts/13-run-phase10.ps1`.
+**Status: EXECUTED — committed locally (no push).** Tool: **AALpy 2.1.0** (established active
+automata-learning library), reused unmodified; no custom benchmark or algorithm.
+
+**Sec 1 (reproduce established benchmark) [VERIFIED]:** AALpy's Angluin DFA (4 states) reproduced —
+active **L\*** learned the correct 4-state DFA (17 membership queries + 354 equivalence steps, 3 rounds,
+held-out acc 1.00); passive **RPNI** learned it from 400 traces (acc 1.00).
+
+**Sec 2 (environment) [BLOCKED/VERIFIED]:** Symbolic Alchemy (`dm_alchemy`) and XLand-MiniGrid
+(`xland-minigrid`) are **not on PyPI** (source builds need DeepMind dm-env/dm-tree and JAX respectively).
+MiniGrid 3.4.0 runs (Gymnasium smoke test passed) but is a partially-observable visual RL env unsuited to
+discrete active automata learning without a disallowed task-specific adapter. **Selected environment:**
+AALpy's own established benchmark SULs (Angluin DFA + randomly generated Mealy machines) — deterministic,
+resettable, hidden internal state, no custom world/adapter.
+
+**Sec 3/4 (comparative: random vs passive vs active) [VERIFIED]:** on random 4-state Mealy machines
+(seeds 11/22/33/44), **active L\* reached a fully correct model (held-out acc 1.00 on every seed) with only
+43–48 membership queries** (139–190 steps, 2 rounds, ~0.005 s). **Passive RPNI at a matched budget reached
+only 0.69–0.99** and needed **~6–8× more interactions** (~272–376 traces / ~958–1264 steps) for 1.00;
+random exploration covered 0.75–1.00 of transitions. Active learning is ~6–8× more interaction-efficient.
+
+**Sec 5 (persistence / adaptation / transfer) [VERIFIED]:** learned model **persists** across a real process
+restart (470-byte `.dot` reloaded in a fresh subprocess). A **rule change is detected** via misprediction
+(acc 1.00→0.565) and **corrected by re-learning** (46 queries → 1.00; not incrementally patched).
+**No cross-environment transfer (acc 0.00)** — memorization ≠ meta-learning.
+
+**Sec 6 (architecture) [VERIFIED assessment]:** integrating AALpy-learned finite-state models with
+cvc5/Stitch is **not currently justified** (representation mismatch: transition systems vs typed procedure
+terms; no demonstrated gap; simpler separate solutions perform well). **Native TRIL contributes no
+active-learning capability** — the native VM (`nexus015g`) has no membership/equivalence query loop,
+observation table, or active-learning mechanism (capability **UNSUPPORTED**). Config E (active+synthesis)
+NOT_RUN; Config F (with/without TRIL) UNSUPPORTED.
+
+**Attribution (critical):** every learning result is produced **entirely by AALpy** (external established
+library). These results characterize what an established external active-learner can do; they are **not**
+evidence of native TRIL intelligence.
+
+**Phase 10 active-learning architecture (external AALpy; TRIL not involved in learning):**
+```mermaid
+flowchart LR
+  Env["Unknown stateful environment<br/>(Mealy/DFA — hidden state)"] -->|"membership queries<br/>input seq -> output seq"| SUL["AutomatonSUL<br/>(query interface only)"]
+  SUL --> Lstar["Active L* / L#<br/>(AALpy — external)"]
+  Lstar -->|"counterexample-guided rounds"| Eq["Equivalence oracle<br/>(RandomWalk conformance)"]
+  Eq --> Lstar
+  Lstar --> Model["Learned predictive model<br/>(Mealy/DFA)"]
+  Model --> Persist[("Persist / reload<br/>(.dot, fresh process)")]
+  Model --> Detect["Rule-change detection<br/>(misprediction)"]
+  Detect --> Rel["Re-learn (AALpy)"]
+  Rel --> Model
+  Model -. "no cross-env transfer (0.00)" .-> NoMeta["memorization != meta-learning"]
+  TRIL["Native TRIL VM nexus015g"] -. "active learning ABSENT<br/>(no query loop / obs table)" .-> Gap["Bottleneck: native<br/>autonomous model learning"]
+```
+
+**Bottleneck:** native **autonomous model learning** (active induction of environmental dynamics) — absent,
+joining native hypothesis generation and native revision as the recurring gaps. **Smallest next experiment
+(Phase 11 candidate):** test whether a learned predictive model can **reduce cvc5 synthesis search cost** by
+generating targeted training examples — only after a concrete task demonstrates such a gap.

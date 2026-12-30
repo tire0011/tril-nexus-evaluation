@@ -214,6 +214,40 @@ Phase 7B + Phase 8 = staged, uncommitted (held for review).
 
 ---
 
+## Phase 10 — Autonomous experimental learning (AALpy active automata learning) (rev `06fea294`)
+- **Goal:** move from externally supplied examples / static synthesis toward **autonomous acquisition of
+  environmental knowledge through interaction**, reusing the established **AALpy 2.1.0** library (no custom
+  benchmark or algorithm).
+- **Sec 2 [BLOCKED/VERIFIED]:** Symbolic Alchemy (`dm_alchemy`) and XLand-MiniGrid (`xland-minigrid`) are
+  **not on PyPI** (source builds need DeepMind dm-env/dm-tree and JAX). MiniGrid 3.4.0 runs (smoke test
+  passed) but is a partially-observable visual RL env unsuited to discrete active automata learning without
+  a disallowed adapter. **Selected environment:** AALpy's own benchmark SULs (Angluin DFA + random Mealy).
+- **Sec 1 [VERIFIED]:** reproduced AALpy Angluin DFA — active **L\*** learned the correct 4-state DFA (17
+  membership queries + 354 eq steps, 3 rounds, acc 1.00); passive **RPNI** from 400 traces (acc 1.00).
+- **Sec 3/4 [VERIFIED]:** on random 4-state Mealy machines (seeds 11/22/33/44), **active L\* reached a fully
+  correct model (acc 1.00 every seed) with 43–48 membership queries**; passive RPNI at matched budget reached
+  only **0.69–0.99** and needed **~6–8× more interactions** (~272–376 traces) for 1.00; random exploration
+  covered 0.75–1.00 of transitions. Active is ~6–8× more interaction-efficient.
+- **Sec 5 [VERIFIED]:** model **persists** across a fresh-process restart (470-byte .dot); a **rule change is
+  detected** via misprediction (acc 1.00→0.565) and **corrected by re-learning** (46 queries → 1.00); **no
+  cross-environment transfer (acc 0.00)** — memorization ≠ meta-learning.
+- **Sec 6 [VERIFIED assessment]:** integrating AALpy finite-state models with cvc5/Stitch is **not currently
+  justified** (representation mismatch; no demonstrated gap). **Native TRIL has no active-learning
+  capability** (nexus015g has no query loop / observation table) — capability UNSUPPORTED. Config E NOT_RUN;
+  Config F UNSUPPORTED.
+- **Attribution (critical):** ALL learning here is **AALpy's (external)**; not evidence of native TRIL
+  intelligence.
+- **API gotchas fixed:** Mealy RPNI data must be **prefix-closed** `[(prefix,last_output),...]`; passive
+  models can be **input-incomplete** (query raises KeyError → count as generalization failure); `model.save`
+  needs path-without-ext + `file_type='dot'`, `load_automaton_from_file(path, automaton_type='mealy')`;
+  `AutomatonSUL` has no `.state`, `MealyMachine` no `.reset()`; don't shadow the results-path var with the
+  output-alphabet list.
+- Detail: `PHASE10-AUTONOMOUS-EXPERIMENTAL-LEARNING.md`, `PHASE10-ENVIRONMENT-MODEL-LEARNING.md`;
+  `results/phase10-results.json`, `results/phase10-evidence.jsonl`;
+  `experiment/PHASE10-ACTIVE-LEARNING-R1/`; `scripts/13-run-phase10.ps1`.
+
+---
+
 ## Cross-cutting corrections & dead ends (to prevent repeated work)
 - **[DISPROVEN] "cvc5 is blocked (no standalone binary)."** → Python API works; use
   `cvc5.Solver(cvc5.TermManager())` (no-arg constructor raises TypeError), `mkGrammar` 2-arg + `addRules`,

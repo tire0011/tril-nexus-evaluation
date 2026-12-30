@@ -1,0 +1,57 @@
+{
+  "phase": 10,
+  "section": 2,
+  "tool": "environment probe",
+  "checks": {
+    "Symbolic Alchemy (dm_alchemy)": {
+      "import": "FAIL",
+      "error": "ModuleNotFoundError: No module named 'dm_alchemy'"
+    },
+    "XLand-MiniGrid": {
+      "import": "FAIL",
+      "error": "ModuleNotFoundError: No module named 'xland_minigrid'"
+    },
+    "MiniGrid": {
+      "import": "OK",
+      "version": "3.4.0"
+    },
+    "AALpy": {
+      "import": "OK",
+      "version": "unknown"
+    },
+    "pypi:dm_alchemy": {
+      "available_on_pypi": false,
+      "detail": "ERROR: Could not find a version that satisfies the requirement dm_alchemy (from versions: none)"
+    },
+    "pypi:xland-minigrid": {
+      "available_on_pypi": false,
+      "detail": "ERROR: Could not find a version that satisfies the requirement xland-minigrid (from versions: none)"
+    },
+    "minigrid_smoke": {
+      "MiniGrid-Empty-8x8-v0": {
+        "steps": 10,
+        "action_space": "Discrete(7)",
+        "obs_keys": [
+          "image",
+          "direction",
+          "mission"
+        ]
+      },
+      "MiniGrid-DoorKey-8x8-v0": {
+        "steps": 10,
+        "action_space": "Discrete(7)",
+        "obs_keys": [
+          "image",
+          "direction",
+          "mission"
+        ]
+      }
+    }
+  },
+  "selected_environment": "AALpy established benchmark SULs (Angluin DFA + randomly generated Mealy machines via AALpy AutomatonGenerators): established active-automata-learning benchmarks, deterministic, resettable, hidden internal state, no custom world or adapter required.",
+  "blocked": {
+    "Symbolic Alchemy": "dm_alchemy not on PyPI; source build needs DeepMind dm-env/dm-tree stack (impractical on Windows CPU, cf. Phase 7B).",
+    "XLand-MiniGrid": "xland-minigrid not on PyPI; source build requires JAX; RL meta-learning env needing trained neural policies (conflicts with no-external-neural-runtime + CPU constraints).",
+    "MiniGrid": "Runs, but partially-observable visual RL env; adapting to discrete active automata learning needs a task-specific discretization/determinism wrapper (disallowed); hidden rules are fixed level generation, not learnable finite-state dynamics."
+  }
+}

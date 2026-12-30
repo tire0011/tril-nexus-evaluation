@@ -23,6 +23,10 @@ Detailed proposals are **linked, not duplicated**.
   execution/verification/persistence) forms a viable continual-learning foundation**, but discovery
   remains external and automatic abstraction discovery is ~5× less efficient than hand-selection —
   [VERIFIED].
+- **Autonomous environmental model learning is achievable with an established external active-learner
+  (AALpy L\*)** — active learning is ~6–8× more interaction-efficient than passive/random; models persist
+  across restarts; rule changes are detected and corrected by re-learning; **no cross-environment transfer**
+  (memorization ≠ meta-learning). **Native TRIL has no active-learning capability** — [VERIFIED] (Phase 10).
 
 ## 2. Architectural hypotheses (the live Option A vs Option B debate)
 
@@ -110,6 +114,23 @@ Ordered by (scientific value × feasibility). Each lists acceptance criteria and
 - **Goal:** reproduce a manageable DreamCoder domain as a reference baseline for native abstraction discovery.
 - **Blocked on:** legacy-deps environment setup (WSL2/Docker).
 - **Linked:** `PHASE7B-ESTABLISHED-BENCHMARKS.md` Task 4.
+
+### P6 — Model-guided synthesis: does a learned predictive model reduce cvc5 search cost?  *(Phase 11 candidate; smallest next step from Phase 10)*
+- **Goal:** test whether an AALpy-learned predictive model of an environment can **generate targeted
+  training examples** that reduce cvc5 synthesis search cost (Phase 10 Sec 6 hypothesis). Only pursue if a
+  concrete task demonstrates the gap — do not force integration (Phase 10 constraint).
+- **Method:** learn a Mealy model of a task environment via AALpy L\*; use the model to simulate and emit
+  informative input/output examples; compare cvc5 synthesis time/success with model-generated examples vs
+  random examples vs no model, at matched example budgets.
+- **Acceptance:** model-generated examples reduce cvc5 search effort (time or candidate evaluations) vs
+  random examples at matched budget on held-out tasks; negative control = random-example budget matched.
+- **Linked:** `PHASE10-AUTONOMOUS-EXPERIMENTAL-LEARNING.md` §6/§10; `RESEARCH-FINDINGS.md` A11.1–A11.5.
+
+### P6b — Active learning scale-up  *(extends Phase 10 to larger state spaces)*
+- **Goal:** measure how active-vs-passive interaction efficiency scales with state-space size (Phase 10 used
+  only 4-state machines). Test whether active learning's advantage grows with state count, and measure
+  memory/time scaling.
+- **Linked:** `PHASE10-AUTONOMOUS-EXPERIMENTAL-LEARNING.md` §8 limitations.
 
 ## 6. Dead ends & approaches NOT to repeat  [DISPROVEN]
 
