@@ -22,8 +22,18 @@ Installed into an isolated virtual environment by `scripts/01-setup-environment.
 | PyTorch (`torch`) | 2.7.1+cpu | BSD-3-Clause |
 | NumPy (`numpy`) | 2.2.6 | BSD-3-Clause |
 | psutil | 7.2.2 | BSD-3-Clause |
+| cvc5 (`cvc5` Python API) | 1.5.0 | BSD-3-Clause |
+| Stitch (`stitch-core`) | 0.1.25 | MIT |
+| MiniGrid (`minigrid`) | smoke-test only (Phase 7B) | Apache-2.0 |
 
 Tools: `git`, `git-lfs` (3.8.1) — used to fetch and verify upstream artifacts.
+
+## Benchmarks referenced (not redistributed)
+
+- **SyGuS-Org/benchmarks** (https://github.com/SyGuS-Org/benchmarks) — referenced for task
+  definitions in Phase 7B; **no LICENSE file is present in that repository**, so redistribution
+  rights are unclear. No benchmark files are redistributed here (obtained separately); this is
+  flagged as a licensing limitation in `PHASE7B-ESTABLISHED-BENCHMARKS.md`.
 
 ## Runtime relationship to upstream (for reviewer awareness)
 
