@@ -1,0 +1,394 @@
+{
+  "phase": 9,
+  "section": "2/4-select",
+  "seed": 999,
+  "hard_timeout_s": 25,
+  "library": [
+    "double",
+    "quad",
+    "inc",
+    "add2",
+    "add3",
+    "inc2",
+    "add5",
+    "add7"
+  ],
+  "k": 2,
+  "learn_log": [
+    {
+      "kind": "mul",
+      "param": 4,
+      "base_s": 0.005,
+      "lib_s": 0.0068,
+      "lib_solved": true,
+      "speedup": 0.74,
+      "used": [
+        "quad"
+      ]
+    },
+    {
+      "kind": "mul",
+      "param": 6,
+      "base_s": 0.0056,
+      "lib_s": 0.0112,
+      "lib_solved": true,
+      "speedup": 0.5,
+      "used": [
+        "double"
+      ]
+    },
+    {
+      "kind": "mul",
+      "param": 8,
+      "base_s": 0.0068,
+      "lib_s": 0.007,
+      "lib_solved": true,
+      "speedup": 0.97,
+      "used": [
+        "double",
+        "quad"
+      ]
+    },
+    {
+      "kind": "add",
+      "param": 3,
+      "base_s": 0.0062,
+      "lib_s": 0.0037,
+      "lib_solved": true,
+      "speedup": 1.68,
+      "used": [
+        "add3"
+      ]
+    },
+    {
+      "kind": "add",
+      "param": 4,
+      "base_s": 0.0058,
+      "lib_s": 0.006,
+      "lib_solved": true,
+      "speedup": 0.97,
+      "used": [
+        "add3",
+        "inc"
+      ]
+    },
+    {
+      "kind": "add",
+      "param": 5,
+      "base_s": 0.0061,
+      "lib_s": 0.0037,
+      "lib_solved": true,
+      "speedup": 1.65,
+      "used": [
+        "add5"
+      ]
+    },
+    {
+      "kind": "mul",
+      "param": 10,
+      "base_s": 0.0093,
+      "lib_s": 0.0114,
+      "lib_solved": true,
+      "speedup": 0.82,
+      "used": [
+        "double",
+        "quad"
+      ]
+    },
+    {
+      "kind": "add",
+      "param": 6,
+      "base_s": 0.0066,
+      "lib_s": 0.0058,
+      "lib_solved": true,
+      "speedup": 1.14,
+      "used": [
+        "add3"
+      ]
+    }
+  ],
+  "utilities": {
+    "quad": {
+      "uses": 3,
+      "speedup_sum": 2.5225121627598406,
+      "speedup_n": 3,
+      "utility": 2.523
+    },
+    "double": {
+      "uses": 3,
+      "speedup_sum": 2.2872180451127817,
+      "speedup_n": 3,
+      "utility": 2.287
+    },
+    "add3": {
+      "uses": 3,
+      "speedup_sum": 3.780273376825101,
+      "speedup_n": 3,
+      "utility": 3.78
+    },
+    "inc": {
+      "uses": 1,
+      "speedup_sum": 0.9666666666666666,
+      "speedup_n": 1,
+      "utility": 0.967
+    },
+    "add5": {
+      "uses": 1,
+      "speedup_sum": 1.6486486486486487,
+      "speedup_n": 1,
+      "utility": 1.649
+    }
+  },
+  "probes": [
+    [
+      "mul",
+      48
+    ],
+    [
+      "mul",
+      64
+    ],
+    [
+      "add",
+      40
+    ]
+  ],
+  "comparison": {
+    "mul_48": {
+      "A_base": {
+        "solved": true,
+        "seconds": 3.0543,
+        "timeout": false,
+        "sel_size": 0,
+        "used": [],
+        "prods": 4
+      },
+      "B_hand": {
+        "solved": true,
+        "seconds": 0.0098,
+        "timeout": false,
+        "sel_size": 1,
+        "used": [
+          "double"
+        ],
+        "prods": 5
+      },
+      "C_complete": {
+        "solved": true,
+        "seconds": 0.0234,
+        "timeout": false,
+        "sel_size": 8,
+        "used": [
+          "double",
+          "quad"
+        ],
+        "prods": 12
+      },
+      "D_adaptive": {
+        "solved": true,
+        "seconds": 0.0097,
+        "timeout": false,
+        "sel_size": 2,
+        "used": [
+          "quad"
+        ],
+        "prods": 6
+      },
+      "Drnd_random": {
+        "solved": true,
+        "seconds": 0.0102,
+        "timeout": false,
+        "sel_size": 2,
+        "used": [
+          "quad"
+        ],
+        "prods": 6
+      },
+      "Dtype_typeonly": {
+        "solved": true,
+        "seconds": 0.0228,
+        "timeout": false,
+        "sel_size": 8,
+        "used": [
+          "double",
+          "quad"
+        ],
+        "prods": 12
+      }
+    },
+    "mul_64": {
+      "A_base": {
+        "solved": true,
+        "seconds": 11.6378,
+        "timeout": false,
+        "sel_size": 0,
+        "used": [],
+        "prods": 4
+      },
+      "B_hand": {
+        "solved": true,
+        "seconds": 0.0099,
+        "timeout": false,
+        "sel_size": 1,
+        "used": [
+          "double"
+        ],
+        "prods": 5
+      },
+      "C_complete": {
+        "solved": true,
+        "seconds": 0.0094,
+        "timeout": false,
+        "sel_size": 8,
+        "used": [
+          "quad"
+        ],
+        "prods": 12
+      },
+      "D_adaptive": {
+        "solved": true,
+        "seconds": 0.0055,
+        "timeout": false,
+        "sel_size": 2,
+        "used": [
+          "quad"
+        ],
+        "prods": 6
+      },
+      "Drnd_random": {
+        "solved": false,
+        "seconds": 25,
+        "timeout": true,
+        "sel_size": 2,
+        "used": [],
+        "prods": null
+      },
+      "Dtype_typeonly": {
+        "solved": true,
+        "seconds": 0.0094,
+        "timeout": false,
+        "sel_size": 8,
+        "used": [
+          "quad"
+        ],
+        "prods": 12
+      }
+    },
+    "add_40": {
+      "A_base": {
+        "solved": true,
+        "seconds": 1.5317,
+        "timeout": false,
+        "sel_size": 0,
+        "used": [],
+        "prods": 4
+      },
+      "B_hand": {
+        "solved": true,
+        "seconds": 0.0212,
+        "timeout": false,
+        "sel_size": 1,
+        "used": [
+          "double"
+        ],
+        "prods": 5
+      },
+      "C_complete": {
+        "solved": true,
+        "seconds": 0.0257,
+        "timeout": false,
+        "sel_size": 8,
+        "used": [
+          "add3",
+          "add7",
+          "quad"
+        ],
+        "prods": 12
+      },
+      "D_adaptive": {
+        "solved": true,
+        "seconds": 0.0192,
+        "timeout": false,
+        "sel_size": 2,
+        "used": [
+          "add3",
+          "quad"
+        ],
+        "prods": 6
+      },
+      "Drnd_random": {
+        "solved": true,
+        "seconds": 0.0212,
+        "timeout": false,
+        "sel_size": 2,
+        "used": [
+          "add5"
+        ],
+        "prods": 6
+      },
+      "Dtype_typeonly": {
+        "solved": true,
+        "seconds": 0.0261,
+        "timeout": false,
+        "sel_size": 8,
+        "used": [
+          "add3",
+          "add7",
+          "quad"
+        ],
+        "prods": 12
+      }
+    }
+  },
+  "scalability": [
+    {
+      "lib_size": 2,
+      "C_s": 0.0068,
+      "C_solved": true,
+      "C_to": false,
+      "C_prods": 6,
+      "D_s": 0.007,
+      "D_solved": true,
+      "D_to": false,
+      "D_prods": 6,
+      "D_sel": 2
+    },
+    {
+      "lib_size": 4,
+      "C_s": 0.0111,
+      "C_solved": true,
+      "C_to": false,
+      "C_prods": 8,
+      "D_s": 0.0066,
+      "D_solved": true,
+      "D_to": false,
+      "D_prods": 6,
+      "D_sel": 2
+    },
+    {
+      "lib_size": 8,
+      "C_s": 0.0235,
+      "C_solved": true,
+      "C_to": false,
+      "C_prods": 12,
+      "D_s": 0.0098,
+      "D_solved": true,
+      "D_to": false,
+      "D_prods": 6,
+      "D_sel": 2
+    },
+    {
+      "lib_size": 20,
+      "C_s": 0.1064,
+      "C_solved": true,
+      "C_to": false,
+      "C_prods": 24,
+      "D_s": 0.0098,
+      "D_solved": true,
+      "D_to": false,
+      "D_prods": 6,
+      "D_sel": 2
+    }
+  ],
+  "total_wall_s": 130.1
+}

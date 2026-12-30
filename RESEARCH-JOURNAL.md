@@ -188,6 +188,30 @@ Phase 7B + Phase 8 = staged, uncommitted (held for review).
   selection = **classical structural matcher**, not learned HRL. Discovery stays external.
 - Detail: `PHASE8-INTEGRATED-LEARNING.md`; `results/phase8-*`; `experiment/PHASE8-INTEGRATED-R1/`.
 
+## Phase 9 — Adaptive knowledge selection, transfer & revision (rev `06fea294`)
+- **Sec 1 [research]:** surveyed existing solutions — Stitch compression-utility pruning, DreamCoder
+  PCFG (wake-sleep), SyGuS typed nonterminals, Doyle/de Kleer TMS + pure-Python LTMS. Reused these
+  rather than implementing new mechanisms without a demonstrated gap.
+- **Sec 2+4 [VERIFIED]:** adaptive utility-based abstraction selection (utility from real past outcomes)
+  **prevents degradation** as the library grows — complete library (C) slowed 15× (0.007→0.106 s, lib 2→20)
+  while adaptive top-k (D) stayed flat (0.007→0.010 s) on mul_48. Base grammar blows up exponentially on
+  large tasks (mul_64 base=11.6 s). **Random selection catastrophically failed** (mul_64 TIMEOUT — picked
+  only linear distractors that cannot build c·x). **Type-only filtering == complete library** within one
+  sort → type compatibility ≠ predictive utility. Persistence across a fresh process restart verified.
+- **Sec 5 [VERIFIED, orchestration-level]:** JTMS-inspired revision — contradiction triggered detection,
+  retraction-with-archive (not overwrite), dependent cascade, reverification, and preservation of
+  unrelated knowledge; empirical-hypothesis correction distinguished from verified-procedure
+  context-invalidation. ALL checks passed. NOT a native capability (native revision absent).
+- **Sec 3 [VERIFIED]:** cross-domain transfer — within-sort (Int) transfer positive (double reused for
+  x+2y); conditional (ite) solvable in LIA; cross-sort (Int→BitVec) REJECTED by sort mismatch (type
+  filtering essential across sorts); recursive/list NOT representable in the native Peano fragment.
+- **Sec 6 [VERIFIED, objective]:** native VM, Python evaluator, and cvc5 all verify correctly and persist
+  across restart; BUT the plain Python evaluator is **~92× faster** than the native Peano VM. Native
+  synthesis/revision remain absent. External synthesis/abstraction not claimed as native.
+- Detail: `PHASE9-ADAPTIVE-KNOWLEDGE-SELECTION.md`, `PHASE9-CROSS-DOMAIN-TRANSFER.md`,
+  `PHASE9-KNOWLEDGE-REVISION.md`; `results/phase9-results.json`, `results/phase9-evidence.jsonl`;
+  `experiment/PHASE9-ADAPTIVE-LEARNING-R1/`; `scripts/12-run-phase9.ps1`.
+
 ---
 
 ## Cross-cutting corrections & dead ends (to prevent repeated work)

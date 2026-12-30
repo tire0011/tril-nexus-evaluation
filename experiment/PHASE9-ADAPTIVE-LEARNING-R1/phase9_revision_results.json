@@ -1,0 +1,236 @@
+{
+  "phase": 9,
+  "section": "5-revision",
+  "note": "orchestration-level JTMS-inspired revision; NOT a native TRIL capability (native revision confirmed absent)",
+  "scenario1_empirical_hypothesis": {
+    "train_examples": [
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        4
+      ]
+    ],
+    "hyp_fits_train": false,
+    "detect": {
+      "obs": [
+        3,
+        7
+      ],
+      "H_f2x_predicts": 6,
+      "contradiction": true
+    },
+    "before": {
+      "P_double": {
+        "id": "P_double",
+        "kind": "procedure",
+        "content": "double(x)=x+x",
+        "premises": [],
+        "assumption": null,
+        "status": "IN",
+        "archived": false
+      },
+      "H_f2x": {
+        "id": "H_f2x",
+        "kind": "hypothesis",
+        "content": "f(x)=2*x (from examples [(1, 3), (2, 4)])",
+        "premises": [
+          "P_double"
+        ],
+        "assumption": "f_is_linear_through_origin",
+        "status": "IN",
+        "archived": false
+      },
+      "D_f5": {
+        "id": "D_f5",
+        "kind": "derived",
+        "content": "f(5)=10 (via H_f2x)",
+        "premises": [
+          "H_f2x"
+        ],
+        "assumption": null,
+        "status": "IN",
+        "archived": false
+      },
+      "P_inc": {
+        "id": "P_inc",
+        "kind": "procedure",
+        "content": "inc(x)=x+1",
+        "premises": [],
+        "assumption": null,
+        "status": "IN",
+        "archived": false
+      }
+    },
+    "after": {
+      "P_double": {
+        "id": "P_double",
+        "kind": "procedure",
+        "content": "double(x)=x+x",
+        "premises": [],
+        "assumption": null,
+        "status": "IN",
+        "archived": false
+      },
+      "H_f2x": {
+        "id": "H_f2x",
+        "kind": "hypothesis",
+        "content": "f(x)=2*x (from examples [(1, 3), (2, 4)])",
+        "premises": [
+          "P_double"
+        ],
+        "assumption": "f_is_linear_through_origin",
+        "status": "OUT",
+        "archived": true
+      },
+      "D_f5": {
+        "id": "D_f5",
+        "kind": "derived",
+        "content": "f(5)=10 (via H_f2x)",
+        "premises": [
+          "H_f2x"
+        ],
+        "assumption": null,
+        "status": "OUT",
+        "archived": true
+      },
+      "P_inc": {
+        "id": "P_inc",
+        "kind": "procedure",
+        "content": "inc(x)=x+1",
+        "premises": [],
+        "assumption": null,
+        "status": "IN",
+        "archived": false
+      }
+    },
+    "log": [
+      {
+        "event": "add",
+        "id": "P_double",
+        "kind": "procedure"
+      },
+      {
+        "event": "add",
+        "id": "H_f2x",
+        "kind": "hypothesis"
+      },
+      {
+        "event": "add",
+        "id": "D_f5",
+        "kind": "derived"
+      },
+      {
+        "event": "add",
+        "id": "P_inc",
+        "kind": "procedure"
+      },
+      {
+        "event": "retract",
+        "id": "H_f2x",
+        "reason": "contradicted by observation f(3)=7 (predicted 6)",
+        "archived": true
+      },
+      {
+        "event": "cascade_out",
+        "id": "D_f5",
+        "reason": "lost support from H_f2x"
+      }
+    ],
+    "expect": {
+      "H_f2x": "OUT",
+      "D_f5": "OUT",
+      "P_double": "IN",
+      "P_inc": "IN"
+    }
+  },
+  "scenario1_checks": {
+    "contradiction_detected": true,
+    "H_f2x_retracted": true,
+    "H_f2x_archived_not_deleted": true,
+    "dependent_D_f5_retracted": true,
+    "unrelated_P_double_preserved": true,
+    "unrelated_P_inc_preserved": true
+  },
+  "scenario2_verified_procedure_context": {
+    "detect": {
+      "query_x": 5,
+      "precondition_x_is_even": false,
+      "premise_violated": true
+    },
+    "before": {
+      "P_half": {
+        "id": "P_half",
+        "kind": "procedure",
+        "content": "half(x)=x/2",
+        "premises": [],
+        "assumption": "x_is_even",
+        "status": "IN",
+        "archived": false
+      },
+      "D_half6": {
+        "id": "D_half6",
+        "kind": "derived",
+        "content": "half(6)=3",
+        "premises": [
+          "P_half"
+        ],
+        "assumption": null,
+        "status": "IN",
+        "archived": false
+      }
+    },
+    "after": {
+      "P_half": {
+        "id": "P_half",
+        "kind": "procedure",
+        "content": "half(x)=x/2",
+        "premises": [],
+        "assumption": "x_is_even (VIOLATED for query x=5)",
+        "status": "IN",
+        "archived": false
+      },
+      "D_half6": {
+        "id": "D_half6",
+        "kind": "derived",
+        "content": "half(6)=3",
+        "premises": [
+          "P_half"
+        ],
+        "assumption": null,
+        "status": "IN",
+        "archived": false
+      }
+    },
+    "log": [
+      {
+        "event": "add",
+        "id": "P_half",
+        "kind": "procedure"
+      },
+      {
+        "event": "add",
+        "id": "D_half6",
+        "kind": "derived"
+      },
+      {
+        "event": "context_invalidation",
+        "id": "P_half",
+        "reason": "precondition x_is_even violated for odd query x=5",
+        "scoped": "context-only; procedure retained for even inputs"
+      }
+    ],
+    "expect": {
+      "P_half": "IN (retained; context-scoped invalidation logged)",
+      "D_half6": "IN (even-input dependent unaffected)"
+    }
+  },
+  "scenario2_checks": {
+    "premise_violation_detected": true,
+    "P_half_retained_not_deleted": true,
+    "context_invalidation_logged": true,
+    "even_dependent_D_half6_preserved": true
+  }
+}

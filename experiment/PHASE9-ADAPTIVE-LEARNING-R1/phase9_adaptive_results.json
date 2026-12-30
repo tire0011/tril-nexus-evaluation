@@ -1,0 +1,1031 @@
+{
+  "phase": 9,
+  "section": "2/4/6",
+  "seed": 12345,
+  "timeout_ms": 15000,
+  "learn_seq": [
+    [
+      "mul",
+      2
+    ],
+    [
+      "mul",
+      3
+    ],
+    [
+      "mul",
+      4
+    ],
+    [
+      "mul",
+      6
+    ],
+    [
+      "mul",
+      8
+    ],
+    [
+      "add",
+      1
+    ],
+    [
+      "add",
+      2
+    ],
+    [
+      "add",
+      3
+    ],
+    [
+      "add",
+      4
+    ],
+    [
+      "add",
+      5
+    ],
+    [
+      "mul",
+      5
+    ],
+    [
+      "mul",
+      7
+    ],
+    [
+      "mul",
+      10
+    ],
+    [
+      "mul",
+      12
+    ],
+    [
+      "add",
+      6
+    ],
+    [
+      "add",
+      7
+    ],
+    [
+      "add",
+      8
+    ]
+  ],
+  "probes": [
+    [
+      "mul",
+      16
+    ],
+    [
+      "mul",
+      20
+    ],
+    [
+      "add",
+      9
+    ]
+  ],
+  "k": 3,
+  "n_distractors": 9,
+  "phase1": {
+    "log": [
+      {
+        "kind": "mul",
+        "param": 2,
+        "lib_size": 0,
+        "base_s": 0.0047,
+        "base_solved": true,
+        "lib_s": 0.0037,
+        "lib_solved": true,
+        "speedup": 1.27,
+        "lib_used": [],
+        "new_abstractions": [],
+        "lib_size_after": 0
+      },
+      {
+        "kind": "mul",
+        "param": 3,
+        "lib_size": 0,
+        "base_s": 0.0037,
+        "base_solved": true,
+        "lib_s": 0.0037,
+        "lib_solved": true,
+        "speedup": 1.0,
+        "lib_used": [],
+        "new_abstractions": [
+          "lib_0"
+        ],
+        "lib_size_after": 1
+      },
+      {
+        "kind": "mul",
+        "param": 4,
+        "lib_size": 1,
+        "base_s": 0.004,
+        "base_solved": true,
+        "lib_s": 0.0038,
+        "lib_solved": true,
+        "speedup": 1.05,
+        "lib_used": [
+          "lib_0"
+        ],
+        "new_abstractions": [],
+        "lib_size_after": 1
+      },
+      {
+        "kind": "mul",
+        "param": 6,
+        "lib_size": 1,
+        "base_s": 0.0043,
+        "base_solved": true,
+        "lib_s": 0.0042,
+        "lib_solved": true,
+        "speedup": 1.02,
+        "lib_used": [
+          "lib_0"
+        ],
+        "new_abstractions": [],
+        "lib_size_after": 1
+      },
+      {
+        "kind": "mul",
+        "param": 8,
+        "lib_size": 1,
+        "base_s": 0.0056,
+        "base_solved": true,
+        "lib_s": 0.0042,
+        "lib_solved": true,
+        "speedup": 1.33,
+        "lib_used": [
+          "lib_0"
+        ],
+        "new_abstractions": [
+          "lib_1"
+        ],
+        "lib_size_after": 2
+      },
+      {
+        "kind": "add",
+        "param": 1,
+        "lib_size": 2,
+        "base_s": 0.0043,
+        "base_solved": true,
+        "lib_s": 0.0044,
+        "lib_solved": true,
+        "speedup": 0.98,
+        "lib_used": [],
+        "new_abstractions": [],
+        "lib_size_after": 2
+      },
+      {
+        "kind": "add",
+        "param": 2,
+        "lib_size": 2,
+        "base_s": 0.0042,
+        "base_solved": true,
+        "lib_s": 0.0044,
+        "lib_solved": true,
+        "speedup": 0.95,
+        "lib_used": [
+          "lib_1"
+        ],
+        "new_abstractions": [],
+        "lib_size_after": 2
+      },
+      {
+        "kind": "add",
+        "param": 3,
+        "lib_size": 2,
+        "base_s": 0.0043,
+        "base_solved": true,
+        "lib_s": 0.0047,
+        "lib_solved": true,
+        "speedup": 0.91,
+        "lib_used": [
+          "lib_1"
+        ],
+        "new_abstractions": [],
+        "lib_size_after": 2
+      },
+      {
+        "kind": "add",
+        "param": 4,
+        "lib_size": 2,
+        "base_s": 0.0046,
+        "base_solved": true,
+        "lib_s": 0.0046,
+        "lib_solved": true,
+        "speedup": 1.0,
+        "lib_used": [
+          "lib_0"
+        ],
+        "new_abstractions": [],
+        "lib_size_after": 2
+      },
+      {
+        "kind": "add",
+        "param": 5,
+        "lib_size": 2,
+        "base_s": 0.0053,
+        "base_solved": true,
+        "lib_s": 0.0054,
+        "lib_solved": true,
+        "speedup": 0.98,
+        "lib_used": [
+          "lib_1"
+        ],
+        "new_abstractions": [],
+        "lib_size_after": 2
+      },
+      {
+        "kind": "mul",
+        "param": 5,
+        "lib_size": 2,
+        "base_s": 0.0042,
+        "base_solved": true,
+        "lib_s": 0.0042,
+        "lib_solved": true,
+        "speedup": 1.0,
+        "lib_used": [
+          "lib_1"
+        ],
+        "new_abstractions": [],
+        "lib_size_after": 2
+      },
+      {
+        "kind": "mul",
+        "param": 7,
+        "lib_size": 2,
+        "base_s": 0.0049,
+        "base_solved": true,
+        "lib_s": 0.0049,
+        "lib_solved": true,
+        "speedup": 1.0,
+        "lib_used": [
+          "lib_1"
+        ],
+        "new_abstractions": [],
+        "lib_size_after": 2
+      },
+      {
+        "kind": "mul",
+        "param": 10,
+        "lib_size": 2,
+        "base_s": 0.0082,
+        "base_solved": true,
+        "lib_s": 0.0048,
+        "lib_solved": true,
+        "speedup": 1.71,
+        "lib_used": [
+          "lib_1"
+        ],
+        "new_abstractions": [],
+        "lib_size_after": 2
+      },
+      {
+        "kind": "mul",
+        "param": 12,
+        "lib_size": 2,
+        "base_s": 0.0131,
+        "base_solved": true,
+        "lib_s": 0.0046,
+        "lib_solved": true,
+        "speedup": 2.85,
+        "lib_used": [
+          "lib_1"
+        ],
+        "new_abstractions": [],
+        "lib_size_after": 2
+      },
+      {
+        "kind": "add",
+        "param": 6,
+        "lib_size": 2,
+        "base_s": 0.0055,
+        "base_solved": true,
+        "lib_s": 0.0053,
+        "lib_solved": true,
+        "speedup": 1.04,
+        "lib_used": [
+          "lib_1"
+        ],
+        "new_abstractions": [],
+        "lib_size_after": 2
+      },
+      {
+        "kind": "add",
+        "param": 7,
+        "lib_size": 2,
+        "base_s": 0.0064,
+        "base_solved": true,
+        "lib_s": 0.0073,
+        "lib_solved": true,
+        "speedup": 0.88,
+        "lib_used": [
+          "lib_1"
+        ],
+        "new_abstractions": [
+          "lib_2"
+        ],
+        "lib_size_after": 3
+      },
+      {
+        "kind": "add",
+        "param": 8,
+        "lib_size": 3,
+        "base_s": 0.0073,
+        "base_solved": true,
+        "lib_s": 0.0076,
+        "lib_solved": true,
+        "speedup": 0.96,
+        "lib_used": [
+          "lib_1"
+        ],
+        "new_abstractions": [],
+        "lib_size_after": 3
+      }
+    ],
+    "learn_wall_s": 0.26,
+    "rss_start_mb": 191.6,
+    "rss_end_mb": 202.2,
+    "final_natural_lib_size": 3,
+    "natural_library": [
+      "lib_0",
+      "lib_1",
+      "lib_2"
+    ],
+    "utilities": {
+      "lib_0": {
+        "uses": 4,
+        "speedup_sum": 4.409774436090226,
+        "speedup_n": 4,
+        "utility": 4.41
+      },
+      "lib_1": {
+        "uses": 10,
+        "speedup_sum": 12.28205446695127,
+        "speedup_n": 10,
+        "utility": 12.282
+      }
+    }
+  },
+  "augmented_lib_size": 12,
+  "phase2_natural": {
+    "mul_16": {
+      "A_base": {
+        "tag": "A",
+        "kind": "mul",
+        "param": 16,
+        "sel_size": 0,
+        "solved": true,
+        "seconds": 0.03,
+        "grammar_productions": 4,
+        "solution_str": "(lambda ((x Int)) (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x x))))))))))))))))",
+        "lib_used": [],
+        "holdout_all_correct": true
+      },
+      "B_hand": {
+        "tag": "B",
+        "kind": "mul",
+        "param": 16,
+        "sel_size": 2,
+        "solved": true,
+        "seconds": 0.0066,
+        "grammar_productions": 6,
+        "solution_str": "(lambda ((x Int)) (double (double (double (double x)))))",
+        "lib_used": [
+          "double"
+        ],
+        "holdout_all_correct": true
+      },
+      "C_complete": {
+        "tag": "C",
+        "kind": "mul",
+        "param": 16,
+        "sel_size": 3,
+        "solved": true,
+        "seconds": 0.0058,
+        "grammar_productions": 7,
+        "solution_str": "(lambda ((x Int)) (lib_1 (lib_1 (lib_1 (lib_1 x)))))",
+        "lib_used": [
+          "lib_1"
+        ],
+        "holdout_all_correct": true
+      },
+      "D_adaptive": {
+        "tag": "D",
+        "kind": "mul",
+        "param": 16,
+        "sel_size": 3,
+        "solved": true,
+        "seconds": 0.0056,
+        "grammar_productions": 7,
+        "solution_str": "(lambda ((x Int)) (lib_1 (lib_1 (lib_1 (lib_1 x)))))",
+        "lib_used": [
+          "lib_1"
+        ],
+        "holdout_all_correct": true
+      },
+      "Drnd_random": {
+        "tag": "Drnd",
+        "kind": "mul",
+        "param": 16,
+        "sel_size": 3,
+        "solved": true,
+        "seconds": 0.0058,
+        "grammar_productions": 7,
+        "solution_str": "(lambda ((x Int)) (lib_1 (lib_1 (lib_1 (lib_1 x)))))",
+        "lib_used": [
+          "lib_1"
+        ],
+        "holdout_all_correct": true
+      },
+      "Dtype_typeonly": {
+        "tag": "Dtype",
+        "kind": "mul",
+        "param": 16,
+        "sel_size": 3,
+        "solved": true,
+        "seconds": 0.0059,
+        "grammar_productions": 7,
+        "solution_str": "(lambda ((x Int)) (lib_1 (lib_1 (lib_1 (lib_1 x)))))",
+        "lib_used": [
+          "lib_1"
+        ],
+        "holdout_all_correct": true
+      },
+      "E_adaptive_native": {
+        "tag": "E",
+        "kind": "mul",
+        "param": 16,
+        "sel_size": 3,
+        "solved": true,
+        "seconds": 0.0057,
+        "grammar_productions": 7,
+        "solution_str": "(lambda ((x Int)) (lib_1 (lib_1 (lib_1 (lib_1 x)))))",
+        "lib_used": [
+          "lib_1"
+        ],
+        "holdout_all_correct": true,
+        "native_all_correct": true
+      }
+    },
+    "mul_20": {
+      "A_base": {
+        "tag": "A",
+        "kind": "mul",
+        "param": 20,
+        "sel_size": 0,
+        "solved": true,
+        "seconds": 0.0713,
+        "grammar_productions": 4,
+        "solution_str": "(lambda ((x Int)) (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x x))))))))))))))))))))",
+        "lib_used": [],
+        "holdout_all_correct": true
+      },
+      "B_hand": {
+        "tag": "B",
+        "kind": "mul",
+        "param": 20,
+        "sel_size": 2,
+        "solved": true,
+        "seconds": 0.0086,
+        "grammar_productions": 6,
+        "solution_str": "(lambda ((x Int)) (double (double (+ x (double (double x))))))",
+        "lib_used": [
+          "double"
+        ],
+        "holdout_all_correct": true
+      },
+      "C_complete": {
+        "tag": "C",
+        "kind": "mul",
+        "param": 20,
+        "sel_size": 3,
+        "solved": true,
+        "seconds": 0.0119,
+        "grammar_productions": 7,
+        "solution_str": "(lambda ((x Int)) (lib_1 (lib_1 (+ x (lib_1 (lib_1 x))))))",
+        "lib_used": [
+          "lib_1"
+        ],
+        "holdout_all_correct": true
+      },
+      "D_adaptive": {
+        "tag": "D",
+        "kind": "mul",
+        "param": 20,
+        "sel_size": 3,
+        "solved": true,
+        "seconds": 0.0121,
+        "grammar_productions": 7,
+        "solution_str": "(lambda ((x Int)) (lib_1 (lib_1 (+ x (lib_1 (lib_1 x))))))",
+        "lib_used": [
+          "lib_1"
+        ],
+        "holdout_all_correct": true
+      },
+      "Drnd_random": {
+        "tag": "Drnd",
+        "kind": "mul",
+        "param": 20,
+        "sel_size": 3,
+        "solved": true,
+        "seconds": 0.0118,
+        "grammar_productions": 7,
+        "solution_str": "(lambda ((x Int)) (lib_1 (lib_1 (+ x (lib_1 (lib_1 x))))))",
+        "lib_used": [
+          "lib_1"
+        ],
+        "holdout_all_correct": true
+      },
+      "Dtype_typeonly": {
+        "tag": "Dtype",
+        "kind": "mul",
+        "param": 20,
+        "sel_size": 3,
+        "solved": true,
+        "seconds": 0.0119,
+        "grammar_productions": 7,
+        "solution_str": "(lambda ((x Int)) (lib_1 (lib_1 (+ x (lib_1 (lib_1 x))))))",
+        "lib_used": [
+          "lib_1"
+        ],
+        "holdout_all_correct": true
+      },
+      "E_adaptive_native": {
+        "tag": "E",
+        "kind": "mul",
+        "param": 20,
+        "sel_size": 3,
+        "solved": true,
+        "seconds": 0.0118,
+        "grammar_productions": 7,
+        "solution_str": "(lambda ((x Int)) (lib_1 (lib_1 (+ x (lib_1 (lib_1 x))))))",
+        "lib_used": [
+          "lib_1"
+        ],
+        "holdout_all_correct": true,
+        "native_all_correct": true
+      }
+    },
+    "add_9": {
+      "A_base": {
+        "tag": "A",
+        "kind": "add",
+        "param": 9,
+        "sel_size": 0,
+        "solved": true,
+        "seconds": 0.0089,
+        "grammar_productions": 4,
+        "solution_str": "(lambda ((x Int)) (+ x (+ 1 (+ 1 (+ 1 (+ 1 (+ 1 (+ 1 (+ 1 (+ 1 1))))))))))",
+        "lib_used": [],
+        "holdout_all_correct": true
+      },
+      "B_hand": {
+        "tag": "B",
+        "kind": "add",
+        "param": 9,
+        "sel_size": 2,
+        "solved": true,
+        "seconds": 0.0073,
+        "grammar_productions": 6,
+        "solution_str": "(lambda ((x Int)) (inc (+ x (double (double (inc 1))))))",
+        "lib_used": [
+          "double",
+          "inc"
+        ],
+        "holdout_all_correct": true
+      },
+      "C_complete": {
+        "tag": "C",
+        "kind": "add",
+        "param": 9,
+        "sel_size": 3,
+        "solved": true,
+        "seconds": 0.0185,
+        "grammar_productions": 7,
+        "solution_str": "(lambda ((x Int)) (+ x (+ 1 (lib_1 (lib_1 (lib_1 1))))))",
+        "lib_used": [
+          "lib_1"
+        ],
+        "holdout_all_correct": true
+      },
+      "D_adaptive": {
+        "tag": "D",
+        "kind": "add",
+        "param": 9,
+        "sel_size": 3,
+        "solved": true,
+        "seconds": 0.0184,
+        "grammar_productions": 7,
+        "solution_str": "(lambda ((x Int)) (+ x (+ 1 (lib_1 (lib_1 (lib_1 1))))))",
+        "lib_used": [
+          "lib_1"
+        ],
+        "holdout_all_correct": true
+      },
+      "Drnd_random": {
+        "tag": "Drnd",
+        "kind": "add",
+        "param": 9,
+        "sel_size": 3,
+        "solved": true,
+        "seconds": 0.0183,
+        "grammar_productions": 7,
+        "solution_str": "(lambda ((x Int)) (+ x (+ 1 (lib_1 (lib_1 (lib_1 1))))))",
+        "lib_used": [
+          "lib_1"
+        ],
+        "holdout_all_correct": true
+      },
+      "Dtype_typeonly": {
+        "tag": "Dtype",
+        "kind": "add",
+        "param": 9,
+        "sel_size": 3,
+        "solved": true,
+        "seconds": 0.0186,
+        "grammar_productions": 7,
+        "solution_str": "(lambda ((x Int)) (+ x (+ 1 (lib_1 (lib_1 (lib_1 1))))))",
+        "lib_used": [
+          "lib_1"
+        ],
+        "holdout_all_correct": true
+      },
+      "E_adaptive_native": {
+        "tag": "E",
+        "kind": "add",
+        "param": 9,
+        "sel_size": 3,
+        "solved": true,
+        "seconds": 0.0191,
+        "grammar_productions": 7,
+        "solution_str": "(lambda ((x Int)) (+ x (+ 1 (lib_1 (lib_1 (lib_1 1))))))",
+        "lib_used": [
+          "lib_1"
+        ],
+        "holdout_all_correct": true,
+        "native_all_correct": true
+      }
+    }
+  },
+  "phase2_augmented": {
+    "mul_16": {
+      "A_base": {
+        "tag": "A",
+        "kind": "mul",
+        "param": 16,
+        "sel_size": 0,
+        "solved": true,
+        "seconds": 0.0319,
+        "grammar_productions": 4,
+        "solution_str": "(lambda ((x Int)) (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x x))))))))))))))))",
+        "lib_used": [],
+        "holdout_all_correct": true
+      },
+      "B_hand": {
+        "tag": "B",
+        "kind": "mul",
+        "param": 16,
+        "sel_size": 2,
+        "solved": true,
+        "seconds": 0.0067,
+        "grammar_productions": 6,
+        "solution_str": "(lambda ((x Int)) (double (double (double (double x)))))",
+        "lib_used": [
+          "double"
+        ],
+        "holdout_all_correct": true
+      },
+      "C_complete": {
+        "tag": "C",
+        "kind": "mul",
+        "param": 16,
+        "sel_size": 12,
+        "solved": true,
+        "seconds": 0.0047,
+        "grammar_productions": 16,
+        "solution_str": "(lambda ((x Int)) (distractor_1 (distractor_1 x)))",
+        "lib_used": [
+          "distractor_1"
+        ],
+        "holdout_all_correct": true
+      },
+      "D_adaptive": {
+        "tag": "D",
+        "kind": "mul",
+        "param": 16,
+        "sel_size": 3,
+        "solved": true,
+        "seconds": 0.0058,
+        "grammar_productions": 7,
+        "solution_str": "(lambda ((x Int)) (lib_1 (lib_1 (lib_1 (lib_1 x)))))",
+        "lib_used": [
+          "lib_1"
+        ],
+        "holdout_all_correct": true
+      },
+      "Drnd_random": {
+        "tag": "Drnd",
+        "kind": "mul",
+        "param": 16,
+        "sel_size": 3,
+        "solved": true,
+        "seconds": 0.0041,
+        "grammar_productions": 7,
+        "solution_str": "(lambda ((x Int)) (distractor_1 (distractor_1 x)))",
+        "lib_used": [
+          "distractor_1"
+        ],
+        "holdout_all_correct": true
+      },
+      "Dtype_typeonly": {
+        "tag": "Dtype",
+        "kind": "mul",
+        "param": 16,
+        "sel_size": 12,
+        "solved": true,
+        "seconds": 0.0046,
+        "grammar_productions": 16,
+        "solution_str": "(lambda ((x Int)) (distractor_1 (distractor_1 x)))",
+        "lib_used": [
+          "distractor_1"
+        ],
+        "holdout_all_correct": true
+      },
+      "E_adaptive_native": {
+        "tag": "E",
+        "kind": "mul",
+        "param": 16,
+        "sel_size": 3,
+        "solved": true,
+        "seconds": 0.0058,
+        "grammar_productions": 7,
+        "solution_str": "(lambda ((x Int)) (lib_1 (lib_1 (lib_1 (lib_1 x)))))",
+        "lib_used": [
+          "lib_1"
+        ],
+        "holdout_all_correct": true,
+        "native_all_correct": true
+      }
+    },
+    "mul_20": {
+      "A_base": {
+        "tag": "A",
+        "kind": "mul",
+        "param": 20,
+        "sel_size": 0,
+        "solved": true,
+        "seconds": 0.0736,
+        "grammar_productions": 4,
+        "solution_str": "(lambda ((x Int)) (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x x))))))))))))))))))))",
+        "lib_used": [],
+        "holdout_all_correct": true
+      },
+      "B_hand": {
+        "tag": "B",
+        "kind": "mul",
+        "param": 20,
+        "sel_size": 2,
+        "solved": true,
+        "seconds": 0.0086,
+        "grammar_productions": 6,
+        "solution_str": "(lambda ((x Int)) (double (double (+ x (double (double x))))))",
+        "lib_used": [
+          "double"
+        ],
+        "holdout_all_correct": true
+      },
+      "C_complete": {
+        "tag": "C",
+        "kind": "mul",
+        "param": 20,
+        "sel_size": 12,
+        "solved": true,
+        "seconds": 0.0163,
+        "grammar_productions": 16,
+        "solution_str": "(lambda ((x Int)) (distractor_1 (+ x (distractor_1 x))))",
+        "lib_used": [
+          "distractor_1"
+        ],
+        "holdout_all_correct": true
+      },
+      "D_adaptive": {
+        "tag": "D",
+        "kind": "mul",
+        "param": 20,
+        "sel_size": 3,
+        "solved": true,
+        "seconds": 0.0124,
+        "grammar_productions": 7,
+        "solution_str": "(lambda ((x Int)) (lib_1 (lib_1 (+ x (lib_1 (lib_1 x))))))",
+        "lib_used": [
+          "lib_1"
+        ],
+        "holdout_all_correct": true
+      },
+      "Drnd_random": {
+        "tag": "Drnd",
+        "kind": "mul",
+        "param": 20,
+        "sel_size": 3,
+        "solved": true,
+        "seconds": 0.0075,
+        "grammar_productions": 7,
+        "solution_str": "(lambda ((x Int)) (distractor_1 (+ x (distractor_1 x))))",
+        "lib_used": [
+          "distractor_1"
+        ],
+        "holdout_all_correct": true
+      },
+      "Dtype_typeonly": {
+        "tag": "Dtype",
+        "kind": "mul",
+        "param": 20,
+        "sel_size": 12,
+        "solved": true,
+        "seconds": 0.0161,
+        "grammar_productions": 16,
+        "solution_str": "(lambda ((x Int)) (distractor_1 (+ x (distractor_1 x))))",
+        "lib_used": [
+          "distractor_1"
+        ],
+        "holdout_all_correct": true
+      },
+      "E_adaptive_native": {
+        "tag": "E",
+        "kind": "mul",
+        "param": 20,
+        "sel_size": 3,
+        "solved": true,
+        "seconds": 0.0121,
+        "grammar_productions": 7,
+        "solution_str": "(lambda ((x Int)) (lib_1 (lib_1 (+ x (lib_1 (lib_1 x))))))",
+        "lib_used": [
+          "lib_1"
+        ],
+        "holdout_all_correct": true,
+        "native_all_correct": true
+      }
+    },
+    "add_9": {
+      "A_base": {
+        "tag": "A",
+        "kind": "add",
+        "param": 9,
+        "sel_size": 0,
+        "solved": true,
+        "seconds": 0.0093,
+        "grammar_productions": 4,
+        "solution_str": "(lambda ((x Int)) (+ x (+ 1 (+ 1 (+ 1 (+ 1 (+ 1 (+ 1 (+ 1 (+ 1 1))))))))))",
+        "lib_used": [],
+        "holdout_all_correct": true
+      },
+      "B_hand": {
+        "tag": "B",
+        "kind": "add",
+        "param": 9,
+        "sel_size": 2,
+        "solved": true,
+        "seconds": 0.0074,
+        "grammar_productions": 6,
+        "solution_str": "(lambda ((x Int)) (inc (+ x (double (double (inc 1))))))",
+        "lib_used": [
+          "double",
+          "inc"
+        ],
+        "holdout_all_correct": true
+      },
+      "C_complete": {
+        "tag": "C",
+        "kind": "add",
+        "param": 9,
+        "sel_size": 12,
+        "solved": true,
+        "seconds": 0.0121,
+        "grammar_productions": 16,
+        "solution_str": "(lambda ((x Int)) (distractor_4 (distractor_4 (distractor_4 x))))",
+        "lib_used": [
+          "distractor_4"
+        ],
+        "holdout_all_correct": true
+      },
+      "D_adaptive": {
+        "tag": "D",
+        "kind": "add",
+        "param": 9,
+        "sel_size": 3,
+        "solved": true,
+        "seconds": 0.019,
+        "grammar_productions": 7,
+        "solution_str": "(lambda ((x Int)) (+ x (+ 1 (lib_1 (lib_1 (lib_1 1))))))",
+        "lib_used": [
+          "lib_1"
+        ],
+        "holdout_all_correct": true
+      },
+      "Drnd_random": {
+        "tag": "Drnd",
+        "kind": "add",
+        "param": 9,
+        "sel_size": 5,
+        "solved": true,
+        "seconds": 0.0091,
+        "grammar_productions": 9,
+        "solution_str": "(lambda ((x Int)) (+ x (distractor_3 (distractor_6 1))))",
+        "lib_used": [
+          "distractor_3",
+          "distractor_6"
+        ],
+        "holdout_all_correct": true
+      },
+      "Dtype_typeonly": {
+        "tag": "Dtype",
+        "kind": "add",
+        "param": 9,
+        "sel_size": 12,
+        "solved": true,
+        "seconds": 0.0122,
+        "grammar_productions": 16,
+        "solution_str": "(lambda ((x Int)) (distractor_4 (distractor_4 (distractor_4 x))))",
+        "lib_used": [
+          "distractor_4"
+        ],
+        "holdout_all_correct": true
+      },
+      "E_adaptive_native": {
+        "tag": "E",
+        "kind": "add",
+        "param": 9,
+        "sel_size": 3,
+        "solved": true,
+        "seconds": 0.0188,
+        "grammar_productions": 7,
+        "solution_str": "(lambda ((x Int)) (+ x (+ 1 (lib_1 (lib_1 (lib_1 1))))))",
+        "lib_used": [
+          "lib_1"
+        ],
+        "holdout_all_correct": true,
+        "native_all_correct": true
+      }
+    }
+  },
+  "scalability": [
+    {
+      "lib_size": 0,
+      "C_complete_s": 0.0315,
+      "C_solved": true,
+      "C_grammar_prods": 4,
+      "D_adaptive_s": 0.0317,
+      "D_solved": true,
+      "D_grammar_prods": 4,
+      "D_sel_size": 0
+    },
+    {
+      "lib_size": 3,
+      "C_complete_s": 0.0059,
+      "C_solved": true,
+      "C_grammar_prods": 7,
+      "D_adaptive_s": 0.0057,
+      "D_solved": true,
+      "D_grammar_prods": 7,
+      "D_sel_size": 3
+    },
+    {
+      "lib_size": 6,
+      "C_complete_s": 0.0043,
+      "C_solved": true,
+      "C_grammar_prods": 10,
+      "D_adaptive_s": 0.0057,
+      "D_solved": true,
+      "D_grammar_prods": 7,
+      "D_sel_size": 3
+    },
+    {
+      "lib_size": 12,
+      "C_complete_s": 0.0046,
+      "C_solved": true,
+      "C_grammar_prods": 16,
+      "D_adaptive_s": 0.0058,
+      "D_solved": true,
+      "D_grammar_prods": 7,
+      "D_sel_size": 3
+    }
+  ],
+  "persistence": {
+    "lib_size": 12,
+    "reload_complete_s": 0.0057,
+    "reload_complete_solved": true,
+    "reload_adaptive_s": 0.0058,
+    "reload_adaptive_solved": true,
+    "reload_adaptive_sel": 3,
+    "reload_adaptive_used": [
+      "lib_1"
+    ]
+  },
+  "persist_path": "<WORKSPACE>\\experiment\\PHASE9-ADAPTIVE-LEARNING-R1\\phase9_library_persist.json",
+  "total_wall_s": 3.16
+}

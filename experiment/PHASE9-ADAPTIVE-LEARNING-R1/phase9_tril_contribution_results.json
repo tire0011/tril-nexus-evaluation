@@ -1,0 +1,167 @@
+{
+  "phase": 9,
+  "section": "6-tril-contribution",
+  "solution": "double^5(x)=32x",
+  "xs": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    7
+  ],
+  "native_vm": {
+    "engine": "native TRIL VM (nexus015g)",
+    "results": [
+      {
+        "x": 0,
+        "got": 0,
+        "expected": 0,
+        "correct": true,
+        "vm_steps": 51
+      },
+      {
+        "x": 1,
+        "got": 32,
+        "expected": 32,
+        "correct": true,
+        "vm_steps": 330
+      },
+      {
+        "x": 2,
+        "got": 64,
+        "expected": 64,
+        "correct": true,
+        "vm_steps": 609
+      },
+      {
+        "x": 3,
+        "got": 96,
+        "expected": 96,
+        "correct": true,
+        "vm_steps": 888
+      },
+      {
+        "x": 5,
+        "got": 160,
+        "expected": 160,
+        "correct": true,
+        "vm_steps": 1446
+      },
+      {
+        "x": 7,
+        "got": 224,
+        "expected": 224,
+        "correct": true,
+        "vm_steps": 2004
+      }
+    ],
+    "all_correct": true,
+    "seconds": 0.0035,
+    "rss_delta_mb": 0.0,
+    "total_vm_steps": 5328
+  },
+  "python_eval": {
+    "engine": "independent Python evaluator",
+    "results": [
+      {
+        "x": 0,
+        "got": 0,
+        "expected": 0,
+        "correct": true
+      },
+      {
+        "x": 1,
+        "got": 32,
+        "expected": 32,
+        "correct": true
+      },
+      {
+        "x": 2,
+        "got": 64,
+        "expected": 64,
+        "correct": true
+      },
+      {
+        "x": 3,
+        "got": 96,
+        "expected": 96,
+        "correct": true
+      },
+      {
+        "x": 5,
+        "got": 160,
+        "expected": 160,
+        "correct": true
+      },
+      {
+        "x": 7,
+        "got": 224,
+        "expected": 224,
+        "correct": true
+      }
+    ],
+    "all_correct": true,
+    "seconds": 3.8e-05,
+    "rss_delta_mb": 0.0
+  },
+  "cvc5": {
+    "engine": "cvc5 simplify",
+    "results": [
+      {
+        "x": 0,
+        "got": 0,
+        "expected": 0,
+        "correct": true
+      },
+      {
+        "x": 1,
+        "got": 32,
+        "expected": 32,
+        "correct": true
+      },
+      {
+        "x": 2,
+        "got": 64,
+        "expected": 64,
+        "correct": true
+      },
+      {
+        "x": 3,
+        "got": 96,
+        "expected": 96,
+        "correct": true
+      },
+      {
+        "x": 5,
+        "got": 160,
+        "expected": 160,
+        "correct": true
+      },
+      {
+        "x": 7,
+        "got": 224,
+        "expected": 224,
+        "correct": true
+      }
+    ],
+    "all_correct": true,
+    "seconds": 0.0001,
+    "rss_delta_mb": 0.1
+  },
+  "persistence": {
+    "native_vm_reload_fresh_process": {
+      "got": 96
+    },
+    "native_vm_reload_correct": true,
+    "python_reload_fresh_process": {
+      "got": 96
+    },
+    "python_reload_correct": true
+  },
+  "natively_absent_axes": {
+    "synthesis/induction": "ABSENT (confirmed Phase 6/8)",
+    "revision/retraction": "ABSENT natively (confirmed Phase 6); demonstrated only at orchestration level (Sec5)",
+    "reasoning_over_graphs": "learned HLR core works within domain but dominated by BFS (Phase 7A)"
+  }
+}

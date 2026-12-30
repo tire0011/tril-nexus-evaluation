@@ -1,0 +1,106 @@
+{
+  "phase": 9,
+  "section": "3-crossdomain",
+  "timeout_ms": 20000,
+  "families": {
+    "F1_add2_base": {
+      "family": "F1-multivar",
+      "kind": "add2",
+      "solved": true,
+      "seconds": 0.0088,
+      "solution_str": "(lambda ((x Int) (y Int)) (+ x y))"
+    },
+    "F1_add2_int_lib": {
+      "family": "F1-multivar",
+      "kind": "add2",
+      "solved": true,
+      "seconds": 0.0079,
+      "solution_str": "(lambda ((x Int) (y Int)) (+ x y))"
+    },
+    "F1_x_plus_2y_base": {
+      "family": "F1-multivar",
+      "kind": "x_plus_2y",
+      "solved": true,
+      "seconds": 0.0086,
+      "solution_str": "(lambda ((x Int) (y Int)) (+ x (+ y y)))"
+    },
+    "F1_x_plus_2y_int_lib": {
+      "family": "F1-multivar",
+      "kind": "x_plus_2y",
+      "solved": true,
+      "seconds": 0.0087,
+      "solution_str": "(lambda ((x Int) (y Int)) (+ x (double y)))"
+    },
+    "F2_abs_base": {
+      "family": "F2-conditional",
+      "kind": "abs",
+      "solved": true,
+      "seconds": 0.0682,
+      "solution_str": "(lambda ((x Int)) (ite (< x 0) (- 0 x) x))"
+    },
+    "F2_abs_int_lib": {
+      "family": "F2-conditional",
+      "kind": "abs",
+      "solved": true,
+      "seconds": 0.0634,
+      "solution_str": "(lambda ((x Int)) (ite (< x 0) (- 0 x) x))"
+    },
+    "F3_and1": {
+      "family": "F3-bitvector",
+      "kind": "and1",
+      "transfer": {
+        "int_library_offered": [
+          "double",
+          "inc"
+        ],
+        "accepted": [],
+        "rejected": [
+          {
+            "name": "double",
+            "error": "argument type is not the type of the function's argument type:\nargument:  Start\nhas type:  (_ BitVec 8)\nnot type: Int\nin"
+          },
+          {
+            "name": "inc",
+            "error": "argument type is not the type of the function's argument type:\nargument:  Start\nhas type:  (_ BitVec 8)\nnot type: Int\nin"
+          }
+        ]
+      },
+      "int_lib_accepted_into_bv_grammar": false,
+      "int_lib_transfer_verdict": "rejected_sort_mismatch",
+      "solved": true,
+      "seconds": 0.0063,
+      "solution_str": "(lambda ((x (_ BitVec 8))) (bvand x #b00000001))"
+    },
+    "F3_shl1": {
+      "family": "F3-bitvector",
+      "kind": "shl1",
+      "transfer": {
+        "int_library_offered": [
+          "double",
+          "inc"
+        ],
+        "accepted": [],
+        "rejected": [
+          {
+            "name": "double",
+            "error": "argument type is not the type of the function's argument type:\nargument:  Start\nhas type:  (_ BitVec 8)\nnot type: Int\nin"
+          },
+          {
+            "name": "inc",
+            "error": "argument type is not the type of the function's argument type:\nargument:  Start\nhas type:  (_ BitVec 8)\nnot type: Int\nin"
+          }
+        ]
+      },
+      "int_lib_accepted_into_bv_grammar": false,
+      "int_lib_transfer_verdict": "rejected_sort_mismatch",
+      "solved": true,
+      "seconds": 0.0039,
+      "solution_str": "(lambda ((x (_ BitVec 8))) (bvshl x #b00000001))"
+    },
+    "F4_recursive_list": {
+      "executed": false,
+      "status": "UNSUPPORTED-representability",
+      "reason": "native TRIL VM (nexus015g) is Peano arithmetic over ints (O/S, acquired +,-,*,match); it has no list/datatype constructor. cvc5 LIA/QF_BV have no list sort without declaring datatypes. Recursive list transformation is therefore not representable in the current native fragment -- a representational limitation, not a cognitive failure."
+    }
+  }
+}

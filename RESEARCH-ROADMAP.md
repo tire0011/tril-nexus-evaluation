@@ -64,17 +64,21 @@ Cross-reference `RESEARCH-FINDINGS.md` §E. The highest-value open questions:
 
 Ordered by (scientific value × feasibility). Each lists acceptance criteria and negative controls.
 
-### P1 — Utility-based abstraction filter + B-vs-C on a second task family  *(smallest meaningful step; builds directly on Phase 8)*
-- **Goal:** test whether filtering Stitch abstractions by utility closes the ~5× automatic-vs-hand
-  gap (Hypothesis C1) and whether automatic discovery generalizes beyond c·x (Hypothesis C3 / E5).
-- **Method:** add a utility filter (keep abstractions actually reused in rewrites / that reduce
-  held-out synthesis cost); re-run the Phase-8 B-vs-C control on (a) c·x and (b) a **structurally
-  distinct** family (e.g. conditionals `ite`, or two-variable functions).
-- **Acceptance:** filtered-auto library approaches hand-selected efficiency (gap ≪ 5×) on c·x;
-  automatic discovery still finds a useful abstraction on the new family.
-- **Negative controls:** unfiltered-auto arm; hand-selected arm; base-grammar arm; random-abstraction arm.
-- **Attribution:** discovery external (Stitch); filter is mechanical; execution/verification native+independent.
-- **Linked:** `PHASE8-INTEGRATED-LEARNING.md` §12; `experiment/PHASE8-INTEGRATED-R1/`.
+### P1 — Utility-based adaptive abstraction selection  *(EXECUTED in Phase 9 — Sec 2/4)*
+- **Result [VERIFIED]:** adaptive utility-based selection **prevents degradation** as the library grows
+  (complete library 15× slower, adaptive flat); **random selection can catastrophically fail** (timeout);
+  **type-only filtering == complete** within one sort (type ≠ utility). Persistence across restart verified.
+- **Linked:** `PHASE9-ADAPTIVE-KNOWLEDGE-SELECTION.md`; `experiment/PHASE9-ADAPTIVE-LEARNING-R1/phase9_select.py`.
+
+### P1b — Spec-conditioned utility selector  *(smallest meaningful next step)*
+- **Goal:** test whether weighting utility by **task-spec similarity** (relevance) beats global-utility
+  selection on cross-family probes (Hypothesis C5). Phase 9 showed global utility is good-enough but not
+  perfectly relevance-aware.
+- **Method:** track utility per (abstraction, spec-signature); select top-k by spec-conditioned utility;
+  compare vs global-utility, complete, and random on held-out cross-family probes.
+- **Acceptance:** spec-conditioned selection matches/exceeds global on cross-family probes and excludes
+  family-irrelevant high-global-utility abstractions.
+- **Linked:** `PHASE9-ADAPTIVE-KNOWLEDGE-SELECTION.md` final assessment; `RESEARCH-FINDINGS.md` C5.
 
 ### P2 — Minimal native CEGIS-style induction + revision over the typed VM grammar  *(targets E1+E2; Option B)*
 - **Goal:** give the native core a genuine, revisable hypothesis-generation loop without an external LLM.

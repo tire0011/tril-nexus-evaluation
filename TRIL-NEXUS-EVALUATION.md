@@ -534,3 +534,60 @@ contribution is execution/verification/persistence only.
 discovery. **Bottleneck:** native hypothesis *generation* (Option B) — not HRL selection (Option A).
 **Smallest next experiment:** add a utility-based abstraction filter and re-run B-vs-C on a second,
 structurally distinct task family.
+
+---
+
+## 22. Phase 9 — Adaptive knowledge selection, transfer & revision
+
+**Tested revision `06fea294`.** Full reports: `PHASE9-ADAPTIVE-KNOWLEDGE-SELECTION.md`,
+`PHASE9-CROSS-DOMAIN-TRANSFER.md`, `PHASE9-KNOWLEDGE-REVISION.md`; evidence: `results/phase9-results.json`,
+`results/phase9-evidence.jsonl`; experiment: `experiment/PHASE9-ADAPTIVE-LEARNING-R1/`; repro: `scripts/12-run-phase9.ps1`.
+**Status: EXECUTED — committed locally (no push).**
+
+**Sec 1 (existing solutions):** reused Stitch compression-utility pruning, DreamCoder PCFG, SyGuS typed
+nonterminals, and Doyle/de Kleer TMS (+ pure-Python LTMS) rather than implementing new mechanisms without
+a demonstrated gap.
+
+**Sec 2+4 (adaptive selection & scalability) [VERIFIED]:** a two-phase protocol learns per-abstraction
+**utility from real past outcomes** (no expected solution), then compares selection strategies on large
+held-out probes with hard subprocess timeouts. **Adaptive utility-based selection prevents degradation**:
+the complete library slowed **15×** (0.007→0.106 s, lib 2→20) on mul_48 while adaptive top-k stayed **flat**
+(0.007→0.010 s). **Random selection catastrophically failed** (mul_64 TIMEOUT — picked only linear
+distractors that cannot build c·x). **Type-only filtering == complete library** within one sort →
+**type compatibility ≠ predictive utility**. Base grammar blows up exponentially on large tasks
+(mul_64 base = 11.6 s); a library gives ~1000× speedup. Persistence across a fresh process restart verified.
+
+**Sec 5 (revision) [VERIFIED, orchestration-level]:** a JTMS-inspired dependency-tracking layer
+(NOT native — native revision is absent) showed contradiction → **detection, retraction-with-archive
+(not overwrite), dependent cascade, reverification, preservation of unrelated knowledge**; empirical-hypothesis
+correction distinguished from verified-procedure context-invalidation. All checks passed.
+
+**Sec 3 (cross-domain) [VERIFIED]:** within-sort (Int) transfer **positive** (`double` reused for `x+2y`);
+conditional (`ite`) solvable in LIA; cross-sort (Int→BitVec) **rejected by sort mismatch** (type filtering
+essential across sorts); recursive/list **not representable** in the native Peano fragment.
+
+**Sec 6 (TRIL contribution, objective) [VERIFIED]:** native VM, Python evaluator, and cvc5 all verify
+correctly and persist across restart; BUT a plain **Python evaluator is ~92× faster** than the native Peano
+VM (0.000038 s vs 0.0035 s). Native synthesis/revision remain **absent**. External synthesis/abstraction
+not claimed as native.
+
+**Phase 9 adaptive-learning architecture (orchestration level):**
+```mermaid
+flowchart LR
+  Task["New task + spec"] --> Retrieve["Retrieve relevant competencies<br/>(adaptive top-k by learned utility)"]
+  Retrieve --> Synth["Synthesize candidates<br/>(cvc5 — external)"]
+  Synth --> Verify["Independent verification<br/>(holdout evaluator)"]
+  Verify --> Exec["Execute + verify<br/>(native TRIL VM nexus015g)"]
+  Exec --> Persist["Persist with provenance<br/>(dependency-tracked store)"]
+  Persist --> Discover["Discover abstractions<br/>(Stitch — external)"]
+  Discover --> Convert["Mechanical lambda-lifting<br/>(fidelity-checked)"]
+  Convert --> Lib[("Competency library<br/>(+ utility scores + deps)")]
+  Lib --> Retrieve
+  Contradiction["Contradictory evidence"] --> TMS["Revision (JTMS-inspired,<br/>orchestration-level)"]
+  TMS --> Lib
+  Lib -. "native synthesis/revision ABSENT" .-> Gap["Bottleneck: native<br/>hypothesis generation"]
+```
+
+**Bottleneck:** native **hypothesis generation** (induction) and native **revision** — still absent;
+selection/revision demonstrated here are orchestration-level. **Smallest next experiment:** a
+**spec-conditioned utility selector** (relevance-weighted) vs global-utility on cross-family probes.
