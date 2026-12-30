@@ -461,3 +461,76 @@ Every *model* checkpoint is intact. The **only** failures are the formal-memory 
 **Task 4 (integration feasibility):** routing NEXUS-141–143R1 through the NEXUS-128 HRL selection is **not justified now** — reachability-based selection via Frontier is equally accurate but ~1000× slower and size-capped versus BFS, would require answer-encoding-prone graph construction, and would blur attribution. **Task 2 (resources):** disk audited (~58 GB free); cleanup **proposed, not executed**; selective-LFS strategy adopted (Task 3 used already-present verified checkpoints, zero new download); precise maintainer artifact request drafted (not sent). **Task 5 / Phase 7B:** minimal proposal = **native CEGIS-style induction + revision** over the typed VM grammar (targets the two confirmed-absent capabilities) with measurable acceptance criteria, ablations, and negative controls.
 
 **Status:** Phase 7A results **prepared for review — not committed/pushed** (awaiting approval). No upstream contact.
+
+---
+
+## 19. Phase 7B — established benchmarks & reusable learning mechanisms
+
+**Task 1:** Phase 7A reviewed, sanitized, committed and pushed (`fe1897d`); remote verified.
+
+**Task 2 (8 established benchmarks assessed):** none is *directly compatible* with the native VM's symbolic-procedure interface (an interface/representation mismatch, not a cognitive failure). SyGuS is closest (mechanical constraint→PBE conversion); RL/text/grid benchmarks (XLand-MiniGrid, MiniGrid/BabyAI, ScienceWorld, Symbolic Alchemy) require missing cognitive functionality; ARC-AGI-2 needs visual abstraction absent natively; cvc5 is the canonical reference solver but impractical to drive here (pip binding only, no binary); DreamCoder (MIT) is the best abstraction-discovery reference but impractical to build on Windows CPU. **Licensing flag:** the SyGuS-Org/benchmarks repo contains no LICENSE file (redistribution rights unclear).
+
+**Task 3 (executed, real SyGuS tasks):** on a curated representable subset — native VM **executes+verifies** supplied reference solutions correctly (constant, commutative x+y, and a non-trivial recursive conditional absdiff |x−y|, all PASS on visible+holdout); native VM **cannot synthesize** from examples (A-synth FAIL — confirms Phase 6 on an established benchmark); the upstream synth120 enumerator **discovers** via **external** Python enumeration + native execution (constant.sl PASS, holdout 3/3) but is **unary-only** so cannot represent binary/conditional tasks (commutative, diff UNSUPPORTED). **Attribution preserved:** external discovery is never counted as native; the native VM contributes execution/verification only. Bitvector (hd-03) and sign-conditional/negative (qm_neg_1) tasks are unsupported (functionality absent from the Peano fragment). cvc5 reference BLOCKED (no standalone binary).
+
+**Task 4 (DreamCoder):** assessed as reference baseline / hypothesis-generation / abstraction-discovery component (the capability TRIL lacks); reproduction **BLOCKED** by legacy 2019 Python pins incompatible with 3.11, default OCaml solver/compressor, PyTorch recognizer, and uninitialized submodules — documented precisely, not reconstructed; no simplified replacement implemented.
+
+**Cross-cutting:** established benchmarks confirm the gap is **native hypothesis generation + abstraction discovery**, not execution or verification. Full report: `PHASE7B-ESTABLISHED-BENCHMARKS.md`; evidence: `results/phase7b-results.json`, `results/phase7b-evidence.jsonl`; experiment: `experiment/PHASE7B-SYGUS-R1/`; repro: `scripts/10-run-phase7b.ps1`. **Status: prepared for review — not committed/pushed (awaiting approval).**
+
+---
+
+## 20. Phase 7B correction — premature blockers reassessed (cvc5 & Stitch work)
+
+An earlier Phase 7B draft declared cvc5 and DreamCoder "blocked/impractical" prematurely. Reassessment with official APIs corrected this (full report: `PHASE7B-ESTABLISHED-BENCHMARKS.md`; evidence: `results/phase7b-results.json`):
+
+- **cvc5 Python synthesis API WORKS** (was wrongly blocked): `cvc5.Solver(cvc5.TermManager())` + `setOption("sygus","true")` + `mkGrammar`/`addRules` + `declareSygusVar(name,sort)` + `addSygusConstraint` + `checkSynth`/`getSynthSolution`. Executed: synthesized `constant(x)=0` (real SyGuS `constant.sl`) and all comparative tasks.
+- **Stitch WORKS** (new): `stitch-core 0.1.25` (MIT, Windows wheel) discovers **hierarchical abstractions** (`fn_0=(+ a a)`, `fn_1`, `fn_2`) with **1.60× compression** and DreamCoder interoperability — the abstraction-discovery capability TRIL lacks.
+- **Comparative evaluation (executed):** cvc5 base grammar shows **exponential search blowup** (c=32 → ~29–31 s); cvc5 + Stitch-learned `double` library is **near-constant** (c=32 → 0.037 s, **~800× faster**) with shallow compositions; native TRIL **executes/verifies** the library-composed solutions correctly on all holdouts but **cannot synthesize**. **A reusable library yields a real subsequent-learning efficiency gain (~800×), not merely compression.**
+- **Interactive benchmark:** MiniGrid smoke test **PASS** (Gymnasium API); native VM lacks an RL action-loop interface (requires missing cognitive functionality).
+- **Phase 6 audit:** interrupted-checkout 0-byte `.py` files **recovered from intact git objects**; spot-checks confirm Phase 6 findings hold (e.g. `dynamic118.py` mask logic verified).
+- **WSL2/Docker:** both present (Ubuntu WSL2, Docker 29.10.2; daemons stopped) — DreamCoder feasible there with legacy-deps setup effort.
+
+**Recommendation:** existing reusable components (cvc5 synthesis + Stitch abstraction discovery) combined with native TRIL execution/verification/persistence form a viable foundation; the only remaining custom-algorithm gap is **native hypothesis generation + native revision** → `PHASE8-PROPOSAL.md`. **Status: uncommitted, for review.**
+
+---
+
+## 21. Phase 8 — Integrated continual learning (cvc5 + Stitch + native TRIL VM)
+
+**Objective:** determine whether cvc5 + Stitch + the native TRIL VM form a resource-efficient
+continual-learning system, and run the **B-vs-C control**: does the Phase-7B ~800× speedup reflect
+*genuine automatic library learning* or an *obvious hand-supplied primitive* (`double`)?
+**Status: EXECUTED — uncommitted, held for review (not published).**
+Full report: `PHASE8-INTEGRATED-LEARNING.md`; evidence: `results/phase8-results.json`,
+`results/phase8-evidence.jsonl`; experiment: `experiment/PHASE8-INTEGRATED-R1/`; repro: `scripts/11-run-phase8.ps1`.
+
+**Integrated cycle (config D) runs end-to-end (PASS/VERIFIED):** cvc5 synthesizes `f_c(x)=c·x` →
+independent holdout evaluator verifies → native TRIL VM (`nexus015g`) executes and confirms →
+competency persisted with provenance → Stitch discovers abstractions from solutions solved *so far*
+→ mechanical lambda-lifting converts them (behavior-preservation fidelity check, 0 failures;
+Stitch `rewrite_check=True`) → later tasks synthesize faster. All 9 tasks solved; all holdout and
+native checks correct. **No abstraction is hand-selected using future-task knowledge.**
+
+**B-vs-C control (scaling arm `{x,0,1,+,−}`, 3 reps) — central finding (PASS/VERIFIED):**
+- **Hand-supplied `double` alone → ~919× speedup** on c=32 (31.43 s → 0.034 s): the ~800× magnitude
+  is mostly *an obvious primitive helping a lot*.
+- **Stitch autonomously rediscovers `double`** (`lib_0(x)=x+x`) from solved-so-far programs with no
+  hand-selection → **~179×**: automatic library learning is **genuine**, not mere hand-selection.
+- **But automatic discovery is ~5× less efficient than optimal hand-selection** (179× vs 919×)
+  because the unfiltered auto-library carries redundant add-like abstractions that enlarge the
+  search space → motivates a **utility-based abstraction filter**.
+
+**Mechanical conversion is lossy but sound (PASS/VERIFIED):** default Stitch emits curried/
+higher-order abstractions that do not port to first-order grammars (C_default admitted only 1);
+`no_curried_bodies=True` yields convertible first-order abstractions incl. a clean `double`.
+Free-var lambda-lifting preserves variable-sharing when a var repeats but adds trailing params for
+context-capturing abstractions; convertibility is corpus-structure-dependent.
+
+**Native VM role (config E, FAIL/VERIFIED for synthesis):** the native VM **executes, verifies and
+persists** procedures correctly but **cannot synthesize** (no induction) and discovers no
+abstractions. Native branch selection uses the **classical structural matcher** (default
+`Selector`), not the learned HRL Frontier. Discovery is external (cvc5 + Stitch); the native
+contribution is execution/verification/persistence only.
+
+**Attribution preserved:** no externally synthesized/imported procedure is counted as native
+discovery. **Bottleneck:** native hypothesis *generation* (Option B) — not HRL selection (Option A).
+**Smallest next experiment:** add a utility-based abstraction filter and re-run B-vs-C on a second,
+structurally distinct task family.

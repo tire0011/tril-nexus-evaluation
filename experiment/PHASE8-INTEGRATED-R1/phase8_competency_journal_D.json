@@ -1,0 +1,131 @@
+[
+  {
+    "task": "f(x)=2*x",
+    "config": "D",
+    "solution_str": "(lambda ((x Int)) (+ x x))",
+    "discovered_by": "cvc5",
+    "verified_by": "independent-evaluator+nativeVM",
+    "executed_by": "native TRIL VM (nexus015g)",
+    "library_used": [],
+    "holdout_all_correct": true,
+    "native_all_correct": true,
+    "solution_sha256": "930df3a6ef3d7b55c52f2a027e6e592c49853ce55f7044ca99f952b01aaad1cf"
+  },
+  {
+    "task": "f(x)=3*x",
+    "config": "D",
+    "solution_str": "(lambda ((x Int)) (+ x (+ x x)))",
+    "discovered_by": "cvc5",
+    "verified_by": "independent-evaluator+nativeVM",
+    "executed_by": "native TRIL VM (nexus015g)",
+    "library_used": [],
+    "holdout_all_correct": true,
+    "native_all_correct": true,
+    "solution_sha256": "ccee9e3d83c86ae90a79a274645f6e99735a790b7b833ddcb649220d1d61efbb"
+  },
+  {
+    "task": "f(x)=4*x",
+    "config": "D",
+    "solution_str": "(lambda ((x Int)) (lib_0 (lib_0 x)))",
+    "discovered_by": "cvc5",
+    "verified_by": "independent-evaluator+nativeVM",
+    "executed_by": "native TRIL VM (nexus015g)",
+    "library_used": [
+      "lib_0"
+    ],
+    "holdout_all_correct": true,
+    "native_all_correct": true,
+    "solution_sha256": "cbe4cb8b7500a3831a21763452cf052311f02dd9a30c4a8f0e29bf43c008a4ea"
+  },
+  {
+    "task": "f(x)=6*x",
+    "config": "D",
+    "solution_str": "(lambda ((x Int)) (lib_0 (+ x (lib_0 x))))",
+    "discovered_by": "cvc5",
+    "verified_by": "independent-evaluator+nativeVM",
+    "executed_by": "native TRIL VM (nexus015g)",
+    "library_used": [
+      "lib_0"
+    ],
+    "holdout_all_correct": true,
+    "native_all_correct": true,
+    "solution_sha256": "6311d555184caf7e557f4ca5beff1b29774b377b28feb9048a54802f30dc4c4e"
+  },
+  {
+    "task": "f(x)=8*x",
+    "config": "D",
+    "solution_str": "(lambda ((x Int)) (lib_0 (lib_0 (lib_0 x))))",
+    "discovered_by": "cvc5",
+    "verified_by": "independent-evaluator+nativeVM",
+    "executed_by": "native TRIL VM (nexus015g)",
+    "library_used": [
+      "lib_0"
+    ],
+    "holdout_all_correct": true,
+    "native_all_correct": true,
+    "solution_sha256": "aa738fe821e6b7b9b515d45d50209b912c7fd59cac8fe54124b397525a9ddbb3"
+  },
+  {
+    "task": "f(x)=12*x",
+    "config": "D",
+    "solution_str": "(lambda ((x Int)) (lib_1 (lib_1 (+ x (lib_1 x)))))",
+    "discovered_by": "cvc5",
+    "verified_by": "independent-evaluator+nativeVM",
+    "executed_by": "native TRIL VM (nexus015g)",
+    "library_used": [
+      "lib_0",
+      "lib_1"
+    ],
+    "holdout_all_correct": true,
+    "native_all_correct": true,
+    "solution_sha256": "1ae2de625cf9d86e876cafd42e35f45dc5d23cc5642e82b44d9fe93a3c6a416d"
+  },
+  {
+    "task": "f(x)=16*x",
+    "config": "D",
+    "solution_str": "(lambda ((x Int)) (lib_1 (lib_1 (lib_1 (lib_1 x)))))",
+    "discovered_by": "cvc5",
+    "verified_by": "independent-evaluator+nativeVM",
+    "executed_by": "native TRIL VM (nexus015g)",
+    "library_used": [
+      "lib_0",
+      "lib_1",
+      "lib_2"
+    ],
+    "holdout_all_correct": true,
+    "native_all_correct": true,
+    "solution_sha256": "cd751e9bd2f9b57d3f6efc88aafd9cc9ccb2272a1718e6131cd7aebee9678e17"
+  },
+  {
+    "task": "f(x)=24*x",
+    "config": "D",
+    "solution_str": "(lambda ((x Int)) (lib_1 (lib_1 (lib_1 (+ x (lib_1 x))))))",
+    "discovered_by": "cvc5",
+    "verified_by": "independent-evaluator+nativeVM",
+    "executed_by": "native TRIL VM (nexus015g)",
+    "library_used": [
+      "lib_0",
+      "lib_1",
+      "lib_2"
+    ],
+    "holdout_all_correct": true,
+    "native_all_correct": true,
+    "solution_sha256": "f2399cd6b0c34e623fc63204e412551a8d635a16c7cfc725695171f353f70ff1"
+  },
+  {
+    "task": "f(x)=32*x",
+    "config": "D",
+    "solution_str": "(lambda ((x Int)) (lib_1 (lib_1 (lib_1 (lib_1 (lib_1 x))))))",
+    "discovered_by": "cvc5",
+    "verified_by": "independent-evaluator+nativeVM",
+    "executed_by": "native TRIL VM (nexus015g)",
+    "library_used": [
+      "lib_0",
+      "lib_1",
+      "lib_2"
+    ],
+    "holdout_all_correct": true,
+    "native_all_correct": true,
+    "solution_sha256": "69915d2d48028bcf590f383e66f67af7f687f46bf7bcc63e44048da1a4728270"
+  }
+]

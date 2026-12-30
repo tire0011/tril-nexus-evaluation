@@ -58,6 +58,8 @@ or its model checkpoints.
 - **Task 3 (integrated Engine verification):** on the corrected commit `9f7b6c4` the full Engine (NEXUS-078) **now boots and passes its own integrity checks** — both Phase-2 blockers resolved (provenance fixed upstream; undeclared `spacy`/`transformers` installed in a dedicated venv). The cognitive pipeline is **fully native** (no external pretrained model used). Native language encoder is **open-vocabulary** at the encoding level. Behavioural evaluation (acquisition/sealed exams/scoring) remains **owner-run**. See `TASK3-INTEGRATED-ENGINE-VERIFICATION.md`.
 - **Phase 6 (native cognitive learning, integration & scalability; upstream `06fea294`):** the **native symbolic core is genuinely functional** — `nexus015g` formal-VM self-test **17/17 PASS** and an independent probe **12 PASS / 1 NOT_RUN** confirm native prerequisite discovery, execution, transfer to unseen inputs, composition *execution*, abstention, and fresh-process persistence. But **native induction and native revision are confirmed absent** (executed), and every upstream "learning"/"selection"/"binding" result in NEXUS-118–143R1 is **externally driven**: hypothesis generation, selection semantics, graph construction, and retraction are external Python, and the NEXUS-125–128 "HRL Frontier selection" is **observationally equivalent to deterministic graph algorithms** (the frozen Frontier is a real neural model but not causally decisive in any reported case). Native-store **scalability is clean** (memory O(N) at 226 B/procedure; acquisition/retrieval O(1); retention intact to N=10,000). Most upstream quantitative claims are **not independently re-verifiable** from the published snapshot (checkpoints/run artifacts largely unpublished) — marked **BLOCKED / UNKNOWN-provenance**, a provenance gap rather than a failed capability. See `PHASE6-NATIVE-COGNITIVE-LEARNING.md`.
 - **Phase 7A (HRL Frontier causal contribution; frozen checkpoints, hash-verified):** on **answer-free** graph fixtures (ground truth from an independent BFS oracle; no winner encoded into topology), the learned Frontier is a **genuine reasoner** — **100% accuracy (sd 0)** across 8 topologies × 4 sizes × 2 seeds, label-permutation invariant, robust to irrelevant nodes, graceful on incomplete evidence, and far above trivial heuristics — **but it provides no computational advantage over classical BFS** (~1000–1500× slower at equal accuracy, and hard-capped at 16 nodes). Integrating newer acquisition through HRL selection is **not justified now**. Phase 6 was independently reviewed, corrected (scope/fixture-bound/asymptotic caveats), and **published** (`27c942e`). See `PHASE7A-HRL-CAUSAL-EVALUATION.md`.
+- **Phase 7B (established benchmarks — CORRECTED):** an earlier draft prematurely called cvc5/DreamCoder "blocked." Reassessment with official APIs: **cvc5's Python synthesis API works** (`Solver(TermManager())`+`sygus` option) and **Stitch** (`stitch-core`, MIT, Windows wheel) **discovers hierarchical abstractions** (1.60× compression). A **comparative evaluation** shows a Stitch-learned library gives **~800× subsequent-synthesis speedup** on compositional tasks (cvc5 base c=32→~30s vs library c=32→0.037s), while native TRIL **executes/verifies** correctly but **cannot synthesize**. MiniGrid interactive smoke test passes. Phase 6 zero-byte files recovered from git and findings re-verified. See `PHASE7B-ESTABLISHED-BENCHMARKS.md` and `PHASE8-PROPOSAL.md`.
+- **Phase 8 (integrated continual learning — cvc5 + Stitch + native TRIL VM; UNCOMMITTED, for review):** the full cycle runs **end-to-end** (cvc5 synthesizes → independent holdout verification → native VM executes/confirms → provenance persistence → Stitch discovers abstractions from solved-so-far → mechanical lambda-lifting conversion, fidelity-checked → later tasks faster). The **B-vs-C control** tempers the Phase-7B claim: hand-supplied `double` alone gives **~919×**, Stitch **autonomously rediscovers `double`** (~179×, genuine automatic learning, no hand-selection), but automatic discovery is **~5× less efficient** than optimal hand-selection because the unfiltered library carries redundant abstractions. Mechanical Stitch→cvc5 conversion is **lossy but sound** (curried/higher-order abstractions rejected; free-var lambda-lifting preserves variable-sharing). Native VM **executes/verifies/persists but cannot synthesize**; discovery stays external. See `PHASE8-INTEGRATED-LEARNING.md`.
 
 **Bottom line:** TRIL-Nexus is a substantial, well-documented body of work, but its *demonstrated*
 capabilities are narrow and domain-bound; the integrated general-cognitive claim is not reproduced
@@ -84,6 +86,9 @@ tril-nexus-evaluation/
 ├── PHASE7A-HRL-CAUSAL-EVALUATION.md        # Phase 7A: learned Frontier vs classical BFS (causal contribution)
 ├── PHASE7A-ARTIFACT-REQUIREMENTS.md        # Phase 7A: disk audit + artifact requirements + maintainer request
 ├── PHASE7B-NATIVE-LEARNING-PROPOSAL.md     # Phase 7B: integration feasibility + native-learning proposal
+├── PHASE7B-ESTABLISHED-BENCHMARKS.md       # Phase 7B: benchmark assessment + SyGuS + Stitch + comparative (corrected)
+├── PHASE8-PROPOSAL.md                      # Phase 8: native hypothesis generation + revision (remaining gap)
+├── PHASE8-INTEGRATED-LEARNING.md           # Phase 8: integrated continual learning (cvc5+Stitch+native VM) + B-vs-C control
 ├── Start-CognitivePlayground.ps1         # one-command playground launcher
 ├── phase3-results.json / phase3-evidence.jsonl   # Phase 3 evidence (as produced)
 ├── phase4-results.json / phase4-evidence.jsonl   # Phase 4 evidence (as produced)
@@ -95,8 +100,10 @@ tril-nexus-evaluation/
 │   ├── PHASE5-ACQUISITION-R1/ # Phase 5 versioned code + frozen tests
 │   └── PHASE6-NATIVE-BASELINE-R1/ # Phase 6 native-VM probes + results
 │   └── PHASE7A-HRL-CAUSAL-R1/     # Phase 7A HRL causal-contribution harness + results
-├── scripts/                  # reproducible PowerShell/bash scripts (01–08 + owner-run)
-├── results/                  # Phase 1/2 + Task 1/2 + Phase 6 evidence (JSON/JSONL)
+│   └── PHASE7B-SYGUS-R1/          # Phase 7B SyGuS synthesis benchmark harness + results
+│   └── PHASE8-INTEGRATED-R1/      # Phase 8 integrated continual-learning cycle (cvc5+Stitch+native VM) + results
+├── scripts/                  # reproducible PowerShell/bash scripts (01–11 + owner-run)
+├── results/                  # Phase 1/2 + Task 1/2 + Phase 6/7A/7B/8 evidence (JSON/JSONL)
 └── repo/tril-nexus/          # ← clone upstream HERE (gitignored; not included)
 ```
 
@@ -178,6 +185,10 @@ bypassed.
 # (requires a clone WITH the Frontier checkpoints, e.g. repo/tril-nexus-fresh-9f7b6c4;
 #  no bulk LFS pull needed — uses already-present verified objects)
 .\scripts\09-run-phase7a.ps1
+
+# Phase 7B — established benchmarks (SyGuS synthesis on native VM + DreamCoder assessment)
+# (requires external/sygus-benchmarks and external/dreamcoder-ec clones + repo/tril-nexus-phase6)
+.\scripts\10-run-phase7b.ps1
 ```
 
 Owner-run steps (training / sealed examinations / full Engine boot) are **not** executed here;

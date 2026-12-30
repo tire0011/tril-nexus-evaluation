@@ -1,0 +1,869 @@
+{
+  "phase": 8,
+  "title": "Integrated Continual Learning and Abstraction Discovery (cvc5 + Stitch + native TRIL VM)",
+  "date_utc": "2026-12-30T09:30:06.400605Z",
+  "tested_revision": "06fea2940a991c0231ee3426b346e583097cd8bc",
+  "objective": "Determine whether cvc5 + Stitch + native TRIL VM form a resource-efficient continual learning system; run the B-vs-C control to test whether the Phase-7B ~800x speedup reflects genuine automatic library learning or an obvious hand-supplied primitive.",
+  "domain": {
+    "primary": "f_c(x)=c*x over {x,0,1,+} (natively representable fragment; config D native execution is total)",
+    "scaling": "f_c(x)=c*x over {x,0,1,+,-} (Phase-7B fragment; reproduces ~800x magnitude)",
+    "note": "The {-} operator is excluded from the primary domain because the native Peano VM does not represent negative results (Phase 6 finding). This is a documented, principled restriction, not a silent simplification; the scaling arm re-includes {-} to reproduce the Phase-7B scale."
+  },
+  "taxonomy": {
+    "capability_status": [
+      "PASS",
+      "PARTIAL",
+      "FAIL",
+      "BLOCKED",
+      "NOT_RUN",
+      "UNSUPPORTED"
+    ],
+    "provenance_status": [
+      "VERIFIED",
+      "UNKNOWN",
+      "MISMATCH"
+    ],
+    "rule": "UNKNOWN/MISMATCH provenance is non-promotable; an unresolved provenance issue is not a capability failure."
+  },
+  "configs_primary": {
+    "A": {
+      "desc": "cvc5 only, base grammar {x,0,1,+}, no persistent library",
+      "capability_status": "PASS",
+      "provenance_status": "VERIFIED",
+      "tasks": [
+        {
+          "c": 2,
+          "solved": true,
+          "seconds": 0.0049,
+          "cpu_seconds": 0.0156,
+          "timeout": false,
+          "library_size_at_task": 0,
+          "uses_library": false,
+          "holdout_all_correct": true,
+          "solution_size": 3,
+          "solution_str": "(lambda ((x Int)) (+ x x))"
+        },
+        {
+          "c": 3,
+          "solved": true,
+          "seconds": 0.0039,
+          "cpu_seconds": 0.0,
+          "timeout": false,
+          "library_size_at_task": 0,
+          "uses_library": false,
+          "holdout_all_correct": true,
+          "solution_size": 5,
+          "solution_str": "(lambda ((x Int)) (+ x (+ x x)))"
+        },
+        {
+          "c": 4,
+          "solved": true,
+          "seconds": 0.0038,
+          "cpu_seconds": 0.0,
+          "timeout": false,
+          "library_size_at_task": 0,
+          "uses_library": false,
+          "holdout_all_correct": true,
+          "solution_size": 7,
+          "solution_str": "(lambda ((x Int)) (+ x (+ x (+ x x))))"
+        },
+        {
+          "c": 6,
+          "solved": true,
+          "seconds": 0.0044,
+          "cpu_seconds": 0.0,
+          "timeout": false,
+          "library_size_at_task": 0,
+          "uses_library": false,
+          "holdout_all_correct": true,
+          "solution_size": 11,
+          "solution_str": "(lambda ((x Int)) (+ x (+ x (+ x (+ x (+ x x))))))"
+        },
+        {
+          "c": 8,
+          "solved": true,
+          "seconds": 0.0057,
+          "cpu_seconds": 0.0,
+          "timeout": false,
+          "library_size_at_task": 0,
+          "uses_library": false,
+          "holdout_all_correct": true,
+          "solution_size": 15,
+          "solution_str": "(lambda ((x Int)) (+ x (+ x (+ x (+ x (+ x (+ x (+ x x))))))))"
+        },
+        {
+          "c": 12,
+          "solved": true,
+          "seconds": 0.0126,
+          "cpu_seconds": 0.0,
+          "timeout": false,
+          "library_size_at_task": 0,
+          "uses_library": false,
+          "holdout_all_correct": true,
+          "solution_size": 23,
+          "solution_str": "(lambda ((x Int)) (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x x))))))"
+        },
+        {
+          "c": 16,
+          "solved": true,
+          "seconds": 0.0313,
+          "cpu_seconds": 0.0312,
+          "timeout": false,
+          "library_size_at_task": 0,
+          "uses_library": false,
+          "holdout_all_correct": true,
+          "solution_size": 31,
+          "solution_str": "(lambda ((x Int)) (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+"
+        },
+        {
+          "c": 24,
+          "solved": true,
+          "seconds": 0.1521,
+          "cpu_seconds": 0.1406,
+          "timeout": false,
+          "library_size_at_task": 0,
+          "uses_library": false,
+          "holdout_all_correct": true,
+          "solution_size": 47,
+          "solution_str": "(lambda ((x Int)) (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+"
+        },
+        {
+          "c": 32,
+          "solved": true,
+          "seconds": 0.5102,
+          "cpu_seconds": 0.5,
+          "timeout": false,
+          "library_size_at_task": 0,
+          "uses_library": false,
+          "holdout_all_correct": true,
+          "solution_size": 63,
+          "solution_str": "(lambda ((x Int)) (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+"
+        }
+      ]
+    },
+    "B": {
+      "desc": "cvc5 + hand-supplied generic primitives {double,inc,triple} (control)",
+      "capability_status": "PASS",
+      "provenance_status": "VERIFIED",
+      "tasks": [
+        {
+          "c": 2,
+          "solved": true,
+          "seconds": 0.0058,
+          "cpu_seconds": 0.0,
+          "timeout": false,
+          "library_size_at_task": 3,
+          "uses_library": true,
+          "holdout_all_correct": true,
+          "solution_size": 2,
+          "solution_str": "(lambda ((x Int)) (double x))"
+        },
+        {
+          "c": 3,
+          "solved": true,
+          "seconds": 0.0039,
+          "cpu_seconds": 0.0,
+          "timeout": false,
+          "library_size_at_task": 3,
+          "uses_library": true,
+          "holdout_all_correct": true,
+          "solution_size": 2,
+          "solution_str": "(lambda ((x Int)) (triple x))"
+        },
+        {
+          "c": 4,
+          "solved": true,
+          "seconds": 0.0041,
+          "cpu_seconds": 0.0156,
+          "timeout": false,
+          "library_size_at_task": 3,
+          "uses_library": true,
+          "holdout_all_correct": true,
+          "solution_size": 3,
+          "solution_str": "(lambda ((x Int)) (double (double x)))"
+        },
+        {
+          "c": 6,
+          "solved": true,
+          "seconds": 0.004,
+          "cpu_seconds": 0.0,
+          "timeout": false,
+          "library_size_at_task": 3,
+          "uses_library": true,
+          "holdout_all_correct": true,
+          "solution_size": 3,
+          "solution_str": "(lambda ((x Int)) (double (triple x)))"
+        },
+        {
+          "c": 8,
+          "solved": true,
+          "seconds": 0.0062,
+          "cpu_seconds": 0.0156,
+          "timeout": false,
+          "library_size_at_task": 3,
+          "uses_library": true,
+          "holdout_all_correct": true,
+          "solution_size": 4,
+          "solution_str": "(lambda ((x Int)) (double (double (double x))))"
+        },
+        {
+          "c": 12,
+          "solved": true,
+          "seconds": 0.0061,
+          "cpu_seconds": 0.0,
+          "timeout": false,
+          "library_size_at_task": 3,
+          "uses_library": true,
+          "holdout_all_correct": true,
+          "solution_size": 4,
+          "solution_str": "(lambda ((x Int)) (triple (double (double x))))"
+        },
+        {
+          "c": 16,
+          "solved": true,
+          "seconds": 0.0079,
+          "cpu_seconds": 0.0156,
+          "timeout": false,
+          "library_size_at_task": 3,
+          "uses_library": true,
+          "holdout_all_correct": true,
+          "solution_size": 5,
+          "solution_str": "(lambda ((x Int)) (double (double (double (double x)))))"
+        },
+        {
+          "c": 24,
+          "solved": true,
+          "seconds": 0.0077,
+          "cpu_seconds": 0.0,
+          "timeout": false,
+          "library_size_at_task": 3,
+          "uses_library": true,
+          "holdout_all_correct": true,
+          "solution_size": 5,
+          "solution_str": "(lambda ((x Int)) (triple (double (double (double x)))))"
+        },
+        {
+          "c": 32,
+          "solved": true,
+          "seconds": 0.0122,
+          "cpu_seconds": 0.0,
+          "timeout": false,
+          "library_size_at_task": 3,
+          "uses_library": true,
+          "holdout_all_correct": true,
+          "solution_size": 6,
+          "solution_str": "(lambda ((x Int)) (double (double (double (double (double x))))))"
+        }
+      ]
+    },
+    "C_default": {
+      "desc": "cvc5 + Stitch auto (default options)",
+      "capability_status": "PARTIAL",
+      "provenance_status": "VERIFIED",
+      "final_library": [
+        "lib_0"
+      ],
+      "tasks": [
+        {
+          "c": 2,
+          "solved": true,
+          "seconds": 0.004,
+          "cpu_seconds": 0.0,
+          "timeout": false,
+          "library_size_at_task": 0,
+          "uses_library": false,
+          "holdout_all_correct": true,
+          "solution_size": 3,
+          "solution_str": "(lambda ((x Int)) (+ x x))"
+        },
+        {
+          "c": 3,
+          "solved": true,
+          "seconds": 0.0039,
+          "cpu_seconds": 0.0,
+          "timeout": false,
+          "library_size_at_task": 0,
+          "uses_library": false,
+          "holdout_all_correct": true,
+          "solution_size": 5,
+          "solution_str": "(lambda ((x Int)) (+ x (+ x x)))"
+        },
+        {
+          "c": 4,
+          "solved": true,
+          "seconds": 0.0039,
+          "cpu_seconds": 0.0156,
+          "timeout": false,
+          "library_size_at_task": 0,
+          "uses_library": false,
+          "holdout_all_correct": true,
+          "solution_size": 7,
+          "solution_str": "(lambda ((x Int)) (+ x (+ x (+ x x))))"
+        },
+        {
+          "c": 6,
+          "solved": true,
+          "seconds": 0.0044,
+          "cpu_seconds": 0.0,
+          "timeout": false,
+          "library_size_at_task": 0,
+          "uses_library": false,
+          "holdout_all_correct": true,
+          "solution_size": 11,
+          "solution_str": "(lambda ((x Int)) (+ x (+ x (+ x (+ x (+ x x))))))"
+        },
+        {
+          "c": 8,
+          "solved": true,
+          "seconds": 0.0057,
+          "cpu_seconds": 0.0156,
+          "timeout": false,
+          "library_size_at_task": 0,
+          "uses_library": false,
+          "holdout_all_correct": true,
+          "solution_size": 15,
+          "solution_str": "(lambda ((x Int)) (+ x (+ x (+ x (+ x (+ x (+ x (+ x x))))))))"
+        },
+        {
+          "c": 12,
+          "solved": true,
+          "seconds": 0.0058,
+          "cpu_seconds": 0.0,
+          "timeout": false,
+          "library_size_at_task": 1,
+          "uses_library": true,
+          "holdout_all_correct": true,
+          "solution_size": 7,
+          "solution_str": "(lambda ((x Int)) (lib_0 0 (lib_0 0 (lib_0 x x))))"
+        },
+        {
+          "c": 16,
+          "solved": true,
+          "seconds": 0.0084,
+          "cpu_seconds": 0.0156,
+          "timeout": false,
+          "library_size_at_task": 1,
+          "uses_library": true,
+          "holdout_all_correct": true,
+          "solution_size": 9,
+          "solution_str": "(lambda ((x Int)) (+ x (lib_0 x (lib_0 x (lib_0 x x)))))"
+        },
+        {
+          "c": 24,
+          "solved": true,
+          "seconds": 0.0127,
+          "cpu_seconds": 0.0156,
+          "timeout": false,
+          "library_size_at_task": 1,
+          "uses_library": true,
+          "holdout_all_correct": true,
+          "solution_size": 9,
+          "solution_str": "(lambda ((x Int)) (lib_0 0 (lib_0 0 (lib_0 0 (lib_0 x x)))))"
+        },
+        {
+          "c": 32,
+          "solved": true,
+          "seconds": 0.0229,
+          "cpu_seconds": 0.0312,
+          "timeout": false,
+          "library_size_at_task": 1,
+          "uses_library": true,
+          "holdout_all_correct": true,
+          "solution_size": 11,
+          "solution_str": "(lambda ((x Int)) (+ x (lib_0 x (lib_0 x (lib_0 x (lib_0 x x))))))"
+        }
+      ]
+    },
+    "C_nocurry": {
+      "desc": "cvc5 + Stitch auto (no_curried_bodies=True)",
+      "capability_status": "PASS",
+      "provenance_status": "VERIFIED",
+      "final_library": [
+        "lib_0",
+        "lib_1",
+        "lib_2"
+      ],
+      "tasks": [
+        {
+          "c": 2,
+          "solved": true,
+          "seconds": 0.0041,
+          "cpu_seconds": 0.0156,
+          "timeout": false,
+          "library_size_at_task": 0,
+          "uses_library": false,
+          "holdout_all_correct": true,
+          "solution_size": 3,
+          "solution_str": "(lambda ((x Int)) (+ x x))"
+        },
+        {
+          "c": 3,
+          "solved": true,
+          "seconds": 0.0039,
+          "cpu_seconds": 0.0,
+          "timeout": false,
+          "library_size_at_task": 0,
+          "uses_library": false,
+          "holdout_all_correct": true,
+          "solution_size": 5,
+          "solution_str": "(lambda ((x Int)) (+ x (+ x x)))"
+        },
+        {
+          "c": 4,
+          "solved": true,
+          "seconds": 0.0038,
+          "cpu_seconds": 0.0,
+          "timeout": false,
+          "library_size_at_task": 1,
+          "uses_library": true,
+          "holdout_all_correct": true,
+          "solution_size": 3,
+          "solution_str": "(lambda ((x Int)) (lib_0 (lib_0 x)))"
+        },
+        {
+          "c": 6,
+          "solved": true,
+          "seconds": 0.0041,
+          "cpu_seconds": 0.0,
+          "timeout": false,
+          "library_size_at_task": 1,
+          "uses_library": true,
+          "holdout_all_correct": true,
+          "solution_size": 5,
+          "solution_str": "(lambda ((x Int)) (lib_0 (+ x (lib_0 x))))"
+        },
+        {
+          "c": 8,
+          "solved": true,
+          "seconds": 0.0042,
+          "cpu_seconds": 0.0,
+          "timeout": false,
+          "library_size_at_task": 1,
+          "uses_library": true,
+          "holdout_all_correct": true,
+          "solution_size": 4,
+          "solution_str": "(lambda ((x Int)) (lib_0 (lib_0 (lib_0 x))))"
+        },
+        {
+          "c": 12,
+          "solved": true,
+          "seconds": 0.0047,
+          "cpu_seconds": 0.0,
+          "timeout": false,
+          "library_size_at_task": 2,
+          "uses_library": true,
+          "holdout_all_correct": true,
+          "solution_size": 6,
+          "solution_str": "(lambda ((x Int)) (lib_1 (lib_1 (+ x (lib_1 x)))))"
+        },
+        {
+          "c": 16,
+          "solved": true,
+          "seconds": 0.0048,
+          "cpu_seconds": 0.0,
+          "timeout": false,
+          "library_size_at_task": 3,
+          "uses_library": true,
+          "holdout_all_correct": true,
+          "solution_size": 5,
+          "solution_str": "(lambda ((x Int)) (lib_1 (lib_1 (lib_1 (lib_1 x)))))"
+        },
+        {
+          "c": 24,
+          "solved": true,
+          "seconds": 0.0067,
+          "cpu_seconds": 0.0,
+          "timeout": false,
+          "library_size_at_task": 3,
+          "uses_library": true,
+          "holdout_all_correct": true,
+          "solution_size": 7,
+          "solution_str": "(lambda ((x Int)) (lib_1 (lib_1 (lib_1 (+ x (lib_1 x))))))"
+        },
+        {
+          "c": 32,
+          "solved": true,
+          "seconds": 0.0063,
+          "cpu_seconds": 0.0156,
+          "timeout": false,
+          "library_size_at_task": 3,
+          "uses_library": true,
+          "holdout_all_correct": true,
+          "solution_size": 6,
+          "solution_str": "(lambda ((x Int)) (lib_1 (lib_1 (lib_1 (lib_1 (lib_1 x))))))"
+        }
+      ]
+    },
+    "D": {
+      "desc": "C_nocurry + native TRIL VM execution/verification + provenance persistence",
+      "capability_status": "PASS",
+      "provenance_status": "VERIFIED",
+      "final_library": [
+        "lib_0",
+        "lib_1",
+        "lib_2"
+      ],
+      "tasks": [
+        {
+          "c": 2,
+          "solved": true,
+          "seconds": 0.0037,
+          "cpu_seconds": 0.0,
+          "timeout": false,
+          "library_size_at_task": 0,
+          "uses_library": false,
+          "holdout_all_correct": true,
+          "native_all_correct": true,
+          "solution_size": 3,
+          "solution_str": "(lambda ((x Int)) (+ x x))"
+        },
+        {
+          "c": 3,
+          "solved": true,
+          "seconds": 0.0037,
+          "cpu_seconds": 0.0,
+          "timeout": false,
+          "library_size_at_task": 0,
+          "uses_library": false,
+          "holdout_all_correct": true,
+          "native_all_correct": true,
+          "solution_size": 5,
+          "solution_str": "(lambda ((x Int)) (+ x (+ x x)))"
+        },
+        {
+          "c": 4,
+          "solved": true,
+          "seconds": 0.0038,
+          "cpu_seconds": 0.0,
+          "timeout": false,
+          "library_size_at_task": 1,
+          "uses_library": true,
+          "holdout_all_correct": true,
+          "native_all_correct": true,
+          "solution_size": 3,
+          "solution_str": "(lambda ((x Int)) (lib_0 (lib_0 x)))"
+        },
+        {
+          "c": 6,
+          "solved": true,
+          "seconds": 0.0043,
+          "cpu_seconds": 0.0,
+          "timeout": false,
+          "library_size_at_task": 1,
+          "uses_library": true,
+          "holdout_all_correct": true,
+          "native_all_correct": true,
+          "solution_size": 5,
+          "solution_str": "(lambda ((x Int)) (lib_0 (+ x (lib_0 x))))"
+        },
+        {
+          "c": 8,
+          "solved": true,
+          "seconds": 0.0041,
+          "cpu_seconds": 0.0156,
+          "timeout": false,
+          "library_size_at_task": 1,
+          "uses_library": true,
+          "holdout_all_correct": true,
+          "native_all_correct": true,
+          "solution_size": 4,
+          "solution_str": "(lambda ((x Int)) (lib_0 (lib_0 (lib_0 x))))"
+        },
+        {
+          "c": 12,
+          "solved": true,
+          "seconds": 0.0046,
+          "cpu_seconds": 0.0,
+          "timeout": false,
+          "library_size_at_task": 2,
+          "uses_library": true,
+          "holdout_all_correct": true,
+          "native_all_correct": true,
+          "solution_size": 6,
+          "solution_str": "(lambda ((x Int)) (lib_1 (lib_1 (+ x (lib_1 x)))))"
+        },
+        {
+          "c": 16,
+          "solved": true,
+          "seconds": 0.0051,
+          "cpu_seconds": 0.0,
+          "timeout": false,
+          "library_size_at_task": 3,
+          "uses_library": true,
+          "holdout_all_correct": true,
+          "native_all_correct": true,
+          "solution_size": 5,
+          "solution_str": "(lambda ((x Int)) (lib_1 (lib_1 (lib_1 (lib_1 x)))))"
+        },
+        {
+          "c": 24,
+          "solved": true,
+          "seconds": 0.0066,
+          "cpu_seconds": 0.0156,
+          "timeout": false,
+          "library_size_at_task": 3,
+          "uses_library": true,
+          "holdout_all_correct": true,
+          "native_all_correct": true,
+          "solution_size": 7,
+          "solution_str": "(lambda ((x Int)) (lib_1 (lib_1 (lib_1 (+ x (lib_1 x))))))"
+        },
+        {
+          "c": 32,
+          "solved": true,
+          "seconds": 0.0066,
+          "cpu_seconds": 0.0,
+          "timeout": false,
+          "library_size_at_task": 3,
+          "uses_library": true,
+          "holdout_all_correct": true,
+          "native_all_correct": true,
+          "solution_size": 6,
+          "solution_str": "(lambda ((x Int)) (lib_1 (lib_1 (lib_1 (lib_1 (lib_1 x))))))"
+        }
+      ]
+    },
+    "E": {
+      "desc": "native TRIL only (no external synthesis/abstraction)",
+      "capability_status": "FAIL",
+      "provenance_status": "VERIFIED",
+      "native_synthesis": {
+        "native_induction_present": false,
+        "study_empty_source_acquired": [],
+        "synthesized": false,
+        "status": "FAIL"
+      },
+      "native_exec_supplied_all_correct": true
+    }
+  },
+  "configs_scaling": {
+    "desc": "Phase-7B fragment {x,0,1,+,-}, 3 repeated trials, warmup c=[2, 3, 4, 6, 8] then hard test c=[16, 32]",
+    "auto_library": [
+      {
+        "name": "lib_0",
+        "params": [
+          "x"
+        ],
+        "from": "fn_0() := (+ x x)"
+      },
+      {
+        "name": "lib_1",
+        "params": [
+          "p0",
+          "x"
+        ],
+        "from": "fn_0(#0) := (+ x #0)"
+      },
+      {
+        "name": "lib_2",
+        "params": [
+          "p0",
+          "x"
+        ],
+        "from": "fn_0(#0) := (+ x (+ x #0))"
+      }
+    ],
+    "arms": {
+      "A2_base": [
+        {
+          "c": 16,
+          "reps": 3,
+          "solved": 3,
+          "mean_s": 0.7326,
+          "sd_s": 0.2949,
+          "min_s": 0.5605,
+          "max_s": 1.0731,
+          "all_times": [
+            0.5605,
+            0.5643,
+            1.0731
+          ],
+          "sample_solution": "(lambda ((x Int)) (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+"
+        },
+        {
+          "c": 32,
+          "reps": 3,
+          "solved": 3,
+          "mean_s": 31.4332,
+          "sd_s": 0.7675,
+          "min_s": 30.5472,
+          "max_s": 31.8938,
+          "all_times": [
+            30.5472,
+            31.8586,
+            31.8938
+          ],
+          "sample_solution": "(lambda ((x Int)) (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+"
+        }
+      ],
+      "B2_hand_double": [
+        {
+          "c": 16,
+          "reps": 3,
+          "solved": 3,
+          "mean_s": 0.0157,
+          "sd_s": 0.0003,
+          "min_s": 0.0155,
+          "max_s": 0.0161,
+          "all_times": [
+            0.0161,
+            0.0156,
+            0.0155
+          ],
+          "sample_solution": "(lambda ((x Int)) (double (double (double (double x)))))"
+        },
+        {
+          "c": 32,
+          "reps": 3,
+          "solved": 3,
+          "mean_s": 0.0342,
+          "sd_s": 0.0002,
+          "min_s": 0.034,
+          "max_s": 0.0344,
+          "all_times": [
+            0.0344,
+            0.0342,
+            0.034
+          ],
+          "sample_solution": "(lambda ((x Int)) (double (double (double (double (double x))))))"
+        }
+      ],
+      "C2_auto_stitch": [
+        {
+          "c": 16,
+          "reps": 3,
+          "solved": 3,
+          "mean_s": 0.0376,
+          "sd_s": 0.0003,
+          "min_s": 0.0373,
+          "max_s": 0.0378,
+          "all_times": [
+            0.0373,
+            0.0378,
+            0.0378
+          ],
+          "sample_solution": "(lambda ((x Int)) (lib_0 (lib_0 (lib_0 (lib_0 x)))))"
+        },
+        {
+          "c": 32,
+          "reps": 3,
+          "solved": 3,
+          "mean_s": 0.1753,
+          "sd_s": 0.0036,
+          "min_s": 0.1715,
+          "max_s": 0.1786,
+          "all_times": [
+            0.1715,
+            0.1786,
+            0.1757
+          ],
+          "sample_solution": "(lambda ((x Int)) (lib_0 (lib_0 (lib_0 (lib_0 (lib_0 x))))))"
+        }
+      ]
+    },
+    "speedup_vs_A2": {
+      "c=16": {
+        "B2_x": 46.7,
+        "C2_x": 19.5
+      },
+      "c=32": {
+        "B2_x": 919.1,
+        "C2_x": 179.3
+      }
+    },
+    "capability_status": "PASS",
+    "provenance_status": "VERIFIED"
+  },
+  "b_vs_c_control": {
+    "question": "Does the Phase-7B ~800x speedup reflect genuine automatic library learning or an obvious hand-supplied primitive?",
+    "finding": "BOTH, nuanced. Hand-supplied double alone reproduces ~919x (B2). Stitch autonomously rediscovers double (lib_0) and achieves ~179x (C2) with NO hand-selection. So automatic library learning is genuine, but (a) the dramatic magnitude is mostly the obvious primitive, and (b) automatic discovery is ~5x less efficient than optimal hand-selection because the auto-library carries redundant add-like abstractions that enlarge the search space.",
+    "hand_double_speedup_c32": 919.1,
+    "auto_stitch_speedup_c32": 179.3,
+    "capability_status": "PASS",
+    "provenance_status": "VERIFIED"
+  },
+  "attribution": {
+    "procedure_discovery": "cvc5 (synthesis) + Stitch (abstraction discovery) -- EXTERNAL",
+    "abstraction_conversion": "mechanical lambda-lifting (domain-independent converter, phase8_lib.py)",
+    "execution": "native TRIL VM (nexus015g)",
+    "verification": "independent Python evaluator (holdout) + native VM + Stitch rewrite_check + conversion fidelity check",
+    "persistence": "JSON competency journal with provenance (discovered_by/verified_by/executed_by)",
+    "native_branch_selection": "classical structural matcher (default Selector, solver=None) -- NOT learned HRL",
+    "native_synthesis": "ABSENT (config E FAIL)"
+  },
+  "evidence": [
+    {
+      "evidence_id": "P8-E1",
+      "phase": 8,
+      "capability_status": "PASS",
+      "provenance_status": "VERIFIED",
+      "summary": "Integrated cycle (config D) runs end-to-end: cvc5 synthesizes f_c(x)=c*x, independent holdout evaluator verifies, native TRIL VM (nexus015g) executes and confirms, competency persisted with provenance, Stitch discovers abstractions, mechanical lambda-lifting converts them (fidelity-checked), and later tasks synthesize faster. All 9 tasks solved; all holdout and native checks correct.",
+      "evidence_refs": [
+        "experiment/PHASE8-INTEGRATED-R1/phase8_integrated_results.json",
+        "experiment/PHASE8-INTEGRATED-R1/phase8_competency_journal_D.json"
+      ],
+      "capability_attribution": "discovery=cvc5+Stitch(external); execution/verification=native VM+independent evaluator; persistence=JSON journal; native branch selection=classical structural matcher (default Selector)",
+      "limitations": "",
+      "tested_revision": "06fea2940a991c0231ee3426b346e583097cd8bc"
+    },
+    {
+      "evidence_id": "P8-E2",
+      "phase": 8,
+      "capability_status": "PASS",
+      "provenance_status": "VERIFIED",
+      "summary": "B-vs-C control at Phase-7B scale ({x,0,1,+,-}, 3 reps): hand-supplied double alone gives ~919x speedup on c=32 (31.43s->0.034s); Stitch AUTO-discovers double (lib_0(x)=x+x) from solved-so-far programs and gives ~179x (31.43s->0.175s). Automatic discovery is genuine but ~5x less efficient than optimal hand-selection (library bloat from redundant add-like abstractions).",
+      "evidence_refs": [
+        "experiment/PHASE8-INTEGRATED-R1/phase8_scaling_results.json"
+      ],
+      "capability_attribution": "speedup magnitude attributable to the double primitive; automatic discovery (Stitch) autonomously finds it but adds redundant abstractions that enlarge the search space",
+      "limitations": "absolute times vary with machine load (~2x); ratios stable across runs",
+      "tested_revision": "06fea2940a991c0231ee3426b346e583097cd8bc"
+    },
+    {
+      "evidence_id": "P8-E3",
+      "phase": 8,
+      "capability_status": "PASS",
+      "provenance_status": "VERIFIED",
+      "summary": "Mechanical Stitch->cvc5 conversion is lossy but sound. Default Stitch yields curried/higher-order abstractions (e.g. (+ x), (lam ...)) that do NOT port (config C_default: only 1 add-like abstraction). no_curried_bodies=True yields first-order-convertible abstractions including a clean double. Free-var lambda-lifting preserves variable-sharing when a var repeats (lib_0(x)=x+x correct) but adds trailing params for context-capturing abstractions (lib_2(p0,x)=x+p0). All admitted conversions pass a behavior-preservation fidelity check (0 failures).",
+      "evidence_refs": [
+        "experiment/PHASE8-INTEGRATED-R1/phase8_integrated_results.json",
+        "experiment/PHASE8-INTEGRATED-R1/phase8_lib.py"
+      ],
+      "capability_attribution": "conversion=mechanical lambda-lifting (domain-independent); rejection of higher-order/curried abstractions is principled, not task-specific",
+      "limitations": "",
+      "tested_revision": "06fea2940a991c0231ee3426b346e583097cd8bc"
+    },
+    {
+      "evidence_id": "P8-E4",
+      "phase": 8,
+      "capability_status": "FAIL",
+      "provenance_status": "VERIFIED",
+      "summary": "Native TRIL VM cannot synthesize procedures from specifications/examples (config E: no induction interface; study() with empty source acquires nothing). It CAN execute and verify supplied/synthesized procedures correctly (all native exec checks pass). Native VM is an execution/verification/persistence substrate, not a synthesis engine.",
+      "evidence_refs": [
+        "experiment/PHASE8-INTEGRATED-R1/phase8_integrated_results.json"
+      ],
+      "capability_attribution": "native VM (nexus015g) execution+verification correct; synthesis capability absent",
+      "limitations": "",
+      "tested_revision": "06fea2940a991c0231ee3426b346e583097cd8bc"
+    },
+    {
+      "evidence_id": "P8-E5",
+      "phase": 8,
+      "capability_status": "PASS",
+      "provenance_status": "VERIFIED",
+      "summary": "Acquired knowledge improves future learning WITHIN the external pipeline: config C/D solve later (harder) tasks faster as the Stitch-discovered library grows (library-enabled acceleration). But the improvement is produced by cvc5+Stitch, not by native TRIL learning.",
+      "evidence_refs": [
+        "experiment/PHASE8-INTEGRATED-R1/phase8_integrated_results.json"
+      ],
+      "capability_attribution": "library-learning benefit is real but externally mediated (cvc5 synthesis + Stitch abstraction)",
+      "limitations": "",
+      "tested_revision": "06fea2940a991c0231ee3426b346e583097cd8bc"
+    }
+  ],
+  "artifact_hashes": {
+    "phase8_integrated_results.json": "aa7100649edef4a3cc945468b4cdec075d08b322b08cccf6608bcf8e1ef285f6",
+    "phase8_scaling_results.json": "9ebb31b8ada9aac3cb0efbd731c4bcedcb93966b5993e490d6f44b52b48f5b1f",
+    "phase8_lib.py": "e839aea34fbda2d9ec64b900de7af3309afcc6eb27ce98c96e0b13fc1138f1c0",
+    "phase8_integrated.py": "16988c5991c8714238921dcd28ae2a8b6f7d17135ef407b144c04095ed3a429d"
+  }
+}

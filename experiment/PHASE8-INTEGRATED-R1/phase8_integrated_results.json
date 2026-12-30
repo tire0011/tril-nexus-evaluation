@@ -1,0 +1,3143 @@
+{
+  "phase": 8,
+  "domain": "f_c(x)=c*x over {x,0,1,+}",
+  "c_seq": [
+    2,
+    3,
+    4,
+    6,
+    8,
+    12,
+    16,
+    24,
+    32
+  ],
+  "timeout_ms": 25000,
+  "holdout_x": [
+    5,
+    7,
+    11,
+    13
+  ],
+  "native_x": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "configs": {
+    "A": {
+      "config": "A",
+      "tasks": [
+        {
+          "config": "A",
+          "c": 2,
+          "solved": true,
+          "seconds": 0.0049,
+          "cpu_seconds": 0.0156,
+          "timeout": false,
+          "library_size_at_task": 0,
+          "rss_mb": 199.2,
+          "rss_delta_mb": 7.0,
+          "solution_str": "(lambda ((x Int)) (+ x x))",
+          "solution_size": 3,
+          "uses_library": false,
+          "holdout": [
+            {
+              "x": 5,
+              "got": 10,
+              "expected": 10,
+              "correct": true
+            },
+            {
+              "x": 7,
+              "got": 14,
+              "expected": 14,
+              "correct": true
+            },
+            {
+              "x": 11,
+              "got": 22,
+              "expected": 22,
+              "correct": true
+            },
+            {
+              "x": 13,
+              "got": 26,
+              "expected": 26,
+              "correct": true
+            }
+          ],
+          "holdout_all_correct": true
+        },
+        {
+          "config": "A",
+          "c": 3,
+          "solved": true,
+          "seconds": 0.0039,
+          "cpu_seconds": 0.0,
+          "timeout": false,
+          "library_size_at_task": 0,
+          "rss_mb": 199.8,
+          "rss_delta_mb": 0.59,
+          "solution_str": "(lambda ((x Int)) (+ x (+ x x)))",
+          "solution_size": 5,
+          "uses_library": false,
+          "holdout": [
+            {
+              "x": 5,
+              "got": 15,
+              "expected": 15,
+              "correct": true
+            },
+            {
+              "x": 7,
+              "got": 21,
+              "expected": 21,
+              "correct": true
+            },
+            {
+              "x": 11,
+              "got": 33,
+              "expected": 33,
+              "correct": true
+            },
+            {
+              "x": 13,
+              "got": 39,
+              "expected": 39,
+              "correct": true
+            }
+          ],
+          "holdout_all_correct": true
+        },
+        {
+          "config": "A",
+          "c": 4,
+          "solved": true,
+          "seconds": 0.0038,
+          "cpu_seconds": 0.0,
+          "timeout": false,
+          "library_size_at_task": 0,
+          "rss_mb": 200.2,
+          "rss_delta_mb": 0.42,
+          "solution_str": "(lambda ((x Int)) (+ x (+ x (+ x x))))",
+          "solution_size": 7,
+          "uses_library": false,
+          "holdout": [
+            {
+              "x": 5,
+              "got": 20,
+              "expected": 20,
+              "correct": true
+            },
+            {
+              "x": 7,
+              "got": 28,
+              "expected": 28,
+              "correct": true
+            },
+            {
+              "x": 11,
+              "got": 44,
+              "expected": 44,
+              "correct": true
+            },
+            {
+              "x": 13,
+              "got": 52,
+              "expected": 52,
+              "correct": true
+            }
+          ],
+          "holdout_all_correct": true
+        },
+        {
+          "config": "A",
+          "c": 6,
+          "solved": true,
+          "seconds": 0.0044,
+          "cpu_seconds": 0.0,
+          "timeout": false,
+          "library_size_at_task": 0,
+          "rss_mb": 200.5,
+          "rss_delta_mb": 0.3,
+          "solution_str": "(lambda ((x Int)) (+ x (+ x (+ x (+ x (+ x x))))))",
+          "solution_size": 11,
+          "uses_library": false,
+          "holdout": [
+            {
+              "x": 5,
+              "got": 30,
+              "expected": 30,
+              "correct": true
+            },
+            {
+              "x": 7,
+              "got": 42,
+              "expected": 42,
+              "correct": true
+            },
+            {
+              "x": 11,
+              "got": 66,
+              "expected": 66,
+              "correct": true
+            },
+            {
+              "x": 13,
+              "got": 78,
+              "expected": 78,
+              "correct": true
+            }
+          ],
+          "holdout_all_correct": true
+        },
+        {
+          "config": "A",
+          "c": 8,
+          "solved": true,
+          "seconds": 0.0057,
+          "cpu_seconds": 0.0,
+          "timeout": false,
+          "library_size_at_task": 0,
+          "rss_mb": 200.9,
+          "rss_delta_mb": 0.41,
+          "solution_str": "(lambda ((x Int)) (+ x (+ x (+ x (+ x (+ x (+ x (+ x x))))))))",
+          "solution_size": 15,
+          "uses_library": false,
+          "holdout": [
+            {
+              "x": 5,
+              "got": 40,
+              "expected": 40,
+              "correct": true
+            },
+            {
+              "x": 7,
+              "got": 56,
+              "expected": 56,
+              "correct": true
+            },
+            {
+              "x": 11,
+              "got": 88,
+              "expected": 88,
+              "correct": true
+            },
+            {
+              "x": 13,
+              "got": 104,
+              "expected": 104,
+              "correct": true
+            }
+          ],
+          "holdout_all_correct": true
+        },
+        {
+          "config": "A",
+          "c": 12,
+          "solved": true,
+          "seconds": 0.0126,
+          "cpu_seconds": 0.0,
+          "timeout": false,
+          "library_size_at_task": 0,
+          "rss_mb": 201.5,
+          "rss_delta_mb": 0.62,
+          "solution_str": "(lambda ((x Int)) (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x x))))))))))))",
+          "solution_size": 23,
+          "uses_library": false,
+          "holdout": [
+            {
+              "x": 5,
+              "got": 60,
+              "expected": 60,
+              "correct": true
+            },
+            {
+              "x": 7,
+              "got": 84,
+              "expected": 84,
+              "correct": true
+            },
+            {
+              "x": 11,
+              "got": 132,
+              "expected": 132,
+              "correct": true
+            },
+            {
+              "x": 13,
+              "got": 156,
+              "expected": 156,
+              "correct": true
+            }
+          ],
+          "holdout_all_correct": true
+        },
+        {
+          "config": "A",
+          "c": 16,
+          "solved": true,
+          "seconds": 0.0313,
+          "cpu_seconds": 0.0312,
+          "timeout": false,
+          "library_size_at_task": 0,
+          "rss_mb": 202.6,
+          "rss_delta_mb": 1.1,
+          "solution_str": "(lambda ((x Int)) (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x x))))))))))))))))",
+          "solution_size": 31,
+          "uses_library": false,
+          "holdout": [
+            {
+              "x": 5,
+              "got": 80,
+              "expected": 80,
+              "correct": true
+            },
+            {
+              "x": 7,
+              "got": 112,
+              "expected": 112,
+              "correct": true
+            },
+            {
+              "x": 11,
+              "got": 176,
+              "expected": 176,
+              "correct": true
+            },
+            {
+              "x": 13,
+              "got": 208,
+              "expected": 208,
+              "correct": true
+            }
+          ],
+          "holdout_all_correct": true
+        },
+        {
+          "config": "A",
+          "c": 24,
+          "solved": true,
+          "seconds": 0.1521,
+          "cpu_seconds": 0.1406,
+          "timeout": false,
+          "library_size_at_task": 0,
+          "rss_mb": 198.8,
+          "rss_delta_mb": -3.77,
+          "solution_str": "(lambda ((x Int)) (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x x))))))))))))))))))))))))",
+          "solution_size": 47,
+          "uses_library": false,
+          "holdout": [
+            {
+              "x": 5,
+              "got": 120,
+              "expected": 120,
+              "correct": true
+            },
+            {
+              "x": 7,
+              "got": 168,
+              "expected": 168,
+              "correct": true
+            },
+            {
+              "x": 11,
+              "got": 264,
+              "expected": 264,
+              "correct": true
+            },
+            {
+              "x": 13,
+              "got": 312,
+              "expected": 312,
+              "correct": true
+            }
+          ],
+          "holdout_all_correct": true
+        },
+        {
+          "config": "A",
+          "c": 32,
+          "solved": true,
+          "seconds": 0.5102,
+          "cpu_seconds": 0.5,
+          "timeout": false,
+          "library_size_at_task": 0,
+          "rss_mb": 199.4,
+          "rss_delta_mb": 0.56,
+          "solution_str": "(lambda ((x Int)) (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x x))))))))))))))))))))))))))))))))",
+          "solution_size": 63,
+          "uses_library": false,
+          "holdout": [
+            {
+              "x": 5,
+              "got": 160,
+              "expected": 160,
+              "correct": true
+            },
+            {
+              "x": 7,
+              "got": 224,
+              "expected": 224,
+              "correct": true
+            },
+            {
+              "x": 11,
+              "got": 352,
+              "expected": 352,
+              "correct": true
+            },
+            {
+              "x": 13,
+              "got": 416,
+              "expected": 416,
+              "correct": true
+            }
+          ],
+          "holdout_all_correct": true
+        }
+      ],
+      "stitch_log": [],
+      "final_library_size": 0,
+      "library": []
+    },
+    "B": {
+      "config": "B",
+      "tasks": [
+        {
+          "config": "B",
+          "c": 2,
+          "solved": true,
+          "seconds": 0.0058,
+          "cpu_seconds": 0.0,
+          "timeout": false,
+          "library_size_at_task": 3,
+          "rss_mb": 200.2,
+          "rss_delta_mb": 0.83,
+          "solution_str": "(lambda ((x Int)) (double x))",
+          "solution_size": 2,
+          "uses_library": true,
+          "holdout": [
+            {
+              "x": 5,
+              "got": 10,
+              "expected": 10,
+              "correct": true
+            },
+            {
+              "x": 7,
+              "got": 14,
+              "expected": 14,
+              "correct": true
+            },
+            {
+              "x": 11,
+              "got": 22,
+              "expected": 22,
+              "correct": true
+            },
+            {
+              "x": 13,
+              "got": 26,
+              "expected": 26,
+              "correct": true
+            }
+          ],
+          "holdout_all_correct": true
+        },
+        {
+          "config": "B",
+          "c": 3,
+          "solved": true,
+          "seconds": 0.0039,
+          "cpu_seconds": 0.0,
+          "timeout": false,
+          "library_size_at_task": 3,
+          "rss_mb": 200.0,
+          "rss_delta_mb": -0.21,
+          "solution_str": "(lambda ((x Int)) (triple x))",
+          "solution_size": 2,
+          "uses_library": true,
+          "holdout": [
+            {
+              "x": 5,
+              "got": 15,
+              "expected": 15,
+              "correct": true
+            },
+            {
+              "x": 7,
+              "got": 21,
+              "expected": 21,
+              "correct": true
+            },
+            {
+              "x": 11,
+              "got": 33,
+              "expected": 33,
+              "correct": true
+            },
+            {
+              "x": 13,
+              "got": 39,
+              "expected": 39,
+              "correct": true
+            }
+          ],
+          "holdout_all_correct": true
+        },
+        {
+          "config": "B",
+          "c": 4,
+          "solved": true,
+          "seconds": 0.0041,
+          "cpu_seconds": 0.0156,
+          "timeout": false,
+          "library_size_at_task": 3,
+          "rss_mb": 200.2,
+          "rss_delta_mb": 0.2,
+          "solution_str": "(lambda ((x Int)) (double (double x)))",
+          "solution_size": 3,
+          "uses_library": true,
+          "holdout": [
+            {
+              "x": 5,
+              "got": 20,
+              "expected": 20,
+              "correct": true
+            },
+            {
+              "x": 7,
+              "got": 28,
+              "expected": 28,
+              "correct": true
+            },
+            {
+              "x": 11,
+              "got": 44,
+              "expected": 44,
+              "correct": true
+            },
+            {
+              "x": 13,
+              "got": 52,
+              "expected": 52,
+              "correct": true
+            }
+          ],
+          "holdout_all_correct": true
+        },
+        {
+          "config": "B",
+          "c": 6,
+          "solved": true,
+          "seconds": 0.004,
+          "cpu_seconds": 0.0,
+          "timeout": false,
+          "library_size_at_task": 3,
+          "rss_mb": 200.3,
+          "rss_delta_mb": 0.11,
+          "solution_str": "(lambda ((x Int)) (double (triple x)))",
+          "solution_size": 3,
+          "uses_library": true,
+          "holdout": [
+            {
+              "x": 5,
+              "got": 30,
+              "expected": 30,
+              "correct": true
+            },
+            {
+              "x": 7,
+              "got": 42,
+              "expected": 42,
+              "correct": true
+            },
+            {
+              "x": 11,
+              "got": 66,
+              "expected": 66,
+              "correct": true
+            },
+            {
+              "x": 13,
+              "got": 78,
+              "expected": 78,
+              "correct": true
+            }
+          ],
+          "holdout_all_correct": true
+        },
+        {
+          "config": "B",
+          "c": 8,
+          "solved": true,
+          "seconds": 0.0062,
+          "cpu_seconds": 0.0156,
+          "timeout": false,
+          "library_size_at_task": 3,
+          "rss_mb": 200.7,
+          "rss_delta_mb": 0.36,
+          "solution_str": "(lambda ((x Int)) (double (double (double x))))",
+          "solution_size": 4,
+          "uses_library": true,
+          "holdout": [
+            {
+              "x": 5,
+              "got": 40,
+              "expected": 40,
+              "correct": true
+            },
+            {
+              "x": 7,
+              "got": 56,
+              "expected": 56,
+              "correct": true
+            },
+            {
+              "x": 11,
+              "got": 88,
+              "expected": 88,
+              "correct": true
+            },
+            {
+              "x": 13,
+              "got": 104,
+              "expected": 104,
+              "correct": true
+            }
+          ],
+          "holdout_all_correct": true
+        },
+        {
+          "config": "B",
+          "c": 12,
+          "solved": true,
+          "seconds": 0.0061,
+          "cpu_seconds": 0.0,
+          "timeout": false,
+          "library_size_at_task": 3,
+          "rss_mb": 200.3,
+          "rss_delta_mb": -0.35,
+          "solution_str": "(lambda ((x Int)) (triple (double (double x))))",
+          "solution_size": 4,
+          "uses_library": true,
+          "holdout": [
+            {
+              "x": 5,
+              "got": 60,
+              "expected": 60,
+              "correct": true
+            },
+            {
+              "x": 7,
+              "got": 84,
+              "expected": 84,
+              "correct": true
+            },
+            {
+              "x": 11,
+              "got": 132,
+              "expected": 132,
+              "correct": true
+            },
+            {
+              "x": 13,
+              "got": 156,
+              "expected": 156,
+              "correct": true
+            }
+          ],
+          "holdout_all_correct": true
+        },
+        {
+          "config": "B",
+          "c": 16,
+          "solved": true,
+          "seconds": 0.0079,
+          "cpu_seconds": 0.0156,
+          "timeout": false,
+          "library_size_at_task": 3,
+          "rss_mb": 201.1,
+          "rss_delta_mb": 0.73,
+          "solution_str": "(lambda ((x Int)) (double (double (double (double x)))))",
+          "solution_size": 5,
+          "uses_library": true,
+          "holdout": [
+            {
+              "x": 5,
+              "got": 80,
+              "expected": 80,
+              "correct": true
+            },
+            {
+              "x": 7,
+              "got": 112,
+              "expected": 112,
+              "correct": true
+            },
+            {
+              "x": 11,
+              "got": 176,
+              "expected": 176,
+              "correct": true
+            },
+            {
+              "x": 13,
+              "got": 208,
+              "expected": 208,
+              "correct": true
+            }
+          ],
+          "holdout_all_correct": true
+        },
+        {
+          "config": "B",
+          "c": 24,
+          "solved": true,
+          "seconds": 0.0077,
+          "cpu_seconds": 0.0,
+          "timeout": false,
+          "library_size_at_task": 3,
+          "rss_mb": 201.1,
+          "rss_delta_mb": 0.04,
+          "solution_str": "(lambda ((x Int)) (triple (double (double (double x)))))",
+          "solution_size": 5,
+          "uses_library": true,
+          "holdout": [
+            {
+              "x": 5,
+              "got": 120,
+              "expected": 120,
+              "correct": true
+            },
+            {
+              "x": 7,
+              "got": 168,
+              "expected": 168,
+              "correct": true
+            },
+            {
+              "x": 11,
+              "got": 264,
+              "expected": 264,
+              "correct": true
+            },
+            {
+              "x": 13,
+              "got": 312,
+              "expected": 312,
+              "correct": true
+            }
+          ],
+          "holdout_all_correct": true
+        },
+        {
+          "config": "B",
+          "c": 32,
+          "solved": true,
+          "seconds": 0.0122,
+          "cpu_seconds": 0.0,
+          "timeout": false,
+          "library_size_at_task": 3,
+          "rss_mb": 200.6,
+          "rss_delta_mb": -0.54,
+          "solution_str": "(lambda ((x Int)) (double (double (double (double (double x))))))",
+          "solution_size": 6,
+          "uses_library": true,
+          "holdout": [
+            {
+              "x": 5,
+              "got": 160,
+              "expected": 160,
+              "correct": true
+            },
+            {
+              "x": 7,
+              "got": 224,
+              "expected": 224,
+              "correct": true
+            },
+            {
+              "x": 11,
+              "got": 352,
+              "expected": 352,
+              "correct": true
+            },
+            {
+              "x": 13,
+              "got": 416,
+              "expected": 416,
+              "correct": true
+            }
+          ],
+          "holdout_all_correct": true
+        }
+      ],
+      "stitch_log": [],
+      "final_library_size": 3,
+      "library": [
+        {
+          "name": "double",
+          "params": [
+            "y"
+          ],
+          "provenance": {
+            "discovered_by": "manual",
+            "note": "hand-supplied generic primitive"
+          }
+        },
+        {
+          "name": "inc",
+          "params": [
+            "y"
+          ],
+          "provenance": {
+            "discovered_by": "manual",
+            "note": "hand-supplied generic primitive"
+          }
+        },
+        {
+          "name": "triple",
+          "params": [
+            "y"
+          ],
+          "provenance": {
+            "discovered_by": "manual",
+            "note": "hand-supplied generic primitive"
+          }
+        }
+      ]
+    },
+    "C_default": {
+      "config": "C_default",
+      "tasks": [
+        {
+          "config": "C_default",
+          "c": 2,
+          "solved": true,
+          "seconds": 0.004,
+          "cpu_seconds": 0.0,
+          "timeout": false,
+          "library_size_at_task": 0,
+          "rss_mb": 198.3,
+          "rss_delta_mb": -2.28,
+          "solution_str": "(lambda ((x Int)) (+ x x))",
+          "solution_size": 3,
+          "uses_library": false,
+          "holdout": [
+            {
+              "x": 5,
+              "got": 10,
+              "expected": 10,
+              "correct": true
+            },
+            {
+              "x": 7,
+              "got": 14,
+              "expected": 14,
+              "correct": true
+            },
+            {
+              "x": 11,
+              "got": 22,
+              "expected": 22,
+              "correct": true
+            },
+            {
+              "x": 13,
+              "got": 26,
+              "expected": 26,
+              "correct": true
+            }
+          ],
+          "holdout_all_correct": true
+        },
+        {
+          "config": "C_default",
+          "c": 3,
+          "solved": true,
+          "seconds": 0.0039,
+          "cpu_seconds": 0.0,
+          "timeout": false,
+          "library_size_at_task": 0,
+          "rss_mb": 198.8,
+          "rss_delta_mb": 0.46,
+          "solution_str": "(lambda ((x Int)) (+ x (+ x x)))",
+          "solution_size": 5,
+          "uses_library": false,
+          "holdout": [
+            {
+              "x": 5,
+              "got": 15,
+              "expected": 15,
+              "correct": true
+            },
+            {
+              "x": 7,
+              "got": 21,
+              "expected": 21,
+              "correct": true
+            },
+            {
+              "x": 11,
+              "got": 33,
+              "expected": 33,
+              "correct": true
+            },
+            {
+              "x": 13,
+              "got": 39,
+              "expected": 39,
+              "correct": true
+            }
+          ],
+          "holdout_all_correct": true
+        },
+        {
+          "config": "C_default",
+          "c": 4,
+          "solved": true,
+          "seconds": 0.0039,
+          "cpu_seconds": 0.0156,
+          "timeout": false,
+          "library_size_at_task": 0,
+          "rss_mb": 200.3,
+          "rss_delta_mb": 0.73,
+          "solution_str": "(lambda ((x Int)) (+ x (+ x (+ x x))))",
+          "solution_size": 7,
+          "uses_library": false,
+          "holdout": [
+            {
+              "x": 5,
+              "got": 20,
+              "expected": 20,
+              "correct": true
+            },
+            {
+              "x": 7,
+              "got": 28,
+              "expected": 28,
+              "correct": true
+            },
+            {
+              "x": 11,
+              "got": 44,
+              "expected": 44,
+              "correct": true
+            },
+            {
+              "x": 13,
+              "got": 52,
+              "expected": 52,
+              "correct": true
+            }
+          ],
+          "holdout_all_correct": true
+        },
+        {
+          "config": "C_default",
+          "c": 6,
+          "solved": true,
+          "seconds": 0.0044,
+          "cpu_seconds": 0.0,
+          "timeout": false,
+          "library_size_at_task": 0,
+          "rss_mb": 200.5,
+          "rss_delta_mb": 0.06,
+          "solution_str": "(lambda ((x Int)) (+ x (+ x (+ x (+ x (+ x x))))))",
+          "solution_size": 11,
+          "uses_library": false,
+          "holdout": [
+            {
+              "x": 5,
+              "got": 30,
+              "expected": 30,
+              "correct": true
+            },
+            {
+              "x": 7,
+              "got": 42,
+              "expected": 42,
+              "correct": true
+            },
+            {
+              "x": 11,
+              "got": 66,
+              "expected": 66,
+              "correct": true
+            },
+            {
+              "x": 13,
+              "got": 78,
+              "expected": 78,
+              "correct": true
+            }
+          ],
+          "holdout_all_correct": true
+        },
+        {
+          "config": "C_default",
+          "c": 8,
+          "solved": true,
+          "seconds": 0.0057,
+          "cpu_seconds": 0.0156,
+          "timeout": false,
+          "library_size_at_task": 0,
+          "rss_mb": 200.9,
+          "rss_delta_mb": 0.41,
+          "solution_str": "(lambda ((x Int)) (+ x (+ x (+ x (+ x (+ x (+ x (+ x x))))))))",
+          "solution_size": 15,
+          "uses_library": false,
+          "holdout": [
+            {
+              "x": 5,
+              "got": 40,
+              "expected": 40,
+              "correct": true
+            },
+            {
+              "x": 7,
+              "got": 56,
+              "expected": 56,
+              "correct": true
+            },
+            {
+              "x": 11,
+              "got": 88,
+              "expected": 88,
+              "correct": true
+            },
+            {
+              "x": 13,
+              "got": 104,
+              "expected": 104,
+              "correct": true
+            }
+          ],
+          "holdout_all_correct": true
+        },
+        {
+          "config": "C_default",
+          "c": 12,
+          "solved": true,
+          "seconds": 0.0058,
+          "cpu_seconds": 0.0,
+          "timeout": false,
+          "library_size_at_task": 1,
+          "rss_mb": 201.7,
+          "rss_delta_mb": 0.78,
+          "solution_str": "(lambda ((x Int)) (lib_0 0 (lib_0 0 (lib_0 x x))))",
+          "solution_size": 7,
+          "uses_library": true,
+          "holdout": [
+            {
+              "x": 5,
+              "got": 60,
+              "expected": 60,
+              "correct": true
+            },
+            {
+              "x": 7,
+              "got": 84,
+              "expected": 84,
+              "correct": true
+            },
+            {
+              "x": 11,
+              "got": 132,
+              "expected": 132,
+              "correct": true
+            },
+            {
+              "x": 13,
+              "got": 156,
+              "expected": 156,
+              "correct": true
+            }
+          ],
+          "holdout_all_correct": true
+        },
+        {
+          "config": "C_default",
+          "c": 16,
+          "solved": true,
+          "seconds": 0.0084,
+          "cpu_seconds": 0.0156,
+          "timeout": false,
+          "library_size_at_task": 1,
+          "rss_mb": 201.1,
+          "rss_delta_mb": 0.34,
+          "solution_str": "(lambda ((x Int)) (+ x (lib_0 x (lib_0 x (lib_0 x x)))))",
+          "solution_size": 9,
+          "uses_library": true,
+          "holdout": [
+            {
+              "x": 5,
+              "got": 80,
+              "expected": 80,
+              "correct": true
+            },
+            {
+              "x": 7,
+              "got": 112,
+              "expected": 112,
+              "correct": true
+            },
+            {
+              "x": 11,
+              "got": 176,
+              "expected": 176,
+              "correct": true
+            },
+            {
+              "x": 13,
+              "got": 208,
+              "expected": 208,
+              "correct": true
+            }
+          ],
+          "holdout_all_correct": true
+        },
+        {
+          "config": "C_default",
+          "c": 24,
+          "solved": true,
+          "seconds": 0.0127,
+          "cpu_seconds": 0.0156,
+          "timeout": false,
+          "library_size_at_task": 1,
+          "rss_mb": 202.3,
+          "rss_delta_mb": 1.21,
+          "solution_str": "(lambda ((x Int)) (lib_0 0 (lib_0 0 (lib_0 0 (lib_0 x x)))))",
+          "solution_size": 9,
+          "uses_library": true,
+          "holdout": [
+            {
+              "x": 5,
+              "got": 120,
+              "expected": 120,
+              "correct": true
+            },
+            {
+              "x": 7,
+              "got": 168,
+              "expected": 168,
+              "correct": true
+            },
+            {
+              "x": 11,
+              "got": 264,
+              "expected": 264,
+              "correct": true
+            },
+            {
+              "x": 13,
+              "got": 312,
+              "expected": 312,
+              "correct": true
+            }
+          ],
+          "holdout_all_correct": true
+        },
+        {
+          "config": "C_default",
+          "c": 32,
+          "solved": true,
+          "seconds": 0.0229,
+          "cpu_seconds": 0.0312,
+          "timeout": false,
+          "library_size_at_task": 1,
+          "rss_mb": 203.6,
+          "rss_delta_mb": 1.29,
+          "solution_str": "(lambda ((x Int)) (+ x (lib_0 x (lib_0 x (lib_0 x (lib_0 x x))))))",
+          "solution_size": 11,
+          "uses_library": true,
+          "holdout": [
+            {
+              "x": 5,
+              "got": 160,
+              "expected": 160,
+              "correct": true
+            },
+            {
+              "x": 7,
+              "got": 224,
+              "expected": 224,
+              "correct": true
+            },
+            {
+              "x": 11,
+              "got": 352,
+              "expected": 352,
+              "correct": true
+            },
+            {
+              "x": 13,
+              "got": 416,
+              "expected": 416,
+              "correct": true
+            }
+          ],
+          "holdout_all_correct": true
+        }
+      ],
+      "stitch_log": [
+        {
+          "generation": 0,
+          "corpus_size": 1,
+          "raw": [],
+          "converted": [],
+          "skipped": [],
+          "stitch_opts": {},
+          "library_size_after": 0
+        },
+        {
+          "generation": 0,
+          "corpus_size": 2,
+          "raw": [
+            "fn_0() := (+ x)",
+            "fn_1() := (fn_0 x)"
+          ],
+          "converted": [],
+          "skipped": [
+            {
+              "abs": "fn_0() := (+ x)",
+              "reason": "higher-order/non-FO"
+            },
+            {
+              "abs": "fn_1() := (fn_0 x)",
+              "reason": "higher-order/non-FO"
+            }
+          ],
+          "stitch_opts": {},
+          "rewrite_check": true,
+          "library_size_after": 0
+        },
+        {
+          "generation": 0,
+          "corpus_size": 3,
+          "raw": [
+            "fn_0() := (+ x)",
+            "fn_1(#0) := (lam (x (fn_0 #0)))",
+            "fn_2() := (fn_0 x)"
+          ],
+          "converted": [],
+          "skipped": [
+            {
+              "abs": "fn_0() := (+ x)",
+              "reason": "higher-order/non-FO"
+            },
+            {
+              "abs": "fn_1(#0) := (lam (x (fn_0 #0)))",
+              "reason": "higher-order/non-FO"
+            },
+            {
+              "abs": "fn_2() := (fn_0 x)",
+              "reason": "higher-order/non-FO"
+            }
+          ],
+          "stitch_opts": {},
+          "rewrite_check": true,
+          "library_size_after": 0
+        },
+        {
+          "generation": 0,
+          "corpus_size": 4,
+          "raw": [
+            "fn_0() := (+ x)",
+            "fn_1(#0) := (lam (x (fn_0 (fn_0 #0))))",
+            "fn_2() := (fn_0 x)"
+          ],
+          "converted": [],
+          "skipped": [
+            {
+              "abs": "fn_0() := (+ x)",
+              "reason": "higher-order/non-FO"
+            },
+            {
+              "abs": "fn_1(#0) := (lam (x (fn_0 (fn_0 #0))))",
+              "reason": "higher-order/non-FO"
+            },
+            {
+              "abs": "fn_2() := (fn_0 x)",
+              "reason": "higher-order/non-FO"
+            }
+          ],
+          "stitch_opts": {},
+          "rewrite_check": true,
+          "library_size_after": 0
+        },
+        {
+          "generation": 0,
+          "corpus_size": 5,
+          "raw": [
+            "fn_0(#0) := (+ x (+ x #0))",
+            "fn_1(#0) := (lam (x (+ x #0)))",
+            "fn_2() := (fn_0 x)",
+            "fn_3() := (fn_0 fn_2)"
+          ],
+          "converted": [
+            {
+              "name": "lib_0",
+              "params": [
+                "p0",
+                "x"
+              ],
+              "from": "fn_0(#0) := (+ x (+ x #0))",
+              "fidelity": "ok (25 points)"
+            }
+          ],
+          "skipped": [
+            {
+              "abs": "fn_1(#0) := (lam (x (+ x #0)))",
+              "reason": "higher-order/non-FO"
+            },
+            {
+              "abs": "fn_2() := (fn_0 x)",
+              "reason": "higher-order/non-FO"
+            },
+            {
+              "abs": "fn_3() := (fn_0 fn_2)",
+              "reason": "higher-order/non-FO"
+            }
+          ],
+          "stitch_opts": {},
+          "rewrite_check": true,
+          "library_size_after": 1
+        },
+        {
+          "generation": 1,
+          "corpus_size": 6,
+          "raw": [
+            "fn_0(#0) := (+ x (+ x #0))",
+            "fn_1(#0) := (lam (x (+ x #0)))",
+            "fn_2() := (fn_0 x)",
+            "fn_3(#0,#1) := (#1 (#1 #0))"
+          ],
+          "converted": [],
+          "skipped": [
+            {
+              "abs": "fn_0(#0) := (+ x (+ x #0))",
+              "reason": "duplicate-body"
+            },
+            {
+              "abs": "fn_1(#0) := (lam (x (+ x #0)))",
+              "reason": "higher-order/non-FO"
+            },
+            {
+              "abs": "fn_2() := (fn_0 x)",
+              "reason": "higher-order/non-FO"
+            },
+            {
+              "abs": "fn_3(#0,#1) := (#1 (#1 #0))",
+              "reason": "higher-order/non-FO"
+            }
+          ],
+          "stitch_opts": {},
+          "rewrite_check": true,
+          "library_size_after": 1
+        },
+        {
+          "generation": 1,
+          "corpus_size": 7,
+          "raw": [
+            "fn_0(#0,#1) := (#0 #1 (#0 #1 (#0 x x)))",
+            "fn_1() := (+ x)",
+            "fn_2(#0) := (lam (x (fn_1 #0)))",
+            "fn_3() := (fn_0 + x)"
+          ],
+          "converted": [],
+          "skipped": [
+            {
+              "abs": "fn_0(#0,#1) := (#0 #1 (#0 #1 (#0 x x)))",
+              "reason": "higher-order/non-FO"
+            },
+            {
+              "abs": "fn_1() := (+ x)",
+              "reason": "higher-order/non-FO"
+            },
+            {
+              "abs": "fn_2(#0) := (lam (x (fn_1 #0)))",
+              "reason": "higher-order/non-FO"
+            },
+            {
+              "abs": "fn_3() := (fn_0 + x)",
+              "reason": "higher-order/non-FO"
+            }
+          ],
+          "stitch_opts": {},
+          "rewrite_check": true,
+          "library_size_after": 1
+        },
+        {
+          "generation": 1,
+          "corpus_size": 8,
+          "raw": [
+            "fn_0(#0,#1) := (#0 #1 (#0 #1 (#0 x x)))",
+            "fn_1() := (+ x)",
+            "fn_2(#0) := (lam (x (fn_1 #0)))",
+            "fn_3() := (fn_0 + x)"
+          ],
+          "converted": [],
+          "skipped": [
+            {
+              "abs": "fn_0(#0,#1) := (#0 #1 (#0 #1 (#0 x x)))",
+              "reason": "higher-order/non-FO"
+            },
+            {
+              "abs": "fn_1() := (+ x)",
+              "reason": "higher-order/non-FO"
+            },
+            {
+              "abs": "fn_2(#0) := (lam (x (fn_1 #0)))",
+              "reason": "higher-order/non-FO"
+            },
+            {
+              "abs": "fn_3() := (fn_0 + x)",
+              "reason": "higher-order/non-FO"
+            }
+          ],
+          "stitch_opts": {},
+          "rewrite_check": true,
+          "library_size_after": 1
+        },
+        {
+          "generation": 1,
+          "corpus_size": 9,
+          "raw": [
+            "fn_0(#0,#1) := (#0 #1 (#0 #1 (#0 x x)))",
+            "fn_1(#0) := (+ x (#0 x (fn_0 #0 x)))",
+            "fn_2(#0) := (lam (x (+ x #0)))",
+            "fn_3() := (fn_0 lib_0)"
+          ],
+          "converted": [],
+          "skipped": [
+            {
+              "abs": "fn_0(#0,#1) := (#0 #1 (#0 #1 (#0 x x)))",
+              "reason": "higher-order/non-FO"
+            },
+            {
+              "abs": "fn_1(#0) := (+ x (#0 x (fn_0 #0 x)))",
+              "reason": "higher-order/non-FO"
+            },
+            {
+              "abs": "fn_2(#0) := (lam (x (+ x #0)))",
+              "reason": "higher-order/non-FO"
+            },
+            {
+              "abs": "fn_3() := (fn_0 lib_0)",
+              "reason": "higher-order/non-FO"
+            }
+          ],
+          "stitch_opts": {},
+          "rewrite_check": true,
+          "library_size_after": 1
+        }
+      ],
+      "final_library_size": 1,
+      "library": [
+        {
+          "name": "lib_0",
+          "params": [
+            "p0",
+            "x"
+          ],
+          "provenance": {
+            "discovered_by": "stitch",
+            "generation": 1,
+            "source_abstraction": "fn_0(#0) := (+ x (+ x #0))",
+            "conversion": "mechanical lambda-lifting (free vars -> trailing params)",
+            "fidelity_check": "ok (25 points)",
+            "rewrite_check": "stitch rewrite_check=True passed"
+          }
+        }
+      ]
+    },
+    "C_nocurry": {
+      "config": "C_nocurry",
+      "tasks": [
+        {
+          "config": "C_nocurry",
+          "c": 2,
+          "solved": true,
+          "seconds": 0.0041,
+          "cpu_seconds": 0.0156,
+          "timeout": false,
+          "library_size_at_task": 0,
+          "rss_mb": 203.2,
+          "rss_delta_mb": -0.43,
+          "solution_str": "(lambda ((x Int)) (+ x x))",
+          "solution_size": 3,
+          "uses_library": false,
+          "holdout": [
+            {
+              "x": 5,
+              "got": 10,
+              "expected": 10,
+              "correct": true
+            },
+            {
+              "x": 7,
+              "got": 14,
+              "expected": 14,
+              "correct": true
+            },
+            {
+              "x": 11,
+              "got": 22,
+              "expected": 22,
+              "correct": true
+            },
+            {
+              "x": 13,
+              "got": 26,
+              "expected": 26,
+              "correct": true
+            }
+          ],
+          "holdout_all_correct": true
+        },
+        {
+          "config": "C_nocurry",
+          "c": 3,
+          "solved": true,
+          "seconds": 0.0039,
+          "cpu_seconds": 0.0,
+          "timeout": false,
+          "library_size_at_task": 0,
+          "rss_mb": 203.5,
+          "rss_delta_mb": 0.29,
+          "solution_str": "(lambda ((x Int)) (+ x (+ x x)))",
+          "solution_size": 5,
+          "uses_library": false,
+          "holdout": [
+            {
+              "x": 5,
+              "got": 15,
+              "expected": 15,
+              "correct": true
+            },
+            {
+              "x": 7,
+              "got": 21,
+              "expected": 21,
+              "correct": true
+            },
+            {
+              "x": 11,
+              "got": 33,
+              "expected": 33,
+              "correct": true
+            },
+            {
+              "x": 13,
+              "got": 39,
+              "expected": 39,
+              "correct": true
+            }
+          ],
+          "holdout_all_correct": true
+        },
+        {
+          "config": "C_nocurry",
+          "c": 4,
+          "solved": true,
+          "seconds": 0.0038,
+          "cpu_seconds": 0.0,
+          "timeout": false,
+          "library_size_at_task": 1,
+          "rss_mb": 203.3,
+          "rss_delta_mb": -0.18,
+          "solution_str": "(lambda ((x Int)) (lib_0 (lib_0 x)))",
+          "solution_size": 3,
+          "uses_library": true,
+          "holdout": [
+            {
+              "x": 5,
+              "got": 20,
+              "expected": 20,
+              "correct": true
+            },
+            {
+              "x": 7,
+              "got": 28,
+              "expected": 28,
+              "correct": true
+            },
+            {
+              "x": 11,
+              "got": 44,
+              "expected": 44,
+              "correct": true
+            },
+            {
+              "x": 13,
+              "got": 52,
+              "expected": 52,
+              "correct": true
+            }
+          ],
+          "holdout_all_correct": true
+        },
+        {
+          "config": "C_nocurry",
+          "c": 6,
+          "solved": true,
+          "seconds": 0.0041,
+          "cpu_seconds": 0.0,
+          "timeout": false,
+          "library_size_at_task": 1,
+          "rss_mb": 203.6,
+          "rss_delta_mb": 0.23,
+          "solution_str": "(lambda ((x Int)) (lib_0 (+ x (lib_0 x))))",
+          "solution_size": 5,
+          "uses_library": true,
+          "holdout": [
+            {
+              "x": 5,
+              "got": 30,
+              "expected": 30,
+              "correct": true
+            },
+            {
+              "x": 7,
+              "got": 42,
+              "expected": 42,
+              "correct": true
+            },
+            {
+              "x": 11,
+              "got": 66,
+              "expected": 66,
+              "correct": true
+            },
+            {
+              "x": 13,
+              "got": 78,
+              "expected": 78,
+              "correct": true
+            }
+          ],
+          "holdout_all_correct": true
+        },
+        {
+          "config": "C_nocurry",
+          "c": 8,
+          "solved": true,
+          "seconds": 0.0042,
+          "cpu_seconds": 0.0,
+          "timeout": false,
+          "library_size_at_task": 1,
+          "rss_mb": 203.3,
+          "rss_delta_mb": 0.53,
+          "solution_str": "(lambda ((x Int)) (lib_0 (lib_0 (lib_0 x))))",
+          "solution_size": 4,
+          "uses_library": true,
+          "holdout": [
+            {
+              "x": 5,
+              "got": 40,
+              "expected": 40,
+              "correct": true
+            },
+            {
+              "x": 7,
+              "got": 56,
+              "expected": 56,
+              "correct": true
+            },
+            {
+              "x": 11,
+              "got": 88,
+              "expected": 88,
+              "correct": true
+            },
+            {
+              "x": 13,
+              "got": 104,
+              "expected": 104,
+              "correct": true
+            }
+          ],
+          "holdout_all_correct": true
+        },
+        {
+          "config": "C_nocurry",
+          "c": 12,
+          "solved": true,
+          "seconds": 0.0047,
+          "cpu_seconds": 0.0,
+          "timeout": false,
+          "library_size_at_task": 2,
+          "rss_mb": 203.5,
+          "rss_delta_mb": 0.21,
+          "solution_str": "(lambda ((x Int)) (lib_1 (lib_1 (+ x (lib_1 x)))))",
+          "solution_size": 6,
+          "uses_library": true,
+          "holdout": [
+            {
+              "x": 5,
+              "got": 60,
+              "expected": 60,
+              "correct": true
+            },
+            {
+              "x": 7,
+              "got": 84,
+              "expected": 84,
+              "correct": true
+            },
+            {
+              "x": 11,
+              "got": 132,
+              "expected": 132,
+              "correct": true
+            },
+            {
+              "x": 13,
+              "got": 156,
+              "expected": 156,
+              "correct": true
+            }
+          ],
+          "holdout_all_correct": true
+        },
+        {
+          "config": "C_nocurry",
+          "c": 16,
+          "solved": true,
+          "seconds": 0.0048,
+          "cpu_seconds": 0.0,
+          "timeout": false,
+          "library_size_at_task": 3,
+          "rss_mb": 202.4,
+          "rss_delta_mb": -0.59,
+          "solution_str": "(lambda ((x Int)) (lib_1 (lib_1 (lib_1 (lib_1 x)))))",
+          "solution_size": 5,
+          "uses_library": true,
+          "holdout": [
+            {
+              "x": 5,
+              "got": 80,
+              "expected": 80,
+              "correct": true
+            },
+            {
+              "x": 7,
+              "got": 112,
+              "expected": 112,
+              "correct": true
+            },
+            {
+              "x": 11,
+              "got": 176,
+              "expected": 176,
+              "correct": true
+            },
+            {
+              "x": 13,
+              "got": 208,
+              "expected": 208,
+              "correct": true
+            }
+          ],
+          "holdout_all_correct": true
+        },
+        {
+          "config": "C_nocurry",
+          "c": 24,
+          "solved": true,
+          "seconds": 0.0067,
+          "cpu_seconds": 0.0,
+          "timeout": false,
+          "library_size_at_task": 3,
+          "rss_mb": 202.6,
+          "rss_delta_mb": 0.13,
+          "solution_str": "(lambda ((x Int)) (lib_1 (lib_1 (lib_1 (+ x (lib_1 x))))))",
+          "solution_size": 7,
+          "uses_library": true,
+          "holdout": [
+            {
+              "x": 5,
+              "got": 120,
+              "expected": 120,
+              "correct": true
+            },
+            {
+              "x": 7,
+              "got": 168,
+              "expected": 168,
+              "correct": true
+            },
+            {
+              "x": 11,
+              "got": 264,
+              "expected": 264,
+              "correct": true
+            },
+            {
+              "x": 13,
+              "got": 312,
+              "expected": 312,
+              "correct": true
+            }
+          ],
+          "holdout_all_correct": true
+        },
+        {
+          "config": "C_nocurry",
+          "c": 32,
+          "solved": true,
+          "seconds": 0.0063,
+          "cpu_seconds": 0.0156,
+          "timeout": false,
+          "library_size_at_task": 3,
+          "rss_mb": 203.2,
+          "rss_delta_mb": 0.62,
+          "solution_str": "(lambda ((x Int)) (lib_1 (lib_1 (lib_1 (lib_1 (lib_1 x))))))",
+          "solution_size": 6,
+          "uses_library": true,
+          "holdout": [
+            {
+              "x": 5,
+              "got": 160,
+              "expected": 160,
+              "correct": true
+            },
+            {
+              "x": 7,
+              "got": 224,
+              "expected": 224,
+              "correct": true
+            },
+            {
+              "x": 11,
+              "got": 352,
+              "expected": 352,
+              "correct": true
+            },
+            {
+              "x": 13,
+              "got": 416,
+              "expected": 416,
+              "correct": true
+            }
+          ],
+          "holdout_all_correct": true
+        }
+      ],
+      "stitch_log": [
+        {
+          "generation": 0,
+          "corpus_size": 1,
+          "raw": [],
+          "converted": [],
+          "skipped": [],
+          "stitch_opts": {
+            "no_curried_bodies": true
+          },
+          "library_size_after": 0
+        },
+        {
+          "generation": 0,
+          "corpus_size": 2,
+          "raw": [
+            "fn_0() := (+ x x)"
+          ],
+          "converted": [
+            {
+              "name": "lib_0",
+              "params": [
+                "x"
+              ],
+              "from": "fn_0() := (+ x x)",
+              "fidelity": "ok (5 points)"
+            }
+          ],
+          "skipped": [],
+          "stitch_opts": {
+            "no_curried_bodies": true
+          },
+          "rewrite_check": true,
+          "library_size_after": 1
+        },
+        {
+          "generation": 1,
+          "corpus_size": 3,
+          "raw": [
+            "fn_0(#0) := (lam (x (#0 (#0 x))))"
+          ],
+          "converted": [],
+          "skipped": [
+            {
+              "abs": "fn_0(#0) := (lam (x (#0 (#0 x))))",
+              "reason": "higher-order/non-FO"
+            }
+          ],
+          "stitch_opts": {
+            "no_curried_bodies": true
+          },
+          "rewrite_check": true,
+          "library_size_after": 1
+        },
+        {
+          "generation": 1,
+          "corpus_size": 4,
+          "raw": [
+            "fn_0(#0) := (lam (x (#0 (#0 x))))"
+          ],
+          "converted": [],
+          "skipped": [
+            {
+              "abs": "fn_0(#0) := (lam (x (#0 (#0 x))))",
+              "reason": "higher-order/non-FO"
+            }
+          ],
+          "stitch_opts": {
+            "no_curried_bodies": true
+          },
+          "rewrite_check": true,
+          "library_size_after": 1
+        },
+        {
+          "generation": 1,
+          "corpus_size": 5,
+          "raw": [
+            "fn_0(#0,#1) := (lam (x (#1 (#1 #0))))",
+            "fn_1() := (lib_0 x)"
+          ],
+          "converted": [
+            {
+              "name": "lib_1",
+              "params": [
+                "x"
+              ],
+              "from": "fn_1() := (lib_0 x)",
+              "fidelity": "ok (5 points)"
+            }
+          ],
+          "skipped": [
+            {
+              "abs": "fn_0(#0,#1) := (lam (x (#1 (#1 #0))))",
+              "reason": "higher-order/non-FO"
+            }
+          ],
+          "stitch_opts": {
+            "no_curried_bodies": true
+          },
+          "rewrite_check": true,
+          "library_size_after": 2
+        },
+        {
+          "generation": 2,
+          "corpus_size": 6,
+          "raw": [
+            "fn_0(#0,#1) := (lam (x (#1 (#1 #0))))",
+            "fn_1(#0) := (+ x #0)",
+            "fn_2() := (lib_0 x)"
+          ],
+          "converted": [
+            {
+              "name": "lib_2",
+              "params": [
+                "p0",
+                "x"
+              ],
+              "from": "fn_1(#0) := (+ x #0)",
+              "fidelity": "ok (25 points)"
+            }
+          ],
+          "skipped": [
+            {
+              "abs": "fn_0(#0,#1) := (lam (x (#1 (#1 #0))))",
+              "reason": "higher-order/non-FO"
+            },
+            {
+              "abs": "fn_2() := (lib_0 x)",
+              "reason": "duplicate-body"
+            }
+          ],
+          "stitch_opts": {
+            "no_curried_bodies": true
+          },
+          "rewrite_check": true,
+          "library_size_after": 3
+        },
+        {
+          "generation": 3,
+          "corpus_size": 7,
+          "raw": [
+            "fn_0(#0,#1) := (lam (x (#1 (#1 #0))))",
+            "fn_1(#0) := (fn_0 (#0 (lib_1 x)) lib_1)",
+            "fn_2() := (lib_0 x)"
+          ],
+          "converted": [],
+          "skipped": [
+            {
+              "abs": "fn_0(#0,#1) := (lam (x (#1 (#1 #0))))",
+              "reason": "higher-order/non-FO"
+            },
+            {
+              "abs": "fn_1(#0) := (fn_0 (#0 (lib_1 x)) lib_1)",
+              "reason": "higher-order/non-FO"
+            },
+            {
+              "abs": "fn_2() := (lib_0 x)",
+              "reason": "duplicate-body"
+            }
+          ],
+          "stitch_opts": {
+            "no_curried_bodies": true
+          },
+          "rewrite_check": true,
+          "library_size_after": 3
+        },
+        {
+          "generation": 3,
+          "corpus_size": 8,
+          "raw": [
+            "fn_0(#0,#1) := (lam (x (#1 (#1 #0))))",
+            "fn_1(#0) := (+ x (#0 x))",
+            "fn_2(#0,#1) := (fn_0 (#0 #1) #0)",
+            "fn_3() := (fn_1 lib_1)"
+          ],
+          "converted": [],
+          "skipped": [
+            {
+              "abs": "fn_0(#0,#1) := (lam (x (#1 (#1 #0))))",
+              "reason": "higher-order/non-FO"
+            },
+            {
+              "abs": "fn_1(#0) := (+ x (#0 x))",
+              "reason": "higher-order/non-FO"
+            },
+            {
+              "abs": "fn_2(#0,#1) := (fn_0 (#0 #1) #0)",
+              "reason": "higher-order/non-FO"
+            },
+            {
+              "abs": "fn_3() := (fn_1 lib_1)",
+              "reason": "higher-order/non-FO"
+            }
+          ],
+          "stitch_opts": {
+            "no_curried_bodies": true
+          },
+          "rewrite_check": true,
+          "library_size_after": 3
+        },
+        {
+          "generation": 3,
+          "corpus_size": 9,
+          "raw": [
+            "fn_0(#0) := (lib_1 (lib_1 (#0 (lib_1 x))))",
+            "fn_1(#0,#1) := (lam (x (#1 (#1 #0))))",
+            "fn_2() := (fn_0 (+ x))",
+            "fn_3() := (lib_0 x)"
+          ],
+          "converted": [],
+          "skipped": [
+            {
+              "abs": "fn_0(#0) := (lib_1 (lib_1 (#0 (lib_1 x))))",
+              "reason": "higher-order/non-FO"
+            },
+            {
+              "abs": "fn_1(#0,#1) := (lam (x (#1 (#1 #0))))",
+              "reason": "higher-order/non-FO"
+            },
+            {
+              "abs": "fn_2() := (fn_0 (+ x))",
+              "reason": "higher-order/non-FO"
+            },
+            {
+              "abs": "fn_3() := (lib_0 x)",
+              "reason": "duplicate-body"
+            }
+          ],
+          "stitch_opts": {
+            "no_curried_bodies": true
+          },
+          "rewrite_check": true,
+          "library_size_after": 3
+        }
+      ],
+      "final_library_size": 3,
+      "library": [
+        {
+          "name": "lib_0",
+          "params": [
+            "x"
+          ],
+          "provenance": {
+            "discovered_by": "stitch",
+            "generation": 1,
+            "source_abstraction": "fn_0() := (+ x x)",
+            "conversion": "mechanical lambda-lifting (free vars -> trailing params)",
+            "fidelity_check": "ok (5 points)",
+            "rewrite_check": "stitch rewrite_check=True passed"
+          }
+        },
+        {
+          "name": "lib_1",
+          "params": [
+            "x"
+          ],
+          "provenance": {
+            "discovered_by": "stitch",
+            "generation": 2,
+            "source_abstraction": "fn_1() := (lib_0 x)",
+            "conversion": "mechanical lambda-lifting (free vars -> trailing params)",
+            "fidelity_check": "ok (5 points)",
+            "rewrite_check": "stitch rewrite_check=True passed"
+          }
+        },
+        {
+          "name": "lib_2",
+          "params": [
+            "p0",
+            "x"
+          ],
+          "provenance": {
+            "discovered_by": "stitch",
+            "generation": 3,
+            "source_abstraction": "fn_1(#0) := (+ x #0)",
+            "conversion": "mechanical lambda-lifting (free vars -> trailing params)",
+            "fidelity_check": "ok (25 points)",
+            "rewrite_check": "stitch rewrite_check=True passed"
+          }
+        }
+      ]
+    },
+    "D": {
+      "config": "D",
+      "tasks": [
+        {
+          "config": "D",
+          "c": 2,
+          "solved": true,
+          "seconds": 0.0037,
+          "cpu_seconds": 0.0,
+          "timeout": false,
+          "library_size_at_task": 0,
+          "rss_mb": 203.5,
+          "rss_delta_mb": 0.27,
+          "solution_str": "(lambda ((x Int)) (+ x x))",
+          "solution_size": 3,
+          "uses_library": false,
+          "holdout": [
+            {
+              "x": 5,
+              "got": 10,
+              "expected": 10,
+              "correct": true
+            },
+            {
+              "x": 7,
+              "got": 14,
+              "expected": 14,
+              "correct": true
+            },
+            {
+              "x": 11,
+              "got": 22,
+              "expected": 22,
+              "correct": true
+            },
+            {
+              "x": 13,
+              "got": 26,
+              "expected": 26,
+              "correct": true
+            }
+          ],
+          "holdout_all_correct": true,
+          "native_exec": [
+            {
+              "x": 0,
+              "got": 0,
+              "expected": 0,
+              "correct": true,
+              "vm_steps": 8
+            },
+            {
+              "x": 1,
+              "got": 2,
+              "expected": 2,
+              "correct": true,
+              "vm_steps": 17
+            },
+            {
+              "x": 2,
+              "got": 4,
+              "expected": 4,
+              "correct": true,
+              "vm_steps": 26
+            },
+            {
+              "x": 3,
+              "got": 6,
+              "expected": 6,
+              "correct": true,
+              "vm_steps": 35
+            }
+          ],
+          "native_all_correct": true
+        },
+        {
+          "config": "D",
+          "c": 3,
+          "solved": true,
+          "seconds": 0.0037,
+          "cpu_seconds": 0.0,
+          "timeout": false,
+          "library_size_at_task": 0,
+          "rss_mb": 203.6,
+          "rss_delta_mb": 0.18,
+          "solution_str": "(lambda ((x Int)) (+ x (+ x x)))",
+          "solution_size": 5,
+          "uses_library": false,
+          "holdout": [
+            {
+              "x": 5,
+              "got": 15,
+              "expected": 15,
+              "correct": true
+            },
+            {
+              "x": 7,
+              "got": 21,
+              "expected": 21,
+              "correct": true
+            },
+            {
+              "x": 11,
+              "got": 33,
+              "expected": 33,
+              "correct": true
+            },
+            {
+              "x": 13,
+              "got": 39,
+              "expected": 39,
+              "correct": true
+            }
+          ],
+          "holdout_all_correct": true,
+          "native_exec": [
+            {
+              "x": 0,
+              "got": 0,
+              "expected": 0,
+              "correct": true,
+              "vm_steps": 15
+            },
+            {
+              "x": 1,
+              "got": 3,
+              "expected": 3,
+              "correct": true,
+              "vm_steps": 33
+            },
+            {
+              "x": 2,
+              "got": 6,
+              "expected": 6,
+              "correct": true,
+              "vm_steps": 51
+            },
+            {
+              "x": 3,
+              "got": 9,
+              "expected": 9,
+              "correct": true,
+              "vm_steps": 69
+            }
+          ],
+          "native_all_correct": true
+        },
+        {
+          "config": "D",
+          "c": 4,
+          "solved": true,
+          "seconds": 0.0038,
+          "cpu_seconds": 0.0,
+          "timeout": false,
+          "library_size_at_task": 1,
+          "rss_mb": 203.3,
+          "rss_delta_mb": 0.25,
+          "solution_str": "(lambda ((x Int)) (lib_0 (lib_0 x)))",
+          "solution_size": 3,
+          "uses_library": true,
+          "holdout": [
+            {
+              "x": 5,
+              "got": 20,
+              "expected": 20,
+              "correct": true
+            },
+            {
+              "x": 7,
+              "got": 28,
+              "expected": 28,
+              "correct": true
+            },
+            {
+              "x": 11,
+              "got": 44,
+              "expected": 44,
+              "correct": true
+            },
+            {
+              "x": 13,
+              "got": 52,
+              "expected": 52,
+              "correct": true
+            }
+          ],
+          "holdout_all_correct": true,
+          "native_exec": [
+            {
+              "x": 0,
+              "got": 0,
+              "expected": 0,
+              "correct": true,
+              "vm_steps": 21
+            },
+            {
+              "x": 1,
+              "got": 4,
+              "expected": 4,
+              "correct": true,
+              "vm_steps": 48
+            },
+            {
+              "x": 2,
+              "got": 8,
+              "expected": 8,
+              "correct": true,
+              "vm_steps": 75
+            },
+            {
+              "x": 3,
+              "got": 12,
+              "expected": 12,
+              "correct": true,
+              "vm_steps": 102
+            }
+          ],
+          "native_all_correct": true
+        },
+        {
+          "config": "D",
+          "c": 6,
+          "solved": true,
+          "seconds": 0.0043,
+          "cpu_seconds": 0.0,
+          "timeout": false,
+          "library_size_at_task": 1,
+          "rss_mb": 203.6,
+          "rss_delta_mb": 0.34,
+          "solution_str": "(lambda ((x Int)) (lib_0 (+ x (lib_0 x))))",
+          "solution_size": 5,
+          "uses_library": true,
+          "holdout": [
+            {
+              "x": 5,
+              "got": 30,
+              "expected": 30,
+              "correct": true
+            },
+            {
+              "x": 7,
+              "got": 42,
+              "expected": 42,
+              "correct": true
+            },
+            {
+              "x": 11,
+              "got": 66,
+              "expected": 66,
+              "correct": true
+            },
+            {
+              "x": 13,
+              "got": 78,
+              "expected": 78,
+              "correct": true
+            }
+          ],
+          "holdout_all_correct": true,
+          "native_exec": [
+            {
+              "x": 0,
+              "got": 0,
+              "expected": 0,
+              "correct": true,
+              "vm_steps": 28
+            },
+            {
+              "x": 1,
+              "got": 6,
+              "expected": 6,
+              "correct": true,
+              "vm_steps": 73
+            },
+            {
+              "x": 2,
+              "got": 12,
+              "expected": 12,
+              "correct": true,
+              "vm_steps": 118
+            },
+            {
+              "x": 3,
+              "got": 18,
+              "expected": 18,
+              "correct": true,
+              "vm_steps": 163
+            }
+          ],
+          "native_all_correct": true
+        },
+        {
+          "config": "D",
+          "c": 8,
+          "solved": true,
+          "seconds": 0.0041,
+          "cpu_seconds": 0.0156,
+          "timeout": false,
+          "library_size_at_task": 1,
+          "rss_mb": 203.6,
+          "rss_delta_mb": 0.43,
+          "solution_str": "(lambda ((x Int)) (lib_0 (lib_0 (lib_0 x))))",
+          "solution_size": 4,
+          "uses_library": true,
+          "holdout": [
+            {
+              "x": 5,
+              "got": 40,
+              "expected": 40,
+              "correct": true
+            },
+            {
+              "x": 7,
+              "got": 56,
+              "expected": 56,
+              "correct": true
+            },
+            {
+              "x": 11,
+              "got": 88,
+              "expected": 88,
+              "correct": true
+            },
+            {
+              "x": 13,
+              "got": 104,
+              "expected": 104,
+              "correct": true
+            }
+          ],
+          "holdout_all_correct": true,
+          "native_exec": [
+            {
+              "x": 0,
+              "got": 0,
+              "expected": 0,
+              "correct": true,
+              "vm_steps": 31
+            },
+            {
+              "x": 1,
+              "got": 8,
+              "expected": 8,
+              "correct": true,
+              "vm_steps": 94
+            },
+            {
+              "x": 2,
+              "got": 16,
+              "expected": 16,
+              "correct": true,
+              "vm_steps": 157
+            },
+            {
+              "x": 3,
+              "got": 24,
+              "expected": 24,
+              "correct": true,
+              "vm_steps": 220
+            }
+          ],
+          "native_all_correct": true
+        },
+        {
+          "config": "D",
+          "c": 12,
+          "solved": true,
+          "seconds": 0.0046,
+          "cpu_seconds": 0.0,
+          "timeout": false,
+          "library_size_at_task": 2,
+          "rss_mb": 203.8,
+          "rss_delta_mb": 0.21,
+          "solution_str": "(lambda ((x Int)) (lib_1 (lib_1 (+ x (lib_1 x)))))",
+          "solution_size": 6,
+          "uses_library": true,
+          "holdout": [
+            {
+              "x": 5,
+              "got": 60,
+              "expected": 60,
+              "correct": true
+            },
+            {
+              "x": 7,
+              "got": 84,
+              "expected": 84,
+              "correct": true
+            },
+            {
+              "x": 11,
+              "got": 132,
+              "expected": 132,
+              "correct": true
+            },
+            {
+              "x": 13,
+              "got": 156,
+              "expected": 156,
+              "correct": true
+            }
+          ],
+          "holdout_all_correct": true,
+          "native_exec": [
+            {
+              "x": 0,
+              "got": 0,
+              "expected": 0,
+              "correct": true,
+              "vm_steps": 47
+            },
+            {
+              "x": 1,
+              "got": 12,
+              "expected": 12,
+              "correct": true,
+              "vm_steps": 146
+            },
+            {
+              "x": 2,
+              "got": 24,
+              "expected": 24,
+              "correct": true,
+              "vm_steps": 245
+            },
+            {
+              "x": 3,
+              "got": 36,
+              "expected": 36,
+              "correct": true,
+              "vm_steps": 344
+            }
+          ],
+          "native_all_correct": true
+        },
+        {
+          "config": "D",
+          "c": 16,
+          "solved": true,
+          "seconds": 0.0051,
+          "cpu_seconds": 0.0,
+          "timeout": false,
+          "library_size_at_task": 3,
+          "rss_mb": 203.1,
+          "rss_delta_mb": 0.54,
+          "solution_str": "(lambda ((x Int)) (lib_1 (lib_1 (lib_1 (lib_1 x)))))",
+          "solution_size": 5,
+          "uses_library": true,
+          "holdout": [
+            {
+              "x": 5,
+              "got": 80,
+              "expected": 80,
+              "correct": true
+            },
+            {
+              "x": 7,
+              "got": 112,
+              "expected": 112,
+              "correct": true
+            },
+            {
+              "x": 11,
+              "got": 176,
+              "expected": 176,
+              "correct": true
+            },
+            {
+              "x": 13,
+              "got": 208,
+              "expected": 208,
+              "correct": true
+            }
+          ],
+          "holdout_all_correct": true,
+          "native_exec": [
+            {
+              "x": 0,
+              "got": 0,
+              "expected": 0,
+              "correct": true,
+              "vm_steps": 53
+            },
+            {
+              "x": 1,
+              "got": 16,
+              "expected": 16,
+              "correct": true,
+              "vm_steps": 188
+            },
+            {
+              "x": 2,
+              "got": 32,
+              "expected": 32,
+              "correct": true,
+              "vm_steps": 323
+            },
+            {
+              "x": 3,
+              "got": 48,
+              "expected": 48,
+              "correct": true,
+              "vm_steps": 458
+            }
+          ],
+          "native_all_correct": true
+        },
+        {
+          "config": "D",
+          "c": 24,
+          "solved": true,
+          "seconds": 0.0066,
+          "cpu_seconds": 0.0156,
+          "timeout": false,
+          "library_size_at_task": 3,
+          "rss_mb": 203.5,
+          "rss_delta_mb": 0.42,
+          "solution_str": "(lambda ((x Int)) (lib_1 (lib_1 (lib_1 (+ x (lib_1 x))))))",
+          "solution_size": 7,
+          "uses_library": true,
+          "holdout": [
+            {
+              "x": 5,
+              "got": 120,
+              "expected": 120,
+              "correct": true
+            },
+            {
+              "x": 7,
+              "got": 168,
+              "expected": 168,
+              "correct": true
+            },
+            {
+              "x": 11,
+              "got": 264,
+              "expected": 264,
+              "correct": true
+            },
+            {
+              "x": 13,
+              "got": 312,
+              "expected": 312,
+              "correct": true
+            }
+          ],
+          "holdout_all_correct": true,
+          "native_exec": [
+            {
+              "x": 0,
+              "got": 0,
+              "expected": 0,
+              "correct": true,
+              "vm_steps": 60
+            },
+            {
+              "x": 1,
+              "got": 24,
+              "expected": 24,
+              "correct": true,
+              "vm_steps": 267
+            },
+            {
+              "x": 2,
+              "got": 48,
+              "expected": 48,
+              "correct": true,
+              "vm_steps": 474
+            },
+            {
+              "x": 3,
+              "got": 72,
+              "expected": 72,
+              "correct": true,
+              "vm_steps": 681
+            }
+          ],
+          "native_all_correct": true
+        },
+        {
+          "config": "D",
+          "c": 32,
+          "solved": true,
+          "seconds": 0.0066,
+          "cpu_seconds": 0.0,
+          "timeout": false,
+          "library_size_at_task": 3,
+          "rss_mb": 203.4,
+          "rss_delta_mb": 0.56,
+          "solution_str": "(lambda ((x Int)) (lib_1 (lib_1 (lib_1 (lib_1 (lib_1 x))))))",
+          "solution_size": 6,
+          "uses_library": true,
+          "holdout": [
+            {
+              "x": 5,
+              "got": 160,
+              "expected": 160,
+              "correct": true
+            },
+            {
+              "x": 7,
+              "got": 224,
+              "expected": 224,
+              "correct": true
+            },
+            {
+              "x": 11,
+              "got": 352,
+              "expected": 352,
+              "correct": true
+            },
+            {
+              "x": 13,
+              "got": 416,
+              "expected": 416,
+              "correct": true
+            }
+          ],
+          "holdout_all_correct": true,
+          "native_exec": [
+            {
+              "x": 0,
+              "got": 0,
+              "expected": 0,
+              "correct": true,
+              "vm_steps": 66
+            },
+            {
+              "x": 1,
+              "got": 32,
+              "expected": 32,
+              "correct": true,
+              "vm_steps": 345
+            },
+            {
+              "x": 2,
+              "got": 64,
+              "expected": 64,
+              "correct": true,
+              "vm_steps": 624
+            },
+            {
+              "x": 3,
+              "got": 96,
+              "expected": 96,
+              "correct": true,
+              "vm_steps": 903
+            }
+          ],
+          "native_all_correct": true
+        }
+      ],
+      "stitch_log": [
+        {
+          "generation": 0,
+          "corpus_size": 1,
+          "raw": [],
+          "converted": [],
+          "skipped": [],
+          "stitch_opts": {
+            "no_curried_bodies": true
+          },
+          "library_size_after": 0
+        },
+        {
+          "generation": 0,
+          "corpus_size": 2,
+          "raw": [
+            "fn_0() := (+ x x)"
+          ],
+          "converted": [
+            {
+              "name": "lib_0",
+              "params": [
+                "x"
+              ],
+              "from": "fn_0() := (+ x x)",
+              "fidelity": "ok (5 points)"
+            }
+          ],
+          "skipped": [],
+          "stitch_opts": {
+            "no_curried_bodies": true
+          },
+          "rewrite_check": true,
+          "library_size_after": 1
+        },
+        {
+          "generation": 1,
+          "corpus_size": 3,
+          "raw": [
+            "fn_0(#0) := (lam (x (#0 (#0 x))))"
+          ],
+          "converted": [],
+          "skipped": [
+            {
+              "abs": "fn_0(#0) := (lam (x (#0 (#0 x))))",
+              "reason": "higher-order/non-FO"
+            }
+          ],
+          "stitch_opts": {
+            "no_curried_bodies": true
+          },
+          "rewrite_check": true,
+          "library_size_after": 1
+        },
+        {
+          "generation": 1,
+          "corpus_size": 4,
+          "raw": [
+            "fn_0(#0) := (lam (x (#0 (#0 x))))"
+          ],
+          "converted": [],
+          "skipped": [
+            {
+              "abs": "fn_0(#0) := (lam (x (#0 (#0 x))))",
+              "reason": "higher-order/non-FO"
+            }
+          ],
+          "stitch_opts": {
+            "no_curried_bodies": true
+          },
+          "rewrite_check": true,
+          "library_size_after": 1
+        },
+        {
+          "generation": 1,
+          "corpus_size": 5,
+          "raw": [
+            "fn_0(#0,#1) := (lam (x (#1 (#1 #0))))",
+            "fn_1() := (lib_0 x)"
+          ],
+          "converted": [
+            {
+              "name": "lib_1",
+              "params": [
+                "x"
+              ],
+              "from": "fn_1() := (lib_0 x)",
+              "fidelity": "ok (5 points)"
+            }
+          ],
+          "skipped": [
+            {
+              "abs": "fn_0(#0,#1) := (lam (x (#1 (#1 #0))))",
+              "reason": "higher-order/non-FO"
+            }
+          ],
+          "stitch_opts": {
+            "no_curried_bodies": true
+          },
+          "rewrite_check": true,
+          "library_size_after": 2
+        },
+        {
+          "generation": 2,
+          "corpus_size": 6,
+          "raw": [
+            "fn_0(#0,#1) := (lam (x (#1 (#1 #0))))",
+            "fn_1(#0) := (+ x #0)",
+            "fn_2() := (lib_0 x)"
+          ],
+          "converted": [
+            {
+              "name": "lib_2",
+              "params": [
+                "p0",
+                "x"
+              ],
+              "from": "fn_1(#0) := (+ x #0)",
+              "fidelity": "ok (25 points)"
+            }
+          ],
+          "skipped": [
+            {
+              "abs": "fn_0(#0,#1) := (lam (x (#1 (#1 #0))))",
+              "reason": "higher-order/non-FO"
+            },
+            {
+              "abs": "fn_2() := (lib_0 x)",
+              "reason": "duplicate-body"
+            }
+          ],
+          "stitch_opts": {
+            "no_curried_bodies": true
+          },
+          "rewrite_check": true,
+          "library_size_after": 3
+        },
+        {
+          "generation": 3,
+          "corpus_size": 7,
+          "raw": [
+            "fn_0(#0,#1) := (lam (x (#1 (#1 #0))))",
+            "fn_1(#0) := (fn_0 (#0 (lib_1 x)) lib_1)",
+            "fn_2() := (lib_0 x)"
+          ],
+          "converted": [],
+          "skipped": [
+            {
+              "abs": "fn_0(#0,#1) := (lam (x (#1 (#1 #0))))",
+              "reason": "higher-order/non-FO"
+            },
+            {
+              "abs": "fn_1(#0) := (fn_0 (#0 (lib_1 x)) lib_1)",
+              "reason": "higher-order/non-FO"
+            },
+            {
+              "abs": "fn_2() := (lib_0 x)",
+              "reason": "duplicate-body"
+            }
+          ],
+          "stitch_opts": {
+            "no_curried_bodies": true
+          },
+          "rewrite_check": true,
+          "library_size_after": 3
+        },
+        {
+          "generation": 3,
+          "corpus_size": 8,
+          "raw": [
+            "fn_0(#0,#1) := (lam (x (#1 (#1 #0))))",
+            "fn_1(#0) := (+ x (#0 x))",
+            "fn_2(#0,#1) := (fn_0 (#0 #1) #0)",
+            "fn_3() := (fn_1 lib_1)"
+          ],
+          "converted": [],
+          "skipped": [
+            {
+              "abs": "fn_0(#0,#1) := (lam (x (#1 (#1 #0))))",
+              "reason": "higher-order/non-FO"
+            },
+            {
+              "abs": "fn_1(#0) := (+ x (#0 x))",
+              "reason": "higher-order/non-FO"
+            },
+            {
+              "abs": "fn_2(#0,#1) := (fn_0 (#0 #1) #0)",
+              "reason": "higher-order/non-FO"
+            },
+            {
+              "abs": "fn_3() := (fn_1 lib_1)",
+              "reason": "higher-order/non-FO"
+            }
+          ],
+          "stitch_opts": {
+            "no_curried_bodies": true
+          },
+          "rewrite_check": true,
+          "library_size_after": 3
+        },
+        {
+          "generation": 3,
+          "corpus_size": 9,
+          "raw": [
+            "fn_0(#0) := (lib_1 (lib_1 (#0 (lib_1 x))))",
+            "fn_1(#0,#1) := (lam (x (#1 (#1 #0))))",
+            "fn_2() := (fn_0 (+ x))",
+            "fn_3() := (lib_0 x)"
+          ],
+          "converted": [],
+          "skipped": [
+            {
+              "abs": "fn_0(#0) := (lib_1 (lib_1 (#0 (lib_1 x))))",
+              "reason": "higher-order/non-FO"
+            },
+            {
+              "abs": "fn_1(#0,#1) := (lam (x (#1 (#1 #0))))",
+              "reason": "higher-order/non-FO"
+            },
+            {
+              "abs": "fn_2() := (fn_0 (+ x))",
+              "reason": "higher-order/non-FO"
+            },
+            {
+              "abs": "fn_3() := (lib_0 x)",
+              "reason": "duplicate-body"
+            }
+          ],
+          "stitch_opts": {
+            "no_curried_bodies": true
+          },
+          "rewrite_check": true,
+          "library_size_after": 3
+        }
+      ],
+      "final_library_size": 3,
+      "library": [
+        {
+          "name": "lib_0",
+          "params": [
+            "x"
+          ],
+          "provenance": {
+            "discovered_by": "stitch",
+            "generation": 1,
+            "source_abstraction": "fn_0() := (+ x x)",
+            "conversion": "mechanical lambda-lifting (free vars -> trailing params)",
+            "fidelity_check": "ok (5 points)",
+            "rewrite_check": "stitch rewrite_check=True passed"
+          }
+        },
+        {
+          "name": "lib_1",
+          "params": [
+            "x"
+          ],
+          "provenance": {
+            "discovered_by": "stitch",
+            "generation": 2,
+            "source_abstraction": "fn_1() := (lib_0 x)",
+            "conversion": "mechanical lambda-lifting (free vars -> trailing params)",
+            "fidelity_check": "ok (5 points)",
+            "rewrite_check": "stitch rewrite_check=True passed"
+          }
+        },
+        {
+          "name": "lib_2",
+          "params": [
+            "p0",
+            "x"
+          ],
+          "provenance": {
+            "discovered_by": "stitch",
+            "generation": 3,
+            "source_abstraction": "fn_1(#0) := (+ x #0)",
+            "conversion": "mechanical lambda-lifting (free vars -> trailing params)",
+            "fidelity_check": "ok (25 points)",
+            "rewrite_check": "stitch rewrite_check=True passed"
+          }
+        }
+      ]
+    },
+    "E": {
+      "config": "E",
+      "native_synthesis_attempt": {
+        "native_induction_present": false,
+        "study_empty_source_acquired": [],
+        "synthesized": false,
+        "status": "FAIL"
+      },
+      "native_exec_supplied": [
+        {
+          "double_depth": 1,
+          "c": 2,
+          "x": 0,
+          "expected": 0,
+          "got": 0,
+          "correct": true,
+          "vm_steps": 11
+        },
+        {
+          "double_depth": 1,
+          "c": 2,
+          "x": 1,
+          "expected": 2,
+          "got": 2,
+          "correct": true,
+          "vm_steps": 20
+        },
+        {
+          "double_depth": 1,
+          "c": 2,
+          "x": 3,
+          "expected": 6,
+          "got": 6,
+          "correct": true,
+          "vm_steps": 38
+        },
+        {
+          "double_depth": 2,
+          "c": 4,
+          "x": 0,
+          "expected": 0,
+          "got": 0,
+          "correct": true,
+          "vm_steps": 21
+        },
+        {
+          "double_depth": 2,
+          "c": 4,
+          "x": 1,
+          "expected": 4,
+          "got": 4,
+          "correct": true,
+          "vm_steps": 48
+        },
+        {
+          "double_depth": 2,
+          "c": 4,
+          "x": 3,
+          "expected": 12,
+          "got": 12,
+          "correct": true,
+          "vm_steps": 102
+        },
+        {
+          "double_depth": 3,
+          "c": 8,
+          "x": 0,
+          "expected": 0,
+          "got": 0,
+          "correct": true,
+          "vm_steps": 31
+        },
+        {
+          "double_depth": 3,
+          "c": 8,
+          "x": 1,
+          "expected": 8,
+          "got": 8,
+          "correct": true,
+          "vm_steps": 94
+        },
+        {
+          "double_depth": 3,
+          "c": 8,
+          "x": 3,
+          "expected": 24,
+          "got": 24,
+          "correct": true,
+          "vm_steps": 220
+        }
+      ],
+      "native_exec_all_correct": true
+    }
+  },
+  "total_wall_seconds": 1.08
+}

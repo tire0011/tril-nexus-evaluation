@@ -1,0 +1,148 @@
+{
+  "warmup": [
+    2,
+    3,
+    4,
+    6,
+    8
+  ],
+  "c_test": [
+    16,
+    32
+  ],
+  "reps": 3,
+  "timeout_ms": 45000,
+  "auto_library": [
+    {
+      "name": "lib_0",
+      "params": [
+        "x"
+      ],
+      "from": "fn_0() := (+ x x)"
+    },
+    {
+      "name": "lib_1",
+      "params": [
+        "p0",
+        "x"
+      ],
+      "from": "fn_0(#0) := (+ x #0)"
+    },
+    {
+      "name": "lib_2",
+      "params": [
+        "p0",
+        "x"
+      ],
+      "from": "fn_0(#0) := (+ x (+ x #0))"
+    }
+  ],
+  "arms": {
+    "A2_base": [
+      {
+        "c": 16,
+        "reps": 3,
+        "solved": 3,
+        "mean_s": 0.7326,
+        "sd_s": 0.2949,
+        "min_s": 0.5605,
+        "max_s": 1.0731,
+        "all_times": [
+          0.5605,
+          0.5643,
+          1.0731
+        ],
+        "sample_solution": "(lambda ((x Int)) (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+"
+      },
+      {
+        "c": 32,
+        "reps": 3,
+        "solved": 3,
+        "mean_s": 31.4332,
+        "sd_s": 0.7675,
+        "min_s": 30.5472,
+        "max_s": 31.8938,
+        "all_times": [
+          30.5472,
+          31.8586,
+          31.8938
+        ],
+        "sample_solution": "(lambda ((x Int)) (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+"
+      }
+    ],
+    "B2_hand_double": [
+      {
+        "c": 16,
+        "reps": 3,
+        "solved": 3,
+        "mean_s": 0.0157,
+        "sd_s": 0.0003,
+        "min_s": 0.0155,
+        "max_s": 0.0161,
+        "all_times": [
+          0.0161,
+          0.0156,
+          0.0155
+        ],
+        "sample_solution": "(lambda ((x Int)) (double (double (double (double x)))))"
+      },
+      {
+        "c": 32,
+        "reps": 3,
+        "solved": 3,
+        "mean_s": 0.0342,
+        "sd_s": 0.0002,
+        "min_s": 0.034,
+        "max_s": 0.0344,
+        "all_times": [
+          0.0344,
+          0.0342,
+          0.034
+        ],
+        "sample_solution": "(lambda ((x Int)) (double (double (double (double (double x))))))"
+      }
+    ],
+    "C2_auto_stitch": [
+      {
+        "c": 16,
+        "reps": 3,
+        "solved": 3,
+        "mean_s": 0.0376,
+        "sd_s": 0.0003,
+        "min_s": 0.0373,
+        "max_s": 0.0378,
+        "all_times": [
+          0.0373,
+          0.0378,
+          0.0378
+        ],
+        "sample_solution": "(lambda ((x Int)) (lib_0 (lib_0 (lib_0 (lib_0 x)))))"
+      },
+      {
+        "c": 32,
+        "reps": 3,
+        "solved": 3,
+        "mean_s": 0.1753,
+        "sd_s": 0.0036,
+        "min_s": 0.1715,
+        "max_s": 0.1786,
+        "all_times": [
+          0.1715,
+          0.1786,
+          0.1757
+        ],
+        "sample_solution": "(lambda ((x Int)) (lib_0 (lib_0 (lib_0 (lib_0 (lib_0 x))))))"
+      }
+    ]
+  },
+  "speedup_vs_A2": {
+    "c=16": {
+      "B2_x": 46.7,
+      "C2_x": 19.5
+    },
+    "c=32": {
+      "B2_x": 919.1,
+      "C2_x": 179.3
+    }
+  }
+}

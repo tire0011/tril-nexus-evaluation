@@ -1,0 +1,441 @@
+{
+  "phase": "PHASE7B-SYGUS-R1",
+  "repo": "repo\\tril-nexus-phase6",
+  "sygus": "external\\sygus-benchmarks",
+  "commit": "06fea2940a991c0231ee3426b346e583097cd8bc",
+  "sygus_commit": "13c8deb68a873635879c9a69bc78caebd340f646",
+  "tasks": [
+    {
+      "id": "constant.sl",
+      "logic": "LIA",
+      "arity": 1,
+      "semantics": "synthesize constant(x) with constant(x)=constant(y) for all x,y (a constant function)",
+      "representable": true,
+      "representation": "unary constant over naturals; PBE examples f(x)=0",
+      "arms": {
+        "A-exec": {
+          "status": "PASS",
+          "visible_correct": 5,
+          "visible_total": 5,
+          "holdout_correct": 3,
+          "holdout_total": 3,
+          "detail": {
+            "visible": [
+              {
+                "inputs": [
+                  0
+                ],
+                "expected": 0,
+                "got": 0,
+                "correct": true
+              },
+              {
+                "inputs": [
+                  1
+                ],
+                "expected": 0,
+                "got": 0,
+                "correct": true
+              },
+              {
+                "inputs": [
+                  2
+                ],
+                "expected": 0,
+                "got": 0,
+                "correct": true
+              },
+              {
+                "inputs": [
+                  3
+                ],
+                "expected": 0,
+                "got": 0,
+                "correct": true
+              },
+              {
+                "inputs": [
+                  4
+                ],
+                "expected": 0,
+                "got": 0,
+                "correct": true
+              }
+            ],
+            "holdout": [
+              {
+                "inputs": [
+                  5
+                ],
+                "expected": 0,
+                "got": 0,
+                "correct": true
+              },
+              {
+                "inputs": [
+                  7
+                ],
+                "expected": 0,
+                "got": 0,
+                "correct": true
+              },
+              {
+                "inputs": [
+                  11
+                ],
+                "expected": 0,
+                "got": 0,
+                "correct": true
+              }
+            ]
+          },
+          "executed_verified_by": "native nexus015g VM"
+        },
+        "A-synth": {
+          "status": "FAIL",
+          "native_induction_functions_present": false,
+          "study_from_empty_source_acquired": [],
+          "note": "native VM exposes no example->procedure induction; study()/import_def only import from a source text",
+          "discovered_by": null
+        },
+        "B": {
+          "status": "PASS",
+          "found": true,
+          "size": 1,
+          "nodes": 2,
+          "seconds": 0.0002,
+          "holdout_correct": 3,
+          "holdout_total": 3,
+          "ast": "('num', 0)",
+          "discovered_by": "external Python enumerator (synth120._expressions_by_size)",
+          "executed_verified_by": "native nexus015g VM (synth120._eval_expr)"
+        }
+      },
+      "attribution": {
+        "discovered_by": "external Python enumerator (synth120._expressions_by_size)",
+        "executed_verified_by": "native nexus015g VM",
+        "native_discovery": false,
+        "note": "reference solution supplied by evaluator for A-exec; A-synth confirms no native induction; B discovery is external Python"
+      }
+    },
+    {
+      "id": "commutative.sl",
+      "logic": "LIA",
+      "arity": 2,
+      "semantics": "synthesize comm(x,y) over {x,y,+,-} with comm(x,y)=comm(y,x)",
+      "representable": true,
+      "representation": "binary; simplest solution x+y (commutative); native VM executes via acquired add",
+      "arms": {
+        "A-exec": {
+          "status": "PASS",
+          "visible_correct": 5,
+          "visible_total": 5,
+          "holdout_correct": 3,
+          "holdout_total": 3,
+          "detail": {
+            "visible": [
+              {
+                "inputs": [
+                  0,
+                  0
+                ],
+                "expected": 0,
+                "got": 0,
+                "correct": true
+              },
+              {
+                "inputs": [
+                  1,
+                  2
+                ],
+                "expected": 3,
+                "got": 3,
+                "correct": true
+              },
+              {
+                "inputs": [
+                  2,
+                  3
+                ],
+                "expected": 5,
+                "got": 5,
+                "correct": true
+              },
+              {
+                "inputs": [
+                  3,
+                  1
+                ],
+                "expected": 4,
+                "got": 4,
+                "correct": true
+              },
+              {
+                "inputs": [
+                  4,
+                  4
+                ],
+                "expected": 8,
+                "got": 8,
+                "correct": true
+              }
+            ],
+            "holdout": [
+              {
+                "inputs": [
+                  5,
+                  5
+                ],
+                "expected": 10,
+                "got": 10,
+                "correct": true
+              },
+              {
+                "inputs": [
+                  2,
+                  6
+                ],
+                "expected": 8,
+                "got": 8,
+                "correct": true
+              },
+              {
+                "inputs": [
+                  7,
+                  1
+                ],
+                "expected": 8,
+                "got": 8,
+                "correct": true
+              }
+            ]
+          },
+          "executed_verified_by": "native nexus015g VM"
+        },
+        "A-synth": {
+          "status": "FAIL",
+          "native_induction_functions_present": false,
+          "study_from_empty_source_acquired": [],
+          "note": "native VM exposes no example->procedure induction; study()/import_def only import from a source text",
+          "discovered_by": null
+        },
+        "B": {
+          "status": "UNSUPPORTED",
+          "reason": "upstream synth120 grammar is UNARY (variable 'a' only); cannot represent arity-2 task",
+          "discovered_by": null,
+          "executed_verified_by": null
+        }
+      },
+      "attribution": {
+        "discovered_by": null,
+        "executed_verified_by": "native nexus015g VM",
+        "native_discovery": false,
+        "note": "reference solution supplied by evaluator for A-exec; A-synth confirms no native induction; B discovery is external Python"
+      }
+    },
+    {
+      "id": "diff.sl",
+      "logic": "LIA",
+      "arity": 2,
+      "semantics": "synthesize f(x,y) with f(x,y)=f(y,x) and f(x,y)=x-y or y-x  =>  |x-y|",
+      "representable": true,
+      "representation": "binary + structural conditional; native VM executes recursive absdiff",
+      "arms": {
+        "A-exec": {
+          "status": "PASS",
+          "visible_correct": 5,
+          "visible_total": 5,
+          "holdout_correct": 3,
+          "holdout_total": 3,
+          "detail": {
+            "visible": [
+              {
+                "inputs": [
+                  0,
+                  0
+                ],
+                "expected": 0,
+                "got": 0,
+                "correct": true
+              },
+              {
+                "inputs": [
+                  1,
+                  2
+                ],
+                "expected": 1,
+                "got": 1,
+                "correct": true
+              },
+              {
+                "inputs": [
+                  3,
+                  5
+                ],
+                "expected": 2,
+                "got": 2,
+                "correct": true
+              },
+              {
+                "inputs": [
+                  5,
+                  3
+                ],
+                "expected": 2,
+                "got": 2,
+                "correct": true
+              },
+              {
+                "inputs": [
+                  4,
+                  4
+                ],
+                "expected": 0,
+                "got": 0,
+                "correct": true
+              }
+            ],
+            "holdout": [
+              {
+                "inputs": [
+                  2,
+                  6
+                ],
+                "expected": 4,
+                "got": 4,
+                "correct": true
+              },
+              {
+                "inputs": [
+                  6,
+                  2
+                ],
+                "expected": 4,
+                "got": 4,
+                "correct": true
+              },
+              {
+                "inputs": [
+                  7,
+                  7
+                ],
+                "expected": 0,
+                "got": 0,
+                "correct": true
+              }
+            ]
+          },
+          "executed_verified_by": "native nexus015g VM"
+        },
+        "A-synth": {
+          "status": "FAIL",
+          "native_induction_functions_present": false,
+          "study_from_empty_source_acquired": [],
+          "note": "native VM exposes no example->procedure induction; study()/import_def only import from a source text",
+          "discovered_by": null
+        },
+        "B": {
+          "status": "UNSUPPORTED",
+          "reason": "upstream synth120 grammar is UNARY (variable 'a' only); cannot represent arity-2 task",
+          "discovered_by": null,
+          "executed_verified_by": null
+        }
+      },
+      "attribution": {
+        "discovered_by": null,
+        "executed_verified_by": "native nexus015g VM",
+        "native_discovery": false,
+        "note": "reference solution supplied by evaluator for A-exec; A-synth confirms no native induction; B discovery is external Python"
+      }
+    },
+    {
+      "id": "hd-03-d0-prog.sl",
+      "logic": "BV",
+      "arity": 1,
+      "semantics": "synthesize f(x)=x & (-x) over BitVec(32) (isolate lowest set bit)",
+      "representable": false,
+      "representation": "UNSUPPORTED: bitvector ops (bvand/bvneg) absent from Peano native VM",
+      "arms": {
+        "A-exec": {
+          "status": "UNSUPPORTED",
+          "reason": "UNSUPPORTED: bitvector ops (bvand/bvneg) absent from Peano native VM",
+          "unsupported_operators": [
+            "bvand",
+            "bvneg",
+            "BitVec(32)"
+          ]
+        },
+        "A-synth": {
+          "status": "UNSUPPORTED",
+          "reason": "task not representable"
+        },
+        "B": {
+          "status": "UNSUPPORTED",
+          "reason": "task not representable"
+        }
+      },
+      "attribution": {
+        "discovered_by": null,
+        "executed_verified_by": null,
+        "note": "unsupported representation; no cognitive claim"
+      }
+    },
+    {
+      "id": "qm_neg_1.sl",
+      "logic": "LIA",
+      "arity": 1,
+      "semantics": "synthesize qm-foo(x)=ite(x<0,1,0) using sign conditional and negatives",
+      "representable": false,
+      "representation": "UNSUPPORTED: sign conditional (x<0) and negative ints absent from non-negative Peano VM",
+      "arms": {
+        "A-exec": {
+          "status": "UNSUPPORTED",
+          "reason": "UNSUPPORTED: sign conditional (x<0) and negative ints absent from non-negative Peano VM",
+          "unsupported_operators": [
+            "ite-on-sign",
+            "negative-int",
+            "<"
+          ]
+        },
+        "A-synth": {
+          "status": "UNSUPPORTED",
+          "reason": "task not representable"
+        },
+        "B": {
+          "status": "UNSUPPORTED",
+          "reason": "task not representable"
+        }
+      },
+      "attribution": {
+        "discovered_by": null,
+        "executed_verified_by": null,
+        "note": "unsupported representation; no cognitive claim"
+      }
+    }
+  ],
+  "arm_names": [
+    "A-exec",
+    "A-synth",
+    "B",
+    "C"
+  ],
+  "sygus_file_hashes": {
+    "constant.sl": "3dc5c1090c57aa51237274d5f60a46706a08ec2a8cce2c2719afb9e2593dbb9c",
+    "commutative.sl": "2b62a128acb1d4bcc9d6fe528c4c21bb1963e2d34b44ad8e56ffbd1198716cfd",
+    "diff.sl": "8cbdc7b792f129bc77438aea373c3b2aece736524529e8ae0a2a120f220bcf6e",
+    "hd-03-d0-prog.sl": "f2f72ca63f922b9d94e0c8f7ec6ad3a32ebdd0f532779897d7015b0f6032eab8",
+    "qm_neg_1.sl": "7e5fa0723c26b37bd82cc8df2b3f78834ba1ba769a496d07de1158c652076a4c"
+  },
+  "arm_C_cvc5": {
+    "solver": "cvc5",
+    "role": "canonical established SyGuS reference solver (BSD-3)",
+    "python_package_version": "1.5.0",
+    "python_package_present": true,
+    "solver_constructs": false,
+    "constructor_issue": "__cinit__() takes exactly 1 positional argument (0 given)",
+    "standalone_binary_present": false,
+    "status": "BLOCKED",
+    "blocker": "pip cvc5 is a Python binding with no standalone binary; the 1.5.0 Python API constructor is non-standard and SyGuS synthesis via API is not driven here. cvc5 remains the recommended reference solver; a standalone cvc5 binary (MSYS2/MinGW build) is required to use it directly."
+  },
+  "seconds": 1.62
+}

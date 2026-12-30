@@ -1,0 +1,102 @@
+{
+  "arm_A_base": [
+    {
+      "c": 1,
+      "library": false,
+      "solved": true,
+      "seconds": 0.0029,
+      "solution": "(lambda ((x Int)) x)",
+      "result": "(SOLUTION)"
+    },
+    {
+      "c": 2,
+      "library": false,
+      "solved": true,
+      "seconds": 0.0042,
+      "solution": "(lambda ((x Int)) (+ x x))",
+      "result": "(SOLUTION)"
+    },
+    {
+      "c": 4,
+      "library": false,
+      "solved": true,
+      "seconds": 0.0047,
+      "solution": "(lambda ((x Int)) (+ x (+ x (+ x x))))",
+      "result": "(SOLUTION)"
+    },
+    {
+      "c": 8,
+      "library": false,
+      "solved": true,
+      "seconds": 0.0291,
+      "solution": "(lambda ((x Int)) (+ x (+ x (+ x (+ x (+ x (+ x (+ x x))))))",
+      "result": "(SOLUTION)"
+    },
+    {
+      "c": 16,
+      "library": false,
+      "solved": true,
+      "seconds": 0.5913,
+      "solution": "(lambda ((x Int)) (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+",
+      "result": "(SOLUTION)"
+    },
+    {
+      "c": 32,
+      "library": false,
+      "solved": true,
+      "seconds": 28.7463,
+      "solution": "(lambda ((x Int)) (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+",
+      "result": "(SOLUTION)"
+    }
+  ],
+  "arm_B_library": [
+    {
+      "c": 1,
+      "library": true,
+      "solved": true,
+      "seconds": 0.0048,
+      "solution": "(lambda ((x Int)) x)",
+      "result": "(SOLUTION)"
+    },
+    {
+      "c": 2,
+      "library": true,
+      "solved": true,
+      "seconds": 0.0085,
+      "solution": "(lambda ((x Int)) (double x))",
+      "result": "(SOLUTION)"
+    },
+    {
+      "c": 4,
+      "library": true,
+      "solved": true,
+      "seconds": 0.0084,
+      "solution": "(lambda ((x Int)) (double (double x)))",
+      "result": "(SOLUTION)"
+    },
+    {
+      "c": 8,
+      "library": true,
+      "solved": true,
+      "seconds": 0.0103,
+      "solution": "(lambda ((x Int)) (double (double (double x))))",
+      "result": "(SOLUTION)"
+    },
+    {
+      "c": 16,
+      "library": true,
+      "solved": true,
+      "seconds": 0.0163,
+      "solution": "(lambda ((x Int)) (double (double (double (double x)))))",
+      "result": "(SOLUTION)"
+    },
+    {
+      "c": 32,
+      "library": true,
+      "solved": true,
+      "seconds": 0.0368,
+      "solution": "(lambda ((x Int)) (double (double (double (double (double x)",
+      "result": "(SOLUTION)"
+    }
+  ]
+}

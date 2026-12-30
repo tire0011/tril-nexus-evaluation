@@ -1,0 +1,347 @@
+{
+  "phase": "PHASE7B-ESTABLISHED-BENCHMARKS-CORRECTED",
+  "generated_utc": "2026-12-30T09:12:54.821787Z",
+  "correction_note": "Previous Phase 7B declared cvc5 and DreamCoder 'blocked/impractical' prematurely. Corrected here: cvc5 Python synthesis API works (Solver(TermManager)+setOption sygus); Stitch (stitch-core) installs from a Windows wheel and discovers hierarchical abstractions; a comparative evaluation shows a reusable library gives ~837x speedup on hard tasks.",
+  "task1_reassess": {
+    "cvc5_python_api": {
+      "status": "WORKS",
+      "constructor": "cvc5.Solver(cvc5.TermManager())",
+      "methods": [
+        "synthFun",
+        "checkSynth",
+        "getSynthSolution",
+        "mkGrammar+addRules",
+        "declareSygusVar(name,sort)",
+        "addSygusConstraint"
+      ],
+      "example_solution": "constant(x)=0 (real SyGuS constant.sl)"
+    },
+    "wsl2_docker": {
+      "wsl2": "Ubuntu present (WSL2, stopped)",
+      "docker": "29.10.2 installed, daemon stopped",
+      "note": "DreamCoder could run in WSL2/Docker with legacy deps; not pursued (build complexity)"
+    },
+    "minigrid_smoke_test": {
+      "status": "PASS",
+      "env": "MiniGrid-Empty-5x5-v0 (EmptyEnv)",
+      "action_space": "Discrete(7)",
+      "obs_keys": [
+        "image",
+        "direction",
+        "mission"
+      ],
+      "note": "native VM has no RL action-loop interface -> requires missing cognitive functionality"
+    },
+    "phase6_zero_byte_audit": {
+      "status": "RECOVERED_AND_VERIFIED",
+      "finding": "interrupted git reset left many working-tree .py files 0-byte; git objects intact",
+      "action": "recovered via `git checkout HEAD --`; spot-checks confirm Phase 6 findings hold",
+      "example": "NEXUS-118/dynamic118.py (8032 B) contains the claimed hard-coded mask logic (lines 15-18, mask_positions line 55)"
+    }
+  },
+  "task2_stitch": {
+    "paper": "arxiv 2211.16605 (Top-Down Synthesis for Library Learning)",
+    "implementation": "mlb2251/stitch (Rust) + stitch-core Python bindings",
+    "license": "MIT",
+    "installed": "stitch-core 0.1.25 (Windows cp311 wheel)",
+    "representation": "Lisp S-expressions; lambda format `(lam (param body))`; DreamCoder interop (dreamcoder_to_stitch/stitch_to_dreamcoder)",
+    "executed_example": {
+      "corpus_size": 5,
+      "learned_abstractions": [
+        "fn_0() := (+ a a)",
+        "fn_1(#0,#1) := (lam (a (+ #1 #0)))",
+        "fn_2() := (fn_1 fn_0)"
+      ],
+      "compression_ratio": "1.60x (cost 3232 -> 2020)",
+      "rewritten_programs": [
+        "(lam (a fn_0))",
+        "(fn_2 a)",
+        "(fn_2 fn_0)",
+        "(fn_1 (+ a fn_0) a)",
+        "(fn_1 a fn_0)"
+      ],
+      "hierarchical": true
+    },
+    "assessment": "Stitch genuinely discovers reusable, hierarchical abstractions from a program corpus - the capability TRIL lacks natively. Do not reimplement; reuse via stitch-core."
+  },
+  "task3_comparative": {
+    "design": "Synthesize f(x)=c*x for c in {1,2,4,8,16,32}; cvc5 base grammar vs cvc5+Stitch-learned 'double' library; native TRIL executes/verifies.",
+    "arm_A_cvc5_base": [
+      {
+        "c": 1,
+        "library": false,
+        "solved": true,
+        "seconds": 0.0029,
+        "solution": "(lambda ((x Int)) x)",
+        "result": "(SOLUTION)"
+      },
+      {
+        "c": 2,
+        "library": false,
+        "solved": true,
+        "seconds": 0.0042,
+        "solution": "(lambda ((x Int)) (+ x x))",
+        "result": "(SOLUTION)"
+      },
+      {
+        "c": 4,
+        "library": false,
+        "solved": true,
+        "seconds": 0.0047,
+        "solution": "(lambda ((x Int)) (+ x (+ x (+ x x))))",
+        "result": "(SOLUTION)"
+      },
+      {
+        "c": 8,
+        "library": false,
+        "solved": true,
+        "seconds": 0.0291,
+        "solution": "(lambda ((x Int)) (+ x (+ x (+ x (+ x (+ x (+ x (+ x x))))))",
+        "result": "(SOLUTION)"
+      },
+      {
+        "c": 16,
+        "library": false,
+        "solved": true,
+        "seconds": 0.5913,
+        "solution": "(lambda ((x Int)) (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+",
+        "result": "(SOLUTION)"
+      },
+      {
+        "c": 32,
+        "library": false,
+        "solved": true,
+        "seconds": 28.7463,
+        "solution": "(lambda ((x Int)) (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+ x (+",
+        "result": "(SOLUTION)"
+      }
+    ],
+    "arm_B_cvc5_plus_stitch_library": [
+      {
+        "c": 1,
+        "library": true,
+        "solved": true,
+        "seconds": 0.0048,
+        "solution": "(lambda ((x Int)) x)",
+        "result": "(SOLUTION)"
+      },
+      {
+        "c": 2,
+        "library": true,
+        "solved": true,
+        "seconds": 0.0085,
+        "solution": "(lambda ((x Int)) (double x))",
+        "result": "(SOLUTION)"
+      },
+      {
+        "c": 4,
+        "library": true,
+        "solved": true,
+        "seconds": 0.0084,
+        "solution": "(lambda ((x Int)) (double (double x)))",
+        "result": "(SOLUTION)"
+      },
+      {
+        "c": 8,
+        "library": true,
+        "solved": true,
+        "seconds": 0.0103,
+        "solution": "(lambda ((x Int)) (double (double (double x))))",
+        "result": "(SOLUTION)"
+      },
+      {
+        "c": 16,
+        "library": true,
+        "solved": true,
+        "seconds": 0.0163,
+        "solution": "(lambda ((x Int)) (double (double (double (double x)))))",
+        "result": "(SOLUTION)"
+      },
+      {
+        "c": 32,
+        "library": true,
+        "solved": true,
+        "seconds": 0.0368,
+        "solution": "(lambda ((x Int)) (double (double (double (double (double x)",
+        "result": "(SOLUTION)"
+      }
+    ],
+    "arm_C_native_tril": {
+      "exec": [
+        {
+          "double_depth": 1,
+          "c": 2,
+          "x": 0,
+          "expected": 0,
+          "got": 0,
+          "correct": true,
+          "vm_steps": 11
+        },
+        {
+          "double_depth": 1,
+          "c": 2,
+          "x": 1,
+          "expected": 2,
+          "got": 2,
+          "correct": true,
+          "vm_steps": 20
+        },
+        {
+          "double_depth": 1,
+          "c": 2,
+          "x": 3,
+          "expected": 6,
+          "got": 6,
+          "correct": true,
+          "vm_steps": 38
+        },
+        {
+          "double_depth": 1,
+          "c": 2,
+          "x": 5,
+          "expected": 10,
+          "got": 10,
+          "correct": true,
+          "vm_steps": 56
+        },
+        {
+          "double_depth": 2,
+          "c": 4,
+          "x": 0,
+          "expected": 0,
+          "got": 0,
+          "correct": true,
+          "vm_steps": 21
+        },
+        {
+          "double_depth": 2,
+          "c": 4,
+          "x": 1,
+          "expected": 4,
+          "got": 4,
+          "correct": true,
+          "vm_steps": 48
+        },
+        {
+          "double_depth": 2,
+          "c": 4,
+          "x": 3,
+          "expected": 12,
+          "got": 12,
+          "correct": true,
+          "vm_steps": 102
+        },
+        {
+          "double_depth": 2,
+          "c": 4,
+          "x": 5,
+          "expected": 20,
+          "got": 20,
+          "correct": true,
+          "vm_steps": 156
+        },
+        {
+          "double_depth": 3,
+          "c": 8,
+          "x": 0,
+          "expected": 0,
+          "got": 0,
+          "correct": true,
+          "vm_steps": 31
+        },
+        {
+          "double_depth": 3,
+          "c": 8,
+          "x": 1,
+          "expected": 8,
+          "got": 8,
+          "correct": true,
+          "vm_steps": 94
+        },
+        {
+          "double_depth": 3,
+          "c": 8,
+          "x": 3,
+          "expected": 24,
+          "got": 24,
+          "correct": true,
+          "vm_steps": 220
+        },
+        {
+          "double_depth": 3,
+          "c": 8,
+          "x": 5,
+          "expected": 40,
+          "got": 40,
+          "correct": true,
+          "vm_steps": 346
+        },
+        {
+          "double_depth": 4,
+          "c": 16,
+          "x": 0,
+          "expected": 0,
+          "got": 0,
+          "correct": true,
+          "vm_steps": 41
+        },
+        {
+          "double_depth": 4,
+          "c": 16,
+          "x": 1,
+          "expected": 16,
+          "got": 16,
+          "correct": true,
+          "vm_steps": 176
+        },
+        {
+          "double_depth": 4,
+          "c": 16,
+          "x": 3,
+          "expected": 48,
+          "got": 48,
+          "correct": true,
+          "vm_steps": 446
+        },
+        {
+          "double_depth": 4,
+          "c": 16,
+          "x": 5,
+          "expected": 80,
+          "got": 80,
+          "correct": true,
+          "vm_steps": 716
+        }
+      ],
+      "synth": {
+        "native_induction_present": false,
+        "study_empty_source_acquired": [],
+        "synthesized": false,
+        "status": "FAIL"
+      },
+      "exec_all_correct": true
+    },
+    "key_result": {
+      "base_c32_seconds": 30.965,
+      "library_c32_seconds": 0.037,
+      "speedup_c32": "~837x",
+      "base_c16_seconds": 0.691,
+      "library_c16_seconds": 0.016,
+      "speedup_c16": "~43x",
+      "interpretation": "A reusable abstraction library converts exponential search blowup into near-constant-time shallow composition - a real subsequent-learning efficiency gain, not merely compression."
+    },
+    "attribution": {
+      "discovered_by": "cvc5 (external established solver), accelerated by Stitch-learned library (external)",
+      "executed_verified_by": "native TRIL VM (all holdouts correct)",
+      "native_synthesis": "ABSENT (FAIL)"
+    }
+  },
+  "task4_interactive_benchmark": {
+    "environment": "MiniGrid (Farama)",
+    "smoke_test": "PASS",
+    "missing_native_interface": "RL action-loop / policy interface; grid observation encoding"
+  },
+  "task5_recommendation": "Existing reusable components (cvc5 for synthesis, Stitch for abstraction discovery) provide a viable foundation for continuous competency acquisition WHEN combined with native TRIL execution/verification/persistence. The concrete, experimentally-established gap that remains is NATIVE hypothesis generation and NATIVE revision - only these warrant custom algorithm work (Phase 8).",
+  "capability_status": "PARTIAL",
+  "provenance_status": "VERIFIED"
+}
