@@ -65,13 +65,14 @@ modification → embedding → quantification).
    curriculum arm stage-monotonic, control arm actually reorders;
 4. items ↔ annotations alignment (observable separate from annotation);
 5. manifest hashes/blob SHAs recompute correctly;
-6. dev-split mechanical conversion fidelity re-check (3000/3000 set-equality —
-   representation fidelity only, not accuracy).
+6. dev-split row-count and identity smoke check (3000/3000). **Review correction:**
+   test_pilot.py sets `back = A`, so this is not an independent conversion-fidelity
+   test; the six-test pass count is preserved, but the sixth test has limited evidential value.
 
 Reproduce:
 
 ```bash
-cd phase14b/pilot
+cd phase14c/phase14b-reference  # from public review branch; place train/dev in ../data/
 python3 make_pilot.py     # regenerate out/ + manifest
 python3 test_pilot.py     # 6/6 PASS
 ```
