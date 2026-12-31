@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tril.local/phase14c/schemas/ops/reload.schema.json",
+  "title": "op=reload v0.1-draft: restore a snapshot; identity (session/arm/seed/core) must match, else error - prevents cross-arm / wrong-baseline reload",
+  "request": {
+    "allOf": [
+      { "$ref": "https://tril.local/phase14c/schemas/common.defs.json#/$defs/request_envelope" },
+      {
+        "type": "object",
+        "properties": {
+          "op": { "const": "reload" },
+          "payload": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["snapshot_id"],
+            "properties": {
+              "snapshot_id": { "$ref": "https://tril.local/phase14c/schemas/common.defs.json#/$defs/snapshot_id" }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "response": {
+    "allOf": [
+      { "$ref": "https://tril.local/phase14c/schemas/common.defs.json#/$defs/response_envelope" },
+      {
+        "type": "object",
+        "properties": {
+          "op": { "const": "reload" },
+          "payload": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["identity_match", "state_hash", "core_hash", "arm_id", "session_id"],
+            "properties": {
+              "identity_match": { "type": "boolean",
+                "description": "true only if snapshot's (session_id, arm_id, seed, core_hash) all match the reload request; a mismatch must yield learner_outcome=error, never a silent partial restore." },
+              "state_hash": { "$ref": "https://tril.local/phase14c/schemas/common.defs.json#/$defs/state_hash" },
+              "core_hash": { "$ref": "https://tril.local/phase14c/schemas/common.defs.json#/$defs/core_hash" },
+              "arm_id": { "$ref": "https://tril.local/phase14c/schemas/common.defs.json#/$defs/arm_id" },
+              "session_id": { "$ref": "https://tril.local/phase14c/schemas/common.defs.json#/$defs/session_id" }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

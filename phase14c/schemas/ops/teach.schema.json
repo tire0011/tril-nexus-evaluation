@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tril.local/phase14c/schemas/ops/teach.schema.json",
+  "title": "op=teach v0.1-draft: typed, origin-tagged teaching evidence; supplied annotations explicitly separated from observables",
+  "request": {
+    "allOf": [
+      { "$ref": "https://tril.local/phase14c/schemas/common.defs.json#/$defs/request_envelope" },
+      {
+        "type": "object",
+        "properties": {
+          "op": { "const": "teach" },
+          "payload": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["items"],
+            "properties": {
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["evidence_id", "type", "origin", "observable"],
+                  "properties": {
+                    "evidence_id": { "$ref": "https://tril.local/phase14c/schemas/common.defs.json#/$defs/evidence_id" },
+                    "type": { "$ref": "https://tril.local/phase14c/schemas/common.defs.json#/$defs/evidence_type" },
+                    "origin": { "$ref": "https://tril.local/phase14c/schemas/common.defs.json#/$defs/evidence_origin" },
+                    "observable": {
+                      "type": "string", "minLength": 1, "maxLength": 20000,
+                      "description": "The legitimately observable surface (e.g. sentence text). This is the ONLY free-text evidence field allowed at teach time."
+                    },
+                    "annotation": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": ["supervision", "logical_form"],
+                      "properties": {
+                        "supervision": { "const": "supplied_semantic_annotation",
+                          "description": "Annotations are ALWAYS supplied supervision, never observable evidence, never grounding." },
+                        "logical_form": { "type": "string", "minLength": 1, "maxLength": 20000 }
+                      }
+                    }
+                  },
+                  "if": { "properties": { "type": { "not": { "const": "paired_annotation" } } } },
+                  "then": { "not": { "required": ["annotation"] },
+                    "description": "Only paired_annotation items may carry an annotation; surface/context items must not." }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "response": {
+    "allOf": [
+      { "$ref": "https://tril.local/phase14c/schemas/common.defs.json#/$defs/response_envelope" },
+      {
+        "type": "object",
+        "properties": {
+          "op": { "const": "teach" },
+          "payload": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["offered", "consumed", "rejected", "state_hash", "core_hash"],
+            "properties": {
+              "offered": { "type": "integer", "minimum": 0 },
+              "consumed": { "type": "integer", "minimum": 0 },
+              "rejected": { "type": "integer", "minimum": 0 },
+              "rejected_evidence_ids": { "type": "array", "items": { "$ref": "https://tril.local/phase14c/schemas/common.defs.json#/$defs/evidence_id" } },
+              "state_hash": { "$ref": "https://tril.local/phase14c/schemas/common.defs.json#/$defs/state_hash" },
+              "core_hash": { "$ref": "https://tril.local/phase14c/schemas/common.defs.json#/$defs/core_hash" }
+            },
+            "description": "Offered vs consumed vs rejected evidence counts are reported separately (no silent drops)."
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "arm_id": "arm-A_cumulative",
+  "budgets": {
+    "max_feedback_items": 280,
+    "max_observe_items": 280,
+    "max_query_chars": 20000,
+    "max_teach_items": 280,
+    "max_wall_seconds": 3600
+  },
+  "op": "teach",
+  "payload": {
+    "items": [
+      {
+        "annotation": {
+          "logical_form": "(fly (def bird))",
+          "supervision": "supplied_semantic_annotation"
+        },
+        "evidence_id": "ev-0000000000000000000000000000000000000000000000000000000000000006",
+        "observable": "A bird flies.",
+        "origin": "public_dataset",
+        "type": "surface_utterance"
+      }
+    ]
+  },
+  "protocol": "tril-nexus-educational-contract",
+  "request_id": "00000000-0000-4000-8000-0000a000000c",
+  "seed": 20261231,
+  "session_id": "sess-aaaaaaaaaaaaaaaa",
+  "version": "0.1-draft"
+}

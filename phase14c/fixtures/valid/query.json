@@ -1,0 +1,23 @@
+{
+  "arm_id": "arm-A_cumulative",
+  "budgets": {
+    "max_feedback_items": 280,
+    "max_observe_items": 280,
+    "max_query_chars": 20000,
+    "max_teach_items": 280,
+    "max_wall_seconds": 3600
+  },
+  "op": "query",
+  "payload": {
+    "context_refs": [
+      "ev-0000000000000000000000000000000000000000000000000000000000000003"
+    ],
+    "mode": "evaluation",
+    "text": "What does the cat do?"
+  },
+  "protocol": "tril-nexus-educational-contract",
+  "request_id": "55555555-5555-4555-8555-555555555555",
+  "seed": 20261231,
+  "session_id": "sess-aaaaaaaaaaaaaaaa",
+  "version": "0.1-draft"
+}

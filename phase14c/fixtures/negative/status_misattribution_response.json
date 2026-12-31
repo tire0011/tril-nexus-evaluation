@@ -1,0 +1,11 @@
+{
+  "learner_outcome": "accepted",
+  "op": "query",
+  "payload": {
+    "read_only_confirmed": true
+  },
+  "protocol": "tril-nexus-educational-contract",
+  "request_id": "55555555-5555-4555-8555-555555555555",
+  "transport_status": "ok",
+  "version": "0.1-draft"
+}

@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tril.local/phase14c/schemas/ops/inspect.schema.json",
+  "title": "op=inspect v0.1-draft: DIAGNOSTIC-ONLY. Never mutates state; never exposes gold or evaluator-only scoring fields.",
+  "request": {
+    "allOf": [
+      { "$ref": "https://tril.local/phase14c/schemas/common.defs.json#/$defs/request_envelope" },
+      {
+        "type": "object",
+        "properties": {
+          "op": { "const": "inspect" },
+          "payload": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["diagnostic_only", "include"],
+            "properties": {
+              "diagnostic_only": { "const": true },
+              "include": {
+                "type": "array",
+                "minItems": 1,
+                "items": { "enum": ["state_hash", "core_hash", "budgets_consumed", "evidence_log", "capability_flags", "outcome_counts"] },
+                "description": "Allow-list only. learner weights, gold references, and evaluator scoring fields are NOT inspectable through this protocol."
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "response": {
+    "allOf": [
+      { "$ref": "https://tril.local/phase14c/schemas/common.defs.json#/$defs/response_envelope" },
+      {
+        "type": "object",
+        "properties": {
+          "op": { "const": "inspect" },
+          "payload": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["diagnostic_only", "state_hash_unchanged", "diagnostics"],
+            "properties": {
+              "diagnostic_only": { "const": true },
+              "state_hash_unchanged": { "type": "boolean", "const": true },
+              "diagnostics": { "type": "object" }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

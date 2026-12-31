@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tril.local/phase14c/schemas/ops/save.schema.json",
+  "title": "op=save v0.1-draft: snapshot with state identity (state_hash + core_hash) for later reload verification",
+  "request": {
+    "allOf": [
+      { "$ref": "https://tril.local/phase14c/schemas/common.defs.json#/$defs/request_envelope" },
+      {
+        "type": "object",
+        "properties": {
+          "op": { "const": "save" },
+          "payload": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {}
+          }
+        }
+      }
+    ]
+  },
+  "response": {
+    "allOf": [
+      { "$ref": "https://tril.local/phase14c/schemas/common.defs.json#/$defs/response_envelope" },
+      {
+        "type": "object",
+        "properties": {
+          "op": { "const": "save" },
+          "payload": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["snapshot_id", "state_hash", "core_hash", "arm_id", "session_id", "seed"],
+            "properties": {
+              "snapshot_id": { "$ref": "https://tril.local/phase14c/schemas/common.defs.json#/$defs/snapshot_id" },
+              "state_hash": { "$ref": "https://tril.local/phase14c/schemas/common.defs.json#/$defs/state_hash" },
+              "core_hash": { "$ref": "https://tril.local/phase14c/schemas/common.defs.json#/$defs/core_hash" },
+              "arm_id": { "$ref": "https://tril.local/phase14c/schemas/common.defs.json#/$defs/arm_id" },
+              "session_id": { "$ref": "https://tril.local/phase14c/schemas/common.defs.json#/$defs/session_id" },
+              "seed": { "$ref": "https://tril.local/phase14c/schemas/common.defs.json#/$defs/seed" }
+            }
+          }
+        }
+      }
+    ]
+  }
+}
