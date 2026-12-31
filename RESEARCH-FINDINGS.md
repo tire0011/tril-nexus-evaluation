@@ -243,3 +243,24 @@ Source: Discussion #6, comments `20882173` (Dec 29) and `20899271` (Dec 30); ful
   `PHASE10-ACTIVE-LEARNING-R1/`, `PHASE11-COGNITIVE-ARCH-R1/`.
 - **Dual-axis taxonomy** (capability × provenance) applied from Phase 6 onward; UNKNOWN/MISMATCH
   provenance is non-promotable. Historical Phase 1–5 verdicts preserved unchanged.
+
+## Phase 13B/13C findings (independent functional reviews, executed)
+
+- **NEXUS-151B (Phase 13B review, PARTIAL):** order-invariant comparison delivers
+  label-level invariance when budget suffices (8/8 seeds) and honest abstention, but
+  `unique` is not semantic certification (demonstrated false-accept F04; precision 8/9
+  on unique-with-GT), canonicalization both inflates ambiguity (commutative blindness)
+  and collapses distinct bindings (value-based keys), batch-abort and contract-enforcement
+  holes exist (M1, M3), and output flags overclaim (M2, M4). Do not promote as-is.
+- **NEXUS-151C (Phase 13C review, BOUNDED_PASS structural only):** all ten 13B findings
+  verified fixed with 151B baseline contrast; 74 cases × 2 deterministic runs × 3 arms,
+  475/475 frozen expectations matched; structural precision 18/20 = 90.0% on unique-with-GT
+  with 2 intentional H1-probe false accepts; ZERO semantic certifications (semantic outcome
+  always UNKNOWN — no native evidence provider; contract cannot detect forged provenance,
+  H38). Reusable mechanism = structural robustness layer (slot-identity canonical keys,
+  exact completion detection, per-candidate isolation, structural/semantic output
+  separation). Not a promotion; no claim about unpublished NEXUS-163AR1.
+- Evaluator-side corrections are documented, not hidden: 13B manifest v1→v2 (harness
+  content-check fix; v1 fixtures superseded in place, hash preserved); 13C manifest
+  v1→v2→v3 (pre-run H17 arithmetic fix; post-preserved-run0 harness bug + H17 c151b-arm
+  expectation-semantics fix; no 151C-arm expectation ever altered).

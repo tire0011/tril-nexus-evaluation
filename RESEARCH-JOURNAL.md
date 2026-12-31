@@ -348,3 +348,28 @@ Phase 7B–9 = published in reviewed history · Phase 10 = local `31515dfb70f1cb
   and artifact limitations independently.
 - **[DO NOT REUSE] stale Alchemy protobuf logs as a project failure.** Check binary checkout bytes first;
   canonical archive + compatible historical NumPy/SciPy passed all 88 official tests.
+
+## Phase 13/13B/13C — semantic certification contribution candidate and independent reviews (2026-12-30/31)
+
+- Prepared NEXUS-151B (order-invariant candidate comparison + design-only semantic
+  certification contract; evidence pathway BLOCKED) and NEXUS-151C (fixes for all ten
+  Phase 13B findings) as new versioned siblings on base `d4a53b14…`; no prior file modified.
+- Phase 13B independent functional review (executed): 33 fresh cases × 2 runs, 33/33 OK,
+  headline metrics identical across runs; precision 8/9 on unique-with-GT with demonstrated
+  false-accept mode (F04); order-invariant arm 8/8 stable vs first-passing 0/8. Findings
+  H1-H3, M1-M4, L1-L4; outcome PARTIAL. Manifest v1→v2 documents the pre-run2 harness
+  content-check fix (run1 check vacuous at budget 0).
+- Phase 13C independent functional review (executed): 74 cases (41 holdout frozen before
+  any 151C code existed + 33 regression) × 2 deterministic runs × 3 arms; 74/74 OK;
+  475/475 expectations matched both runs (289+186); structural precision 18/20 = 90.0%
+  (151B 16/18 = 88.9%); ZERO semantic certifications (UNKNOWN by design); permutation
+  3/3 stable vs parent 0/3. Manifest v1→v2→v3 corrections fully documented (pre-run H17
+  arithmetic fix; post-run0 harness bug + H17 c151b.answer_sets semantics; run0-preserved:
+  258/259 with single documented c151b-arm mismatch). Outcome BOUNDED_PASS (structural
+  robustness only); semantic certification remains BLOCKED/UNKNOWN.
+- Publication: contribution candidates prepared for fork `tire0011/TRIL-Nexus` branch
+  `research/semantic-grounding`; this branch publishes the evaluation material under
+  `phase13b/` and `phase13c/` with full sanitization/provenance record
+  (`SANITIZATION-AND-PROVENANCE.md`). No upstream PR, comment, or DCO sign-off.
+  PASS here means specified structural assertions only — not cognitive performance,
+  not promotion, and no claim about unpublished NEXUS-163AR1.

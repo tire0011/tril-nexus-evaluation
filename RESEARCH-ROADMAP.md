@@ -213,3 +213,20 @@ infrastructure · observation callbacks expose only legitimate evidence · execu
 procedure ≠ autonomous discovery · preserve negative/inconclusive results · dual-axis taxonomy
 (capability × provenance) on every result · frozen run ID/input hashes and sanitized evidence required
 for promotion · local commits permitted for history; **no push/publish without explicit approval**.
+
+## Phase 13+ roadmap (from Phase 13B/13C reviews)
+
+- **Maintainer decision needed:** semantic evidence pathway design authorization — no
+  native evidence-production interface exists in the runnable lineage; the 151B/151C
+  contract defines what a conforming provider must expose. Do not add a standalone
+  semantic classifier to fill the gap (AGENTS.md rule 7).
+- **Neural candidate generation arm:** blocked on unfetched LFS checkpoint `slot151.pt`;
+  no substitute may be reported as native.
+- **Covered-signature memorization gate:** left unchanged in 151B/151C; whether to
+  strengthen it (e.g. NEXUS-149F `quantity_coverage_mismatch`) is a separate maintainer
+  decision.
+- **Portable contract patterns:** share the 13B failure/fix table and harness design with
+  the maintainer; request updated source/checkpoint/provenance for NEXUS-163AR1 if he
+  wants these contract checks adapted to the new architecture. Align before any PR.
+- **Provider trust:** the certification contract cannot detect forged provenance (H38);
+  provider trust remains a maintainer decision, not an automatable check.

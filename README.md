@@ -6,14 +6,52 @@ evaluator's *original* reports, experimental harnesses, frozen test sets, reprod
 scripts, and evidence. It does **not** redistribute the upstream project, its source code,
 or its model checkpoints.
 
-> **Status:** Phases 1–9 are published in `tire0011/tril-nexus-evaluation`; Phase 10 is a local commit
-> pending publication review; **Phases 11 and 12 are local only and not pushed**. No push or upstream
-> comment is performed by the Phase 11/12 runners.
+> **Status (branch `research/phase13-publication`):** Phases 1–9 are published on `main`;
+> this branch adds Phase 10, Phase 11, Phase 12 (sanitized snapshot of the private tip;
+> freeze commit referenced by hash only), the Phase 13 prepared design doc, and the
+> executed independent Phase 13B/13C reviews under `phase13b/` and `phase13c/`.
+> The NEXUS-151B/151C contribution candidates are prepared for fork
+> `tire0011/TRIL-Nexus` branch `research/semantic-grounding` (commits `005651fc…` /
+> `d277b391…`). No upstream PR, issue comment, or DCO sign-off is part of this
+> publication. Full transformation record: `SANITIZATION-AND-PROVENANCE.md`.
 >
 > **Historical-claim notice:** original phase reports are preserved. Later corrections govern current
 > conclusions: component-scoped absence is not architecture-wide absence, missing artifacts are not
 > negative capability results, fixture-bound comparisons are not universal, and Phase 10's original
 > efficiency/environment headlines are superseded by `PHASE10-CORRECTIONS-PHASE11.md`.
+
+---
+
+## Phases 10–13C on this branch (reproducibility map)
+
+| Phase | Content | Location |
+|---|---|---|
+| 10 | Autonomous experimental learning (AALpy active automata learning); corrected by Phase 11 | `PHASE10-*.md`, `experiment/PHASE10-ACTIVE-LEARNING-R1/`, `results/phase10-*` |
+| 11 | Cognitive architecture research + TRIL improvement proposal; Phase 10 interaction corrections | `PHASE11-*.md`, `PHASE10-CORRECTIONS-PHASE11.md`, `experiment/PHASE11-COGNITIVE-ARCH-R1/`, `results/phase11-*` |
+| 12 | Semantic grounding matched arms (44 fresh holdout fixtures) + Gate 0 chunking audit | `PHASE12-*.md`, `experiment/PHASE12-SEMANTIC-GROUNDING-R1/`, `results/phase12-*`, `scripts/15-run-phase12.ps1` |
+| 13 | Prepared contribution design doc (NOT_RUN historical record) | `PHASE13-SEMANTIC-CERTIFICATION.md` |
+| 13B | Independent functional review of NEXUS-151B (executed, 33 cases × 2 runs) | `phase13b/` (README, report, fixtures, harness, manifests v1/v2, outputs) |
+| 13C | Independent functional review of NEXUS-151C (executed, 74 cases × 2 runs × 3 arms, 475/475 expectations) | `phase13c/` (README, report, fixtures, harness, manifests v1/v2/v3, outputs incl. run0-precorrection) |
+
+**Fork contribution candidates (AGPL-3.0-only, not redistributed here):** NEXUS-151B and
+NEXUS-151C are published to fork `tire0011/TRIL-Nexus` branch `research/semantic-grounding`
+(base `d4a53b14714d93a7deb8ae14088c5ec6c57d5215`) as new versioned directories
+`NEXUS-151B/` and `NEXUS-151C/`; the evaluation harnesses import them in place from a
+local fork checkout via `PHASE13F_FORK_ROOT` / `PHASE13C_FORK_ROOT`. Core module SHA-256:
+151B `a488c20bd0530cdcdfc68ce43229bce42a42453e3c707e2edfa961533cf75b66`,
+151C `e4d74ece5f1c204eb99d0fdeda20b9df9b288fe0b0143f291b9bffdfaf5d5f57` (byte-identical
+to the evaluated originals).
+
+**Headline verified metrics (Phase 13C, run1 = run2):** 74/74 workers OK both runs;
+475/475 frozen expectations matched both runs (289 holdout + 186 regression); structural
+precision on unique-with-GT 18/20 = 90.0% (151B baseline 16/18 = 88.9%) with 2 intentional
+H1-probe false accepts (H02, F04); **zero semantic certifications** (semantic outcome always
+UNKNOWN — no native evidence producer exists; the contract cannot detect forged provenance);
+permutation stability 3/3 both candidate arms vs parent first-passing 0/3. Phase 13B:
+33/33 OK both runs, precision 8/9 on unique-with-GT with one demonstrated false-accept
+mode (F04), order-invariant arm 8/8 stable vs first-passing 0/8. These are PASS results on
+specified structural assertions only — not cognitive performance claims, not a promotion,
+and not a statement about the maintainer's unpublished NEXUS-163AR1.
 
 ---
 
