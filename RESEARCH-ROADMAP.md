@@ -230,3 +230,12 @@ for promotion · local commits permitted for history; **no push/publish without 
   wants these contract checks adapted to the new architecture. Align before any PR.
 - **Provider trust:** the certification contract cannot detect forged provenance (H38);
   provider trust remains a maintainer decision, not an automatable check.
+## 12. Phase 15/16 published for joint review; next gate is Phase 17 (2026-12-31)
+
+- `research/phase15-16-contract-integration-review` publishes the Phase15 reconciliation
+  and Phase16 evaluator protocol R1 bundle (verified counts above).
+- **Next gate:** Phase 17 independent read-only review of upstream NEXUS-170-DESIGN-B-R1R1
+  (DragOOneD01/TRIL-Nexus @ 5334647c) — schema/fixture validation with the generic
+  jsonschema 2020-12 validator, cross-field semantics, 12-decision classification — plus
+  an epistemic-autonomy falsifiability design. Hard stop before any native
+  implementation/inference; joint approval on the 12 Phase15 §2 decisions still pending.

@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tril.local/phase14c/schemas/ops/query.schema.json",
+  "title": "op=query v0.1-draft: READ-ONLY during evaluation. Raw text + legitimately available context only. Labels / gold logical forms / target role assignments / evaluator fields are DISALLOWED (additionalProperties:false makes them syntactically impossible; semantic leakage inside free text is a procedural control, not schema-detectable).",
+  "request": {
+    "allOf": [
+      { "$ref": "https://tril.local/phase14c/schemas/common.defs.json#/$defs/request_envelope" },
+      {
+        "type": "object",
+        "properties": {
+          "op": { "const": "query" },
+          "payload": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["mode", "text"],
+            "properties": {
+              "mode": { "const": "evaluation",
+                "description": "Only evaluation mode is permitted during an exam. Any training/teaching mode in query is rejected." },
+              "text": { "type": "string", "minLength": 1, "maxLength": 20000,
+                "description": "Raw query text. MUST NOT contain labels, gold logical forms, target role assignments, or evaluator-only fields as structured content (schema forbids them); free-text leakage is controlled procedurally (fixtures + reviewer check), because schema validation alone cannot detect semantic leakage." },
+              "context_refs": {
+                "type": "array",
+                "items": { "$ref": "https://tril.local/phase14c/schemas/common.defs.json#/$defs/evidence_id" },
+                "description": "References ONLY to evidence legitimately available to the learner in this (session, arm) - e.g. previously observed context. Referencing teaching annotations or held-out gold as context is a lifecycle violation checked at runtime."
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "response": {
+    "allOf": [
+      { "$ref": "https://tril.local/phase14c/schemas/common.defs.json#/$defs/response_envelope" },
+      {
+        "type": "object",
+        "properties": {
+          "op": { "const": "query" },
+          "payload": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["read_only_confirmed", "state_hash_before", "state_hash_after"],
+            "properties": {
+              "response_text": { "type": "string", "maxLength": 20000,
+                "description": "Required iff learner_outcome=accepted. The learner's substantive answer. Produced WITHOUT any teaching, repair, or scoring during inference." },
+              "read_only_confirmed": { "const": true },
+              "state_hash_before": { "$ref": "https://tril.local/phase14c/schemas/common.defs.json#/$defs/state_hash" },
+              "state_hash_after": { "$ref": "https://tril.local/phase14c/schemas/common.defs.json#/$defs/state_hash",
+                "description": "Read-only invariant: state_hash_after MUST equal state_hash_before. Any change during query is a protocol violation detected by the harness." }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

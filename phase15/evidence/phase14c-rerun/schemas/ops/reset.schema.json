@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tril.local/phase14c/schemas/ops/reset.schema.json",
+  "title": "op=reset v0.1-draft: isolated learner-memory reset, arm/session scoping, baseline+seed pinning",
+  "request": {
+    "allOf": [
+      { "$ref": "https://tril.local/phase14c/schemas/common.defs.json#/$defs/request_envelope" },
+      {
+        "type": "object",
+        "properties": {
+          "op": { "const": "reset" },
+          "payload": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["baseline_ref", "expected_core_hash", "isolation"],
+            "properties": {
+              "baseline_ref": { "$ref": "https://tril.local/phase14c/schemas/common.defs.json#/$defs/baseline_ref" },
+              "expected_core_hash": { "$ref": "https://tril.local/phase14c/schemas/common.defs.json#/$defs/core_hash",
+                "description": "Pins the immutable core (architecture/baseline). A reset with a different core hash than the pre-registered baseline must be rejected (wrong-baseline control)." },
+              "isolation": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["scope", "fresh_memory"],
+                "properties": {
+                  "scope": { "const": "arm_session" },
+                  "fresh_memory": { "const": true,
+                    "description": "Reset must start from fresh, isolated memory scoped to (session_id, arm_id). Cross-arm state leak is a protocol violation." }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "response": {
+    "allOf": [
+      { "$ref": "https://tril.local/phase14c/schemas/common.defs.json#/$defs/response_envelope" },
+      {
+        "type": "object",
+        "properties": {
+          "op": { "const": "reset" },
+          "payload": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["state_hash", "core_hash", "arm_id", "session_id", "reset_confirmed"],
+            "properties": {
+              "state_hash": { "$ref": "https://tril.local/phase14c/schemas/common.defs.json#/$defs/state_hash" },
+              "core_hash": { "$ref": "https://tril.local/phase14c/schemas/common.defs.json#/$defs/core_hash" },
+              "arm_id": { "$ref": "https://tril.local/phase14c/schemas/common.defs.json#/$defs/arm_id" },
+              "session_id": { "$ref": "https://tril.local/phase14c/schemas/common.defs.json#/$defs/session_id" },
+              "reset_confirmed": { "const": true }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

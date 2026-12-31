@@ -1,0 +1,42 @@
+{"tier": "syntax", "test": "valid/feedback.json", "status": "PASS", "detail": ""}
+{"tier": "syntax", "test": "valid/inspect.json", "status": "PASS", "detail": ""}
+{"tier": "syntax", "test": "valid/observe.json", "status": "PASS", "detail": ""}
+{"tier": "syntax", "test": "valid/query.json", "status": "PASS", "detail": ""}
+{"tier": "syntax", "test": "valid/reload.json", "status": "PASS", "detail": ""}
+{"tier": "syntax", "test": "valid/reset.json", "status": "PASS", "detail": ""}
+{"tier": "syntax", "test": "valid/save.json", "status": "PASS", "detail": ""}
+{"tier": "syntax", "test": "valid/teach.json", "status": "PASS", "detail": ""}
+{"tier": "syntax", "test": "negative/conflicting_duplicate_evidence.json", "status": "PASS", "detail": "syntax-valid (leakage must be caught at lifecycle tier)"}
+{"tier": "syntax", "test": "negative/cross_arm_state_leak.json", "status": "PASS", "detail": "syntax-valid (leakage must be caught at lifecycle tier)"}
+{"tier": "syntax", "test": "negative/invalid_request_id.json", "status": "PASS", "detail": "rejected: 'not-a-uuid' does not match '^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$'"}
+{"tier": "syntax", "test": "negative/leakage_nested_context_blob.json", "status": "PASS", "detail": "rejected: Additional properties are not allowed ('context_blob' was unexpected)"}
+{"tier": "syntax", "test": "negative/missing_evidence_feedback.json", "status": "PASS", "detail": "syntax-valid (leakage must be caught at lifecycle tier)"}
+{"tier": "syntax", "test": "negative/observe_with_annotation.json", "status": "PASS", "detail": "rejected: Additional properties are not allowed ('annotation' was unexpected)"}
+{"tier": "syntax", "test": "negative/query_text_carries_gold.json", "status": "PASS", "detail": "syntax-valid (leakage must be caught at lifecycle tier)"}
+{"tier": "syntax", "test": "negative/query_with_gold_lf_field.json", "status": "PASS", "detail": "rejected: Additional properties are not allowed ('gold_logical_form' was unexpected)"}
+{"tier": "syntax", "test": "negative/replay_request_id.json", "status": "PASS", "detail": "syntax-valid (leakage must be caught at lifecycle tier)"}
+{"tier": "syntax", "test": "negative/save_reload_identity_mismatch.json", "status": "PASS", "detail": "syntax-valid (leakage must be caught at lifecycle tier)"}
+{"tier": "syntax", "test": "negative/status_misattribution_response.json", "status": "PASS", "detail": "response-schema rejected misattributed status"}
+{"tier": "syntax", "test": "negative/surface_item_with_annotation.json", "status": "PASS", "detail": "rejected: {'annotation': {'logical_form': '(fly (def bird))', 'supervision': 'supplied_semantic_annotation'}, 'evidence_id': 'ev-0000000000000000000000000000000000000000000000000000000000000006', 'observable': 'A bird flies.', 'origin': 'public_dataset', 'type': 'surface_utterance'} should not be valid under {'required': ['annotation']}"}
+{"tier": "syntax", "test": "negative/unknown_field_teach.json", "status": "PASS", "detail": "rejected: Additional properties are not allowed ('notes' was unexpected)"}
+{"tier": "syntax", "test": "negative/unsupported_inspect_internals.json", "status": "PASS", "detail": "rejected: 'learner_internal_weights' is not one of ['state_hash', 'core_hash', 'budgets_consumed', 'evidence_log', 'capability_flags', 'outcome_counts']"}
+{"tier": "syntax", "test": "negative/wrong_seed_reset.json", "status": "PASS", "detail": "syntax-valid (leakage must be caught at lifecycle tier)"}
+{"tier": "lifecycle", "test": "reset_arm_A", "status": "PASS", "detail": ""}
+{"tier": "lifecycle", "test": "teach_accepted_counts", "status": "PASS", "detail": "{\"offered\": 2, \"consumed\": 2, \"rejected\": 0, \"rejected_evidence_ids\": [], \"state_hash\": \"0b07c9feb9768bc603c6a11d9925cb5dc916bf24cafce2a4a90d72a90fa6707b\", \"core_hash\": \"2a8d67f29b407f48f1316164f3e13e1b79f6b74649a286925e90b3eecbdad2f9\"}"}
+{"tier": "lifecycle", "test": "observe_accepted", "status": "PASS", "detail": ""}
+{"tier": "lifecycle", "test": "conflicting_duplicate_evidence", "status": "PASS", "detail": ""}
+{"tier": "lifecycle", "test": "feedback_valid_linked", "status": "PASS", "detail": ""}
+{"tier": "lifecycle", "test": "missing_evidence_feedback", "status": "PASS", "detail": ""}
+{"tier": "lifecycle", "test": "query_read_only_hash", "status": "PASS", "detail": "state hash unchanged across query"}
+{"tier": "lifecycle", "test": "query_response_schema", "status": "PASS", "detail": ""}
+{"tier": "lifecycle", "test": "query_text_gold_tripwire", "status": "PASS", "detail": ""}
+{"tier": "lifecycle", "test": "replay_detected", "status": "PASS", "detail": ""}
+{"tier": "lifecycle", "test": "cross_arm_isolation", "status": "PASS", "detail": ""}
+{"tier": "lifecycle", "test": "wrong_baseline_or_seed", "status": "PASS", "detail": ""}
+{"tier": "lifecycle", "test": "save_ok", "status": "PASS", "detail": ""}
+{"tier": "lifecycle", "test": "reload_same_arm_identity", "status": "PASS", "detail": ""}
+{"tier": "lifecycle", "test": "reload_identity_mismatch", "status": "PASS", "detail": ""}
+{"tier": "lifecycle", "test": "unsupported_capability", "status": "PASS", "detail": ""}
+{"tier": "lifecycle", "test": "status_taxonomy_separate", "status": "PASS", "detail": ""}
+{"tier": "lifecycle", "test": "inspect_diagnostic_only", "status": "PASS", "detail": ""}
+{"tier": "learner-integrity", "test": "native_learner_integrity_tests", "status": "SKIPPED", "detail": "Requires the native staged learner adapter requested from the maintainer (Discussion #6 #20951199/#20951927); not supplied, not simulated. Proposed: held-out transfer, false-accept on negative controls, justified abstention, contradictory-feedback revision, cold-restart retention, causal ablation."}

@@ -373,3 +373,12 @@ Phase 7B–9 = published in reviewed history · Phase 10 = local `31515dfb70f1cb
   (`SANITIZATION-AND-PROVENANCE.md`). No upstream PR, comment, or DCO sign-off.
   PASS here means specified structural assertions only — not cognitive performance,
   not promotion, and no claim about unpublished NEXUS-163AR1.
+## Phase 15/16 publication on research/phase15-16-contract-integration-review (2026-12-31)
+
+- Published the evaluator-original Phase 15 (joint contract reconciliation, DESIGN ONLY;
+  44 PASS / 17 FAIL-AS-EXPECTED cross-profile mismatch / 1 DONE) and Phase 16 (evaluator
+  protocol infrastructure R1; 35 PASS / 0 FAIL / 1 NOT_RUN of 36, fixture-learner
+  subprocess only, native NOT_RUN) artifacts as a new dedicated branch based on
+  research/phase14-contract-review @ 0c8636b0. See PHASE15-16-PUBLICATION-NOTES.md.
+- Independent re-runs in scratch reproduced both published count sets exactly; Phase16
+  result SHA-256 manifest verified. No upstream writes, no PR, no discussion post.

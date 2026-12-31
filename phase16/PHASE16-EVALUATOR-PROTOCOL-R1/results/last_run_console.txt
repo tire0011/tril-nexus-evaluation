@@ -1,0 +1,43 @@
+PHASE16-EVALUATOR-PROTOCOL-R1 - evaluator protocol integration tests
+Scope: TEST-ONLY fixture learner subprocess; protocol mechanics only;
+no native implementation/inference/training; native tests NOT_RUN.
+
+protocol PASS      protocol.reset_over_subprocess                       0.172s 
+protocol PASS      protocol.strict_id_correlation_all_ops               0.166s 
+protocol PASS      protocol.replay_rejected_locally_no_duplicate_execution 0.178s 
+protocol PASS      protocol.server_side_replay_detection_raw_frame      0.131s 
+protocol PASS      protocol.timeout_is_transport_error_and_kills_process 1.596s 
+protocol PASS      protocol.malformed_response_is_transport_error       0.132s 
+protocol PASS      protocol.echo_mismatch_is_transport_error            0.136s 
+protocol PASS      protocol.dead_process_next_request_transport_error   0.140s 
+protocol PASS      protocol.oversize_request_refused_before_send        0.173s 
+protocol PASS      protocol.unsupported_vs_abstain_vs_error_distinct    0.155s 
+protocol PASS      protocol.profile_selection_explicit_and_fail_closed  0.003s 
+protocol PASS      protocol.unexpected_response_fields_rejected         0.143s 
+protocol PASS      protocol.malformed_request_rejected_before_send      0.064s 
+protocol PASS      protocol.ledger_stable_unique_hashes                 0.164s 
+native   NOT_RUN   native.learner_integration_tests                     0.000s NOT_RUN: requires the owner's native staged learner adapter and joint contract agreement (Phase15 section 2, items 1-12 
+custody  PASS      custody.canary_gold_never_crosses_process_boundary   0.148s 
+custody  PASS      custody.allow_list_drops_evaluator_only_fields       0.000s 
+custody  PASS      custody.raw_utterance_unchanged_vs_structured_observation 0.000s 
+custody  PASS      custody.scope_violation_cross_arm_context_rejected   0.141s 
+custody  PASS      custody.offered_vs_consumed_subset_independent_recount 0.138s 
+custody  PASS      custody.self_reported_counters_flagged_separate      0.137s 
+lifecycle PASS      lifecycle.full_sequence_fresh_subprocess_tempdir     0.169s 
+lifecycle PASS      lifecycle.manifest_and_independent_sha256            0.231s 
+lifecycle PASS      lifecycle.traversal_and_symlink_rejected_fail_closed 0.004s 
+lifecycle PASS      lifecycle.corrupt_snapshot_fails_closed_on_reload    0.193s 
+lifecycle PASS      lifecycle.cold_restart_restores_state                0.335s 
+lifecycle PASS      lifecycle.reload_identity_mismatch_fails_closed      0.177s 
+lifecycle PASS      lifecycle.exam_immutability_and_readonly_query       0.153s 
+lifecycle PASS      lifecycle.cross_learner_state_contamination          0.212s 
+lifecycle PASS      lifecycle.interrupted_transport_no_implicit_reexecution 0.165s 
+lifecycle PASS      lifecycle.feedback_disposition_explicit              0.158s 
+scheduler PASS      scheduler.legal_order_accepted                       0.000s 
+scheduler PASS      scheduler.illegal_prereq_order_rejected              0.001s 
+scheduler PASS      scheduler.no_teaching_control_has_zero_exposure      0.000s 
+scheduler PASS      scheduler.end_to_end_offered_vs_consumed_unequal_exposure 0.164s 
+accounting PASS      accounting.metrics_denominators_and_zero_denominator 0.000s 
+
+TOTAL: 35 pass, 0 fail, 1 not_run of 36
+results: results\results.json

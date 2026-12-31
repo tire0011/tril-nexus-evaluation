@@ -1,0 +1,62 @@
+{"part": "schema-selfcheck", "name": "eval/common.defs", "status": "PASS", "detail": "valid Draft 2020-12 schema, $id=https://tril.local/phase14c/schemas/common.defs.json"}
+{"part": "schema-selfcheck", "name": "eval/ops/reset", "status": "PASS", "detail": "valid Draft 2020-12 schema, $id=https://tril.local/phase14c/schemas/ops/reset.schema.json"}
+{"part": "schema-selfcheck", "name": "eval/ops/teach", "status": "PASS", "detail": "valid Draft 2020-12 schema, $id=https://tril.local/phase14c/schemas/ops/teach.schema.json"}
+{"part": "schema-selfcheck", "name": "eval/ops/observe", "status": "PASS", "detail": "valid Draft 2020-12 schema, $id=https://tril.local/phase14c/schemas/ops/observe.schema.json"}
+{"part": "schema-selfcheck", "name": "eval/ops/feedback", "status": "PASS", "detail": "valid Draft 2020-12 schema, $id=https://tril.local/phase14c/schemas/ops/feedback.schema.json"}
+{"part": "schema-selfcheck", "name": "eval/ops/query", "status": "PASS", "detail": "valid Draft 2020-12 schema, $id=https://tril.local/phase14c/schemas/ops/query.schema.json"}
+{"part": "schema-selfcheck", "name": "eval/ops/save", "status": "PASS", "detail": "valid Draft 2020-12 schema, $id=https://tril.local/phase14c/schemas/ops/save.schema.json"}
+{"part": "schema-selfcheck", "name": "eval/ops/reload", "status": "PASS", "detail": "valid Draft 2020-12 schema, $id=https://tril.local/phase14c/schemas/ops/reload.schema.json"}
+{"part": "schema-selfcheck", "name": "eval/ops/inspect", "status": "PASS", "detail": "valid Draft 2020-12 schema, $id=https://tril.local/phase14c/schemas/ops/inspect.schema.json"}
+{"part": "schema-selfcheck", "name": "up/request_envelope", "status": "PASS", "detail": "valid Draft 2020-12 schema, $id=https://tril-nexus.local/schemas/educational-interface/0.2-proposed/request-envelope.schema.json"}
+{"part": "schema-selfcheck", "name": "up/response_envelope", "status": "PASS", "detail": "valid Draft 2020-12 schema, $id=https://tril-nexus.local/schemas/educational-interface/0.2-proposed/response-envelope.schema.json"}
+{"part": "schema-selfcheck", "name": "up/payloads", "status": "PASS", "detail": "valid Draft 2020-12 schema, $id=https://tril-nexus.local/schemas/educational-interface/0.2-proposed/payloads.schema.json"}
+{"part": "tier1-eval-self", "name": "valid/feedback.json", "status": "PASS", "detail": ""}
+{"part": "tier1-eval-self", "name": "valid/inspect.json", "status": "PASS", "detail": ""}
+{"part": "tier1-eval-self", "name": "valid/observe.json", "status": "PASS", "detail": ""}
+{"part": "tier1-eval-self", "name": "valid/query.json", "status": "PASS", "detail": ""}
+{"part": "tier1-eval-self", "name": "valid/reload.json", "status": "PASS", "detail": ""}
+{"part": "tier1-eval-self", "name": "valid/reset.json", "status": "PASS", "detail": ""}
+{"part": "tier1-eval-self", "name": "valid/save.json", "status": "PASS", "detail": ""}
+{"part": "tier1-eval-self", "name": "valid/teach.json", "status": "PASS", "detail": ""}
+{"part": "tier1-eval-self", "name": "negative/conflicting_duplicate_evidence.json", "status": "PASS", "detail": "syntax-valid (lifecycle-tier control)"}
+{"part": "tier1-eval-self", "name": "negative/cross_arm_state_leak.json", "status": "PASS", "detail": "syntax-valid (lifecycle-tier control)"}
+{"part": "tier1-eval-self", "name": "negative/invalid_request_id.json", "status": "PASS", "detail": "rejected: 'not-a-uuid' does not match '^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$'"}
+{"part": "tier1-eval-self", "name": "negative/leakage_nested_context_blob.json", "status": "PASS", "detail": "rejected: Additional properties are not allowed ('context_blob' was unexpected)"}
+{"part": "tier1-eval-self", "name": "negative/missing_evidence_feedback.json", "status": "PASS", "detail": "syntax-valid (lifecycle-tier control)"}
+{"part": "tier1-eval-self", "name": "negative/observe_with_annotation.json", "status": "PASS", "detail": "rejected: Additional properties are not allowed ('annotation' was unexpected)"}
+{"part": "tier1-eval-self", "name": "negative/query_text_carries_gold.json", "status": "PASS", "detail": "syntax-valid (lifecycle-tier control)"}
+{"part": "tier1-eval-self", "name": "negative/query_with_gold_lf_field.json", "status": "PASS", "detail": "rejected: Additional properties are not allowed ('gold_logical_form' was unexpected)"}
+{"part": "tier1-eval-self", "name": "negative/replay_request_id.json", "status": "PASS", "detail": "syntax-valid (lifecycle-tier control)"}
+{"part": "tier1-eval-self", "name": "negative/save_reload_identity_mismatch.json", "status": "PASS", "detail": "syntax-valid (lifecycle-tier control)"}
+{"part": "tier1-eval-self", "name": "negative/status_misattribution_response.json", "status": "PASS", "detail": "rejected by response schema"}
+{"part": "tier1-eval-self", "name": "negative/surface_item_with_annotation.json", "status": "PASS", "detail": "rejected: {'annotation': {'logical_form': '(fly (def bird))', 'supervision': 'supplied_semantic_annotation'}, 'evidence_id': 'ev-0000000000000000000000000000000000000000000000000000000000000006', 'observable': 'A bird flies.', 'origin': 'public_dataset', 'type': 'surface_utterance'} should not be valid under {'required': ['annotation']}"}
+{"part": "tier1-eval-self", "name": "negative/unknown_field_teach.json", "status": "PASS", "detail": "rejected: Additional properties are not allowed ('notes' was unexpected)"}
+{"part": "tier1-eval-self", "name": "negative/unsupported_inspect_internals.json", "status": "PASS", "detail": "rejected: 'learner_internal_weights' is not one of ['state_hash', 'core_hash', 'budgets_consumed', 'evidence_log', 'capability_flags', 'outcome_counts']"}
+{"part": "tier1-eval-self", "name": "negative/wrong_seed_reset.json", "status": "PASS", "detail": "syntax-valid (lifecycle-tier control)"}
+{"part": "cross-eval-req-vs-upstream", "name": "valid/feedback.json", "status": "FAIL-AS-EXPECTED", "detail": "first error: Additional properties are not allowed ('arm_id', 'budgets', 'op', 'protocol', 'request_id', 'session_id', 'version' were unexpected) @ "}
+{"part": "cross-eval-req-vs-upstream", "name": "valid/inspect.json", "status": "FAIL-AS-EXPECTED", "detail": "first error: Additional properties are not allowed ('arm_id', 'budgets', 'op', 'protocol', 'request_id', 'session_id', 'version' were unexpected) @ "}
+{"part": "cross-eval-req-vs-upstream", "name": "valid/observe.json", "status": "FAIL-AS-EXPECTED", "detail": "first error: Additional properties are not allowed ('arm_id', 'budgets', 'op', 'protocol', 'request_id', 'session_id', 'version' were unexpected) @ "}
+{"part": "cross-eval-req-vs-upstream", "name": "valid/query.json", "status": "FAIL-AS-EXPECTED", "detail": "first error: Additional properties are not allowed ('arm_id', 'budgets', 'op', 'protocol', 'request_id', 'session_id', 'version' were unexpected) @ "}
+{"part": "cross-eval-req-vs-upstream", "name": "valid/reload.json", "status": "FAIL-AS-EXPECTED", "detail": "first error: Additional properties are not allowed ('arm_id', 'budgets', 'op', 'protocol', 'request_id', 'session_id', 'version' were unexpected) @ "}
+{"part": "cross-eval-req-vs-upstream", "name": "valid/reset.json", "status": "FAIL-AS-EXPECTED", "detail": "first error: Additional properties are not allowed ('arm_id', 'budgets', 'op', 'protocol', 'request_id', 'session_id', 'version' were unexpected) @ "}
+{"part": "cross-eval-req-vs-upstream", "name": "valid/save.json", "status": "FAIL-AS-EXPECTED", "detail": "first error: Additional properties are not allowed ('arm_id', 'budgets', 'op', 'protocol', 'request_id', 'session_id', 'version' were unexpected) @ "}
+{"part": "cross-eval-req-vs-upstream", "name": "valid/teach.json", "status": "FAIL-AS-EXPECTED", "detail": "first error: Additional properties are not allowed ('arm_id', 'budgets', 'op', 'protocol', 'request_id', 'session_id', 'version' were unexpected) @ "}
+{"part": "upstream-synthetic-self", "name": "reset", "status": "PASS", "detail": ""}
+{"part": "cross-upstream-req-vs-eval", "name": "reset", "status": "FAIL-AS-EXPECTED", "detail": "first error: Additional properties are not allowed ('architecture_baseline', 'event_id', 'experiment_id', 'learner_id', 'operation', 'resource_budget', 'run_id', 'schema_version' were unexpecte @ "}
+{"part": "upstream-synthetic-self", "name": "teach", "status": "PASS", "detail": ""}
+{"part": "cross-upstream-req-vs-eval", "name": "teach", "status": "FAIL-AS-EXPECTED", "detail": "first error: Additional properties are not allowed ('architecture_baseline', 'event_id', 'experiment_id', 'learner_id', 'operation', 'resource_budget', 'run_id', 'schema_version' were unexpecte @ "}
+{"part": "upstream-synthetic-self", "name": "observe", "status": "PASS", "detail": ""}
+{"part": "cross-upstream-req-vs-eval", "name": "observe", "status": "FAIL-AS-EXPECTED", "detail": "first error: Additional properties are not allowed ('architecture_baseline', 'event_id', 'experiment_id', 'learner_id', 'operation', 'resource_budget', 'run_id', 'schema_version' were unexpecte @ "}
+{"part": "upstream-synthetic-self", "name": "feedback", "status": "PASS", "detail": ""}
+{"part": "cross-upstream-req-vs-eval", "name": "feedback", "status": "FAIL-AS-EXPECTED", "detail": "first error: Additional properties are not allowed ('architecture_baseline', 'event_id', 'experiment_id', 'learner_id', 'operation', 'resource_budget', 'run_id', 'schema_version' were unexpecte @ "}
+{"part": "upstream-synthetic-self", "name": "query", "status": "PASS", "detail": ""}
+{"part": "cross-upstream-req-vs-eval", "name": "query", "status": "FAIL-AS-EXPECTED", "detail": "first error: Additional properties are not allowed ('architecture_baseline', 'event_id', 'experiment_id', 'learner_id', 'operation', 'resource_budget', 'run_id', 'schema_version' were unexpecte @ "}
+{"part": "upstream-synthetic-self", "name": "save", "status": "PASS", "detail": ""}
+{"part": "cross-upstream-req-vs-eval", "name": "save", "status": "FAIL-AS-EXPECTED", "detail": "first error: Additional properties are not allowed ('architecture_baseline', 'event_id', 'experiment_id', 'learner_id', 'operation', 'resource_budget', 'run_id', 'schema_version' were unexpecte @ "}
+{"part": "upstream-synthetic-self", "name": "reload", "status": "PASS", "detail": ""}
+{"part": "cross-upstream-req-vs-eval", "name": "reload", "status": "FAIL-AS-EXPECTED", "detail": "first error: Additional properties are not allowed ('architecture_baseline', 'event_id', 'experiment_id', 'learner_id', 'operation', 'resource_budget', 'run_id', 'schema_version' were unexpecte @ "}
+{"part": "upstream-synthetic-self", "name": "inspect", "status": "PASS", "detail": ""}
+{"part": "cross-upstream-req-vs-eval", "name": "inspect", "status": "FAIL-AS-EXPECTED", "detail": "first error: Additional properties are not allowed ('architecture_baseline', 'event_id', 'experiment_id', 'learner_id', 'operation', 'resource_budget', 'run_id', 'schema_version' were unexpecte @ "}
+{"part": "upstream-response-self", "name": "query-answer", "status": "PASS", "detail": ""}
+{"part": "cross-upstream-resp-vs-eval", "name": "query-answer", "status": "FAIL-AS-EXPECTED", "detail": "first error: Additional properties are not allowed ('architecture_baseline', 'cognitive_outcome', 'consumed_evidence_refs', 'examination_mode', 'experiment_id', 'learner_id', 'operation', 'prot"}
+{"part": "field-matrix", "name": "per-op required fields extracted", "status": "DONE", "detail": "see compatibility-map section; machine-readable copy in JSON output"}

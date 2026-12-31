@@ -1,0 +1,27 @@
+{
+  "arm_id": "arm-A_cumulative",
+  "budgets": {
+    "max_feedback_items": 280,
+    "max_observe_items": 280,
+    "max_query_chars": 20000,
+    "max_teach_items": 280,
+    "max_wall_seconds": 3600
+  },
+  "op": "inspect",
+  "payload": {
+    "diagnostic_only": true,
+    "include": [
+      "state_hash",
+      "core_hash",
+      "budgets_consumed",
+      "evidence_log",
+      "capability_flags",
+      "outcome_counts"
+    ]
+  },
+  "protocol": "tril-nexus-educational-contract",
+  "request_id": "88888888-8888-4888-8888-888888888888",
+  "seed": 20261231,
+  "session_id": "sess-aaaaaaaaaaaaaaaa",
+  "version": "0.1-draft"
+}

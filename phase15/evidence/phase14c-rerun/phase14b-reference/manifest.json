@@ -1,0 +1,79 @@
+{
+  "phase": "14B",
+  "pilot": "public-cogs-teaching-set",
+  "upstream": {
+    "repo": "najoungkim/COGS",
+    "commit": "165a7b669eade971fa47bf568a2e51925360fed8",
+    "license": "MIT (data/COGS-LICENSE captured from same commit)",
+    "inputs": {
+      "train": {
+        "file": "data/cogs_train.tsv",
+        "git_blob_sha1": "eb101d5755415c4eea7071fb37d32ed56e610ef8",
+        "sha256": "220b3804b562c0156ee986eff1bdd15c27e52142549362a64f57baf86e304c78",
+        "rows": 24155
+      },
+      "dev": {
+        "file": "data/cogs_dev.tsv",
+        "git_blob_sha1": "a1b43fa194defad85fe8e3bbcfbae2f6d10e56ee",
+        "sha256": "ab66388a309c7ac1ad210c781a6a0ce12281a9ef24619a12422a752cef61bc21",
+        "rows": 3000
+      }
+    },
+    "held_out_never_accessed": [
+      "data/gen.tsv",
+      "data/test.tsv",
+      "data/gen_cases_to_paper_sections.json"
+    ]
+  },
+  "competency_stages": [
+    "W1_intransitive",
+    "C2_transitive",
+    "C2_ditransitive",
+    "C2_passive",
+    "C1_pp_relation",
+    "C2_embedded_clause",
+    "Q2_quantification"
+  ],
+  "train_competency_stats": {
+    "W1_intransitive": 1637,
+    "C2_transitive": 2739,
+    "C2_ditransitive": 5348,
+    "C2_passive": 5531,
+    "C1_pp_relation": 4716,
+    "C2_embedded_clause": 3481,
+    "Q2_quantification": 703
+  },
+  "dev_stats": {
+    "rows": 3000,
+    "labels": [
+      "in_distribution"
+    ]
+  },
+  "per_competency_selected": {
+    "W1_intransitive": 40,
+    "C2_transitive": 40,
+    "C2_ditransitive": 40,
+    "C2_passive": 40,
+    "C1_pp_relation": 40,
+    "C2_embedded_clause": 40,
+    "Q2_quantification": 40
+  },
+  "total_items": 280,
+  "exposure_count_per_arm": 280,
+  "arms": {
+    "arm_curriculum": {
+      "order": "competency stage order (prerequisite-respecting)",
+      "file": "out/arm_curriculum.jsonl"
+    },
+    "arm_matched_shuffle": {
+      "order": "seeded shuffle of identical multiset",
+      "seed": 20261231,
+      "file": "out/arm_matched_shuffle.jsonl"
+    }
+  },
+  "supervision_statement": "observable = surface sentence only; annotation = supplied COGS logical form (supervised semantic parsing). No grounding environment; no TRIL-native acquisition simulated.",
+  "generator": {
+    "script": "pilot/make_pilot.py",
+    "sha256": "06a240e3df92f6e0cbe0f21534d3be173bf981773388da7ba1fe85815400aad9"
+  }
+}

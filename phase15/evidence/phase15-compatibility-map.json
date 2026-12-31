@@ -1,0 +1,114 @@
+{
+  "phase": "15-joint-contract-reconciliation",
+  "status": "DESIGN ONLY - no implementation authorized; no native TRIL code executed; mock behavior is not native capability",
+  "pinned_sources": {
+    "upstream_design": {
+      "repo": "DragOOneD01/TRIL-Nexus",
+      "commit": "8af5dcdc5e014924b52a9889bb3df8b45495b65d",
+      "ref_at_review": "origin/main tip == 8af5dcdc (ls-remote 2026-12-31); local tracking ref was stale at 06fea294 before fetch; no subsequent upstream changes beyond the pinned commit observed",
+      "path": "NEXUS-170-DESIGN-A/",
+      "schema_version": "tril-educational-interface/0.2-proposed"
+    },
+    "evaluator_draft": {
+      "repo": "tire0011/tril-nexus-evaluation",
+      "branch": "research/phase14-contract-review",
+      "commit": "0c8636b0fd1715235963206beb5262ac98781ff6",
+      "ref_at_review": "branch tip == 0c8636b (ls-remote); includes corrections after bdd165b5cc438af34b72e8cfd92bff1d12b199b8; no subsequent changes observed",
+      "path": "phase14c/",
+      "protocol_version": "tril-nexus-educational-contract/0.1-draft"
+    }
+  },
+  "ops": {
+    "reset": {
+      "wire_eval": "envelope{protocol,version,op,request_id(uuid4),session_id,arm_id,seed,budgets,payload{baseline_ref,expected_core_hash,isolation{scope:'arm_session',fresh_memory:true}}} -> response payload{state_hash,core_hash,arm_id,session_id,reset_confirmed:true}",
+      "wire_upstream": "envelope{schema_version:'...0.2-proposed',event_id,operation,architecture_baseline{identifier,core_hashes{}},experiment_id,learner_id,run_id,seed,resource_budget{5 units},payload{mode:'fresh'|'from_declared_baseline',baseline_id?,declared_initial_baselines{L,W,P,C,S,TIER4,R12},preserve_frozen_artifacts:true}} -> response cognitive_outcome.status='reset', state_hashes{before,after}",
+      "meaning_difference": "Eval pins ONE core hash + arm/session-scoped fresh memory. Upstream declares PER-COMPONENT baseline journal hashes and a from_declared_baseline mode. Eval has no multi-component manifest; upstream has no arm_id/session scoping field.",
+      "native_capability": "PARTIAL (upstream mapping): fresh constructors exist for L/W/P/C/S/Tier4/R12; NO reset callable, NO baseline declaration API, no isolation/tenant semantics.",
+      "unimplemented_requirements": "Unified reset/baseline manifest with component+core hashes; cross-arm isolation enforcement; reset as countable event vs pre-run only.",
+      "wire_compatible": false,
+      "genuine_incompatibility_vs_version_mismatch": "genuine semantic difference (identity model + baseline manifest), not just version string"
+    },
+    "teach": {
+      "wire_eval": "payload{items[{evidence_id,type(surface_utterance|paired_annotation|context_observation|feedback_observation),origin,observable(text),annotation? only if type=paired_annotation with supervision:'supplied_semantic_annotation'}]} -> {offered,consumed,rejected,rejected_evidence_ids,state_hash,core_hash}",
+      "wire_upstream": "payload{curriculum_track:'supervised_form_meaning'|'situated_grounding',examples[{example_id,stage L/W/P/C/S/TIER4,observed_form,target,evidence_refs}],notes?} -> cognitive_outcome.status='acquired'|'conflict'|..., consumed_evidence_refs, resource_consumption",
+      "meaning_difference": "Eval: stage-free evidence items with type/origin provenance and annotation allowed only on paired_annotation. Upstream: per-stage lessons with explicit target and curriculum track. Eval 'observable' ~ upstream 'observed_form'; eval annotation.logical_form ~ upstream target/atom. Neither carries hidden structural annotations in exam text.",
+      "native_capability": "AVAILABLE at component level (upstream mapping): exact L/W/P/C/S/Tier4 teach callables validated (R5R4-R9/Tier4). NO unified teach envelope; no English curriculum ingestion; W one-concept-per-form limit.",
+      "unimplemented_requirements": "Unified teach orchestrator preserving stage prerequisites; exposure accounting (offered vs consumed) in a unified response; batch semantics.",
+      "wire_compatible": false,
+      "genuine_incompatibility_vs_version_mismatch": "genuine: different payload granularity (evidence items vs staged lessons); migration is mechanical per-field, not semantic adapter"
+    },
+    "observe": {
+      "wire_eval": "payload{observations[{evidence_id,type(surface_utterance|context_observation|feedback_observation - NO paired_annotation),origin,text}]} -> {offered,consumed,rejected,state_hash,core_hash}",
+      "wire_upstream": "payload{observations[{observation_id,tokens?,before,after,evidence_refs}],offered_evidence_refs[]} -> cognitive_outcome.status='acquired'|'conflict'|'no_commitment', evidence_need",
+      "meaning_difference": "Eval observe = raw text observations only (annotation syntactically forbidden). Upstream observe = structured before/after inventory deltas (R12 frame). Same intent (public world observation), different representation: free text vs state delta.",
+      "native_capability": "AVAILABLE bounded R12: DiscoveryRuntime.discover/observe_acquire, extract_delta, ObservableVerifier; R12R1 passed; R169-A limits (conflict keeps old commitment, 4 false accepts; multi-event 0/8; context 4/12). NO raw-English front-end.",
+      "unimplemented_requirements": "Multi-event/context/noisy observation schema; unified envelope; mapping between text observations and R12 delta frames.",
+      "wire_compatible": false,
+      "genuine_incompatibility_vs_version_mismatch": "genuine representation difference (text vs before/after delta); lossless only if public tokenization/inventory schema is jointly fixed"
+    },
+    "feedback": {
+      "wire_eval": "payload{feedbacks[{feedback_id,target_evidence_id,feedback_type:positive|negative|correction|clarification_request,note?}]} -> {offered,consumed,rejected,state_hash,core_hash}",
+      "wire_upstream": "payload{feedback_id,previous_commitment{previous_event_id,commitment_ref,operation?},feedback_kind:contradiction|correction|retraction|confirmation,public_evidence_refs(min 1),public_observation?,requested_policy:record_conflict|retract_then_reobserve|abstain_only} -> cognitive_outcome.status + revision{previous_event_id,retracted,conflict_recorded}",
+      "meaning_difference": "Eval links feedback to an evidence id (no commitment model). Upstream links to a previous commitment/event with an explicit requested policy and records conflict/retract/retain in the response. Upstream's conflict-retain default is a DOCUMENTED RISK (R169-A false accepts); policy choice (conflict/retain/retract/abstain/reconsider) is explicitly left to joint decision - this reconciliation does not dictate a repair.",
+      "native_capability": "PARTIAL: R12 conflict/retract/evidence_need, SemanticLexicon.retract, 090R1/090R4 references (not wired into R12). No previous-commitment link, no unified recovery loop, no contradiction-driven rollback.",
+      "unimplemented_requirements": "Unified feedback event schema; previous-commitment reference; explicit conflict/retain/retract/abstain/reconsider policy; recovery provenance.",
+      "wire_compatible": false,
+      "genuine_incompatibility_vs_version_mismatch": "genuine semantic difference in commitment model, not just wire"
+    },
+    "query": {
+      "wire_eval": "payload{mode:'evaluation' (const, only mode),text(raw, max 20000),context_refs?[evidence_id]} -> {response_text?,read_only_confirmed:true,state_hash_before==state_hash_after}",
+      "wire_upstream": "payload{query_id,query_kind:raw_english_examination|controlled_tokens|structure_claim|equivalence,mode:examination|practice,utterance?|tokens?|tokens_a/tokens_b?|structure?|claim?,legitimately_available_context?,evidence_refs[]} -> cognitive_outcome{status:answer|abstain|unsupported|unknown,answer?,evidence_need(min 1 if abstain/unsupported/unknown),uncertainty}, examination_mode{is_examination,state_mutation_allowed:false}",
+      "meaning_difference": "Both make exam query read-only with hash equality; both use raw text. Eval allows ONLY evaluation mode; upstream also has practice mode and multiple query kinds. Status vocab differs: eval learner_outcome{accepted,abstain,unsupported,error} vs upstream cognitive_outcome{answer,abstain,unsupported,unknown,...}.",
+      "native_capability": "PARTIAL: controlled token/structure/semantic query callables validated; raw-English UNSUPPORTED by validated chain (R169-B: abstains/unsupported on raw ASDiv/MAWPS/SVAMP). No enforced read-only exam flag exists natively yet.",
+      "unimplemented_requirements": "Unified query envelope; read-only examination enforcement (state hash before==after) implemented natively; answer/abstain/unsupported/unknown taxonomy; raw-English front-end (honest unsupported/abstain until an approved language interface exists); HRL/independent evidence access preserved on language failure (no parser veto).",
+      "wire_compatible": false,
+      "genuine_incompatibility_vs_version_mismatch": "genuine: mode/kind vocab and status taxonomy differ; mechanical migration possible for envelope fields"
+    },
+    "save": {
+      "wire_eval": "payload{} (empty) -> {snapshot_id,state_hash,core_hash,arm_id,session_id,seed}",
+      "wire_upstream": "payload{snapshot_id,components:[L|W|P|C|S|TIER4|R12](min 1),journal_root_ref?,description?} -> state_hashes{before,after}, cognitive_outcome.status='saved'",
+      "meaning_difference": "Eval save = implicit full-state snapshot identified by returned ids. Upstream save = explicit component list for a unified multi-journal manifest.",
+      "native_capability": "AVAILABLE: per-stage journal()/save(path) validated per stage. NO unified snapshot manifest, canonical state hash, or isolation manifest.",
+      "unimplemented_requirements": "Unified multi-component manifest with SHA-256 per journal; canonical state-hash algorithm (jointly frozen); atomic snapshot.",
+      "wire_compatible": false,
+      "genuine_incompatibility_vs_version_mismatch": "partially genuine: component manifest vs implicit snapshot is a real semantic choice; field migration mechanical"
+    },
+    "reload": {
+      "wire_eval": "payload{snapshot_id} -> {identity_match(bool),state_hash,core_hash,arm_id,session_id}; mismatch => learner_outcome:'error', identity_match:false (no silent partial restore)",
+      "wire_upstream": "payload{snapshot_id,manifest?,verify_hashes,cold_process,components?} -> cognitive_outcome.status='reloaded', state_hashes",
+      "meaning_difference": "Both require identity verification and fail closed. Eval identity = (session,arm,seed,core) echo; upstream adds cold_process flag + manifest hash verification + component dependency order (L->W->P->C->S/Tier4; independent R12).",
+      "native_capability": "AVAILABLE: per-stage load() + R12 cold-reload child; R12R1/R169-A cold predictions equal hot. NO atomic multi-journal reload contract, no formal isolation contract.",
+      "unimplemented_requirements": "Atomic multi-journal reload with dependency validation; cold-process verification recorded; identity manifest.",
+      "wire_compatible": false,
+      "genuine_incompatibility_vs_version_mismatch": "mostly compatible in intent; wire fields differ (mechanical migration), cold_process/manifest are upstream-only extensions"
+    },
+    "inspect": {
+      "wire_eval": "payload{diagnostic_only:true(const),include:[allow-list: state_hash,core_hash,budgets_consumed,evidence_log,capability_flags,outcome_counts]} -> {diagnostic_only:true,state_hash_unchanged:true(const),diagnostics{}}",
+      "wire_upstream": "payload{scope:state_summary|conflicts|retractions|evidence_scope|schema_version,include_hashes?,diagnostic_only:true(const),component?} -> cognitive_outcome.status='inspected', diagnostics{}",
+      "meaning_difference": "Both diagnostic-only, non-mutating, allow-listed, no gold/scoring/weights. Eval uses an include allow-list; upstream uses a scope enum + optional component. Nearly aligned semantically.",
+      "native_capability": "PARTIAL: journal() introspection exists and was audited. NO dedicated diagnostic-only inspect callable, canonical hash, or redaction policy.",
+      "unimplemented_requirements": "Diagnostic-only inspect callable with canonical state hash + redaction; no semantic veto of HRL or independently available evidence.",
+      "wire_compatible": false,
+      "genuine_incompatibility_vs_version_mismatch": "closest to compatible; wire shape differs (include-list vs scope enum) - mechanical migration, semantic intent aligned"
+    }
+  },
+  "envelope_level": {
+    "eval": {"required": ["protocol", "version", "op", "request_id", "session_id", "arm_id", "seed", "budgets", "payload"],
+             "version_const": "0.1-draft", "protocol_const": "tril-nexus-educational-contract",
+             "budgets": ["max_teach_items", "max_observe_items", "max_feedback_items", "max_query_chars", "max_wall_seconds"],
+             "statuses": {"transport_status": ["ok", "transport_error"], "learner_outcome": ["accepted", "abstain", "unsupported", "error"]}},
+    "upstream": {"required": ["schema_version", "event_id", "operation", "architecture_baseline", "experiment_id", "learner_id", "run_id", "seed", "resource_budget", "payload"],
+                 "version_const": "tril-educational-interface/0.2-proposed",
+                 "resource_budget": ["max_steps", "max_wall_ms", "max_hrl_calls", "max_candidate_evaluations", "max_evidence_items"],
+                 "statuses": {"protocol_status": ["completed", "rejected_invalid_request", "error", "unsupported_operation"],
+                              "cognitive_outcome.status": ["answer", "abstain", "unsupported", "acquired", "consistent", "conflict", "retracted", "reset", "saved", "reloaded", "inspected", "unknown"]}},
+    "mechanical_migration_lossless_fields": {
+      "event_id<->request_id": "1:1 rename, but eval enforces uuid4 pattern; upstream minLength:1 - joint decision needed on id format",
+      "operation<->op": "1:1 rename, same 8-op enum",
+      "seed": "identical",
+      "session_id+arm_id": "upstream has no equivalent; closest is experiment_id+learner_id+run_id triple - NOT lossless, joint decision (isolation identity model)",
+      "budgets": "different unit sets; eval item-count budgets vs upstream step/wall/hrl/candidate/evidence budgets - superset merge possible but accounting semantics differ (offered vs consumed separately required by both)",
+      "version": "expected version mismatch: 0.1-draft vs 0.2-proposed consts; requires a single jointly agreed versioned envelope + profiles decision"
+    }
+  }
+}

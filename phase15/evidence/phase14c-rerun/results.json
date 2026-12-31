@@ -1,0 +1,273 @@
+{
+  "phase": "14C",
+  "protocol": "tril-nexus-educational-contract",
+  "protocol_version": "0.1-draft",
+  "date_utc": "2026-12-31",
+  "scope": "Evaluator-side draft protocol + conformance only. Mock transport is TEST TRANSPORT ONLY (not native cognition, not simulated learning). No held-out COGS gen/test, no exam gold, no upstream secrets accessed. Schemas are a negotiable draft, not a final API.",
+  "tiers": {
+    "syntax": "JSON Schema (Draft 2020-12, jsonschema lib) validation of fixtures",
+    "lifecycle": "mock-transport invariants (replay/isolation/read-only/identity/status)",
+    "learner-integrity": "SKIPPED - needs native adapter; not simulated"
+  },
+  "counts": {
+    "pass": 41,
+    "fail": 0,
+    "skipped": 1,
+    "total": 42
+  },
+  "results": [
+    {
+      "tier": "syntax",
+      "name": "valid/feedback.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "tier": "syntax",
+      "name": "valid/inspect.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "tier": "syntax",
+      "name": "valid/observe.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "tier": "syntax",
+      "name": "valid/query.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "tier": "syntax",
+      "name": "valid/reload.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "tier": "syntax",
+      "name": "valid/reset.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "tier": "syntax",
+      "name": "valid/save.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "tier": "syntax",
+      "name": "valid/teach.json",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "tier": "syntax",
+      "name": "negative/conflicting_duplicate_evidence.json",
+      "status": "PASS",
+      "detail": "syntax-valid (leakage must be caught at lifecycle tier)"
+    },
+    {
+      "tier": "syntax",
+      "name": "negative/cross_arm_state_leak.json",
+      "status": "PASS",
+      "detail": "syntax-valid (leakage must be caught at lifecycle tier)"
+    },
+    {
+      "tier": "syntax",
+      "name": "negative/invalid_request_id.json",
+      "status": "PASS",
+      "detail": "rejected: 'not-a-uuid' does not match '^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$'"
+    },
+    {
+      "tier": "syntax",
+      "name": "negative/leakage_nested_context_blob.json",
+      "status": "PASS",
+      "detail": "rejected: Additional properties are not allowed ('context_blob' was unexpected)"
+    },
+    {
+      "tier": "syntax",
+      "name": "negative/missing_evidence_feedback.json",
+      "status": "PASS",
+      "detail": "syntax-valid (leakage must be caught at lifecycle tier)"
+    },
+    {
+      "tier": "syntax",
+      "name": "negative/observe_with_annotation.json",
+      "status": "PASS",
+      "detail": "rejected: Additional properties are not allowed ('annotation' was unexpected)"
+    },
+    {
+      "tier": "syntax",
+      "name": "negative/query_text_carries_gold.json",
+      "status": "PASS",
+      "detail": "syntax-valid (leakage must be caught at lifecycle tier)"
+    },
+    {
+      "tier": "syntax",
+      "name": "negative/query_with_gold_lf_field.json",
+      "status": "PASS",
+      "detail": "rejected: Additional properties are not allowed ('gold_logical_form' was unexpected)"
+    },
+    {
+      "tier": "syntax",
+      "name": "negative/replay_request_id.json",
+      "status": "PASS",
+      "detail": "syntax-valid (leakage must be caught at lifecycle tier)"
+    },
+    {
+      "tier": "syntax",
+      "name": "negative/save_reload_identity_mismatch.json",
+      "status": "PASS",
+      "detail": "syntax-valid (leakage must be caught at lifecycle tier)"
+    },
+    {
+      "tier": "syntax",
+      "name": "negative/status_misattribution_response.json",
+      "status": "PASS",
+      "detail": "response-schema rejected misattributed status"
+    },
+    {
+      "tier": "syntax",
+      "name": "negative/surface_item_with_annotation.json",
+      "status": "PASS",
+      "detail": "rejected: {'annotation': {'logical_form': '(fly (def bird))', 'supervision': 'supplied_semantic_annotation'}, 'evidence_id': 'ev-0000000000000000000000000000000000000000000000000000000000000006', 'observable': 'A bird flies.', 'origin': 'public_dataset', 'type': 'surface_utterance'} should not be valid under {'required': ['annotation']}"
+    },
+    {
+      "tier": "syntax",
+      "name": "negative/unknown_field_teach.json",
+      "status": "PASS",
+      "detail": "rejected: Additional properties are not allowed ('notes' was unexpected)"
+    },
+    {
+      "tier": "syntax",
+      "name": "negative/unsupported_inspect_internals.json",
+      "status": "PASS",
+      "detail": "rejected: 'learner_internal_weights' is not one of ['state_hash', 'core_hash', 'budgets_consumed', 'evidence_log', 'capability_flags', 'outcome_counts']"
+    },
+    {
+      "tier": "syntax",
+      "name": "negative/wrong_seed_reset.json",
+      "status": "PASS",
+      "detail": "syntax-valid (leakage must be caught at lifecycle tier)"
+    },
+    {
+      "tier": "lifecycle",
+      "name": "reset_arm_A",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "tier": "lifecycle",
+      "name": "teach_accepted_counts",
+      "status": "PASS",
+      "detail": "{\"offered\": 2, \"consumed\": 2, \"rejected\": 0, \"rejected_evidence_ids\": [], \"state_hash\": \"0b07c9feb9768bc603c6a11d9925cb5dc916bf24cafce2a4a90d72a90fa6707b\", \"core_hash\": \"2a8d67f29b407f48f1316164f3e13e1b79f6b74649a286925e90b3eecbdad2f9\"}"
+    },
+    {
+      "tier": "lifecycle",
+      "name": "observe_accepted",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "tier": "lifecycle",
+      "name": "conflicting_duplicate_evidence",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "tier": "lifecycle",
+      "name": "feedback_valid_linked",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "tier": "lifecycle",
+      "name": "missing_evidence_feedback",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "tier": "lifecycle",
+      "name": "query_read_only_hash",
+      "status": "PASS",
+      "detail": "state hash unchanged across query"
+    },
+    {
+      "tier": "lifecycle",
+      "name": "query_response_schema",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "tier": "lifecycle",
+      "name": "query_text_gold_tripwire",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "tier": "lifecycle",
+      "name": "replay_detected",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "tier": "lifecycle",
+      "name": "cross_arm_isolation",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "tier": "lifecycle",
+      "name": "wrong_baseline_or_seed",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "tier": "lifecycle",
+      "name": "save_ok",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "tier": "lifecycle",
+      "name": "reload_same_arm_identity",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "tier": "lifecycle",
+      "name": "reload_identity_mismatch",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "tier": "lifecycle",
+      "name": "unsupported_capability",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "tier": "lifecycle",
+      "name": "status_taxonomy_separate",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "tier": "lifecycle",
+      "name": "inspect_diagnostic_only",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "tier": "learner-integrity",
+      "name": "native_learner_integrity_tests",
+      "status": "SKIPPED",
+      "detail": "Requires the native staged learner adapter requested from the maintainer (Discussion #6 #20951199/#20951927); not supplied, not simulated. Proposed: held-out transfer, false-accept on negative controls, justified abstention, contradictory-feedback revision, cold-restart retention, causal ablation."
+    }
+  ],
+  "caveat": "Schema validation enforces syntax/field structure only; it CANNOT detect semantic leakage inside allowed free-text fields. One such case (query_text_carries_gold) is syntax-valid and is caught only by the lifecycle tripwire - documented as a procedural control."
+}

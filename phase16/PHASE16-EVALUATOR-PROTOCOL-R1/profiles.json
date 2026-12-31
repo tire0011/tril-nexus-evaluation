@@ -1,0 +1,33 @@
+{
+  "experiment": "PHASE16-EVALUATOR-PROTOCOL-R1",
+  "purpose": "Evaluator-side protocol infrastructure only. Explicit, versioned profile selection. Unresolved joint-contract options are kept explicit and fail closed; nothing here silently adopts one option as the joint agreement.",
+  "active_profile": "phase14c-0.1-draft",
+  "profiles": {
+    "phase14c-0.1-draft": {
+      "status": "SUPPORTED",
+      "protocol": "tril-nexus-educational-contract",
+      "version": "0.1-draft",
+      "schemas": "../../phase14c/schemas",
+      "provenance": "clean pinned evaluator contract 0c8636b0fd1715235963206beb5262ac98781ff6 (research/phase14-contract-review), reused read-only",
+      "note": "Evaluator draft contract. Negotiable draft, not a final API. Mock/fixture success against this profile is PROTOCOL MECHANICS ONLY, never native cognition."
+    },
+    "upstream-0.2-proposed": {
+      "status": "NOT_SELECTABLE",
+      "reason": "Wire-incompatible envelope with phase14c-0.1-draft (Phase15 cross-validation: 17/17 envelope-level mismatches, expected). Selecting it here would silently pick one side of an unresolved joint decision.",
+      "provenance": "upstream NEXUS-170-DESIGN-A 8af5dcdc5e014924b52a9889bb3df8b45495b65d (read-only reference)"
+    },
+    "0.3-joint-proposed": {
+      "status": "UNRESOLVED_JOINT_DECISION",
+      "reason": "Phase15 reconciliation section 2 item 1 (single envelope + profiles[] vs versioned profiles) is NOT yet agreed with the owner. Fail closed until joint agreement; see PHASE16-EVALUATOR-PROTOCOL-IMPLEMENTATION.md 'Proposed policy markers'."
+    }
+  },
+  "unresolved_joint_decisions_kept_explicit": [
+    "envelope version/profile policy (single envelope + profiles[] vs versioned profiles)",
+    "identity model (session_id+arm_id vs experiment_id+learner_id+run_id)",
+    "budget units (item-count/wall-seconds vs steps/wall-ms/hrl-calls)",
+    "status taxonomy merge (transport_status+learner_outcome vs protocol_status+cognitive_outcome)",
+    "feedback conflict/retain/retract/abstain/reconsider policy",
+    "state-hash canonicalization freeze (SHA-256 over canonical JSON)",
+    "raw-English query interface (honestly unsupported/abstain until approved)"
+  ]
+}

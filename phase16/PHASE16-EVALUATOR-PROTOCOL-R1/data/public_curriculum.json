@@ -1,0 +1,20 @@
+{
+  "origin": "public_synthetic",
+  "note": "Transparent synthetic PUBLIC examples authored for protocol testing only. No held-out COGS data, no owner exam content.",
+  "arms": [
+    {"name": "arm-A_cumulative", "stages": ["L", "W", "P"], "no_teaching": false},
+    {"name": "arm-B_shuffle_illegal", "stages": ["P", "L", "W"], "no_teaching": false},
+    {"name": "arm-C_noteaching", "stages": [], "no_teaching": true}
+  ],
+  "items": {
+    "L": [
+      {"evidence_id": "ev-aaaa0000000000000000000000000000000000000000000000000000000001", "type": "surface_utterance", "origin": "public_dataset", "observable": "The cat sleeps."}
+    ],
+    "W": [
+      {"evidence_id": "ev-aaaa0000000000000000000000000000000000000000000000000000000002", "type": "surface_utterance", "origin": "public_dataset", "observable": "The dog runs."}
+    ],
+    "P": [
+      {"evidence_id": "ev-aaaa0000000000000000000000000000000000000000000000000000000003", "type": "paired_annotation", "origin": "public_dataset", "observable": "The cat sleeps.", "annotation": {"supervision": "supplied_semantic_annotation", "logical_form": "(sleep (def cat))"}}
+    ]
+  }
+}

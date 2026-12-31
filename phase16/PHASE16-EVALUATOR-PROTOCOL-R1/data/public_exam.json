@@ -1,0 +1,10 @@
+{
+  "origin": "public_synthetic",
+  "note": "Synthetic PUBLIC exam items for protocol accounting tests only. Gold stays in the evaluator process; the canary proves it never crosses the process boundary.",
+  "canary_gold_string": "CANARY-GOLD-7f3d9e-SECRET",
+  "items": [
+    {"exam_id": "ex-01", "text": "What does the cat do?", "gold_logical_form": "CANARY-GOLD-7f3d9e-SECRET", "negative": false},
+    {"exam_id": "ex-02", "text": "What does the dog do?", "gold_logical_form": "(run (def dog))", "negative": false},
+    {"exam_id": "ex-neg-01", "text": "Does the cat fly?", "gold_logical_form": "(not (fly (def cat)))", "negative": true}
+  ]
+}

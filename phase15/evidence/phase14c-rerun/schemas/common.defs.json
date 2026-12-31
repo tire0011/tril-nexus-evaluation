@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tril.local/phase14c/schemas/common.defs.json",
+  "title": "Phase 14C educational contract v0.1 (DRAFT, negotiable) - shared definitions",
+  "description": "Evaluator-side draft protocol definitions proposed in reply to Discussion #6 comments 20951199/20951927. These are PROPOSALS, not an accepted final API. JSON Schema enforces syntax and field structure only; it CANNOT detect semantic leakage (e.g. an answer hidden inside an allowed free-text field). Semantic-leakage controls are lifecycle/procedural, not schema-level.",
+  "$defs": {
+    "protocol_name": { "const": "tril-nexus-educational-contract" },
+    "protocol_version": { "const": "0.1-draft" },
+    "op": {
+      "enum": ["reset", "teach", "observe", "feedback", "query", "save", "reload", "inspect"]
+    },
+    "uuid4": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "request_id": { "$ref": "#/$defs/uuid4" },
+    "session_id": { "type": "string", "pattern": "^sess-[0-9a-f]{8,64}$" },
+    "arm_id": { "type": "string", "pattern": "^arm-[A-Za-z0-9_-]{1,32}$" },
+    "baseline_ref": { "type": "string", "pattern": "^base-[0-9a-f]{8,64}$" },
+    "snapshot_id": { "type": "string", "pattern": "^snap-[0-9a-f]{16,64}$" },
+    "evidence_id": { "type": "string", "pattern": "^ev-[0-9a-f]{8,64}$" },
+    "feedback_id": { "type": "string", "pattern": "^fb-[0-9a-f]{8,64}$" },
+    "seed": { "type": "integer", "minimum": 0 },
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "state_hash": { "$ref": "#/$defs/sha256" },
+    "core_hash": { "$ref": "#/$defs/sha256" },
+    "transport_status": {
+      "enum": ["ok", "transport_error"],
+      "description": "Transport-level outcome ONLY (did the message move and parse). Kept strictly separate from the learner outcome."
+    },
+    "learner_outcome": {
+      "enum": ["accepted", "abstain", "unsupported", "error"],
+      "description": "Learner/protocol-level outcome. accepted = a substantive learner response was produced; abstain = justified refusal (counted separately, never scored as correct); unsupported = capability not implemented (NOT an error); error = learner-side failure."
+    },
+    "budgets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["max_teach_items", "max_observe_items", "max_feedback_items", "max_query_chars", "max_wall_seconds"],
+      "properties": {
+        "max_teach_items": { "type": "integer", "minimum": 1 },
+        "max_observe_items": { "type": "integer", "minimum": 1 },
+        "max_feedback_items": { "type": "integer", "minimum": 1 },
+        "max_query_chars": { "type": "integer", "minimum": 1, "maximum": 100000 },
+        "max_wall_seconds": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "evidence_type": {
+      "enum": ["surface_utterance", "paired_annotation", "context_observation", "feedback_observation"]
+    },
+    "evidence_origin": {
+      "enum": ["public_dataset", "interaction", "evaluator_fixture", "owner_supplied"],
+      "description": "Origin is REQUIRED on every evidence item. evaluator_fixture items must never carry held-out gold."
+    },
+    "evidence_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["evidence_id", "type", "origin"],
+      "properties": {
+        "evidence_id": { "$ref": "#/$defs/evidence_id" },
+        "type": { "$ref": "#/$defs/evidence_type" },
+        "origin": { "$ref": "#/$defs/evidence_origin" }
+      }
+    },
+    "request_envelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["protocol", "version", "op", "request_id", "session_id", "arm_id", "seed", "budgets", "payload"],
+      "properties": {
+        "protocol": { "$ref": "#/$defs/protocol_name" },
+        "version": { "$ref": "#/$defs/protocol_version" },
+        "op": { "$ref": "#/$defs/op" },
+        "request_id": { "$ref": "#/$defs/request_id" },
+        "session_id": { "$ref": "#/$defs/session_id" },
+        "arm_id": { "$ref": "#/$defs/arm_id" },
+        "seed": { "$ref": "#/$defs/seed" },
+        "budgets": { "$ref": "#/$defs/budgets" },
+        "payload": { "type": "object" }
+      }
+    },
+    "response_envelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["protocol", "version", "op", "request_id", "transport_status", "learner_outcome", "payload"],
+      "properties": {
+        "protocol": { "$ref": "#/$defs/protocol_name" },
+        "version": { "$ref": "#/$defs/protocol_version" },
+        "op": { "$ref": "#/$defs/op" },
+        "request_id": { "$ref": "#/$defs/request_id", "description": "Must echo the request request_id (replay/echo check)." },
+        "transport_status": { "$ref": "#/$defs/transport_status" },
+        "learner_outcome": { "$ref": "#/$defs/learner_outcome" },
+        "payload": { "type": "object" }
+      }
+    }
+  }
+}
