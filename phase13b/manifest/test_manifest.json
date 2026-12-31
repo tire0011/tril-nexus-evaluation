@@ -1,0 +1,12 @@
+{
+  "schema": "phase13f.manifest.v1",
+  "frozen_at": "2026-12-30T18:40Z",
+  "frozen_by": "evaluator via sha256sum BEFORE any harness execution",
+  "files": {
+    "phase13f_fixtures.json": "4a1dbb1db2b744cdb4fe57043a86ce0caa12c3954248e3339994a1fbbdf41da9",
+    "phase13f_harness.py": "97348890ee2a8e1a10d0646903591d6832d80d4324d40f8f8373987757a44947"
+  },
+  "python": "3.14.0",
+  "python_executable": "<PYTHON_EXE> (any Python 3.10+; executed with Python 3.14.0)",
+  "note": "Frozen prior to execution. Harness verifies the fixtures SHA256 at startup and records the comparison; expected outputs live only in this evaluator repository."
+}

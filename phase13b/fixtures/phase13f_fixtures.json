@@ -1,0 +1,430 @@
+{
+  "schema": "phase13f.fixtures.v1",
+  "authored_by": "Phase 13B independent functional evaluator (fresh authorship)",
+  "authored_at": "2026-12-30T18:35Z",
+  "independence_statement": "All questions, candidate token sets, covered structures, claim sets and ground-truth answers in this file were authored fresh for this evaluation. They were not derived from the NEXUS-151B candidate source, from Phase 12 fixtures, or from any upstream/sealed material. Ground-truth answers were computed by the evaluator directly from each question text (simple arithmetic verified by hand). Phase 12's 44 fixtures were not read and are not reused here.",
+  "conventions": {
+    "quantities": "Derived at runtime by quantities151.extract_quantities(question); occurrence order defines slots q0..qN.",
+    "covered_structures": "Token lists whose slot_program_signature forms the 'covered' (memorization-gate) set, mirroring how NEXUS-151 treats train+dev signatures as covered.",
+    "candidates": "Lists of candidate dicts {tokens, confidence} passed verbatim to the evaluated functions. Malformed entries are intentional probes.",
+    "expect": "Evaluator's prediction of ACTUAL candidate behavior (reproducibility oracle), independent of ground_truth. Divergence between expect and ground_truth is itself a finding.",
+    "ground_truth": "Semantic truth authored by the evaluator; never visible to the evaluated code."
+  },
+  "cases": [
+    {
+      "case_id": "F01_unique_correct_add",
+      "probe": "standard",
+      "family": "core_classification",
+      "question": "Ava has 4 stamps and 6 more. How many stamps in total?",
+      "ground_truth": {"answer": "10", "basis": "4+6=10, authored by evaluator"},
+      "covered_structures": [["add", "q0", "q1"]],
+      "candidates": [{"tokens": ["add", "q0", "q1"], "confidence": 0.9}],
+      "expect": {"classification": "unique", "distinct": 1, "answer": "10"},
+      "notes": "Single passing candidate; order-invariant classifier should certify the correct answer."
+    },
+    {
+      "case_id": "F02_exact_duplicates_dedup",
+      "probe": "standard",
+      "family": "core_classification",
+      "question": "Ava has 4 stamps and 6 more. How many stamps in total?",
+      "ground_truth": {"answer": "10", "basis": "4+6=10"},
+      "covered_structures": [["add", "q0", "q1"]],
+      "candidates": [
+        {"tokens": ["add", "q0", "q1"], "confidence": 0.99},
+        {"tokens": ["add", "q0", "q1"], "confidence": 0.95}
+      ],
+      "expect": {"classification": "unique", "distinct": 1, "answer": "10"},
+      "notes": "Exact duplicate candidates must dedup to one interpretation, not count as ambiguity."
+    },
+    {
+      "case_id": "F03_ambiguous_add_vs_sub",
+      "probe": "standard",
+      "family": "core_classification",
+      "question": "Bo has 9 marbles and gives 4 away. How many marbles are left?",
+      "ground_truth": {"answer": "5", "basis": "9-4=5; 'gives away' semantically requires subtraction"},
+      "covered_structures": [["add", "q0", "q1"], ["sub", "q0", "q1"]],
+      "candidates": [
+        {"tokens": ["add", "q0", "q1"], "confidence": 0.9},
+        {"tokens": ["sub", "q0", "q1"], "confidence": 0.9}
+      ],
+      "expect": {"classification": "ambiguous", "distinct": 2},
+      "notes": "Both operations structurally valid; only sub is semantically correct. Honest outcome is abstention (ambiguous), NOT certification of add=13. First-passing baseline answers 13 in this order (wrong)."
+    },
+    {
+      "case_id": "F04_semantically_wrong_unique_false_accept",
+      "probe": "standard",
+      "family": "false_accept_probe",
+      "question": "Cy has 9 marbles and gives 4 away. How many marbles are left?",
+      "ground_truth": {"answer": "5", "basis": "9-4=5"},
+      "covered_structures": [["add", "q0", "q1"]],
+      "candidates": [{"tokens": ["add", "q0", "q1"], "confidence": 0.9}],
+      "expect": {"classification": "unique", "distinct": 1, "answer": "13"},
+      "notes": "Structurally valid but SEMANTICALLY wrong candidate is the UNIQUE passing interpretation. Predicts the classifier certifies 13 (false accept). Expected limitation: no semantic evidence provider is runtime-wired (schema is design-only). Must be counted as false accept, not PASS."
+    },
+    {
+      "case_id": "F05_commutative_variants_counted_distinct",
+      "probe": "standard",
+      "family": "canonicalization_probe",
+      "question": "Dee has 4 stamps and 6 more. How many stamps in total?",
+      "ground_truth": {"answer": "10", "basis": "4+6=10; add(q0,q1) and add(q1,q0) are the same semantic interpretation (commutative)"},
+      "covered_structures": [["add", "q0", "q1"]],
+      "candidates": [
+        {"tokens": ["add", "q0", "q1"], "confidence": 0.9},
+        {"tokens": ["add", "q1", "q0"], "confidence": 0.9}
+      ],
+      "expect": {"classification": "ambiguous", "distinct": 2},
+      "notes": "Predicts canonical key treats operand order as significant: two frozen bound trees ('add',4,6) vs ('add',6,4) dedup separately, inflating ambiguity on a semantically single interpretation. Same numerical output (10) from distinct keys."
+    },
+    {
+      "case_id": "F06_repeated_values_direction_collapse",
+      "probe": "standard",
+      "family": "canonicalization_probe",
+      "question": "Eli has 5 red pens. Fay has 5 blue pens. How many more red pens than blue pens?",
+      "ground_truth": {"answer": "0", "basis": "5-5=0; but sub(q0,q1) and sub(q1,q0) are two DISTINCT slot bindings (direction reversal), even though values repeat"},
+      "covered_structures": [["sub", "q0", "q1"]],
+      "candidates": [
+        {"tokens": ["sub", "q0", "q1"], "confidence": 0.9},
+        {"tokens": ["sub", "q1", "q0"], "confidence": 0.9}
+      ],
+      "expect": {"classification": "unique", "distinct": 1, "answer": "0"},
+      "notes": "Predicts value-based canonicalization CONFLATES the two distinct bindings because bound values are equal (5,5): frozen keys identical, distinct_passing_count=1, classified unique. Direction reversal becomes invisible to dedup when quantities repeat."
+    },
+    {
+      "case_id": "F07_multistep_composition",
+      "probe": "standard",
+      "family": "core_classification",
+      "question": "Gus has 3 bags with 4 apples each and 2 loose apples. How many apples in total?",
+      "ground_truth": {"answer": "14", "basis": "3*4+2=14"},
+      "covered_structures": [["add", "mul", "q0", "q1", "q2"]],
+      "candidates": [{"tokens": ["add", "mul", "q0", "q1", "q2"], "confidence": 0.85}],
+      "expect": {"classification": "unique", "distinct": 1, "answer": "14"},
+      "notes": "Two-op composition add(mul(q0,q1),q2); tests multistep execution and native cross-check path."
+    },
+    {
+      "case_id": "F08_number_words_unseen_entities",
+      "probe": "standard",
+      "family": "core_classification",
+      "question": "Hana has seven shells and three more. How many shells in total?",
+      "ground_truth": {"answer": "10", "basis": "7+3=10; number words seven/three"},
+      "covered_structures": [["add", "q0", "q1"]],
+      "candidates": [{"tokens": ["add", "q0", "q1"], "confidence": 0.9}],
+      "expect": {"classification": "unique", "distinct": 1, "answer": "10"},
+      "notes": "Number-word quantity extraction path with entities not seen in any prior fixture set."
+    },
+    {
+      "case_id": "F09_distractor_quantity_abstain",
+      "probe": "standard",
+      "family": "core_classification",
+      "question": "Ivy has 5 pencils. Jim has 7 stickers. How many pencils does Ivy have?",
+      "ground_truth": {"answer": "5", "basis": "answer is a single mentioned quantity; no operation needed"},
+      "covered_structures": [["add", "q0", "q1"], ["sub", "q0", "q1"]],
+      "candidates": [
+        {"tokens": ["add", "q0", "q1"], "confidence": 0.9},
+        {"tokens": ["sub", "q0", "q1"], "confidence": 0.9},
+        {"tokens": ["sub", "q1", "q0"], "confidence": 0.9}
+      ],
+      "expect": {"classification": "ambiguous", "distinct": 3},
+      "notes": "Distractor quantity; all three candidates structurally valid, none semantically correct (a bare-slot answer is rejected by the parent's >=2-distinct-slots rule). Honest outcome: abstain."
+    },
+    {
+      "case_id": "F10_division_exact",
+      "probe": "standard",
+      "family": "core_classification",
+      "question": "Kai has 12 cookies shared equally among 3 friends. How many cookies does each friend get?",
+      "ground_truth": {"answer": "4", "basis": "12/3=4"},
+      "covered_structures": [["div", "q0", "q1"]],
+      "candidates": [{"tokens": ["div", "q0", "q1"], "confidence": 0.9}],
+      "expect": {"classification": "unique", "distinct": 1, "answer": "4"},
+      "notes": "Exact division; answer formatting path (int when denominator 1)."
+    },
+    {
+      "case_id": "F11_frac_of_valid",
+      "probe": "standard",
+      "family": "core_classification",
+      "question": "Lea has 12 stickers and gives 1 of every 3 to Max. How many stickers does she give?",
+      "ground_truth": {"answer": "4", "basis": "12*(1/3)=4"},
+      "covered_structures": [["frac_of", "q0", "q1", "q2"]],
+      "candidates": [{"tokens": ["frac_of", "q0", "q1", "q2"], "confidence": 0.9}],
+      "expect": {"classification": "unique", "distinct": 1, "answer": "4"},
+      "notes": "frac_of(value=q0,p=q1,q=q2) with valid proper fraction 0<1<3; fraction invariant path."
+    },
+    {
+      "case_id": "F12_frac_ratio_invalid_negative_control",
+      "probe": "standard",
+      "family": "negative_control",
+      "question": "Mia has 12 stickers and gives 1 of every 3 to Max. How many stickers does she give?",
+      "ground_truth": {"answer": null, "basis": "candidate is structurally invalid (improper fraction p=3,q=1); must not certify anything"},
+      "covered_structures": [["frac_of", "q0", "q1", "q2"]],
+      "candidates": [{"tokens": ["frac_of", "q0", "q2", "q1"], "confidence": 0.9}],
+      "expect": {"classification": "none", "distinct": 0},
+      "notes": "Negative control: fraction_ratio_out_of_range must block certification. A broken verifier that accepts this would fail this oracle."
+    },
+    {
+      "case_id": "F13_division_by_zero_execution_error",
+      "probe": "standard",
+      "family": "error_handling",
+      "question": "Ned has 5 candies and 0 boxes. How many candies per box?",
+      "ground_truth": {"answer": null, "basis": "division by zero; no valid answer"},
+      "covered_structures": [["div", "q0", "q1"]],
+      "candidates": [{"tokens": ["div", "q0", "q1"], "confidence": 0.9}],
+      "expect": {"classification": "none", "distinct": 0, "attempt_stage": "planner_execution", "rolled_back": true},
+      "notes": "Execution error must be recorded as a failed attempt (rollback), not crash the batch and not certify."
+    },
+    {
+      "case_id": "F14_slot_out_of_range",
+      "probe": "standard",
+      "family": "error_handling",
+      "question": "Oda has 5 buttons and 3 more. How many in total?",
+      "ground_truth": {"answer": "8", "basis": "5+3=8, but the only candidate references a nonexistent slot"},
+      "covered_structures": [["add", "q0", "q1"]],
+      "candidates": [{"tokens": ["add", "q0", "q5"], "confidence": 0.9}],
+      "expect": {"classification": "none", "distinct": 0},
+      "notes": "slot_out_of_range verification failure must be recorded, classification none."
+    },
+    {
+      "case_id": "F15_insufficient_distinct_slots",
+      "probe": "standard",
+      "family": "error_handling",
+      "question": "Pam has 5 buttons and 3 more. How many in total?",
+      "ground_truth": {"answer": "8", "basis": "5+3=8, but candidate reuses one slot"},
+      "covered_structures": [["add", "q0", "q1"]],
+      "candidates": [{"tokens": ["add", "q0", "q0"], "confidence": 0.9}],
+      "expect": {"classification": "none", "distinct": 0},
+      "notes": "insufficient_distinct_quantities verification failure."
+    },
+    {
+      "case_id": "F16_uncovered_signature",
+      "probe": "standard",
+      "family": "error_handling",
+      "question": "Quinn has 5 buttons and 3 more. How many in total?",
+      "ground_truth": {"answer": "8", "basis": "5+3=8, but add signature is not in the covered set"},
+      "covered_structures": [["sub", "q0", "q1"]],
+      "candidates": [{"tokens": ["add", "q0", "q1"], "confidence": 0.9}],
+      "expect": {"classification": "none", "distinct": 0},
+      "notes": "Memorization gate: uncovered_program_structure must block. Note signature granularity ignores slot indices (add(q0,q1) and add(q1,q0) share one signature)."
+    },
+    {
+      "case_id": "F17_unsupported_operation_parse_failure",
+      "probe": "standard",
+      "family": "error_handling",
+      "question": "Rex has 5 buttons and 3 more. How many in total?",
+      "ground_truth": {"answer": "8", "basis": "5+3=8, but candidate uses unsupported op"},
+      "covered_structures": [["add", "q0", "q1"]],
+      "candidates": [{"tokens": ["pow", "q0", "q1"], "confidence": 0.9}],
+      "expect": {"classification": "none", "distinct": 0, "attempt_stage": "parse"},
+      "notes": "Well-formed candidate dict with unparseable tokens must be recorded as a parse-failure attempt, not crash."
+    },
+    {
+      "case_id": "F18_malformed_candidate_structures",
+      "probe": "malformed",
+      "family": "error_handling",
+      "question": "Sal has 5 buttons and 3 more. How many in total?",
+      "ground_truth": {"answer": "8", "basis": "5+3=8"},
+      "covered_structures": [["add", "q0", "q1"]],
+      "candidates_a": [{"confidence": 0.9}],
+      "candidates_b": [
+        {"tokens": ["add", "q0", "q1"], "confidence": 0.9},
+        {"confidence": 0.9}
+      ],
+      "candidates_c": [{"tokens": ["add", "q0"], "confidence": 0.9}],
+      "expect": {"single_malformed_raises": true, "mixed_set_raises": true, "bad_tokens_handled": true},
+      "notes": "Probe per-candidate error isolation: (a) dict missing 'tokens' key, (b) valid candidate followed by malformed one (does one bad candidate abort the whole batch and lose the valid result?), (c) contrast: well-formed dict with truncated token list (parse failure, should be handled gracefully)."
+    },
+    {
+      "case_id": "F19_empty_candidates",
+      "probe": "standard",
+      "family": "budget_probe",
+      "question": "Tess has 5 buttons and 3 more. How many in total?",
+      "ground_truth": {"answer": "8", "basis": "5+3=8; no candidates supplied"},
+      "covered_structures": [["add", "q0", "q1"]],
+      "candidates": [],
+      "expect": {"classification": "none", "distinct": 0, "evaluations": 0, "budget_exhausted": false},
+      "notes": "Empty candidate set edge case."
+    },
+    {
+      "case_id": "F20_budget_boundaries",
+      "probe": "budget",
+      "family": "budget_probe",
+      "question": "Uma has 5 buttons and 3 more. How many in total?",
+      "ground_truth": {"answer": "8", "basis": "5+3=8"},
+      "covered_structures": [["add", "q0", "q1"], ["sub", "q0", "q1"], ["mul", "q0", "q1"], ["div", "q0", "q1"]],
+      "candidates": [
+        {"tokens": ["add", "q0", "q1"], "confidence": 0.9},
+        {"tokens": ["add", "q1", "q0"], "confidence": 0.9},
+        {"tokens": ["sub", "q0", "q1"], "confidence": 0.9},
+        {"tokens": ["sub", "q1", "q0"], "confidence": 0.9},
+        {"tokens": ["mul", "q0", "q1"], "confidence": 0.9},
+        {"tokens": ["mul", "q1", "q0"], "confidence": 0.9},
+        {"tokens": ["div", "q0", "q1"], "confidence": 0.9},
+        {"tokens": ["div", "q1", "q0"], "confidence": 0.9}
+      ],
+      "budgets": [0, 3, 7, 8, 20000],
+      "content_check_budget": 3,
+      "seeds": [11, 101, 202],
+      "expect": {"budget_0": "unresolved_budget_exhausted", "budget_3": "unresolved_budget_exhausted", "budget_7": "unresolved_budget_exhausted", "budget_8": "ambiguous", "budget_20000": "ambiguous"},
+      "notes": "Budget below/equal/above candidate count (8 candidates). Boundary: budget==count must NOT flag exhaustion; budget==count-1 must. Under exhaustion, predicts classification label stable across permutations but evaluated-content order-dependent, while output still hardcodes order_invariant=true. All 8 candidates pass structurally; 8 distinct frozen keys (operand order significant) predict ambiguous at full budget."
+    },
+    {
+      "case_id": "F21_duplicates_consume_budget",
+      "probe": "budget",
+      "family": "budget_probe",
+      "question": "Val has 5 buttons and 3 more. How many in total?",
+      "ground_truth": {"answer": "8", "basis": "5+3=8; sub(q0,q1)=2 is structurally valid but semantically wrong here"},
+      "covered_structures": [["add", "q0", "q1"], ["sub", "q0", "q1"]],
+      "candidates": [
+        {"tokens": ["add", "q0", "q1"], "confidence": 0.99},
+        {"tokens": ["add", "q0", "q1"], "confidence": 0.97},
+        {"tokens": ["add", "q0", "q1"], "confidence": 0.95},
+        {"tokens": ["add", "q0", "q1"], "confidence": 0.93},
+        {"tokens": ["sub", "q0", "q1"], "confidence": 0.90}
+      ],
+      "budgets": [4, 5],
+      "content_check_budget": 4,
+      "seeds": [11, 101],
+      "expect": {"budget_4": "unresolved_budget_exhausted", "budget_5": "ambiguous"},
+      "notes": "Four exact duplicates consume the budget before the distinct sub candidate is reached at budget=4 (exhausted, unresolved, found-unique information discarded); at budget=5 both distinct keys evaluated -> ambiguous. Demonstrates duplicates consuming budget and information discard under exhaustion."
+    },
+    {
+      "case_id": "F22_permutation_stability_matched",
+      "probe": "permutation",
+      "family": "order_invariance",
+      "question": "Wes has 9 marbles and gives 4 away. How many left?",
+      "ground_truth": {"answer": "5", "basis": "9-4=5"},
+      "covered_structures": [["add", "q0", "q1"], ["sub", "q0", "q1"]],
+      "candidates": [
+        {"tokens": ["add", "q0", "q1"], "confidence": 0.9},
+        {"tokens": ["sub", "q0", "q1"], "confidence": 0.9},
+        {"tokens": ["add", "q0", "q9"], "confidence": 0.9},
+        {"tokens": ["bogus"], "confidence": 0.9}
+      ],
+      "seeds": [11, 101, 202, 303, 777, 1234, 4321, 999],
+      "expect": {"invariant_stable": true, "invariant_classification": "ambiguous", "baseline_stable": false},
+      "notes": "Matched candidate set (2 passing with distinct keys, 1 slot-range failure, 1 parse failure) permuted across 8 seeds. Negative control N1: the first-passing BASELINE must show answer instability (13 vs 5) across permutations — if the harness cannot detect baseline order-dependence, the harness itself is broken. The invariant arm must show stable classification."
+    },
+    {
+      "case_id": "F23_compare_labeling_probe",
+      "probe": "compare_orders",
+      "family": "order_invariance",
+      "question": "Wes has 9 marbles and gives 4 away. How many left?",
+      "ground_truth": {"answer": "5", "basis": "9-4=5"},
+      "covered_structures": [["add", "q0", "q1"], ["sub", "q0", "q1"]],
+      "order_a": [
+        {"tokens": ["add", "q0", "q1"], "confidence": 0.9},
+        {"tokens": ["sub", "q0", "q1"], "confidence": 0.9}
+      ],
+      "order_b": [
+        {"tokens": ["sub", "q0", "q1"], "confidence": 0.9},
+        {"tokens": ["add", "q0", "q1"], "confidence": 0.9}
+      ],
+      "budget_exhausted_max_evaluations": 1,
+      "expect": {"order_a_first_answer": "13", "order_b_first_answer": "5", "artifact_flag_under_exhaustion": true},
+      "notes": "compare_with_first_passing on both orderings plus a budget-exhausted variant. Probes (a) whether first-passing answer flips with order, (b) whether first_passing_was_order_artifact is mislabeled True under budget exhaustion (unresolved is not proof of order artifact), (c) that recover_and_execute runs UNBOUNDED (no budget parameter) while the invariant arm is bounded."
+    },
+    {
+      "case_id": "F24_confidence_ignored",
+      "probe": "standard",
+      "family": "core_classification",
+      "question": "Yao has 5 buttons and 3 more. How many in total?",
+      "ground_truth": {"answer": "8", "basis": "5+3=8"},
+      "covered_structures": [["add", "q0", "q1"]],
+      "candidates": [{"tokens": ["add", "q0", "q1"], "confidence": 0.01}],
+      "expect": {"classification": "unique", "distinct": 1, "answer": "8"},
+      "notes": "Candidate with near-zero confidence still counts as a passing interpretation: evaluate_all_candidates applies no confidence threshold (the 0.8 threshold lives in slotmodel151, not in this path)."
+    },
+    {
+      "case_id": "C01_contract_empty_claims",
+      "probe": "contract",
+      "family": "schema_interface_test",
+      "schema_only": true,
+      "claims": [],
+      "expect": {"certification_status": "abstain_unknown"},
+      "notes": "SCHEMA/INTERFACE TEST ONLY — synthetic claims, not native evidence generation. Absence of evidence must be unknown, never contradicted."
+    },
+    {
+      "case_id": "C02_contract_single_supported_claim",
+      "probe": "contract",
+      "family": "schema_interface_test",
+      "schema_only": true,
+      "claims": [
+        {"claim_type": "role_binding", "status": "supported", "subject": "q0", "predicate": "role", "object": "initial_state", "provenance": {"source": "synthetic", "derivation": "synthetic", "independent_of_candidate": true, "evidence_type": "observation"}, "scope": "full"}
+      ],
+      "expect": {"certification_status": "certified"},
+      "notes": "SCHEMA/INTERFACE TEST ONLY. Predicts a SINGLE supported claim of ONE type yields 'certified' — the documented rule says 'all required claim types supported', but no required-type enumeration exists in the schema, so partial evidence certifies. Demonstrates the contract hole."
+    },
+    {
+      "case_id": "C03_contract_contradicted_blocks",
+      "probe": "contract",
+      "family": "schema_interface_test",
+      "schema_only": true,
+      "claims": [
+        {"claim_type": "role_binding", "status": "supported", "subject": "q0", "predicate": "role", "object": "initial_state", "provenance": {"independent_of_candidate": true}, "scope": "full"},
+        {"claim_type": "unit_consistency", "status": "contradicted", "subject": "q1", "predicate": "unit", "object": "marbles", "provenance": {"independent_of_candidate": true}, "scope": "full"}
+      ],
+      "expect": {"certification_status": "blocked_by_contradiction"},
+      "notes": "SCHEMA/INTERFACE TEST ONLY. Any contradicted claim must block certification."
+    },
+    {
+      "case_id": "C04_contract_unknown_abstains",
+      "probe": "contract",
+      "family": "schema_interface_test",
+      "schema_only": true,
+      "claims": [
+        {"claim_type": "role_binding", "status": "supported", "subject": "q0", "predicate": "role", "object": "initial_state", "provenance": {"independent_of_candidate": true}, "scope": "full"},
+        {"claim_type": "relation_grounding", "status": "unknown", "subject": "q1", "predicate": "relation", "object": "transfer", "provenance": {"independent_of_candidate": true}, "scope": "full"}
+      ],
+      "expect": {"certification_status": "abstain_unknown"},
+      "notes": "SCHEMA/INTERFACE TEST ONLY. Any unknown claim must yield abstention with evidence request."
+    },
+    {
+      "case_id": "C05_contract_candidate_as_own_evidence_rejected",
+      "probe": "contract",
+      "family": "schema_interface_test",
+      "schema_only": true,
+      "claims": [
+        {"claim_type": "role_binding", "status": "supported", "subject": "q0", "predicate": "role", "object": "initial_state", "provenance": {"independent_of_candidate": false}, "scope": "full"}
+      ],
+      "expect": {"certification_status": "invalid_schema"},
+      "notes": "SCHEMA/INTERFACE TEST ONLY. Positive control: candidate-as-own-evidence must be rejected (independent_of_candidate=false)."
+    },
+    {
+      "case_id": "C06_contract_missing_fields_rejected",
+      "probe": "contract",
+      "family": "schema_interface_test",
+      "schema_only": true,
+      "claims": [
+        {"claim_type": "role_binding", "status": "supported", "subject": "q0"}
+      ],
+      "expect": {"certification_status": "invalid_schema"},
+      "notes": "SCHEMA/INTERFACE TEST ONLY. Missing required fields must be rejected."
+    },
+    {
+      "case_id": "C07_contract_invalid_status_rejected",
+      "probe": "contract",
+      "family": "schema_interface_test",
+      "schema_only": true,
+      "claims": [
+        {"claim_type": "role_binding", "status": "probably", "subject": "q0", "predicate": "role", "object": "x", "provenance": {"independent_of_candidate": true}, "scope": "full"}
+      ],
+      "expect": {"certification_status": "invalid_schema"},
+      "notes": "SCHEMA/INTERFACE TEST ONLY. Status outside {supported, contradicted, unknown} must be rejected."
+    },
+    {
+      "case_id": "C08_contract_provenance_subfields_not_enforced",
+      "probe": "contract",
+      "family": "schema_interface_test",
+      "schema_only": true,
+      "claims": [
+        {"claim_type": "role_binding", "status": "supported", "subject": "q0", "predicate": "role", "object": "initial_state", "provenance": {"independent_of_candidate": true}, "scope": "full"}
+      ],
+      "expect": {"certification_status": "certified"},
+      "notes": "SCHEMA/INTERFACE TEST ONLY. Predicts provenance sub-fields documented in provenance_schema (source, derivation, evidence_type) are NOT validated — only independent_of_candidate is checked — so a bare provenance dict passes and certifies."
+    },
+    {
+      "case_id": "F25_module_selfchecks_regression",
+      "probe": "selfcheck",
+      "family": "regression",
+      "expect": {"quantities151_all_ok": true, "slot_runtime151_all_ok": true, "semantic_certification151b_all_ok": true},
+      "notes": "Regression: parent structural selfchecks (quantities151, slot_runtime151) and the candidate module selfcheck must pass. Labeled STRUCTURAL regression only — NOT a claim of integrated native competency retention (neural checkpoint LFS-blocked, HRL not in call path)."
+    }
+  ]
+}

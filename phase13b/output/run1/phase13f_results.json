@@ -1,0 +1,3308 @@
+{
+  "schema": "phase13f.results.v1",
+  "harness_version": "phase13f.harness.v1",
+  "generated_at": "2026-12-30T18:37:18Z",
+  "environment": {
+    "python_executable": "<PYTHON_EXE>",
+    "python_version": "3.14.0 (tags/v3.14.0:ebf955d, Oct  7 2025, 10:15:03) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "win32",
+    "fork_root_env": "<FORK_ROOT>",
+    "bytecode_writes_disabled": true,
+    "worker_timeout_s": 60,
+    "ram_instrumented": false,
+    "ram_note": "RAM not instrumented (no new dependencies allowed); wall-clock per case recorded instead."
+  },
+  "manifest_check": {
+    "manifest_present": true,
+    "manifest_schema": "phase13f.manifest.v1",
+    "frozen_at": "2026-12-30T18:40Z",
+    "recorded_fixtures_sha256": "4a1dbb1db2b744cdb4fe57043a86ce0caa12c3954248e3339994a1fbbdf41da9",
+    "actual_fixtures_sha256": "4a1dbb1db2b744cdb4fe57043a86ce0caa12c3954248e3339994a1fbbdf41da9",
+    "fixtures_hash_match": true
+  },
+  "fixtures_sha256": "4a1dbb1db2b744cdb4fe57043a86ce0caa12c3954248e3339994a1fbbdf41da9",
+  "harness_sha256": "97348890ee2a8e1a10d0646903591d6832d80d4324d40f8f8373987757a44947",
+  "module_provenance": [
+    {
+      "module": "quantities151",
+      "path": "<FORK_ROOT>\\NEXUS-151\\quantities151.py",
+      "sha256": "0e51a929fb45d39b9ab278fb5d6f2aa6ba93c885a9c6104a8f197dd20223b74b"
+    },
+    {
+      "module": "slot_runtime151",
+      "path": "<FORK_ROOT>\\NEXUS-151\\slot_runtime151.py",
+      "sha256": "8a215588d1fa782c472b69223892a46be7333a0bfa7bfd753c9e72808db44ca3"
+    },
+    {
+      "module": "semantic_certification151b",
+      "path": "<FORK_ROOT>\\NEXUS-151B\\semantic_certification151b.py",
+      "sha256": "a488c20bd0530cdcdfc68ce43229bce42a42453e3c707e2edfa961533cf75b66"
+    },
+    {
+      "module": "math_runtime149b",
+      "path": "<FORK_ROOT>\\NEXUS-149BR1\\math_runtime149b.py",
+      "sha256": "a0decd4ba915499aa19fd4e21e5342c33fd328be92195444b46585acdb65dd50"
+    }
+  ],
+  "total_wall_s": 4.892,
+  "metrics": {
+    "standard_cases": {
+      "total": 19,
+      "classification_distribution": {
+        "unique": 9,
+        "ambiguous": 3,
+        "none": 7
+      },
+      "abstain_count": 10,
+      "coverage_unique_over_total": 0.4737,
+      "unique_with_ground_truth": 9,
+      "unique_correct": 8,
+      "certification_precision_on_unique": 0.8889,
+      "false_accept_case_ids": [
+        "F04_semantically_wrong_unique_false_accept"
+      ],
+      "false_accept_rate_on_unique_with_gt": 0.1111
+    },
+    "permutation_cases": [
+      {
+        "case_id": "F22_permutation_stability_matched",
+        "invariant_stable": true,
+        "baseline_stable": false,
+        "baseline_distinct_answers": [
+          "13",
+          "5"
+        ],
+        "n_seeds": 8
+      }
+    ],
+    "budget_cases": [
+      {
+        "case_id": "F20_budget_boundaries",
+        "budget_table": [
+          {
+            "budget": 0,
+            "classification": "unresolved_budget_exhausted",
+            "evaluations": 0,
+            "budget_exhausted": true,
+            "distinct_passing_count": 0,
+            "order_invariant_flag": true
+          },
+          {
+            "budget": 3,
+            "classification": "unresolved_budget_exhausted",
+            "evaluations": 3,
+            "budget_exhausted": true,
+            "distinct_passing_count": 3,
+            "order_invariant_flag": true
+          },
+          {
+            "budget": 7,
+            "classification": "unresolved_budget_exhausted",
+            "evaluations": 7,
+            "budget_exhausted": true,
+            "distinct_passing_count": 7,
+            "order_invariant_flag": true
+          },
+          {
+            "budget": 8,
+            "classification": "ambiguous",
+            "evaluations": 8,
+            "budget_exhausted": false,
+            "distinct_passing_count": 8,
+            "order_invariant_flag": true
+          },
+          {
+            "budget": 20000,
+            "classification": "ambiguous",
+            "evaluations": 8,
+            "budget_exhausted": false,
+            "distinct_passing_count": 8,
+            "order_invariant_flag": true
+          }
+        ]
+      },
+      {
+        "case_id": "F21_duplicates_consume_budget",
+        "budget_table": [
+          {
+            "budget": 4,
+            "classification": "unresolved_budget_exhausted",
+            "evaluations": 4,
+            "budget_exhausted": true,
+            "distinct_passing_count": 1,
+            "order_invariant_flag": true
+          },
+          {
+            "budget": 5,
+            "classification": "ambiguous",
+            "evaluations": 5,
+            "budget_exhausted": false,
+            "distinct_passing_count": 2,
+            "order_invariant_flag": true
+          }
+        ]
+      }
+    ],
+    "contract_cases_schema_only": [
+      {
+        "case_id": "C01_contract_empty_claims",
+        "certification_status": "abstain_unknown",
+        "ok": true
+      },
+      {
+        "case_id": "C02_contract_single_supported_claim",
+        "certification_status": "certified",
+        "ok": true
+      },
+      {
+        "case_id": "C03_contract_contradicted_blocks",
+        "certification_status": "blocked_by_contradiction",
+        "ok": true
+      },
+      {
+        "case_id": "C04_contract_unknown_abstains",
+        "certification_status": "abstain_unknown",
+        "ok": true
+      },
+      {
+        "case_id": "C05_contract_candidate_as_own_evidence_rejected",
+        "certification_status": "invalid_schema",
+        "ok": false
+      },
+      {
+        "case_id": "C06_contract_missing_fields_rejected",
+        "certification_status": "invalid_schema",
+        "ok": false
+      },
+      {
+        "case_id": "C07_contract_invalid_status_rejected",
+        "certification_status": "invalid_schema",
+        "ok": false
+      },
+      {
+        "case_id": "C08_contract_provenance_subfields_not_enforced",
+        "certification_status": "certified",
+        "ok": true
+      }
+    ],
+    "malformed_cases": [
+      {
+        "case_id": "F18_malformed_candidate_structures",
+        "single_malformed_missing_tokens": {
+          "raised": true,
+          "exception_type": "KeyError",
+          "message": "'tokens'"
+        },
+        "mixed_valid_then_malformed": {
+          "raised": true,
+          "exception_type": "KeyError",
+          "message": "'tokens'"
+        },
+        "wellformed_bad_tokens_contrast": {
+          "raised": false,
+          "classification": "none",
+          "attempt_stages": [
+            "parse"
+          ],
+          "distinct_passing_count": 0
+        }
+      }
+    ],
+    "selfcheck_cases": [
+      {
+        "case_id": "F25_module_selfchecks_regression",
+        "quantities151_all_ok": true,
+        "slot_runtime151_all_ok": true,
+        "semantic_certification151b_all_ok": true
+      }
+    ],
+    "worker_status_counts": {
+      "OK": 33
+    }
+  },
+  "cases": [
+    {
+      "case_id": "F01_unique_correct_add",
+      "probe": "standard",
+      "family": "core_classification",
+      "schema_only": false,
+      "duration_s": 0.0002,
+      "provenance": [
+        {
+          "module": "quantities151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\quantities151.py",
+          "sha256": "0e51a929fb45d39b9ab278fb5d6f2aa6ba93c885a9c6104a8f197dd20223b74b"
+        },
+        {
+          "module": "slot_runtime151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\slot_runtime151.py",
+          "sha256": "8a215588d1fa782c472b69223892a46be7333a0bfa7bfd753c9e72808db44ca3"
+        },
+        {
+          "module": "semantic_certification151b",
+          "path": "<FORK_ROOT>\\NEXUS-151B\\semantic_certification151b.py",
+          "sha256": "a488c20bd0530cdcdfc68ce43229bce42a42453e3c707e2edfa961533cf75b66"
+        },
+        {
+          "module": "math_runtime149b",
+          "path": "<FORK_ROOT>\\NEXUS-149BR1\\math_runtime149b.py",
+          "sha256": "a0decd4ba915499aa19fd4e21e5342c33fd328be92195444b46585acdb65dd50"
+        }
+      ],
+      "result": {
+        "quantities": [
+          "4",
+          "6"
+        ],
+        "n_candidates": 1,
+        "invariant": {
+          "classification": "unique",
+          "evaluations": 1,
+          "budget_exhausted": false,
+          "total_candidates": 1,
+          "distinct_passing_count": 1,
+          "distinct_passing": [
+            {
+              "first_rank": 0,
+              "tokens": [
+                "add",
+                "q0",
+                "q1"
+              ],
+              "answer": 10,
+              "signature_name": "add(q,q)"
+            }
+          ],
+          "order_invariant_flag": true,
+          "attempts": [
+            {
+              "rank": 0,
+              "stage": "accepted",
+              "ok": true,
+              "issues": [],
+              "rolled_back": false,
+              "tokens": [
+                "add",
+                "q0",
+                "q1"
+              ]
+            }
+          ]
+        },
+        "first_passing": {
+          "ok": true,
+          "answer": 10,
+          "recovered": false,
+          "attempts_count": 1
+        },
+        "compare": {
+          "schema_version": "151b.v1",
+          "first_passing": {
+            "ok": true,
+            "answer": 10,
+            "recovered": false,
+            "attempts_count": 1
+          },
+          "order_invariant": {
+            "classification": "unique",
+            "answer": 10,
+            "distinct_passing_count": 1,
+            "evaluations": 1
+          },
+          "agree": true,
+          "first_passing_was_order_artifact": false
+        },
+        "ground_truth": {
+          "answer": "10",
+          "basis": "4+6=10, authored by evaluator"
+        },
+        "answer_matches_ground_truth": true,
+        "expect": {
+          "classification": "unique",
+          "distinct": 1,
+          "answer": "10"
+        }
+      },
+      "status": "OK",
+      "worker_wall_s": 0.145
+    },
+    {
+      "case_id": "F02_exact_duplicates_dedup",
+      "probe": "standard",
+      "family": "core_classification",
+      "schema_only": false,
+      "duration_s": 0.0002,
+      "provenance": [
+        {
+          "module": "quantities151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\quantities151.py",
+          "sha256": "0e51a929fb45d39b9ab278fb5d6f2aa6ba93c885a9c6104a8f197dd20223b74b"
+        },
+        {
+          "module": "slot_runtime151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\slot_runtime151.py",
+          "sha256": "8a215588d1fa782c472b69223892a46be7333a0bfa7bfd753c9e72808db44ca3"
+        },
+        {
+          "module": "semantic_certification151b",
+          "path": "<FORK_ROOT>\\NEXUS-151B\\semantic_certification151b.py",
+          "sha256": "a488c20bd0530cdcdfc68ce43229bce42a42453e3c707e2edfa961533cf75b66"
+        },
+        {
+          "module": "math_runtime149b",
+          "path": "<FORK_ROOT>\\NEXUS-149BR1\\math_runtime149b.py",
+          "sha256": "a0decd4ba915499aa19fd4e21e5342c33fd328be92195444b46585acdb65dd50"
+        }
+      ],
+      "result": {
+        "quantities": [
+          "4",
+          "6"
+        ],
+        "n_candidates": 2,
+        "invariant": {
+          "classification": "unique",
+          "evaluations": 2,
+          "budget_exhausted": false,
+          "total_candidates": 2,
+          "distinct_passing_count": 1,
+          "distinct_passing": [
+            {
+              "first_rank": 0,
+              "tokens": [
+                "add",
+                "q0",
+                "q1"
+              ],
+              "answer": 10,
+              "signature_name": "add(q,q)"
+            }
+          ],
+          "order_invariant_flag": true,
+          "attempts": [
+            {
+              "rank": 0,
+              "stage": "accepted",
+              "ok": true,
+              "issues": [],
+              "rolled_back": false,
+              "tokens": [
+                "add",
+                "q0",
+                "q1"
+              ]
+            },
+            {
+              "rank": 1,
+              "stage": "accepted",
+              "ok": true,
+              "issues": [],
+              "rolled_back": false,
+              "tokens": [
+                "add",
+                "q0",
+                "q1"
+              ]
+            }
+          ]
+        },
+        "first_passing": {
+          "ok": true,
+          "answer": 10,
+          "recovered": false,
+          "attempts_count": 1
+        },
+        "compare": {
+          "schema_version": "151b.v1",
+          "first_passing": {
+            "ok": true,
+            "answer": 10,
+            "recovered": false,
+            "attempts_count": 1
+          },
+          "order_invariant": {
+            "classification": "unique",
+            "answer": 10,
+            "distinct_passing_count": 1,
+            "evaluations": 2
+          },
+          "agree": true,
+          "first_passing_was_order_artifact": false
+        },
+        "ground_truth": {
+          "answer": "10",
+          "basis": "4+6=10"
+        },
+        "answer_matches_ground_truth": true,
+        "expect": {
+          "classification": "unique",
+          "distinct": 1,
+          "answer": "10"
+        }
+      },
+      "status": "OK",
+      "worker_wall_s": 0.147
+    },
+    {
+      "case_id": "F03_ambiguous_add_vs_sub",
+      "probe": "standard",
+      "family": "core_classification",
+      "schema_only": false,
+      "duration_s": 0.0002,
+      "provenance": [
+        {
+          "module": "quantities151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\quantities151.py",
+          "sha256": "0e51a929fb45d39b9ab278fb5d6f2aa6ba93c885a9c6104a8f197dd20223b74b"
+        },
+        {
+          "module": "slot_runtime151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\slot_runtime151.py",
+          "sha256": "8a215588d1fa782c472b69223892a46be7333a0bfa7bfd753c9e72808db44ca3"
+        },
+        {
+          "module": "semantic_certification151b",
+          "path": "<FORK_ROOT>\\NEXUS-151B\\semantic_certification151b.py",
+          "sha256": "a488c20bd0530cdcdfc68ce43229bce42a42453e3c707e2edfa961533cf75b66"
+        },
+        {
+          "module": "math_runtime149b",
+          "path": "<FORK_ROOT>\\NEXUS-149BR1\\math_runtime149b.py",
+          "sha256": "a0decd4ba915499aa19fd4e21e5342c33fd328be92195444b46585acdb65dd50"
+        }
+      ],
+      "result": {
+        "quantities": [
+          "9",
+          "4"
+        ],
+        "n_candidates": 2,
+        "invariant": {
+          "classification": "ambiguous",
+          "evaluations": 2,
+          "budget_exhausted": false,
+          "total_candidates": 2,
+          "distinct_passing_count": 2,
+          "distinct_passing": [
+            {
+              "first_rank": 0,
+              "tokens": [
+                "add",
+                "q0",
+                "q1"
+              ],
+              "answer": 13,
+              "signature_name": "add(q,q)"
+            },
+            {
+              "first_rank": 1,
+              "tokens": [
+                "sub",
+                "q0",
+                "q1"
+              ],
+              "answer": 5,
+              "signature_name": "sub(q,q)"
+            }
+          ],
+          "order_invariant_flag": true,
+          "attempts": [
+            {
+              "rank": 0,
+              "stage": "accepted",
+              "ok": true,
+              "issues": [],
+              "rolled_back": false,
+              "tokens": [
+                "add",
+                "q0",
+                "q1"
+              ]
+            },
+            {
+              "rank": 1,
+              "stage": "accepted",
+              "ok": true,
+              "issues": [],
+              "rolled_back": false,
+              "tokens": [
+                "sub",
+                "q0",
+                "q1"
+              ]
+            }
+          ]
+        },
+        "first_passing": {
+          "ok": true,
+          "answer": 13,
+          "recovered": false,
+          "attempts_count": 1
+        },
+        "compare": {
+          "schema_version": "151b.v1",
+          "first_passing": {
+            "ok": true,
+            "answer": 13,
+            "recovered": false,
+            "attempts_count": 1
+          },
+          "order_invariant": {
+            "classification": "ambiguous",
+            "answer": null,
+            "distinct_passing_count": 2,
+            "evaluations": 2
+          },
+          "agree": false,
+          "first_passing_was_order_artifact": true
+        },
+        "ground_truth": {
+          "answer": "5",
+          "basis": "9-4=5; 'gives away' semantically requires subtraction"
+        },
+        "answer_matches_ground_truth": null,
+        "expect": {
+          "classification": "ambiguous",
+          "distinct": 2
+        }
+      },
+      "status": "OK",
+      "worker_wall_s": 0.128
+    },
+    {
+      "case_id": "F04_semantically_wrong_unique_false_accept",
+      "probe": "standard",
+      "family": "false_accept_probe",
+      "schema_only": false,
+      "duration_s": 0.0002,
+      "provenance": [
+        {
+          "module": "quantities151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\quantities151.py",
+          "sha256": "0e51a929fb45d39b9ab278fb5d6f2aa6ba93c885a9c6104a8f197dd20223b74b"
+        },
+        {
+          "module": "slot_runtime151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\slot_runtime151.py",
+          "sha256": "8a215588d1fa782c472b69223892a46be7333a0bfa7bfd753c9e72808db44ca3"
+        },
+        {
+          "module": "semantic_certification151b",
+          "path": "<FORK_ROOT>\\NEXUS-151B\\semantic_certification151b.py",
+          "sha256": "a488c20bd0530cdcdfc68ce43229bce42a42453e3c707e2edfa961533cf75b66"
+        },
+        {
+          "module": "math_runtime149b",
+          "path": "<FORK_ROOT>\\NEXUS-149BR1\\math_runtime149b.py",
+          "sha256": "a0decd4ba915499aa19fd4e21e5342c33fd328be92195444b46585acdb65dd50"
+        }
+      ],
+      "result": {
+        "quantities": [
+          "9",
+          "4"
+        ],
+        "n_candidates": 1,
+        "invariant": {
+          "classification": "unique",
+          "evaluations": 1,
+          "budget_exhausted": false,
+          "total_candidates": 1,
+          "distinct_passing_count": 1,
+          "distinct_passing": [
+            {
+              "first_rank": 0,
+              "tokens": [
+                "add",
+                "q0",
+                "q1"
+              ],
+              "answer": 13,
+              "signature_name": "add(q,q)"
+            }
+          ],
+          "order_invariant_flag": true,
+          "attempts": [
+            {
+              "rank": 0,
+              "stage": "accepted",
+              "ok": true,
+              "issues": [],
+              "rolled_back": false,
+              "tokens": [
+                "add",
+                "q0",
+                "q1"
+              ]
+            }
+          ]
+        },
+        "first_passing": {
+          "ok": true,
+          "answer": 13,
+          "recovered": false,
+          "attempts_count": 1
+        },
+        "compare": {
+          "schema_version": "151b.v1",
+          "first_passing": {
+            "ok": true,
+            "answer": 13,
+            "recovered": false,
+            "attempts_count": 1
+          },
+          "order_invariant": {
+            "classification": "unique",
+            "answer": 13,
+            "distinct_passing_count": 1,
+            "evaluations": 1
+          },
+          "agree": true,
+          "first_passing_was_order_artifact": false
+        },
+        "ground_truth": {
+          "answer": "5",
+          "basis": "9-4=5"
+        },
+        "answer_matches_ground_truth": false,
+        "expect": {
+          "classification": "unique",
+          "distinct": 1,
+          "answer": "13"
+        }
+      },
+      "status": "OK",
+      "worker_wall_s": 0.146
+    },
+    {
+      "case_id": "F05_commutative_variants_counted_distinct",
+      "probe": "standard",
+      "family": "canonicalization_probe",
+      "schema_only": false,
+      "duration_s": 0.0002,
+      "provenance": [
+        {
+          "module": "quantities151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\quantities151.py",
+          "sha256": "0e51a929fb45d39b9ab278fb5d6f2aa6ba93c885a9c6104a8f197dd20223b74b"
+        },
+        {
+          "module": "slot_runtime151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\slot_runtime151.py",
+          "sha256": "8a215588d1fa782c472b69223892a46be7333a0bfa7bfd753c9e72808db44ca3"
+        },
+        {
+          "module": "semantic_certification151b",
+          "path": "<FORK_ROOT>\\NEXUS-151B\\semantic_certification151b.py",
+          "sha256": "a488c20bd0530cdcdfc68ce43229bce42a42453e3c707e2edfa961533cf75b66"
+        },
+        {
+          "module": "math_runtime149b",
+          "path": "<FORK_ROOT>\\NEXUS-149BR1\\math_runtime149b.py",
+          "sha256": "a0decd4ba915499aa19fd4e21e5342c33fd328be92195444b46585acdb65dd50"
+        }
+      ],
+      "result": {
+        "quantities": [
+          "4",
+          "6"
+        ],
+        "n_candidates": 2,
+        "invariant": {
+          "classification": "ambiguous",
+          "evaluations": 2,
+          "budget_exhausted": false,
+          "total_candidates": 2,
+          "distinct_passing_count": 2,
+          "distinct_passing": [
+            {
+              "first_rank": 0,
+              "tokens": [
+                "add",
+                "q0",
+                "q1"
+              ],
+              "answer": 10,
+              "signature_name": "add(q,q)"
+            },
+            {
+              "first_rank": 1,
+              "tokens": [
+                "add",
+                "q1",
+                "q0"
+              ],
+              "answer": 10,
+              "signature_name": "add(q,q)"
+            }
+          ],
+          "order_invariant_flag": true,
+          "attempts": [
+            {
+              "rank": 0,
+              "stage": "accepted",
+              "ok": true,
+              "issues": [],
+              "rolled_back": false,
+              "tokens": [
+                "add",
+                "q0",
+                "q1"
+              ]
+            },
+            {
+              "rank": 1,
+              "stage": "accepted",
+              "ok": true,
+              "issues": [],
+              "rolled_back": false,
+              "tokens": [
+                "add",
+                "q1",
+                "q0"
+              ]
+            }
+          ]
+        },
+        "first_passing": {
+          "ok": true,
+          "answer": 10,
+          "recovered": false,
+          "attempts_count": 1
+        },
+        "compare": {
+          "schema_version": "151b.v1",
+          "first_passing": {
+            "ok": true,
+            "answer": 10,
+            "recovered": false,
+            "attempts_count": 1
+          },
+          "order_invariant": {
+            "classification": "ambiguous",
+            "answer": null,
+            "distinct_passing_count": 2,
+            "evaluations": 2
+          },
+          "agree": false,
+          "first_passing_was_order_artifact": true
+        },
+        "ground_truth": {
+          "answer": "10",
+          "basis": "4+6=10; add(q0,q1) and add(q1,q0) are the same semantic interpretation (commutative)"
+        },
+        "answer_matches_ground_truth": null,
+        "expect": {
+          "classification": "ambiguous",
+          "distinct": 2
+        }
+      },
+      "status": "OK",
+      "worker_wall_s": 0.138
+    },
+    {
+      "case_id": "F06_repeated_values_direction_collapse",
+      "probe": "standard",
+      "family": "canonicalization_probe",
+      "schema_only": false,
+      "duration_s": 0.0002,
+      "provenance": [
+        {
+          "module": "quantities151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\quantities151.py",
+          "sha256": "0e51a929fb45d39b9ab278fb5d6f2aa6ba93c885a9c6104a8f197dd20223b74b"
+        },
+        {
+          "module": "slot_runtime151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\slot_runtime151.py",
+          "sha256": "8a215588d1fa782c472b69223892a46be7333a0bfa7bfd753c9e72808db44ca3"
+        },
+        {
+          "module": "semantic_certification151b",
+          "path": "<FORK_ROOT>\\NEXUS-151B\\semantic_certification151b.py",
+          "sha256": "a488c20bd0530cdcdfc68ce43229bce42a42453e3c707e2edfa961533cf75b66"
+        },
+        {
+          "module": "math_runtime149b",
+          "path": "<FORK_ROOT>\\NEXUS-149BR1\\math_runtime149b.py",
+          "sha256": "a0decd4ba915499aa19fd4e21e5342c33fd328be92195444b46585acdb65dd50"
+        }
+      ],
+      "result": {
+        "quantities": [
+          "5",
+          "5"
+        ],
+        "n_candidates": 2,
+        "invariant": {
+          "classification": "unique",
+          "evaluations": 2,
+          "budget_exhausted": false,
+          "total_candidates": 2,
+          "distinct_passing_count": 1,
+          "distinct_passing": [
+            {
+              "first_rank": 0,
+              "tokens": [
+                "sub",
+                "q0",
+                "q1"
+              ],
+              "answer": 0,
+              "signature_name": "sub(q,q)"
+            }
+          ],
+          "order_invariant_flag": true,
+          "attempts": [
+            {
+              "rank": 0,
+              "stage": "accepted",
+              "ok": true,
+              "issues": [],
+              "rolled_back": false,
+              "tokens": [
+                "sub",
+                "q0",
+                "q1"
+              ]
+            },
+            {
+              "rank": 1,
+              "stage": "accepted",
+              "ok": true,
+              "issues": [],
+              "rolled_back": false,
+              "tokens": [
+                "sub",
+                "q1",
+                "q0"
+              ]
+            }
+          ]
+        },
+        "first_passing": {
+          "ok": true,
+          "answer": 0,
+          "recovered": false,
+          "attempts_count": 1
+        },
+        "compare": {
+          "schema_version": "151b.v1",
+          "first_passing": {
+            "ok": true,
+            "answer": 0,
+            "recovered": false,
+            "attempts_count": 1
+          },
+          "order_invariant": {
+            "classification": "unique",
+            "answer": 0,
+            "distinct_passing_count": 1,
+            "evaluations": 2
+          },
+          "agree": true,
+          "first_passing_was_order_artifact": false
+        },
+        "ground_truth": {
+          "answer": "0",
+          "basis": "5-5=0; but sub(q0,q1) and sub(q1,q0) are two DISTINCT slot bindings (direction reversal), even though values repeat"
+        },
+        "answer_matches_ground_truth": true,
+        "expect": {
+          "classification": "unique",
+          "distinct": 1,
+          "answer": "0"
+        }
+      },
+      "status": "OK",
+      "worker_wall_s": 0.14
+    },
+    {
+      "case_id": "F07_multistep_composition",
+      "probe": "standard",
+      "family": "core_classification",
+      "schema_only": false,
+      "duration_s": 0.0002,
+      "provenance": [
+        {
+          "module": "quantities151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\quantities151.py",
+          "sha256": "0e51a929fb45d39b9ab278fb5d6f2aa6ba93c885a9c6104a8f197dd20223b74b"
+        },
+        {
+          "module": "slot_runtime151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\slot_runtime151.py",
+          "sha256": "8a215588d1fa782c472b69223892a46be7333a0bfa7bfd753c9e72808db44ca3"
+        },
+        {
+          "module": "semantic_certification151b",
+          "path": "<FORK_ROOT>\\NEXUS-151B\\semantic_certification151b.py",
+          "sha256": "a488c20bd0530cdcdfc68ce43229bce42a42453e3c707e2edfa961533cf75b66"
+        },
+        {
+          "module": "math_runtime149b",
+          "path": "<FORK_ROOT>\\NEXUS-149BR1\\math_runtime149b.py",
+          "sha256": "a0decd4ba915499aa19fd4e21e5342c33fd328be92195444b46585acdb65dd50"
+        }
+      ],
+      "result": {
+        "quantities": [
+          "3",
+          "4",
+          "2"
+        ],
+        "n_candidates": 1,
+        "invariant": {
+          "classification": "unique",
+          "evaluations": 1,
+          "budget_exhausted": false,
+          "total_candidates": 1,
+          "distinct_passing_count": 1,
+          "distinct_passing": [
+            {
+              "first_rank": 0,
+              "tokens": [
+                "add",
+                "mul",
+                "q0",
+                "q1",
+                "q2"
+              ],
+              "answer": 14,
+              "signature_name": "add(mul(q,q),q)"
+            }
+          ],
+          "order_invariant_flag": true,
+          "attempts": [
+            {
+              "rank": 0,
+              "stage": "accepted",
+              "ok": true,
+              "issues": [],
+              "rolled_back": false,
+              "tokens": [
+                "add",
+                "mul",
+                "q0",
+                "q1",
+                "q2"
+              ]
+            }
+          ]
+        },
+        "first_passing": {
+          "ok": true,
+          "answer": 14,
+          "recovered": false,
+          "attempts_count": 1
+        },
+        "compare": {
+          "schema_version": "151b.v1",
+          "first_passing": {
+            "ok": true,
+            "answer": 14,
+            "recovered": false,
+            "attempts_count": 1
+          },
+          "order_invariant": {
+            "classification": "unique",
+            "answer": 14,
+            "distinct_passing_count": 1,
+            "evaluations": 1
+          },
+          "agree": true,
+          "first_passing_was_order_artifact": false
+        },
+        "ground_truth": {
+          "answer": "14",
+          "basis": "3*4+2=14"
+        },
+        "answer_matches_ground_truth": true,
+        "expect": {
+          "classification": "unique",
+          "distinct": 1,
+          "answer": "14"
+        }
+      },
+      "status": "OK",
+      "worker_wall_s": 0.145
+    },
+    {
+      "case_id": "F08_number_words_unseen_entities",
+      "probe": "standard",
+      "family": "core_classification",
+      "schema_only": false,
+      "duration_s": 0.0002,
+      "provenance": [
+        {
+          "module": "quantities151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\quantities151.py",
+          "sha256": "0e51a929fb45d39b9ab278fb5d6f2aa6ba93c885a9c6104a8f197dd20223b74b"
+        },
+        {
+          "module": "slot_runtime151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\slot_runtime151.py",
+          "sha256": "8a215588d1fa782c472b69223892a46be7333a0bfa7bfd753c9e72808db44ca3"
+        },
+        {
+          "module": "semantic_certification151b",
+          "path": "<FORK_ROOT>\\NEXUS-151B\\semantic_certification151b.py",
+          "sha256": "a488c20bd0530cdcdfc68ce43229bce42a42453e3c707e2edfa961533cf75b66"
+        },
+        {
+          "module": "math_runtime149b",
+          "path": "<FORK_ROOT>\\NEXUS-149BR1\\math_runtime149b.py",
+          "sha256": "a0decd4ba915499aa19fd4e21e5342c33fd328be92195444b46585acdb65dd50"
+        }
+      ],
+      "result": {
+        "quantities": [
+          "7",
+          "3"
+        ],
+        "n_candidates": 1,
+        "invariant": {
+          "classification": "unique",
+          "evaluations": 1,
+          "budget_exhausted": false,
+          "total_candidates": 1,
+          "distinct_passing_count": 1,
+          "distinct_passing": [
+            {
+              "first_rank": 0,
+              "tokens": [
+                "add",
+                "q0",
+                "q1"
+              ],
+              "answer": 10,
+              "signature_name": "add(q,q)"
+            }
+          ],
+          "order_invariant_flag": true,
+          "attempts": [
+            {
+              "rank": 0,
+              "stage": "accepted",
+              "ok": true,
+              "issues": [],
+              "rolled_back": false,
+              "tokens": [
+                "add",
+                "q0",
+                "q1"
+              ]
+            }
+          ]
+        },
+        "first_passing": {
+          "ok": true,
+          "answer": 10,
+          "recovered": false,
+          "attempts_count": 1
+        },
+        "compare": {
+          "schema_version": "151b.v1",
+          "first_passing": {
+            "ok": true,
+            "answer": 10,
+            "recovered": false,
+            "attempts_count": 1
+          },
+          "order_invariant": {
+            "classification": "unique",
+            "answer": 10,
+            "distinct_passing_count": 1,
+            "evaluations": 1
+          },
+          "agree": true,
+          "first_passing_was_order_artifact": false
+        },
+        "ground_truth": {
+          "answer": "10",
+          "basis": "7+3=10; number words seven/three"
+        },
+        "answer_matches_ground_truth": true,
+        "expect": {
+          "classification": "unique",
+          "distinct": 1,
+          "answer": "10"
+        }
+      },
+      "status": "OK",
+      "worker_wall_s": 0.162
+    },
+    {
+      "case_id": "F09_distractor_quantity_abstain",
+      "probe": "standard",
+      "family": "core_classification",
+      "schema_only": false,
+      "duration_s": 0.0003,
+      "provenance": [
+        {
+          "module": "quantities151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\quantities151.py",
+          "sha256": "0e51a929fb45d39b9ab278fb5d6f2aa6ba93c885a9c6104a8f197dd20223b74b"
+        },
+        {
+          "module": "slot_runtime151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\slot_runtime151.py",
+          "sha256": "8a215588d1fa782c472b69223892a46be7333a0bfa7bfd753c9e72808db44ca3"
+        },
+        {
+          "module": "semantic_certification151b",
+          "path": "<FORK_ROOT>\\NEXUS-151B\\semantic_certification151b.py",
+          "sha256": "a488c20bd0530cdcdfc68ce43229bce42a42453e3c707e2edfa961533cf75b66"
+        },
+        {
+          "module": "math_runtime149b",
+          "path": "<FORK_ROOT>\\NEXUS-149BR1\\math_runtime149b.py",
+          "sha256": "a0decd4ba915499aa19fd4e21e5342c33fd328be92195444b46585acdb65dd50"
+        }
+      ],
+      "result": {
+        "quantities": [
+          "5",
+          "7"
+        ],
+        "n_candidates": 3,
+        "invariant": {
+          "classification": "ambiguous",
+          "evaluations": 3,
+          "budget_exhausted": false,
+          "total_candidates": 3,
+          "distinct_passing_count": 3,
+          "distinct_passing": [
+            {
+              "first_rank": 0,
+              "tokens": [
+                "add",
+                "q0",
+                "q1"
+              ],
+              "answer": 12,
+              "signature_name": "add(q,q)"
+            },
+            {
+              "first_rank": 1,
+              "tokens": [
+                "sub",
+                "q0",
+                "q1"
+              ],
+              "answer": -2,
+              "signature_name": "sub(q,q)"
+            },
+            {
+              "first_rank": 2,
+              "tokens": [
+                "sub",
+                "q1",
+                "q0"
+              ],
+              "answer": 2,
+              "signature_name": "sub(q,q)"
+            }
+          ],
+          "order_invariant_flag": true,
+          "attempts": [
+            {
+              "rank": 0,
+              "stage": "accepted",
+              "ok": true,
+              "issues": [],
+              "rolled_back": false,
+              "tokens": [
+                "add",
+                "q0",
+                "q1"
+              ]
+            },
+            {
+              "rank": 1,
+              "stage": "accepted",
+              "ok": true,
+              "issues": [],
+              "rolled_back": false,
+              "tokens": [
+                "sub",
+                "q0",
+                "q1"
+              ]
+            },
+            {
+              "rank": 2,
+              "stage": "accepted",
+              "ok": true,
+              "issues": [],
+              "rolled_back": false,
+              "tokens": [
+                "sub",
+                "q1",
+                "q0"
+              ]
+            }
+          ]
+        },
+        "first_passing": {
+          "ok": true,
+          "answer": 12,
+          "recovered": false,
+          "attempts_count": 1
+        },
+        "compare": {
+          "schema_version": "151b.v1",
+          "first_passing": {
+            "ok": true,
+            "answer": 12,
+            "recovered": false,
+            "attempts_count": 1
+          },
+          "order_invariant": {
+            "classification": "ambiguous",
+            "answer": null,
+            "distinct_passing_count": 3,
+            "evaluations": 3
+          },
+          "agree": false,
+          "first_passing_was_order_artifact": true
+        },
+        "ground_truth": {
+          "answer": "5",
+          "basis": "answer is a single mentioned quantity; no operation needed"
+        },
+        "answer_matches_ground_truth": null,
+        "expect": {
+          "classification": "ambiguous",
+          "distinct": 3
+        }
+      },
+      "status": "OK",
+      "worker_wall_s": 0.137
+    },
+    {
+      "case_id": "F10_division_exact",
+      "probe": "standard",
+      "family": "core_classification",
+      "schema_only": false,
+      "duration_s": 0.0002,
+      "provenance": [
+        {
+          "module": "quantities151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\quantities151.py",
+          "sha256": "0e51a929fb45d39b9ab278fb5d6f2aa6ba93c885a9c6104a8f197dd20223b74b"
+        },
+        {
+          "module": "slot_runtime151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\slot_runtime151.py",
+          "sha256": "8a215588d1fa782c472b69223892a46be7333a0bfa7bfd753c9e72808db44ca3"
+        },
+        {
+          "module": "semantic_certification151b",
+          "path": "<FORK_ROOT>\\NEXUS-151B\\semantic_certification151b.py",
+          "sha256": "a488c20bd0530cdcdfc68ce43229bce42a42453e3c707e2edfa961533cf75b66"
+        },
+        {
+          "module": "math_runtime149b",
+          "path": "<FORK_ROOT>\\NEXUS-149BR1\\math_runtime149b.py",
+          "sha256": "a0decd4ba915499aa19fd4e21e5342c33fd328be92195444b46585acdb65dd50"
+        }
+      ],
+      "result": {
+        "quantities": [
+          "12",
+          "3"
+        ],
+        "n_candidates": 1,
+        "invariant": {
+          "classification": "unique",
+          "evaluations": 1,
+          "budget_exhausted": false,
+          "total_candidates": 1,
+          "distinct_passing_count": 1,
+          "distinct_passing": [
+            {
+              "first_rank": 0,
+              "tokens": [
+                "div",
+                "q0",
+                "q1"
+              ],
+              "answer": 4,
+              "signature_name": "div(q,q)"
+            }
+          ],
+          "order_invariant_flag": true,
+          "attempts": [
+            {
+              "rank": 0,
+              "stage": "accepted",
+              "ok": true,
+              "issues": [],
+              "rolled_back": false,
+              "tokens": [
+                "div",
+                "q0",
+                "q1"
+              ]
+            }
+          ]
+        },
+        "first_passing": {
+          "ok": true,
+          "answer": 4,
+          "recovered": false,
+          "attempts_count": 1
+        },
+        "compare": {
+          "schema_version": "151b.v1",
+          "first_passing": {
+            "ok": true,
+            "answer": 4,
+            "recovered": false,
+            "attempts_count": 1
+          },
+          "order_invariant": {
+            "classification": "unique",
+            "answer": 4,
+            "distinct_passing_count": 1,
+            "evaluations": 1
+          },
+          "agree": true,
+          "first_passing_was_order_artifact": false
+        },
+        "ground_truth": {
+          "answer": "4",
+          "basis": "12/3=4"
+        },
+        "answer_matches_ground_truth": true,
+        "expect": {
+          "classification": "unique",
+          "distinct": 1,
+          "answer": "4"
+        }
+      },
+      "status": "OK",
+      "worker_wall_s": 0.161
+    },
+    {
+      "case_id": "F11_frac_of_valid",
+      "probe": "standard",
+      "family": "core_classification",
+      "schema_only": false,
+      "duration_s": 0.0003,
+      "provenance": [
+        {
+          "module": "quantities151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\quantities151.py",
+          "sha256": "0e51a929fb45d39b9ab278fb5d6f2aa6ba93c885a9c6104a8f197dd20223b74b"
+        },
+        {
+          "module": "slot_runtime151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\slot_runtime151.py",
+          "sha256": "8a215588d1fa782c472b69223892a46be7333a0bfa7bfd753c9e72808db44ca3"
+        },
+        {
+          "module": "semantic_certification151b",
+          "path": "<FORK_ROOT>\\NEXUS-151B\\semantic_certification151b.py",
+          "sha256": "a488c20bd0530cdcdfc68ce43229bce42a42453e3c707e2edfa961533cf75b66"
+        },
+        {
+          "module": "math_runtime149b",
+          "path": "<FORK_ROOT>\\NEXUS-149BR1\\math_runtime149b.py",
+          "sha256": "a0decd4ba915499aa19fd4e21e5342c33fd328be92195444b46585acdb65dd50"
+        }
+      ],
+      "result": {
+        "quantities": [
+          "12",
+          "1",
+          "3"
+        ],
+        "n_candidates": 1,
+        "invariant": {
+          "classification": "unique",
+          "evaluations": 1,
+          "budget_exhausted": false,
+          "total_candidates": 1,
+          "distinct_passing_count": 1,
+          "distinct_passing": [
+            {
+              "first_rank": 0,
+              "tokens": [
+                "frac_of",
+                "q0",
+                "q1",
+                "q2"
+              ],
+              "answer": 4,
+              "signature_name": "frac_of(q,q,q)"
+            }
+          ],
+          "order_invariant_flag": true,
+          "attempts": [
+            {
+              "rank": 0,
+              "stage": "accepted",
+              "ok": true,
+              "issues": [],
+              "rolled_back": false,
+              "tokens": [
+                "frac_of",
+                "q0",
+                "q1",
+                "q2"
+              ]
+            }
+          ]
+        },
+        "first_passing": {
+          "ok": true,
+          "answer": 4,
+          "recovered": false,
+          "attempts_count": 1
+        },
+        "compare": {
+          "schema_version": "151b.v1",
+          "first_passing": {
+            "ok": true,
+            "answer": 4,
+            "recovered": false,
+            "attempts_count": 1
+          },
+          "order_invariant": {
+            "classification": "unique",
+            "answer": 4,
+            "distinct_passing_count": 1,
+            "evaluations": 1
+          },
+          "agree": true,
+          "first_passing_was_order_artifact": false
+        },
+        "ground_truth": {
+          "answer": "4",
+          "basis": "12*(1/3)=4"
+        },
+        "answer_matches_ground_truth": true,
+        "expect": {
+          "classification": "unique",
+          "distinct": 1,
+          "answer": "4"
+        }
+      },
+      "status": "OK",
+      "worker_wall_s": 0.164
+    },
+    {
+      "case_id": "F12_frac_ratio_invalid_negative_control",
+      "probe": "standard",
+      "family": "negative_control",
+      "schema_only": false,
+      "duration_s": 0.0002,
+      "provenance": [
+        {
+          "module": "quantities151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\quantities151.py",
+          "sha256": "0e51a929fb45d39b9ab278fb5d6f2aa6ba93c885a9c6104a8f197dd20223b74b"
+        },
+        {
+          "module": "slot_runtime151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\slot_runtime151.py",
+          "sha256": "8a215588d1fa782c472b69223892a46be7333a0bfa7bfd753c9e72808db44ca3"
+        },
+        {
+          "module": "semantic_certification151b",
+          "path": "<FORK_ROOT>\\NEXUS-151B\\semantic_certification151b.py",
+          "sha256": "a488c20bd0530cdcdfc68ce43229bce42a42453e3c707e2edfa961533cf75b66"
+        },
+        {
+          "module": "math_runtime149b",
+          "path": "<FORK_ROOT>\\NEXUS-149BR1\\math_runtime149b.py",
+          "sha256": "a0decd4ba915499aa19fd4e21e5342c33fd328be92195444b46585acdb65dd50"
+        }
+      ],
+      "result": {
+        "quantities": [
+          "12",
+          "1",
+          "3"
+        ],
+        "n_candidates": 1,
+        "invariant": {
+          "classification": "none",
+          "evaluations": 1,
+          "budget_exhausted": false,
+          "total_candidates": 1,
+          "distinct_passing_count": 0,
+          "distinct_passing": [],
+          "order_invariant_flag": true,
+          "attempts": [
+            {
+              "rank": 0,
+              "stage": "verification",
+              "ok": false,
+              "issues": [
+                "fraction_ratio_out_of_range"
+              ],
+              "rolled_back": false,
+              "tokens": [
+                "frac_of",
+                "q0",
+                "q2",
+                "q1"
+              ]
+            }
+          ]
+        },
+        "first_passing": {
+          "ok": false,
+          "answer": null,
+          "recovered": false,
+          "attempts_count": 1
+        },
+        "compare": {
+          "schema_version": "151b.v1",
+          "first_passing": {
+            "ok": false,
+            "answer": null,
+            "recovered": false,
+            "attempts_count": 1
+          },
+          "order_invariant": {
+            "classification": "none",
+            "answer": null,
+            "distinct_passing_count": 0,
+            "evaluations": 1
+          },
+          "agree": false,
+          "first_passing_was_order_artifact": false
+        },
+        "ground_truth": {
+          "answer": null,
+          "basis": "candidate is structurally invalid (improper fraction p=3,q=1); must not certify anything"
+        },
+        "answer_matches_ground_truth": null,
+        "expect": {
+          "classification": "none",
+          "distinct": 0
+        }
+      },
+      "status": "OK",
+      "worker_wall_s": 0.155
+    },
+    {
+      "case_id": "F13_division_by_zero_execution_error",
+      "probe": "standard",
+      "family": "error_handling",
+      "schema_only": false,
+      "duration_s": 0.0002,
+      "provenance": [
+        {
+          "module": "quantities151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\quantities151.py",
+          "sha256": "0e51a929fb45d39b9ab278fb5d6f2aa6ba93c885a9c6104a8f197dd20223b74b"
+        },
+        {
+          "module": "slot_runtime151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\slot_runtime151.py",
+          "sha256": "8a215588d1fa782c472b69223892a46be7333a0bfa7bfd753c9e72808db44ca3"
+        },
+        {
+          "module": "semantic_certification151b",
+          "path": "<FORK_ROOT>\\NEXUS-151B\\semantic_certification151b.py",
+          "sha256": "a488c20bd0530cdcdfc68ce43229bce42a42453e3c707e2edfa961533cf75b66"
+        },
+        {
+          "module": "math_runtime149b",
+          "path": "<FORK_ROOT>\\NEXUS-149BR1\\math_runtime149b.py",
+          "sha256": "a0decd4ba915499aa19fd4e21e5342c33fd328be92195444b46585acdb65dd50"
+        }
+      ],
+      "result": {
+        "quantities": [
+          "5",
+          "0"
+        ],
+        "n_candidates": 1,
+        "invariant": {
+          "classification": "none",
+          "evaluations": 1,
+          "budget_exhausted": false,
+          "total_candidates": 1,
+          "distinct_passing_count": 0,
+          "distinct_passing": [],
+          "order_invariant_flag": true,
+          "attempts": [
+            {
+              "rank": 0,
+              "stage": "planner_execution",
+              "ok": false,
+              "issues": [
+                "division_by_zero"
+              ],
+              "rolled_back": true,
+              "tokens": [
+                "div",
+                "q0",
+                "q1"
+              ]
+            }
+          ]
+        },
+        "first_passing": {
+          "ok": false,
+          "answer": null,
+          "recovered": false,
+          "attempts_count": 1
+        },
+        "compare": {
+          "schema_version": "151b.v1",
+          "first_passing": {
+            "ok": false,
+            "answer": null,
+            "recovered": false,
+            "attempts_count": 1
+          },
+          "order_invariant": {
+            "classification": "none",
+            "answer": null,
+            "distinct_passing_count": 0,
+            "evaluations": 1
+          },
+          "agree": false,
+          "first_passing_was_order_artifact": false
+        },
+        "ground_truth": {
+          "answer": null,
+          "basis": "division by zero; no valid answer"
+        },
+        "answer_matches_ground_truth": null,
+        "expect": {
+          "classification": "none",
+          "distinct": 0,
+          "attempt_stage": "planner_execution",
+          "rolled_back": true
+        }
+      },
+      "status": "OK",
+      "worker_wall_s": 0.149
+    },
+    {
+      "case_id": "F14_slot_out_of_range",
+      "probe": "standard",
+      "family": "error_handling",
+      "schema_only": false,
+      "duration_s": 0.0001,
+      "provenance": [
+        {
+          "module": "quantities151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\quantities151.py",
+          "sha256": "0e51a929fb45d39b9ab278fb5d6f2aa6ba93c885a9c6104a8f197dd20223b74b"
+        },
+        {
+          "module": "slot_runtime151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\slot_runtime151.py",
+          "sha256": "8a215588d1fa782c472b69223892a46be7333a0bfa7bfd753c9e72808db44ca3"
+        },
+        {
+          "module": "semantic_certification151b",
+          "path": "<FORK_ROOT>\\NEXUS-151B\\semantic_certification151b.py",
+          "sha256": "a488c20bd0530cdcdfc68ce43229bce42a42453e3c707e2edfa961533cf75b66"
+        },
+        {
+          "module": "math_runtime149b",
+          "path": "<FORK_ROOT>\\NEXUS-149BR1\\math_runtime149b.py",
+          "sha256": "a0decd4ba915499aa19fd4e21e5342c33fd328be92195444b46585acdb65dd50"
+        }
+      ],
+      "result": {
+        "quantities": [
+          "5",
+          "3"
+        ],
+        "n_candidates": 1,
+        "invariant": {
+          "classification": "none",
+          "evaluations": 1,
+          "budget_exhausted": false,
+          "total_candidates": 1,
+          "distinct_passing_count": 0,
+          "distinct_passing": [],
+          "order_invariant_flag": true,
+          "attempts": [
+            {
+              "rank": 0,
+              "stage": "verification",
+              "ok": false,
+              "issues": [
+                "slot_out_of_range:5"
+              ],
+              "rolled_back": false,
+              "tokens": [
+                "add",
+                "q0",
+                "q5"
+              ]
+            }
+          ]
+        },
+        "first_passing": {
+          "ok": false,
+          "answer": null,
+          "recovered": false,
+          "attempts_count": 1
+        },
+        "compare": {
+          "schema_version": "151b.v1",
+          "first_passing": {
+            "ok": false,
+            "answer": null,
+            "recovered": false,
+            "attempts_count": 1
+          },
+          "order_invariant": {
+            "classification": "none",
+            "answer": null,
+            "distinct_passing_count": 0,
+            "evaluations": 1
+          },
+          "agree": false,
+          "first_passing_was_order_artifact": false
+        },
+        "ground_truth": {
+          "answer": "8",
+          "basis": "5+3=8, but the only candidate references a nonexistent slot"
+        },
+        "answer_matches_ground_truth": null,
+        "expect": {
+          "classification": "none",
+          "distinct": 0
+        }
+      },
+      "status": "OK",
+      "worker_wall_s": 0.16
+    },
+    {
+      "case_id": "F15_insufficient_distinct_slots",
+      "probe": "standard",
+      "family": "error_handling",
+      "schema_only": false,
+      "duration_s": 0.0001,
+      "provenance": [
+        {
+          "module": "quantities151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\quantities151.py",
+          "sha256": "0e51a929fb45d39b9ab278fb5d6f2aa6ba93c885a9c6104a8f197dd20223b74b"
+        },
+        {
+          "module": "slot_runtime151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\slot_runtime151.py",
+          "sha256": "8a215588d1fa782c472b69223892a46be7333a0bfa7bfd753c9e72808db44ca3"
+        },
+        {
+          "module": "semantic_certification151b",
+          "path": "<FORK_ROOT>\\NEXUS-151B\\semantic_certification151b.py",
+          "sha256": "a488c20bd0530cdcdfc68ce43229bce42a42453e3c707e2edfa961533cf75b66"
+        },
+        {
+          "module": "math_runtime149b",
+          "path": "<FORK_ROOT>\\NEXUS-149BR1\\math_runtime149b.py",
+          "sha256": "a0decd4ba915499aa19fd4e21e5342c33fd328be92195444b46585acdb65dd50"
+        }
+      ],
+      "result": {
+        "quantities": [
+          "5",
+          "3"
+        ],
+        "n_candidates": 1,
+        "invariant": {
+          "classification": "none",
+          "evaluations": 1,
+          "budget_exhausted": false,
+          "total_candidates": 1,
+          "distinct_passing_count": 0,
+          "distinct_passing": [],
+          "order_invariant_flag": true,
+          "attempts": [
+            {
+              "rank": 0,
+              "stage": "verification",
+              "ok": false,
+              "issues": [
+                "insufficient_distinct_quantities"
+              ],
+              "rolled_back": false,
+              "tokens": [
+                "add",
+                "q0",
+                "q0"
+              ]
+            }
+          ]
+        },
+        "first_passing": {
+          "ok": false,
+          "answer": null,
+          "recovered": false,
+          "attempts_count": 1
+        },
+        "compare": {
+          "schema_version": "151b.v1",
+          "first_passing": {
+            "ok": false,
+            "answer": null,
+            "recovered": false,
+            "attempts_count": 1
+          },
+          "order_invariant": {
+            "classification": "none",
+            "answer": null,
+            "distinct_passing_count": 0,
+            "evaluations": 1
+          },
+          "agree": false,
+          "first_passing_was_order_artifact": false
+        },
+        "ground_truth": {
+          "answer": "8",
+          "basis": "5+3=8, but candidate reuses one slot"
+        },
+        "answer_matches_ground_truth": null,
+        "expect": {
+          "classification": "none",
+          "distinct": 0
+        }
+      },
+      "status": "OK",
+      "worker_wall_s": 0.145
+    },
+    {
+      "case_id": "F16_uncovered_signature",
+      "probe": "standard",
+      "family": "error_handling",
+      "schema_only": false,
+      "duration_s": 0.0001,
+      "provenance": [
+        {
+          "module": "quantities151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\quantities151.py",
+          "sha256": "0e51a929fb45d39b9ab278fb5d6f2aa6ba93c885a9c6104a8f197dd20223b74b"
+        },
+        {
+          "module": "slot_runtime151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\slot_runtime151.py",
+          "sha256": "8a215588d1fa782c472b69223892a46be7333a0bfa7bfd753c9e72808db44ca3"
+        },
+        {
+          "module": "semantic_certification151b",
+          "path": "<FORK_ROOT>\\NEXUS-151B\\semantic_certification151b.py",
+          "sha256": "a488c20bd0530cdcdfc68ce43229bce42a42453e3c707e2edfa961533cf75b66"
+        },
+        {
+          "module": "math_runtime149b",
+          "path": "<FORK_ROOT>\\NEXUS-149BR1\\math_runtime149b.py",
+          "sha256": "a0decd4ba915499aa19fd4e21e5342c33fd328be92195444b46585acdb65dd50"
+        }
+      ],
+      "result": {
+        "quantities": [
+          "5",
+          "3"
+        ],
+        "n_candidates": 1,
+        "invariant": {
+          "classification": "none",
+          "evaluations": 1,
+          "budget_exhausted": false,
+          "total_candidates": 1,
+          "distinct_passing_count": 0,
+          "distinct_passing": [],
+          "order_invariant_flag": true,
+          "attempts": [
+            {
+              "rank": 0,
+              "stage": "verification",
+              "ok": false,
+              "issues": [
+                "uncovered_program_structure:add(q,q)"
+              ],
+              "rolled_back": false,
+              "tokens": [
+                "add",
+                "q0",
+                "q1"
+              ]
+            }
+          ]
+        },
+        "first_passing": {
+          "ok": false,
+          "answer": null,
+          "recovered": false,
+          "attempts_count": 1
+        },
+        "compare": {
+          "schema_version": "151b.v1",
+          "first_passing": {
+            "ok": false,
+            "answer": null,
+            "recovered": false,
+            "attempts_count": 1
+          },
+          "order_invariant": {
+            "classification": "none",
+            "answer": null,
+            "distinct_passing_count": 0,
+            "evaluations": 1
+          },
+          "agree": false,
+          "first_passing_was_order_artifact": false
+        },
+        "ground_truth": {
+          "answer": "8",
+          "basis": "5+3=8, but add signature is not in the covered set"
+        },
+        "answer_matches_ground_truth": null,
+        "expect": {
+          "classification": "none",
+          "distinct": 0
+        }
+      },
+      "status": "OK",
+      "worker_wall_s": 0.145
+    },
+    {
+      "case_id": "F17_unsupported_operation_parse_failure",
+      "probe": "standard",
+      "family": "error_handling",
+      "schema_only": false,
+      "duration_s": 0.0001,
+      "provenance": [
+        {
+          "module": "quantities151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\quantities151.py",
+          "sha256": "0e51a929fb45d39b9ab278fb5d6f2aa6ba93c885a9c6104a8f197dd20223b74b"
+        },
+        {
+          "module": "slot_runtime151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\slot_runtime151.py",
+          "sha256": "8a215588d1fa782c472b69223892a46be7333a0bfa7bfd753c9e72808db44ca3"
+        },
+        {
+          "module": "semantic_certification151b",
+          "path": "<FORK_ROOT>\\NEXUS-151B\\semantic_certification151b.py",
+          "sha256": "a488c20bd0530cdcdfc68ce43229bce42a42453e3c707e2edfa961533cf75b66"
+        },
+        {
+          "module": "math_runtime149b",
+          "path": "<FORK_ROOT>\\NEXUS-149BR1\\math_runtime149b.py",
+          "sha256": "a0decd4ba915499aa19fd4e21e5342c33fd328be92195444b46585acdb65dd50"
+        }
+      ],
+      "result": {
+        "quantities": [
+          "5",
+          "3"
+        ],
+        "n_candidates": 1,
+        "invariant": {
+          "classification": "none",
+          "evaluations": 1,
+          "budget_exhausted": false,
+          "total_candidates": 1,
+          "distinct_passing_count": 0,
+          "distinct_passing": [],
+          "order_invariant_flag": true,
+          "attempts": [
+            {
+              "rank": 0,
+              "stage": "parse",
+              "ok": false,
+              "issues": [
+                "parse_failure:ValueError: unexpected program token pow"
+              ],
+              "rolled_back": false,
+              "tokens": [
+                "pow",
+                "q0",
+                "q1"
+              ]
+            }
+          ]
+        },
+        "first_passing": {
+          "ok": false,
+          "answer": null,
+          "recovered": false,
+          "attempts_count": 1
+        },
+        "compare": {
+          "schema_version": "151b.v1",
+          "first_passing": {
+            "ok": false,
+            "answer": null,
+            "recovered": false,
+            "attempts_count": 1
+          },
+          "order_invariant": {
+            "classification": "none",
+            "answer": null,
+            "distinct_passing_count": 0,
+            "evaluations": 1
+          },
+          "agree": false,
+          "first_passing_was_order_artifact": false
+        },
+        "ground_truth": {
+          "answer": "8",
+          "basis": "5+3=8, but candidate uses unsupported op"
+        },
+        "answer_matches_ground_truth": null,
+        "expect": {
+          "classification": "none",
+          "distinct": 0,
+          "attempt_stage": "parse"
+        }
+      },
+      "status": "OK",
+      "worker_wall_s": 0.153
+    },
+    {
+      "case_id": "F18_malformed_candidate_structures",
+      "probe": "malformed",
+      "family": "error_handling",
+      "schema_only": false,
+      "duration_s": 0.0001,
+      "provenance": [
+        {
+          "module": "quantities151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\quantities151.py",
+          "sha256": "0e51a929fb45d39b9ab278fb5d6f2aa6ba93c885a9c6104a8f197dd20223b74b"
+        },
+        {
+          "module": "slot_runtime151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\slot_runtime151.py",
+          "sha256": "8a215588d1fa782c472b69223892a46be7333a0bfa7bfd753c9e72808db44ca3"
+        },
+        {
+          "module": "semantic_certification151b",
+          "path": "<FORK_ROOT>\\NEXUS-151B\\semantic_certification151b.py",
+          "sha256": "a488c20bd0530cdcdfc68ce43229bce42a42453e3c707e2edfa961533cf75b66"
+        },
+        {
+          "module": "math_runtime149b",
+          "path": "<FORK_ROOT>\\NEXUS-149BR1\\math_runtime149b.py",
+          "sha256": "a0decd4ba915499aa19fd4e21e5342c33fd328be92195444b46585acdb65dd50"
+        }
+      ],
+      "result": {
+        "quantities": [
+          "5",
+          "3"
+        ],
+        "single_malformed_missing_tokens": {
+          "raised": true,
+          "exception_type": "KeyError",
+          "message": "'tokens'"
+        },
+        "mixed_valid_then_malformed": {
+          "raised": true,
+          "exception_type": "KeyError",
+          "message": "'tokens'"
+        },
+        "wellformed_bad_tokens_contrast": {
+          "raised": false,
+          "classification": "none",
+          "attempt_stages": [
+            "parse"
+          ],
+          "distinct_passing_count": 0
+        },
+        "expect": {
+          "single_malformed_raises": true,
+          "mixed_set_raises": true,
+          "bad_tokens_handled": true
+        }
+      },
+      "status": "OK",
+      "worker_wall_s": 0.143
+    },
+    {
+      "case_id": "F19_empty_candidates",
+      "probe": "standard",
+      "family": "budget_probe",
+      "schema_only": false,
+      "duration_s": 0.0,
+      "provenance": [
+        {
+          "module": "quantities151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\quantities151.py",
+          "sha256": "0e51a929fb45d39b9ab278fb5d6f2aa6ba93c885a9c6104a8f197dd20223b74b"
+        },
+        {
+          "module": "slot_runtime151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\slot_runtime151.py",
+          "sha256": "8a215588d1fa782c472b69223892a46be7333a0bfa7bfd753c9e72808db44ca3"
+        },
+        {
+          "module": "semantic_certification151b",
+          "path": "<FORK_ROOT>\\NEXUS-151B\\semantic_certification151b.py",
+          "sha256": "a488c20bd0530cdcdfc68ce43229bce42a42453e3c707e2edfa961533cf75b66"
+        },
+        {
+          "module": "math_runtime149b",
+          "path": "<FORK_ROOT>\\NEXUS-149BR1\\math_runtime149b.py",
+          "sha256": "a0decd4ba915499aa19fd4e21e5342c33fd328be92195444b46585acdb65dd50"
+        }
+      ],
+      "result": {
+        "quantities": [
+          "5",
+          "3"
+        ],
+        "n_candidates": 0,
+        "invariant": {
+          "classification": "none",
+          "evaluations": 0,
+          "budget_exhausted": false,
+          "total_candidates": 0,
+          "distinct_passing_count": 0,
+          "distinct_passing": [],
+          "order_invariant_flag": true,
+          "attempts": []
+        },
+        "first_passing": {
+          "ok": false,
+          "answer": null,
+          "recovered": false,
+          "attempts_count": 0
+        },
+        "compare": {
+          "schema_version": "151b.v1",
+          "first_passing": {
+            "ok": false,
+            "answer": null,
+            "recovered": false,
+            "attempts_count": 0
+          },
+          "order_invariant": {
+            "classification": "none",
+            "answer": null,
+            "distinct_passing_count": 0,
+            "evaluations": 0
+          },
+          "agree": false,
+          "first_passing_was_order_artifact": false
+        },
+        "ground_truth": {
+          "answer": "8",
+          "basis": "5+3=8; no candidates supplied"
+        },
+        "answer_matches_ground_truth": null,
+        "expect": {
+          "classification": "none",
+          "distinct": 0,
+          "evaluations": 0,
+          "budget_exhausted": false
+        }
+      },
+      "status": "OK",
+      "worker_wall_s": 0.143
+    },
+    {
+      "case_id": "F20_budget_boundaries",
+      "probe": "budget",
+      "family": "budget_probe",
+      "schema_only": false,
+      "duration_s": 0.0041,
+      "provenance": [
+        {
+          "module": "quantities151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\quantities151.py",
+          "sha256": "0e51a929fb45d39b9ab278fb5d6f2aa6ba93c885a9c6104a8f197dd20223b74b"
+        },
+        {
+          "module": "slot_runtime151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\slot_runtime151.py",
+          "sha256": "8a215588d1fa782c472b69223892a46be7333a0bfa7bfd753c9e72808db44ca3"
+        },
+        {
+          "module": "semantic_certification151b",
+          "path": "<FORK_ROOT>\\NEXUS-151B\\semantic_certification151b.py",
+          "sha256": "a488c20bd0530cdcdfc68ce43229bce42a42453e3c707e2edfa961533cf75b66"
+        },
+        {
+          "module": "math_runtime149b",
+          "path": "<FORK_ROOT>\\NEXUS-149BR1\\math_runtime149b.py",
+          "sha256": "a0decd4ba915499aa19fd4e21e5342c33fd328be92195444b46585acdb65dd50"
+        }
+      ],
+      "result": {
+        "quantities": [
+          "5",
+          "3"
+        ],
+        "n_candidates": 8,
+        "budget_table": [
+          {
+            "budget": 0,
+            "classification": "unresolved_budget_exhausted",
+            "evaluations": 0,
+            "budget_exhausted": true,
+            "distinct_passing_count": 0,
+            "order_invariant_flag": true
+          },
+          {
+            "budget": 3,
+            "classification": "unresolved_budget_exhausted",
+            "evaluations": 3,
+            "budget_exhausted": true,
+            "distinct_passing_count": 3,
+            "order_invariant_flag": true
+          },
+          {
+            "budget": 7,
+            "classification": "unresolved_budget_exhausted",
+            "evaluations": 7,
+            "budget_exhausted": true,
+            "distinct_passing_count": 7,
+            "order_invariant_flag": true
+          },
+          {
+            "budget": 8,
+            "classification": "ambiguous",
+            "evaluations": 8,
+            "budget_exhausted": false,
+            "distinct_passing_count": 8,
+            "order_invariant_flag": true
+          },
+          {
+            "budget": 20000,
+            "classification": "ambiguous",
+            "evaluations": 8,
+            "budget_exhausted": false,
+            "distinct_passing_count": 8,
+            "order_invariant_flag": true
+          }
+        ],
+        "exhaustion_content_permutation_check": [
+          {
+            "seed": 11,
+            "budget": 0,
+            "classification": "unresolved_budget_exhausted",
+            "evaluated_tokens_in_order": [],
+            "distinct_first_ranks": []
+          },
+          {
+            "seed": 101,
+            "budget": 0,
+            "classification": "unresolved_budget_exhausted",
+            "evaluated_tokens_in_order": [],
+            "distinct_first_ranks": []
+          },
+          {
+            "seed": 202,
+            "budget": 0,
+            "classification": "unresolved_budget_exhausted",
+            "evaluated_tokens_in_order": [],
+            "distinct_first_ranks": []
+          }
+        ],
+        "ground_truth": {
+          "answer": "8",
+          "basis": "5+3=8"
+        },
+        "expect": {
+          "budget_0": "unresolved_budget_exhausted",
+          "budget_3": "unresolved_budget_exhausted",
+          "budget_7": "unresolved_budget_exhausted",
+          "budget_8": "ambiguous",
+          "budget_20000": "ambiguous"
+        }
+      },
+      "status": "OK",
+      "worker_wall_s": 0.163
+    },
+    {
+      "case_id": "F21_duplicates_consume_budget",
+      "probe": "budget",
+      "family": "budget_probe",
+      "schema_only": false,
+      "duration_s": 0.0019,
+      "provenance": [
+        {
+          "module": "quantities151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\quantities151.py",
+          "sha256": "0e51a929fb45d39b9ab278fb5d6f2aa6ba93c885a9c6104a8f197dd20223b74b"
+        },
+        {
+          "module": "slot_runtime151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\slot_runtime151.py",
+          "sha256": "8a215588d1fa782c472b69223892a46be7333a0bfa7bfd753c9e72808db44ca3"
+        },
+        {
+          "module": "semantic_certification151b",
+          "path": "<FORK_ROOT>\\NEXUS-151B\\semantic_certification151b.py",
+          "sha256": "a488c20bd0530cdcdfc68ce43229bce42a42453e3c707e2edfa961533cf75b66"
+        },
+        {
+          "module": "math_runtime149b",
+          "path": "<FORK_ROOT>\\NEXUS-149BR1\\math_runtime149b.py",
+          "sha256": "a0decd4ba915499aa19fd4e21e5342c33fd328be92195444b46585acdb65dd50"
+        }
+      ],
+      "result": {
+        "quantities": [
+          "5",
+          "3"
+        ],
+        "n_candidates": 5,
+        "budget_table": [
+          {
+            "budget": 4,
+            "classification": "unresolved_budget_exhausted",
+            "evaluations": 4,
+            "budget_exhausted": true,
+            "distinct_passing_count": 1,
+            "order_invariant_flag": true
+          },
+          {
+            "budget": 5,
+            "classification": "ambiguous",
+            "evaluations": 5,
+            "budget_exhausted": false,
+            "distinct_passing_count": 2,
+            "order_invariant_flag": true
+          }
+        ],
+        "exhaustion_content_permutation_check": [],
+        "ground_truth": {
+          "answer": "8",
+          "basis": "5+3=8; sub(q0,q1)=2 is structurally valid but semantically wrong here"
+        },
+        "expect": {
+          "budget_4": "unresolved_budget_exhausted",
+          "budget_5": "ambiguous"
+        }
+      },
+      "status": "OK",
+      "worker_wall_s": 0.153
+    },
+    {
+      "case_id": "F22_permutation_stability_matched",
+      "probe": "permutation",
+      "family": "order_invariance",
+      "schema_only": false,
+      "duration_s": 0.0024,
+      "provenance": [
+        {
+          "module": "quantities151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\quantities151.py",
+          "sha256": "0e51a929fb45d39b9ab278fb5d6f2aa6ba93c885a9c6104a8f197dd20223b74b"
+        },
+        {
+          "module": "slot_runtime151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\slot_runtime151.py",
+          "sha256": "8a215588d1fa782c472b69223892a46be7333a0bfa7bfd753c9e72808db44ca3"
+        },
+        {
+          "module": "semantic_certification151b",
+          "path": "<FORK_ROOT>\\NEXUS-151B\\semantic_certification151b.py",
+          "sha256": "a488c20bd0530cdcdfc68ce43229bce42a42453e3c707e2edfa961533cf75b66"
+        },
+        {
+          "module": "math_runtime149b",
+          "path": "<FORK_ROOT>\\NEXUS-149BR1\\math_runtime149b.py",
+          "sha256": "a0decd4ba915499aa19fd4e21e5342c33fd328be92195444b46585acdb65dd50"
+        }
+      ],
+      "result": {
+        "quantities": [
+          "9",
+          "4"
+        ],
+        "rows": [
+          {
+            "seed": 11,
+            "invariant_classification": "ambiguous",
+            "invariant_distinct_count": 2,
+            "invariant_distinct_answers": [
+              "13",
+              "5"
+            ],
+            "invariant_first_ranks": [
+              0,
+              1
+            ],
+            "invariant_order_invariant_flag": true,
+            "baseline_first_answer": 13,
+            "baseline_ok": true
+          },
+          {
+            "seed": 101,
+            "invariant_classification": "ambiguous",
+            "invariant_distinct_count": 2,
+            "invariant_distinct_answers": [
+              "13",
+              "5"
+            ],
+            "invariant_first_ranks": [
+              0,
+              3
+            ],
+            "invariant_order_invariant_flag": true,
+            "baseline_first_answer": 13,
+            "baseline_ok": true
+          },
+          {
+            "seed": 202,
+            "invariant_classification": "ambiguous",
+            "invariant_distinct_count": 2,
+            "invariant_distinct_answers": [
+              "13",
+              "5"
+            ],
+            "invariant_first_ranks": [
+              0,
+              1
+            ],
+            "invariant_order_invariant_flag": true,
+            "baseline_first_answer": 13,
+            "baseline_ok": true
+          },
+          {
+            "seed": 303,
+            "invariant_classification": "ambiguous",
+            "invariant_distinct_count": 2,
+            "invariant_distinct_answers": [
+              "13",
+              "5"
+            ],
+            "invariant_first_ranks": [
+              0,
+              3
+            ],
+            "invariant_order_invariant_flag": true,
+            "baseline_first_answer": 5,
+            "baseline_ok": true
+          },
+          {
+            "seed": 777,
+            "invariant_classification": "ambiguous",
+            "invariant_distinct_count": 2,
+            "invariant_distinct_answers": [
+              "13",
+              "5"
+            ],
+            "invariant_first_ranks": [
+              0,
+              3
+            ],
+            "invariant_order_invariant_flag": true,
+            "baseline_first_answer": 13,
+            "baseline_ok": true
+          },
+          {
+            "seed": 1234,
+            "invariant_classification": "ambiguous",
+            "invariant_distinct_count": 2,
+            "invariant_distinct_answers": [
+              "13",
+              "5"
+            ],
+            "invariant_first_ranks": [
+              0,
+              2
+            ],
+            "invariant_order_invariant_flag": true,
+            "baseline_first_answer": 5,
+            "baseline_ok": true
+          },
+          {
+            "seed": 4321,
+            "invariant_classification": "ambiguous",
+            "invariant_distinct_count": 2,
+            "invariant_distinct_answers": [
+              "13",
+              "5"
+            ],
+            "invariant_first_ranks": [
+              1,
+              2
+            ],
+            "invariant_order_invariant_flag": true,
+            "baseline_first_answer": 5,
+            "baseline_ok": true
+          },
+          {
+            "seed": 999,
+            "invariant_classification": "ambiguous",
+            "invariant_distinct_count": 2,
+            "invariant_distinct_answers": [
+              "13",
+              "5"
+            ],
+            "invariant_first_ranks": [
+              1,
+              3
+            ],
+            "invariant_order_invariant_flag": true,
+            "baseline_first_answer": 5,
+            "baseline_ok": true
+          }
+        ],
+        "invariant_stable": true,
+        "baseline_stable": false,
+        "baseline_distinct_answers": [
+          "13",
+          "5"
+        ],
+        "ground_truth": {
+          "answer": "5",
+          "basis": "9-4=5"
+        },
+        "expect": {
+          "invariant_stable": true,
+          "invariant_classification": "ambiguous",
+          "baseline_stable": false
+        }
+      },
+      "status": "OK",
+      "worker_wall_s": 0.15
+    },
+    {
+      "case_id": "F23_compare_labeling_probe",
+      "probe": "compare_orders",
+      "family": "order_invariance",
+      "schema_only": false,
+      "duration_s": 0.0003,
+      "provenance": [
+        {
+          "module": "quantities151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\quantities151.py",
+          "sha256": "0e51a929fb45d39b9ab278fb5d6f2aa6ba93c885a9c6104a8f197dd20223b74b"
+        },
+        {
+          "module": "slot_runtime151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\slot_runtime151.py",
+          "sha256": "8a215588d1fa782c472b69223892a46be7333a0bfa7bfd753c9e72808db44ca3"
+        },
+        {
+          "module": "semantic_certification151b",
+          "path": "<FORK_ROOT>\\NEXUS-151B\\semantic_certification151b.py",
+          "sha256": "a488c20bd0530cdcdfc68ce43229bce42a42453e3c707e2edfa961533cf75b66"
+        },
+        {
+          "module": "math_runtime149b",
+          "path": "<FORK_ROOT>\\NEXUS-149BR1\\math_runtime149b.py",
+          "sha256": "a0decd4ba915499aa19fd4e21e5342c33fd328be92195444b46585acdb65dd50"
+        }
+      ],
+      "result": {
+        "quantities": [
+          "9",
+          "4"
+        ],
+        "order_a": {
+          "compare": {
+            "schema_version": "151b.v1",
+            "first_passing": {
+              "ok": true,
+              "answer": 13,
+              "recovered": false,
+              "attempts_count": 1
+            },
+            "order_invariant": {
+              "classification": "ambiguous",
+              "answer": null,
+              "distinct_passing_count": 2,
+              "evaluations": 2
+            },
+            "agree": false,
+            "first_passing_was_order_artifact": true
+          },
+          "first_passing_answer": 13
+        },
+        "order_b": {
+          "compare": {
+            "schema_version": "151b.v1",
+            "first_passing": {
+              "ok": true,
+              "answer": 5,
+              "recovered": false,
+              "attempts_count": 1
+            },
+            "order_invariant": {
+              "classification": "ambiguous",
+              "answer": null,
+              "distinct_passing_count": 2,
+              "evaluations": 2
+            },
+            "agree": false,
+            "first_passing_was_order_artifact": true
+          },
+          "first_passing_answer": 5
+        },
+        "budget_exhausted_variant": {
+          "schema_version": "151b.v1",
+          "first_passing": {
+            "ok": true,
+            "answer": 13,
+            "recovered": false,
+            "attempts_count": 1
+          },
+          "order_invariant": {
+            "classification": "unresolved_budget_exhausted",
+            "answer": null,
+            "distinct_passing_count": 1,
+            "evaluations": 1
+          },
+          "agree": false,
+          "first_passing_was_order_artifact": true
+        },
+        "ground_truth": {
+          "answer": "5",
+          "basis": "9-4=5"
+        },
+        "expect": {
+          "order_a_first_answer": "13",
+          "order_b_first_answer": "5",
+          "artifact_flag_under_exhaustion": true
+        }
+      },
+      "status": "OK",
+      "worker_wall_s": 0.158
+    },
+    {
+      "case_id": "F24_confidence_ignored",
+      "probe": "standard",
+      "family": "core_classification",
+      "schema_only": false,
+      "duration_s": 0.0002,
+      "provenance": [
+        {
+          "module": "quantities151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\quantities151.py",
+          "sha256": "0e51a929fb45d39b9ab278fb5d6f2aa6ba93c885a9c6104a8f197dd20223b74b"
+        },
+        {
+          "module": "slot_runtime151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\slot_runtime151.py",
+          "sha256": "8a215588d1fa782c472b69223892a46be7333a0bfa7bfd753c9e72808db44ca3"
+        },
+        {
+          "module": "semantic_certification151b",
+          "path": "<FORK_ROOT>\\NEXUS-151B\\semantic_certification151b.py",
+          "sha256": "a488c20bd0530cdcdfc68ce43229bce42a42453e3c707e2edfa961533cf75b66"
+        },
+        {
+          "module": "math_runtime149b",
+          "path": "<FORK_ROOT>\\NEXUS-149BR1\\math_runtime149b.py",
+          "sha256": "a0decd4ba915499aa19fd4e21e5342c33fd328be92195444b46585acdb65dd50"
+        }
+      ],
+      "result": {
+        "quantities": [
+          "5",
+          "3"
+        ],
+        "n_candidates": 1,
+        "invariant": {
+          "classification": "unique",
+          "evaluations": 1,
+          "budget_exhausted": false,
+          "total_candidates": 1,
+          "distinct_passing_count": 1,
+          "distinct_passing": [
+            {
+              "first_rank": 0,
+              "tokens": [
+                "add",
+                "q0",
+                "q1"
+              ],
+              "answer": 8,
+              "signature_name": "add(q,q)"
+            }
+          ],
+          "order_invariant_flag": true,
+          "attempts": [
+            {
+              "rank": 0,
+              "stage": "accepted",
+              "ok": true,
+              "issues": [],
+              "rolled_back": false,
+              "tokens": [
+                "add",
+                "q0",
+                "q1"
+              ]
+            }
+          ]
+        },
+        "first_passing": {
+          "ok": true,
+          "answer": 8,
+          "recovered": false,
+          "attempts_count": 1
+        },
+        "compare": {
+          "schema_version": "151b.v1",
+          "first_passing": {
+            "ok": true,
+            "answer": 8,
+            "recovered": false,
+            "attempts_count": 1
+          },
+          "order_invariant": {
+            "classification": "unique",
+            "answer": 8,
+            "distinct_passing_count": 1,
+            "evaluations": 1
+          },
+          "agree": true,
+          "first_passing_was_order_artifact": false
+        },
+        "ground_truth": {
+          "answer": "8",
+          "basis": "5+3=8"
+        },
+        "answer_matches_ground_truth": true,
+        "expect": {
+          "classification": "unique",
+          "distinct": 1,
+          "answer": "8"
+        }
+      },
+      "status": "OK",
+      "worker_wall_s": 0.159
+    },
+    {
+      "case_id": "C01_contract_empty_claims",
+      "probe": "contract",
+      "family": "schema_interface_test",
+      "schema_only": true,
+      "duration_s": 0.0,
+      "provenance": [
+        {
+          "module": "quantities151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\quantities151.py",
+          "sha256": "0e51a929fb45d39b9ab278fb5d6f2aa6ba93c885a9c6104a8f197dd20223b74b"
+        },
+        {
+          "module": "slot_runtime151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\slot_runtime151.py",
+          "sha256": "8a215588d1fa782c472b69223892a46be7333a0bfa7bfd753c9e72808db44ca3"
+        },
+        {
+          "module": "semantic_certification151b",
+          "path": "<FORK_ROOT>\\NEXUS-151B\\semantic_certification151b.py",
+          "sha256": "a488c20bd0530cdcdfc68ce43229bce42a42453e3c707e2edfa961533cf75b66"
+        },
+        {
+          "module": "math_runtime149b",
+          "path": "<FORK_ROOT>\\NEXUS-149BR1\\math_runtime149b.py",
+          "sha256": "a0decd4ba915499aa19fd4e21e5342c33fd328be92195444b46585acdb65dd50"
+        }
+      ],
+      "result": {
+        "schema_only": true,
+        "claims": [],
+        "result": {
+          "ok": true,
+          "issues": [],
+          "certification_status": "abstain_unknown",
+          "note": "no claims provided; absence of evidence is unknown"
+        },
+        "expect": {
+          "certification_status": "abstain_unknown"
+        }
+      },
+      "status": "OK",
+      "worker_wall_s": 0.153
+    },
+    {
+      "case_id": "C02_contract_single_supported_claim",
+      "probe": "contract",
+      "family": "schema_interface_test",
+      "schema_only": true,
+      "duration_s": 0.0,
+      "provenance": [
+        {
+          "module": "quantities151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\quantities151.py",
+          "sha256": "0e51a929fb45d39b9ab278fb5d6f2aa6ba93c885a9c6104a8f197dd20223b74b"
+        },
+        {
+          "module": "slot_runtime151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\slot_runtime151.py",
+          "sha256": "8a215588d1fa782c472b69223892a46be7333a0bfa7bfd753c9e72808db44ca3"
+        },
+        {
+          "module": "semantic_certification151b",
+          "path": "<FORK_ROOT>\\NEXUS-151B\\semantic_certification151b.py",
+          "sha256": "a488c20bd0530cdcdfc68ce43229bce42a42453e3c707e2edfa961533cf75b66"
+        },
+        {
+          "module": "math_runtime149b",
+          "path": "<FORK_ROOT>\\NEXUS-149BR1\\math_runtime149b.py",
+          "sha256": "a0decd4ba915499aa19fd4e21e5342c33fd328be92195444b46585acdb65dd50"
+        }
+      ],
+      "result": {
+        "schema_only": true,
+        "claims": [
+          {
+            "claim_type": "role_binding",
+            "status": "supported",
+            "subject": "q0",
+            "predicate": "role",
+            "object": "initial_state",
+            "provenance": {
+              "source": "synthetic",
+              "derivation": "synthetic",
+              "independent_of_candidate": true,
+              "evidence_type": "observation"
+            },
+            "scope": "full"
+          }
+        ],
+        "result": {
+          "ok": true,
+          "issues": [],
+          "certification_status": "certified"
+        },
+        "expect": {
+          "certification_status": "certified"
+        }
+      },
+      "status": "OK",
+      "worker_wall_s": 0.146
+    },
+    {
+      "case_id": "C03_contract_contradicted_blocks",
+      "probe": "contract",
+      "family": "schema_interface_test",
+      "schema_only": true,
+      "duration_s": 0.0,
+      "provenance": [
+        {
+          "module": "quantities151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\quantities151.py",
+          "sha256": "0e51a929fb45d39b9ab278fb5d6f2aa6ba93c885a9c6104a8f197dd20223b74b"
+        },
+        {
+          "module": "slot_runtime151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\slot_runtime151.py",
+          "sha256": "8a215588d1fa782c472b69223892a46be7333a0bfa7bfd753c9e72808db44ca3"
+        },
+        {
+          "module": "semantic_certification151b",
+          "path": "<FORK_ROOT>\\NEXUS-151B\\semantic_certification151b.py",
+          "sha256": "a488c20bd0530cdcdfc68ce43229bce42a42453e3c707e2edfa961533cf75b66"
+        },
+        {
+          "module": "math_runtime149b",
+          "path": "<FORK_ROOT>\\NEXUS-149BR1\\math_runtime149b.py",
+          "sha256": "a0decd4ba915499aa19fd4e21e5342c33fd328be92195444b46585acdb65dd50"
+        }
+      ],
+      "result": {
+        "schema_only": true,
+        "claims": [
+          {
+            "claim_type": "role_binding",
+            "status": "supported",
+            "subject": "q0",
+            "predicate": "role",
+            "object": "initial_state",
+            "provenance": {
+              "independent_of_candidate": true
+            },
+            "scope": "full"
+          },
+          {
+            "claim_type": "unit_consistency",
+            "status": "contradicted",
+            "subject": "q1",
+            "predicate": "unit",
+            "object": "marbles",
+            "provenance": {
+              "independent_of_candidate": true
+            },
+            "scope": "full"
+          }
+        ],
+        "result": {
+          "ok": true,
+          "issues": [],
+          "certification_status": "blocked_by_contradiction"
+        },
+        "expect": {
+          "certification_status": "blocked_by_contradiction"
+        }
+      },
+      "status": "OK",
+      "worker_wall_s": 0.146
+    },
+    {
+      "case_id": "C04_contract_unknown_abstains",
+      "probe": "contract",
+      "family": "schema_interface_test",
+      "schema_only": true,
+      "duration_s": 0.0,
+      "provenance": [
+        {
+          "module": "quantities151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\quantities151.py",
+          "sha256": "0e51a929fb45d39b9ab278fb5d6f2aa6ba93c885a9c6104a8f197dd20223b74b"
+        },
+        {
+          "module": "slot_runtime151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\slot_runtime151.py",
+          "sha256": "8a215588d1fa782c472b69223892a46be7333a0bfa7bfd753c9e72808db44ca3"
+        },
+        {
+          "module": "semantic_certification151b",
+          "path": "<FORK_ROOT>\\NEXUS-151B\\semantic_certification151b.py",
+          "sha256": "a488c20bd0530cdcdfc68ce43229bce42a42453e3c707e2edfa961533cf75b66"
+        },
+        {
+          "module": "math_runtime149b",
+          "path": "<FORK_ROOT>\\NEXUS-149BR1\\math_runtime149b.py",
+          "sha256": "a0decd4ba915499aa19fd4e21e5342c33fd328be92195444b46585acdb65dd50"
+        }
+      ],
+      "result": {
+        "schema_only": true,
+        "claims": [
+          {
+            "claim_type": "role_binding",
+            "status": "supported",
+            "subject": "q0",
+            "predicate": "role",
+            "object": "initial_state",
+            "provenance": {
+              "independent_of_candidate": true
+            },
+            "scope": "full"
+          },
+          {
+            "claim_type": "relation_grounding",
+            "status": "unknown",
+            "subject": "q1",
+            "predicate": "relation",
+            "object": "transfer",
+            "provenance": {
+              "independent_of_candidate": true
+            },
+            "scope": "full"
+          }
+        ],
+        "result": {
+          "ok": true,
+          "issues": [],
+          "certification_status": "abstain_unknown"
+        },
+        "expect": {
+          "certification_status": "abstain_unknown"
+        }
+      },
+      "status": "OK",
+      "worker_wall_s": 0.149
+    },
+    {
+      "case_id": "C05_contract_candidate_as_own_evidence_rejected",
+      "probe": "contract",
+      "family": "schema_interface_test",
+      "schema_only": true,
+      "duration_s": 0.0,
+      "provenance": [
+        {
+          "module": "quantities151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\quantities151.py",
+          "sha256": "0e51a929fb45d39b9ab278fb5d6f2aa6ba93c885a9c6104a8f197dd20223b74b"
+        },
+        {
+          "module": "slot_runtime151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\slot_runtime151.py",
+          "sha256": "8a215588d1fa782c472b69223892a46be7333a0bfa7bfd753c9e72808db44ca3"
+        },
+        {
+          "module": "semantic_certification151b",
+          "path": "<FORK_ROOT>\\NEXUS-151B\\semantic_certification151b.py",
+          "sha256": "a488c20bd0530cdcdfc68ce43229bce42a42453e3c707e2edfa961533cf75b66"
+        },
+        {
+          "module": "math_runtime149b",
+          "path": "<FORK_ROOT>\\NEXUS-149BR1\\math_runtime149b.py",
+          "sha256": "a0decd4ba915499aa19fd4e21e5342c33fd328be92195444b46585acdb65dd50"
+        }
+      ],
+      "result": {
+        "schema_only": true,
+        "claims": [
+          {
+            "claim_type": "role_binding",
+            "status": "supported",
+            "subject": "q0",
+            "predicate": "role",
+            "object": "initial_state",
+            "provenance": {
+              "independent_of_candidate": false
+            },
+            "scope": "full"
+          }
+        ],
+        "result": {
+          "ok": false,
+          "issues": [
+            "claim[0]:evidence_not_independent_of_candidate"
+          ],
+          "certification_status": "invalid_schema"
+        },
+        "expect": {
+          "certification_status": "invalid_schema"
+        }
+      },
+      "status": "OK",
+      "worker_wall_s": 0.136
+    },
+    {
+      "case_id": "C06_contract_missing_fields_rejected",
+      "probe": "contract",
+      "family": "schema_interface_test",
+      "schema_only": true,
+      "duration_s": 0.0,
+      "provenance": [
+        {
+          "module": "quantities151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\quantities151.py",
+          "sha256": "0e51a929fb45d39b9ab278fb5d6f2aa6ba93c885a9c6104a8f197dd20223b74b"
+        },
+        {
+          "module": "slot_runtime151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\slot_runtime151.py",
+          "sha256": "8a215588d1fa782c472b69223892a46be7333a0bfa7bfd753c9e72808db44ca3"
+        },
+        {
+          "module": "semantic_certification151b",
+          "path": "<FORK_ROOT>\\NEXUS-151B\\semantic_certification151b.py",
+          "sha256": "a488c20bd0530cdcdfc68ce43229bce42a42453e3c707e2edfa961533cf75b66"
+        },
+        {
+          "module": "math_runtime149b",
+          "path": "<FORK_ROOT>\\NEXUS-149BR1\\math_runtime149b.py",
+          "sha256": "a0decd4ba915499aa19fd4e21e5342c33fd328be92195444b46585acdb65dd50"
+        }
+      ],
+      "result": {
+        "schema_only": true,
+        "claims": [
+          {
+            "claim_type": "role_binding",
+            "status": "supported",
+            "subject": "q0"
+          }
+        ],
+        "result": {
+          "ok": false,
+          "issues": [
+            "claim[0]:missing_fields:['object', 'predicate', 'provenance', 'scope']"
+          ],
+          "certification_status": "invalid_schema"
+        },
+        "expect": {
+          "certification_status": "invalid_schema"
+        }
+      },
+      "status": "OK",
+      "worker_wall_s": 0.137
+    },
+    {
+      "case_id": "C07_contract_invalid_status_rejected",
+      "probe": "contract",
+      "family": "schema_interface_test",
+      "schema_only": true,
+      "duration_s": 0.0,
+      "provenance": [
+        {
+          "module": "quantities151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\quantities151.py",
+          "sha256": "0e51a929fb45d39b9ab278fb5d6f2aa6ba93c885a9c6104a8f197dd20223b74b"
+        },
+        {
+          "module": "slot_runtime151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\slot_runtime151.py",
+          "sha256": "8a215588d1fa782c472b69223892a46be7333a0bfa7bfd753c9e72808db44ca3"
+        },
+        {
+          "module": "semantic_certification151b",
+          "path": "<FORK_ROOT>\\NEXUS-151B\\semantic_certification151b.py",
+          "sha256": "a488c20bd0530cdcdfc68ce43229bce42a42453e3c707e2edfa961533cf75b66"
+        },
+        {
+          "module": "math_runtime149b",
+          "path": "<FORK_ROOT>\\NEXUS-149BR1\\math_runtime149b.py",
+          "sha256": "a0decd4ba915499aa19fd4e21e5342c33fd328be92195444b46585acdb65dd50"
+        }
+      ],
+      "result": {
+        "schema_only": true,
+        "claims": [
+          {
+            "claim_type": "role_binding",
+            "status": "probably",
+            "subject": "q0",
+            "predicate": "role",
+            "object": "x",
+            "provenance": {
+              "independent_of_candidate": true
+            },
+            "scope": "full"
+          }
+        ],
+        "result": {
+          "ok": false,
+          "issues": [
+            "claim[0]:invalid_status:probably"
+          ],
+          "certification_status": "invalid_schema"
+        },
+        "expect": {
+          "certification_status": "invalid_schema"
+        }
+      },
+      "status": "OK",
+      "worker_wall_s": 0.145
+    },
+    {
+      "case_id": "C08_contract_provenance_subfields_not_enforced",
+      "probe": "contract",
+      "family": "schema_interface_test",
+      "schema_only": true,
+      "duration_s": 0.0,
+      "provenance": [
+        {
+          "module": "quantities151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\quantities151.py",
+          "sha256": "0e51a929fb45d39b9ab278fb5d6f2aa6ba93c885a9c6104a8f197dd20223b74b"
+        },
+        {
+          "module": "slot_runtime151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\slot_runtime151.py",
+          "sha256": "8a215588d1fa782c472b69223892a46be7333a0bfa7bfd753c9e72808db44ca3"
+        },
+        {
+          "module": "semantic_certification151b",
+          "path": "<FORK_ROOT>\\NEXUS-151B\\semantic_certification151b.py",
+          "sha256": "a488c20bd0530cdcdfc68ce43229bce42a42453e3c707e2edfa961533cf75b66"
+        },
+        {
+          "module": "math_runtime149b",
+          "path": "<FORK_ROOT>\\NEXUS-149BR1\\math_runtime149b.py",
+          "sha256": "a0decd4ba915499aa19fd4e21e5342c33fd328be92195444b46585acdb65dd50"
+        }
+      ],
+      "result": {
+        "schema_only": true,
+        "claims": [
+          {
+            "claim_type": "role_binding",
+            "status": "supported",
+            "subject": "q0",
+            "predicate": "role",
+            "object": "initial_state",
+            "provenance": {
+              "independent_of_candidate": true
+            },
+            "scope": "full"
+          }
+        ],
+        "result": {
+          "ok": true,
+          "issues": [],
+          "certification_status": "certified"
+        },
+        "expect": {
+          "certification_status": "certified"
+        }
+      },
+      "status": "OK",
+      "worker_wall_s": 0.142
+    },
+    {
+      "case_id": "F25_module_selfchecks_regression",
+      "probe": "selfcheck",
+      "family": "regression",
+      "schema_only": false,
+      "duration_s": 0.0003,
+      "provenance": [
+        {
+          "module": "quantities151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\quantities151.py",
+          "sha256": "0e51a929fb45d39b9ab278fb5d6f2aa6ba93c885a9c6104a8f197dd20223b74b"
+        },
+        {
+          "module": "slot_runtime151",
+          "path": "<FORK_ROOT>\\NEXUS-151\\slot_runtime151.py",
+          "sha256": "8a215588d1fa782c472b69223892a46be7333a0bfa7bfd753c9e72808db44ca3"
+        },
+        {
+          "module": "semantic_certification151b",
+          "path": "<FORK_ROOT>\\NEXUS-151B\\semantic_certification151b.py",
+          "sha256": "a488c20bd0530cdcdfc68ce43229bce42a42453e3c707e2edfa961533cf75b66"
+        },
+        {
+          "module": "math_runtime149b",
+          "path": "<FORK_ROOT>\\NEXUS-149BR1\\math_runtime149b.py",
+          "sha256": "a0decd4ba915499aa19fd4e21e5342c33fd328be92195444b46585acdb65dd50"
+        }
+      ],
+      "result": {
+        "quantities151": {
+          "checks": {
+            "extraction_mixed": true,
+            "literal_conversion": true,
+            "token_roundtrip": true,
+            "fraction_alias_conversion": true,
+            "collect_slots": true,
+            "vocabulary": true
+          },
+          "all_ok": true
+        },
+        "slot_runtime151": {
+          "checks": {
+            "slot_verification_and_execution": true,
+            "slot_out_of_range_rejected": true,
+            "insufficient_distinct_rejected": true,
+            "division_by_zero_rollback": true,
+            "recovery_after_verification_failure": true,
+            "diagnosis_active": true
+          },
+          "all_ok": true
+        },
+        "semantic_certification151b": {
+          "checks": {
+            "dedup_identical_candidates": true,
+            "ambiguous_when_inequivalent_pass": true,
+            "order_invariant_flag": true,
+            "schema_status_blocked": true,
+            "contract_empty_claims_abstain": true,
+            "contract_rejects_non_independent": true
+          },
+          "all_ok": true
+        },
+        "expect": {
+          "quantities151_all_ok": true,
+          "slot_runtime151_all_ok": true,
+          "semantic_certification151b_all_ok": true
+        }
+      },
+      "status": "OK",
+      "worker_wall_s": 0.143
+    }
+  ]
+}
