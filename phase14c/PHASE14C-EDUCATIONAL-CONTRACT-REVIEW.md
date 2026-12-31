@@ -107,17 +107,18 @@ misattribution (fabricated response rejected by response schema), read-only quer
 state-hash change, missing evidence reference, unsupported capabilities, annotation
 smuggled into observe, annotation on a surface-only teach item.
 
-Reproduce exactly:
+Reproduce from the public review branch, at the repository root:
 
 ```bash
-cd phase14b/pilot && /c/Python314/python make_pilot.py && /c/Python314/python test_pilot.py   # 6/6 (Phase 14B re-verified)
-/c/Python314/python phase14c/fixtures/make_fixtures.py                                        # 8 valid, 15 negative
-/c/Python314/python phase14c/tests/run_conformance.py                                          # 41 pass, 0 fail, 1 skipped
+python3 phase14c/fixtures/make_fixtures.py    # 8 valid, 15 negative
+python3 phase14c/tests/run_conformance.py    # 41 pass, 0 fail, 1 skipped
 # or: bash phase14c/repro/run-phase14c.sh
+# After obtaining public COGS train/dev as described in phase14b-reference/README.md:
+python3 phase14c/phase14b-reference/make_pilot.py
+python3 phase14c/phase14b-reference/test_pilot.py   # 6/6 (Phase 14B re-verified)
 ```
 
-(`python3` on this host is a Windows Store stub; `/c/Python314/python` is Python 3.14
-with `jsonschema` 4.25.1.)
+Use Python 3 with `jsonschema` 4.25.1 and `referencing`. The local rerun used Python 3.14; select the appropriate executable on Windows.
 
 ### A.3 Honest limitation: schema ≠ semantic leakage detection
 
@@ -181,10 +182,15 @@ section A); freeze baselines, seeds, exclusions before runs.
 
 ### B.4 Predefined evaluation metrics (with denominators)
 
-- accuracy = correct / (correct + incorrect + false_accepts) over the exam set;
-  coverage = answered / total; **false accepted inputs** on negative controls counted
-  against the arm (cf. R169-A H3/H6, maintainer-reported); **justified abstention**
-  reported separately (abstain / total), never as correct.
+- On supported exam items, report end-to-end accuracy = correct / all supported items,
+  answered-only accuracy = correct / answered supported items, and coverage =
+  answered supported items / all supported items. Explicitly report abstentions,
+  unsupported outcomes and errors. An abstention is not a correct answer to a
+  supported item. On separately declared negative controls, report the false-accept
+  rate = accepted invalid/unsupported inputs / all negative controls, and justified
+  abstention/rejection rate = appropriately abstained or rejected / all negative
+  controls. Report counts and denominators; zero-denominator rates are undefined.
+  This is a proposed metric clarification, not a change to any executed result.
 - transfer/retention: fresh held-out items + re-probe after N intervening episodes and
   after cold restart (save/reload identity-verified).
 - contradictory feedback: revision events that change the contradicted mapping without
@@ -211,10 +217,13 @@ evaluation mode (read-only), external scorer, no gold in any learner-visible fie
 
 ### B.6 Smallest discriminating native experiment (recommendation)
 
-After the v0.1 API is jointly agreed: the smallest discriminating native run is arm A
-vs arm C (matched shuffle) vs arm D (no-teaching) on the verified 280-item public
-fixture plus the category-only exam above, through the native staged interface — **not**
-a bespoke learner. No native run was executed or simulated in this phase.
+After the v0.1 API is jointly agreed: an initial order-control run can compare
+arm A vs arm C (matched shuffle) vs arm D (no-teaching), to the extent that the
+public 280-item pilot's evidence can be supplied through the native staged interface.
+This does not test the central A vs B hypothesis by itself. A vs B (cumulative vs
+parallel form–meaning) requires a carefully matched evidence schedule and prerequisites;
+use the category-only exam protocol above and independent held-out examples. Do not
+build a bespoke learner. No native run was executed or simulated in this phase.
 
 ---
 
