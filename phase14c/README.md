@@ -83,7 +83,8 @@ Requires Python 3 with `jsonschema` (4.25.1 used, Draft 2020-12) and `referencin
 ## Attribution and licenses
 
 - All Phase 14C artifacts are evaluator-original, published under the repository's
-  license (see top-level `LICENSE`, AGPL-3.0-only).
+  MIT license (see top-level `LICENSE`). The separately obtained upstream
+  TRIL-Nexus project is AGPL-3.0-only.
 - COGS dataset: najoungkim/COGS @ `165a7b669eade971fa47bf568a2e51925360fed8`, MIT —
   referenced by provenance only, not redistributed (see THIRD-PARTY-NOTICES.md).
 - Babel/FCG: external reference only (Apache-2.0), never a TRIL runtime component; no
