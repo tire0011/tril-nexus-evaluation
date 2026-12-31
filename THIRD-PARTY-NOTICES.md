@@ -85,3 +85,13 @@ license before publishing.
 The Phase 3 design cites established, published methods — Pointer Networks (arXiv:1506.03134),
 ByT5 (arXiv:2105.13626), PICARD (arXiv:2109.05093), and COGS (arXiv:2010.05465) — for
 architectural principles only. No third-party implementation code is included.
+
+## Phase 12 additions
+
+Phase 12 introduced **no new third-party dependencies**: all experiment code uses the Python
+standard library only and reuses, read-only, the previously documented local evaluation
+environments (Python 3.11.9) and the pinned upstream source clone (AGPL-3.0-only, runtime
+import only, nothing copied). The Phase 12 fixtures are **original, independently constructed**
+bounded fixtures (not derived from GSM8K, nlsynth151, or any upstream curriculum) and are
+released under this repository's own license. The arm-(d) evidence rules are original
+evaluator-side code, explicitly labeled an external classical reference.

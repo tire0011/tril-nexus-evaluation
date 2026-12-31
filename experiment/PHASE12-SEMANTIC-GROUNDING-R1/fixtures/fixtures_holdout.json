@@ -1,0 +1,2030 @@
+[
+ {
+  "id": "holdout-add_total-01",
+  "split": "holdout",
+  "family": "add_total",
+  "control_tags": [],
+  "question": "Hugo has 22 notebooks. Later Hugo receives 8 more notebooks. How many notebooks does Hugo have now?",
+  "quantities": [
+   {
+    "value": 22,
+    "unit": "count:notebooks",
+    "governor": "state",
+    "context": "Hugo"
+   },
+   {
+    "value": 8,
+    "unit": "count:notebooks",
+    "governor": "receive",
+    "context": "Hugo"
+   }
+  ],
+  "asked_unit": "count:notebooks",
+  "target_context": "Hugo",
+  "governors_present": [
+   [
+    "state",
+    "Hugo"
+   ],
+   [
+    "receive",
+    "Hugo"
+   ]
+  ],
+  "gold_program": {
+   "op": "add",
+   "a": 0,
+   "b": 1
+  },
+  "expected": "answer",
+  "gold_answer": "30",
+  "notes": "",
+  "question_sha256": "fcd646c13cb12e05c381dccf649538224e023ce3617f3f10ce002011f74ee5c7"
+ },
+ {
+  "id": "holdout-add_total-02",
+  "split": "holdout",
+  "family": "add_total",
+  "control_tags": [],
+  "question": "Iris has 13 tiles. Later Iris receives 35 more tiles. How many tiles does Iris have now?",
+  "quantities": [
+   {
+    "value": 13,
+    "unit": "count:tiles",
+    "governor": "state",
+    "context": "Iris"
+   },
+   {
+    "value": 35,
+    "unit": "count:tiles",
+    "governor": "receive",
+    "context": "Iris"
+   }
+  ],
+  "asked_unit": "count:tiles",
+  "target_context": "Iris",
+  "governors_present": [
+   [
+    "state",
+    "Iris"
+   ],
+   [
+    "receive",
+    "Iris"
+   ]
+  ],
+  "gold_program": {
+   "op": "add",
+   "a": 0,
+   "b": 1
+  },
+  "expected": "answer",
+  "gold_answer": "48",
+  "notes": "",
+  "question_sha256": "e0d2476762cf2f8cc581bcd85c6076893bf465cd769970bc74badebc23c2be80"
+ },
+ {
+  "id": "holdout-sub_remove-03",
+  "split": "holdout",
+  "family": "sub_remove",
+  "control_tags": [],
+  "question": "Jae starts with 69 oranges and gives away 43 oranges. How many oranges remain with Jae?",
+  "quantities": [
+   {
+    "value": 69,
+    "unit": "count:oranges",
+    "governor": "state",
+    "context": "Jae"
+   },
+   {
+    "value": 43,
+    "unit": "count:oranges",
+    "governor": "give",
+    "context": "Jae"
+   }
+  ],
+  "asked_unit": "count:oranges",
+  "target_context": "Jae",
+  "governors_present": [
+   [
+    "state",
+    "Jae"
+   ],
+   [
+    "give",
+    "Jae"
+   ]
+  ],
+  "gold_program": {
+   "op": "sub",
+   "a": 0,
+   "b": 1
+  },
+  "expected": "answer",
+  "gold_answer": "26",
+  "notes": "",
+  "question_sha256": "93a250c70565e2c0400f36caa6fbc6fe60d4055b448604c9ddd6796d3907c890"
+ },
+ {
+  "id": "holdout-sub_remove-04",
+  "split": "holdout",
+  "family": "sub_remove",
+  "control_tags": [],
+  "question": "Elif starts with twelve feathers and gives away ten feathers. How many feathers remain with Elif?",
+  "quantities": [
+   {
+    "value": 12,
+    "unit": "count:feathers",
+    "governor": "state",
+    "context": "Elif"
+   },
+   {
+    "value": 10,
+    "unit": "count:feathers",
+    "governor": "give",
+    "context": "Elif"
+   }
+  ],
+  "asked_unit": "count:feathers",
+  "target_context": "Elif",
+  "governors_present": [
+   [
+    "state",
+    "Elif"
+   ],
+   [
+    "give",
+    "Elif"
+   ]
+  ],
+  "gold_program": {
+   "op": "sub",
+   "a": 0,
+   "b": 1
+  },
+  "expected": "answer",
+  "gold_answer": "2",
+  "notes": "",
+  "question_sha256": "b4ba5adfb9b1647dfc039a4ec7d4cb0f4ffd015ef1d0af53add0f9a81983208f"
+ },
+ {
+  "id": "holdout-mul_groups-05",
+  "split": "holdout",
+  "family": "mul_groups",
+  "control_tags": [],
+  "question": "Elif packs 4 bags and puts 18 crayons in every bag. How many crayons are in all the bags?",
+  "quantities": [
+   {
+    "value": 4,
+    "unit": "groups:crayons",
+    "governor": "groupsof",
+    "context": "Elif"
+   },
+   {
+    "value": 18,
+    "unit": "count:crayons",
+    "governor": "each",
+    "context": "Elif"
+   }
+  ],
+  "asked_unit": "count:crayons",
+  "target_context": "Elif",
+  "governors_present": [
+   [
+    "groupsof",
+    "Elif"
+   ],
+   [
+    "each",
+    "Elif"
+   ]
+  ],
+  "gold_program": {
+   "op": "mul",
+   "a": 0,
+   "b": 1
+  },
+  "expected": "answer",
+  "gold_answer": "72",
+  "notes": "",
+  "question_sha256": "bbddf8f323a7da03cea7af41a9f6b7feae244d66773cdaeadbe5c6a79752a1f7"
+ },
+ {
+  "id": "holdout-mul_groups-06",
+  "split": "holdout",
+  "family": "mul_groups",
+  "control_tags": [],
+  "question": "There are 3 shelves, and each shelf contains 29 keys. What is the total number of keys on the shelves?",
+  "quantities": [
+   {
+    "value": 3,
+    "unit": "groups:keys",
+    "governor": "groupsof",
+    "context": "shelves"
+   },
+   {
+    "value": 29,
+    "unit": "count:keys",
+    "governor": "each",
+    "context": "shelves"
+   }
+  ],
+  "asked_unit": "count:keys",
+  "target_context": "shelves",
+  "governors_present": [
+   [
+    "groupsof",
+    "shelves"
+   ],
+   [
+    "each",
+    "shelves"
+   ]
+  ],
+  "gold_program": {
+   "op": "mul",
+   "a": 0,
+   "b": 1
+  },
+  "expected": "answer",
+  "gold_answer": "87",
+  "notes": "",
+  "question_sha256": "a70fa91479e2752883922cdbcae169ba2e4155e9319239d8fd9d491a53f8b024"
+ },
+ {
+  "id": "holdout-div_share-07",
+  "split": "holdout",
+  "family": "div_share",
+  "control_tags": [],
+  "question": "Jae shares 12 mugs equally among 3 friends. How many mugs does each friend get?",
+  "quantities": [
+   {
+    "value": 12,
+    "unit": "count:mugs",
+    "governor": "state",
+    "context": "Jae"
+   },
+   {
+    "value": 3,
+    "unit": "groups:mugs",
+    "governor": "groupsof",
+    "context": "Jae"
+   }
+  ],
+  "asked_unit": "per_group:mugs",
+  "target_context": "Jae",
+  "governors_present": [
+   [
+    "state",
+    "Jae"
+   ],
+   [
+    "groupsof",
+    "Jae"
+   ]
+  ],
+  "gold_program": {
+   "op": "div",
+   "a": 0,
+   "b": 1
+  },
+  "expected": "answer",
+  "gold_answer": "4",
+  "notes": "",
+  "question_sha256": "19c13478c491a6dfc1f3c7516d249cdf16c7397e086b23cec583c95887daa2f5"
+ },
+ {
+  "id": "holdout-div_share-08",
+  "split": "holdout",
+  "family": "div_share",
+  "control_tags": [],
+  "question": "Ada shares 36 oranges equally among 4 friends. How many oranges does each friend get?",
+  "quantities": [
+   {
+    "value": 36,
+    "unit": "count:oranges",
+    "governor": "state",
+    "context": "Ada"
+   },
+   {
+    "value": 4,
+    "unit": "groups:oranges",
+    "governor": "groupsof",
+    "context": "Ada"
+   }
+  ],
+  "asked_unit": "per_group:oranges",
+  "target_context": "Ada",
+  "governors_present": [
+   [
+    "state",
+    "Ada"
+   ],
+   [
+    "groupsof",
+    "Ada"
+   ]
+  ],
+  "gold_program": {
+   "op": "div",
+   "a": 0,
+   "b": 1
+  },
+  "expected": "answer",
+  "gold_answer": "9",
+  "notes": "",
+  "question_sha256": "3f0f393dcd1df180b23dcda657e1e231cf6fefa44fd543fc273221319446473c"
+ },
+ {
+  "id": "holdout-mul_price-09",
+  "split": "holdout",
+  "family": "mul_price",
+  "control_tags": [],
+  "question": "Jars cost 3 credits each. Finn buys 4 jars. How many credits does Finn pay?",
+  "quantities": [
+   {
+    "value": 3,
+    "unit": "rate:jars",
+    "governor": "price",
+    "context": "Finn"
+   },
+   {
+    "value": 4,
+    "unit": "count:jars",
+    "governor": "state",
+    "context": "Finn"
+   }
+  ],
+  "asked_unit": "money",
+  "target_context": "Finn",
+  "governors_present": [
+   [
+    "price",
+    "Finn"
+   ],
+   [
+    "state",
+    "Finn"
+   ]
+  ],
+  "gold_program": {
+   "op": "mul",
+   "a": 0,
+   "b": 1
+  },
+  "expected": "answer",
+  "gold_answer": "12",
+  "notes": "",
+  "question_sha256": "4f54e0bcd11051f953e6f2a6fb8763707f101f1639983763578ae196c2e6cc6c"
+ },
+ {
+  "id": "holdout-mul_price-10",
+  "split": "holdout",
+  "family": "mul_price",
+  "control_tags": [],
+  "question": "Buttons cost 7 credits each. Cleo buys 6 buttons. How many credits does Cleo pay?",
+  "quantities": [
+   {
+    "value": 7,
+    "unit": "rate:buttons",
+    "governor": "price",
+    "context": "Cleo"
+   },
+   {
+    "value": 6,
+    "unit": "count:buttons",
+    "governor": "state",
+    "context": "Cleo"
+   }
+  ],
+  "asked_unit": "money",
+  "target_context": "Cleo",
+  "governors_present": [
+   [
+    "price",
+    "Cleo"
+   ],
+   [
+    "state",
+    "Cleo"
+   ]
+  ],
+  "gold_program": {
+   "op": "mul",
+   "a": 0,
+   "b": 1
+  },
+  "expected": "answer",
+  "gold_answer": "42",
+  "notes": "",
+  "question_sha256": "796d46d2a01eecb29c29f9e710c4da456c72199e76731cec0af73f1747b8011c"
+ },
+ {
+  "id": "holdout-div_rate-11",
+  "split": "holdout",
+  "family": "div_rate",
+  "control_tags": [],
+  "question": "10 feathers cost Hugo 30 credits in total. How many credits does a single feather cost?",
+  "quantities": [
+   {
+    "value": 10,
+    "unit": "count:feathers",
+    "governor": "state",
+    "context": "Hugo"
+   },
+   {
+    "value": 30,
+    "unit": "money",
+    "governor": "pay",
+    "context": "Hugo"
+   }
+  ],
+  "asked_unit": "rate:feathers",
+  "target_context": "Hugo",
+  "governors_present": [
+   [
+    "state",
+    "Hugo"
+   ],
+   [
+    "pay",
+    "Hugo"
+   ]
+  ],
+  "gold_program": {
+   "op": "div",
+   "a": 1,
+   "b": 0
+  },
+  "expected": "answer",
+  "gold_answer": "3",
+  "notes": "",
+  "question_sha256": "ea6bbfca7df18d5b17ef640afe9183826d165c1ea7bc47aca8dd89521ca63ea5"
+ },
+ {
+  "id": "holdout-div_rate-12",
+  "split": "holdout",
+  "family": "div_rate",
+  "control_tags": [],
+  "question": "Hugo pays eight credits for two keys. What is the price of a single key in credits?",
+  "quantities": [
+   {
+    "value": 8,
+    "unit": "money",
+    "governor": "pay",
+    "context": "Hugo"
+   },
+   {
+    "value": 2,
+    "unit": "count:keys",
+    "governor": "state",
+    "context": "Hugo"
+   }
+  ],
+  "asked_unit": "rate:keys",
+  "target_context": "Hugo",
+  "governors_present": [
+   [
+    "pay",
+    "Hugo"
+   ],
+   [
+    "state",
+    "Hugo"
+   ]
+  ],
+  "gold_program": {
+   "op": "div",
+   "a": 0,
+   "b": 1
+  },
+  "expected": "answer",
+  "gold_answer": "4",
+  "notes": "",
+  "question_sha256": "a2c47bbf8944895e0aad8b77a7e9edb090fdab0bdb62c7580e6e6a4c7ebf2602"
+ },
+ {
+  "id": "holdout-frac_part-13",
+  "split": "holdout",
+  "family": "frac_part",
+  "control_tags": [],
+  "question": "Out of every 10 buttons, Dev eats 9. Dev has 20 buttons. How many buttons does Dev eat?",
+  "quantities": [
+   {
+    "value": 10,
+    "unit": "dim",
+    "governor": "fracden",
+    "context": "Dev"
+   },
+   {
+    "value": 9,
+    "unit": "dim",
+    "governor": "fracnum",
+    "context": "Dev"
+   },
+   {
+    "value": 20,
+    "unit": "count:buttons",
+    "governor": "state",
+    "context": "Dev"
+   }
+  ],
+  "asked_unit": "count:buttons",
+  "target_context": "Dev",
+  "governors_present": [
+   [
+    "fracden",
+    "Dev"
+   ],
+   [
+    "fracnum",
+    "Dev"
+   ],
+   [
+    "state",
+    "Dev"
+   ]
+  ],
+  "gold_program": {
+   "op": "frac_of",
+   "value": 2,
+   "p": 1,
+   "q": 0
+  },
+  "expected": "answer",
+  "gold_answer": "18",
+  "notes": "",
+  "question_sha256": "0c5359883e621048d3c494fbb0952e309e508ff948d821281255eb4054d08e75"
+ },
+ {
+  "id": "holdout-frac_part-14",
+  "split": "holdout",
+  "family": "frac_part",
+  "control_tags": [],
+  "question": "Out of every 4 tiles, Iris eats 3. Iris has 8 tiles. How many tiles does Iris eat?",
+  "quantities": [
+   {
+    "value": 4,
+    "unit": "dim",
+    "governor": "fracden",
+    "context": "Iris"
+   },
+   {
+    "value": 3,
+    "unit": "dim",
+    "governor": "fracnum",
+    "context": "Iris"
+   },
+   {
+    "value": 8,
+    "unit": "count:tiles",
+    "governor": "state",
+    "context": "Iris"
+   }
+  ],
+  "asked_unit": "count:tiles",
+  "target_context": "Iris",
+  "governors_present": [
+   [
+    "fracden",
+    "Iris"
+   ],
+   [
+    "fracnum",
+    "Iris"
+   ],
+   [
+    "state",
+    "Iris"
+   ]
+  ],
+  "gold_program": {
+   "op": "frac_of",
+   "value": 2,
+   "p": 1,
+   "q": 0
+  },
+  "expected": "answer",
+  "gold_answer": "6",
+  "notes": "",
+  "question_sha256": "ff7d211f0da7c07ec14cb753e07abc50c040bf5af901f3b9d7d425aad31567b2"
+ },
+ {
+  "id": "holdout-compare_more-15",
+  "split": "holdout",
+  "family": "compare_more",
+  "control_tags": [],
+  "question": "Cleo has 25 notebooks. Jae has 21 notebooks. How many more notebooks does Cleo have than Jae?",
+  "quantities": [
+   {
+    "value": 25,
+    "unit": "count:notebooks",
+    "governor": "state",
+    "context": "pair"
+   },
+   {
+    "value": 21,
+    "unit": "count:notebooks",
+    "governor": "state",
+    "context": "pair"
+   }
+  ],
+  "asked_unit": "count:notebooks",
+  "target_context": "pair",
+  "governors_present": [
+   [
+    "state",
+    "pair"
+   ],
+   [
+    "state",
+    "pair"
+   ]
+  ],
+  "gold_program": {
+   "op": "sub",
+   "a": 0,
+   "b": 1
+  },
+  "expected": "answer",
+  "gold_answer": "4",
+  "notes": "",
+  "question_sha256": "4f9698008940f16fdb7d8d7404e70ada793d4e888037367f325ab9db77c6007b"
+ },
+ {
+  "id": "holdout-compare_more-16",
+  "split": "holdout",
+  "family": "compare_more",
+  "control_tags": [],
+  "question": "Bram has 13 wafers. Elif has 5 wafers. How many more wafers does Bram have than Elif?",
+  "quantities": [
+   {
+    "value": 13,
+    "unit": "count:wafers",
+    "governor": "state",
+    "context": "pair"
+   },
+   {
+    "value": 5,
+    "unit": "count:wafers",
+    "governor": "state",
+    "context": "pair"
+   }
+  ],
+  "asked_unit": "count:wafers",
+  "target_context": "pair",
+  "governors_present": [
+   [
+    "state",
+    "pair"
+   ],
+   [
+    "state",
+    "pair"
+   ]
+  ],
+  "gold_program": {
+   "op": "sub",
+   "a": 0,
+   "b": 1
+  },
+  "expected": "answer",
+  "gold_answer": "8",
+  "notes": "",
+  "question_sha256": "0b53beddcf78005b20e61a93bb069967c89ed0152d34bb5300a7712d90a6890b"
+ },
+ {
+  "id": "holdout-mp_add_vs_sub-17_a",
+  "split": "holdout",
+  "family": "add_total",
+  "control_tags": [
+   "minimal_pair",
+   "add_vs_sub"
+  ],
+  "question": "Gala has 36 wafers. Gala receives 15 more wafers. How many wafers does Gala have now?",
+  "quantities": [
+   {
+    "value": 36,
+    "unit": "count:wafers",
+    "governor": "state",
+    "context": "Gala"
+   },
+   {
+    "value": 15,
+    "unit": "count:wafers",
+    "governor": "receive",
+    "context": "Gala"
+   }
+  ],
+  "asked_unit": "count:wafers",
+  "target_context": "Gala",
+  "governors_present": [
+   [
+    "state",
+    "Gala"
+   ],
+   [
+    "receive",
+    "Gala"
+   ]
+  ],
+  "gold_program": {
+   "op": "add",
+   "a": 0,
+   "b": 1
+  },
+  "expected": "answer",
+  "gold_answer": "51",
+  "notes": "",
+  "question_sha256": "c20d1db548083d00430044829d0c6b98a75e9490a630043f02e7c38c3a4a85aa",
+  "pair_id": "holdout-mp_add_vs_sub-17"
+ },
+ {
+  "id": "holdout-mp_add_vs_sub-17_b",
+  "split": "holdout",
+  "family": "sub_remove",
+  "control_tags": [
+   "minimal_pair",
+   "add_vs_sub"
+  ],
+  "question": "Gala has 36 wafers. Gala gives away 15 wafers. How many wafers remain with Gala?",
+  "quantities": [
+   {
+    "value": 36,
+    "unit": "count:wafers",
+    "governor": "state",
+    "context": "Gala"
+   },
+   {
+    "value": 15,
+    "unit": "count:wafers",
+    "governor": "give",
+    "context": "Gala"
+   }
+  ],
+  "asked_unit": "count:wafers",
+  "target_context": "Gala",
+  "governors_present": [
+   [
+    "state",
+    "Gala"
+   ],
+   [
+    "give",
+    "Gala"
+   ]
+  ],
+  "gold_program": {
+   "op": "sub",
+   "a": 0,
+   "b": 1
+  },
+  "expected": "answer",
+  "gold_answer": "21",
+  "notes": "",
+  "question_sha256": "f0cdeffdc98a8912e16c9031eafcf63c21be698363e324d18e5f442d19288375",
+  "pair_id": "holdout-mp_add_vs_sub-17"
+ },
+ {
+  "id": "holdout-mp_add_vs_sub-18_a",
+  "split": "holdout",
+  "family": "add_total",
+  "control_tags": [
+   "minimal_pair",
+   "add_vs_sub"
+  ],
+  "question": "Dev has 18 mugs. Dev receives 11 more mugs. How many mugs does Dev have now?",
+  "quantities": [
+   {
+    "value": 18,
+    "unit": "count:mugs",
+    "governor": "state",
+    "context": "Dev"
+   },
+   {
+    "value": 11,
+    "unit": "count:mugs",
+    "governor": "receive",
+    "context": "Dev"
+   }
+  ],
+  "asked_unit": "count:mugs",
+  "target_context": "Dev",
+  "governors_present": [
+   [
+    "state",
+    "Dev"
+   ],
+   [
+    "receive",
+    "Dev"
+   ]
+  ],
+  "gold_program": {
+   "op": "add",
+   "a": 0,
+   "b": 1
+  },
+  "expected": "answer",
+  "gold_answer": "29",
+  "notes": "",
+  "question_sha256": "ad58847b5fbacf434c54afcc623f7fee2249293068f5807cc40157ad624ccc5c",
+  "pair_id": "holdout-mp_add_vs_sub-18"
+ },
+ {
+  "id": "holdout-mp_add_vs_sub-18_b",
+  "split": "holdout",
+  "family": "sub_remove",
+  "control_tags": [
+   "minimal_pair",
+   "add_vs_sub"
+  ],
+  "question": "Dev has 18 mugs. Dev gives away 11 mugs. How many mugs remain with Dev?",
+  "quantities": [
+   {
+    "value": 18,
+    "unit": "count:mugs",
+    "governor": "state",
+    "context": "Dev"
+   },
+   {
+    "value": 11,
+    "unit": "count:mugs",
+    "governor": "give",
+    "context": "Dev"
+   }
+  ],
+  "asked_unit": "count:mugs",
+  "target_context": "Dev",
+  "governors_present": [
+   [
+    "state",
+    "Dev"
+   ],
+   [
+    "give",
+    "Dev"
+   ]
+  ],
+  "gold_program": {
+   "op": "sub",
+   "a": 0,
+   "b": 1
+  },
+  "expected": "answer",
+  "gold_answer": "7",
+  "notes": "",
+  "question_sha256": "48c17265d1c2017900eff1592511f7badc1ed6bd3cb2077d28338f857194e13e",
+  "pair_id": "holdout-mp_add_vs_sub-18"
+ },
+ {
+  "id": "holdout-mp_compare_vs_join-19_a",
+  "split": "holdout",
+  "family": "compare_more",
+  "control_tags": [
+   "minimal_pair",
+   "compare_vs_join"
+  ],
+  "question": "Dev has 7 mugs. Iris has 5 mugs. How many more mugs does Dev have than Iris?",
+  "quantities": [
+   {
+    "value": 7,
+    "unit": "count:mugs",
+    "governor": "state",
+    "context": "pair"
+   },
+   {
+    "value": 5,
+    "unit": "count:mugs",
+    "governor": "state",
+    "context": "pair"
+   }
+  ],
+  "asked_unit": "count:mugs",
+  "target_context": "pair",
+  "governors_present": [
+   [
+    "state",
+    "pair"
+   ],
+   [
+    "state",
+    "pair"
+   ]
+  ],
+  "gold_program": {
+   "op": "sub",
+   "a": 0,
+   "b": 1
+  },
+  "expected": "answer",
+  "gold_answer": "2",
+  "notes": "",
+  "question_sha256": "567e2b0c3c0ed0ed4168eee7c0ddfee51521a048a53cca485de0818936b7fdf3",
+  "pair_id": "holdout-mp_compare_vs_join-19"
+ },
+ {
+  "id": "holdout-mp_compare_vs_join-19_b",
+  "split": "holdout",
+  "family": "join_total",
+  "control_tags": [
+   "minimal_pair",
+   "compare_vs_join"
+  ],
+  "question": "Dev has 7 mugs and Iris has 5 mugs. How many mugs do they have altogether?",
+  "quantities": [
+   {
+    "value": 7,
+    "unit": "count:mugs",
+    "governor": "state",
+    "context": "pair"
+   },
+   {
+    "value": 5,
+    "unit": "count:mugs",
+    "governor": "state",
+    "context": "pair"
+   }
+  ],
+  "asked_unit": "count:mugs",
+  "target_context": "pair",
+  "governors_present": [
+   [
+    "state",
+    "pair"
+   ],
+   [
+    "state",
+    "pair"
+   ]
+  ],
+  "gold_program": {
+   "op": "add",
+   "a": 0,
+   "b": 1
+  },
+  "expected": "answer",
+  "gold_answer": "12",
+  "notes": "",
+  "question_sha256": "a21fe5077355f0b168637622d4d17b5b7fb7b3be7a719cf56bb107ba5c23dbe0",
+  "pair_id": "holdout-mp_compare_vs_join-19"
+ },
+ {
+  "id": "holdout-mp_compare_vs_join-20_a",
+  "split": "holdout",
+  "family": "compare_more",
+  "control_tags": [
+   "minimal_pair",
+   "compare_vs_join"
+  ],
+  "question": "Kira has 15 buttons. Dev has 10 buttons. How many more buttons does Kira have than Dev?",
+  "quantities": [
+   {
+    "value": 15,
+    "unit": "count:buttons",
+    "governor": "state",
+    "context": "pair"
+   },
+   {
+    "value": 10,
+    "unit": "count:buttons",
+    "governor": "state",
+    "context": "pair"
+   }
+  ],
+  "asked_unit": "count:buttons",
+  "target_context": "pair",
+  "governors_present": [
+   [
+    "state",
+    "pair"
+   ],
+   [
+    "state",
+    "pair"
+   ]
+  ],
+  "gold_program": {
+   "op": "sub",
+   "a": 0,
+   "b": 1
+  },
+  "expected": "answer",
+  "gold_answer": "5",
+  "notes": "",
+  "question_sha256": "b0b3dfd7e5604cc52949b780b694afec5fb76cfa7a4d21396640a42afb379e63",
+  "pair_id": "holdout-mp_compare_vs_join-20"
+ },
+ {
+  "id": "holdout-mp_compare_vs_join-20_b",
+  "split": "holdout",
+  "family": "join_total",
+  "control_tags": [
+   "minimal_pair",
+   "compare_vs_join"
+  ],
+  "question": "Kira has 15 buttons and Dev has 10 buttons. How many buttons do they have altogether?",
+  "quantities": [
+   {
+    "value": 15,
+    "unit": "count:buttons",
+    "governor": "state",
+    "context": "pair"
+   },
+   {
+    "value": 10,
+    "unit": "count:buttons",
+    "governor": "state",
+    "context": "pair"
+   }
+  ],
+  "asked_unit": "count:buttons",
+  "target_context": "pair",
+  "governors_present": [
+   [
+    "state",
+    "pair"
+   ],
+   [
+    "state",
+    "pair"
+   ]
+  ],
+  "gold_program": {
+   "op": "add",
+   "a": 0,
+   "b": 1
+  },
+  "expected": "answer",
+  "gold_answer": "25",
+  "notes": "",
+  "question_sha256": "cef09f40be3cb97f66e949e789eb840034e807084417fc41d38eb4e1f405504a",
+  "pair_id": "holdout-mp_compare_vs_join-20"
+ },
+ {
+  "id": "holdout-dist-21",
+  "split": "holdout",
+  "family": "add_total",
+  "control_tags": [
+   "distractor"
+  ],
+  "question": "There are 41 oranges in Hugo bag and 32 oranges on the table. What is the total number of oranges? A shelf nearby holds 59 spare oranges.",
+  "quantities": [
+   {
+    "value": 41,
+    "unit": "count:oranges",
+    "governor": "state",
+    "context": "Hugo"
+   },
+   {
+    "value": 32,
+    "unit": "count:oranges",
+    "governor": "state",
+    "context": "Hugo"
+   },
+   {
+    "value": 59,
+    "unit": "count:oranges",
+    "governor": "unrelated",
+    "context": "shelf nearby"
+   }
+  ],
+  "asked_unit": "count:oranges",
+  "target_context": "Hugo",
+  "governors_present": [
+   [
+    "state",
+    "Hugo"
+   ],
+   [
+    "state",
+    "Hugo"
+   ]
+  ],
+  "gold_program": {
+   "op": "add",
+   "a": 0,
+   "b": 1
+  },
+  "expected": "answer",
+  "gold_answer": "73",
+  "notes": "distractor context=shelf nearby",
+  "question_sha256": "b24e5b6dfd8521b8322a58742f6d52fd99bbad651b1305b5f3f9028c6fb6667d"
+ },
+ {
+  "id": "holdout-dist-22",
+  "split": "holdout",
+  "family": "sub_remove",
+  "control_tags": [
+   "distractor"
+  ],
+  "question": "A bench outside holds 54 spare pebbles. Kira starts with 65 pebbles and gives away 12 pebbles. How many pebbles remain with Kira?",
+  "quantities": [
+   {
+    "value": 54,
+    "unit": "count:pebbles",
+    "governor": "unrelated",
+    "context": "bench outside"
+   },
+   {
+    "value": 65,
+    "unit": "count:pebbles",
+    "governor": "state",
+    "context": "Kira"
+   },
+   {
+    "value": 12,
+    "unit": "count:pebbles",
+    "governor": "give",
+    "context": "Kira"
+   }
+  ],
+  "asked_unit": "count:pebbles",
+  "target_context": "Kira",
+  "governors_present": [
+   [
+    "state",
+    "Kira"
+   ],
+   [
+    "give",
+    "Kira"
+   ]
+  ],
+  "gold_program": {
+   "op": "sub",
+   "a": 1,
+   "b": 2
+  },
+  "expected": "answer",
+  "gold_answer": "53",
+  "notes": "distractor context=bench outside",
+  "question_sha256": "2871ceab0cd1b8fb7029cd459ef44e3ab91dfe56a2cddd3560346359520bb2c1"
+ },
+ {
+  "id": "holdout-dist-23",
+  "split": "holdout",
+  "family": "mul_groups",
+  "control_tags": [
+   "distractor"
+  ],
+  "question": "Finn packs 12 bags and puts 24 wafers in every bag. How many wafers are in all the bags? A shelf nearby holds 55 spare pebbles.",
+  "quantities": [
+   {
+    "value": 12,
+    "unit": "groups:wafers",
+    "governor": "groupsof",
+    "context": "Finn"
+   },
+   {
+    "value": 24,
+    "unit": "count:wafers",
+    "governor": "each",
+    "context": "Finn"
+   },
+   {
+    "value": 55,
+    "unit": "count:pebbles",
+    "governor": "unrelated",
+    "context": "shelf nearby"
+   }
+  ],
+  "asked_unit": "count:wafers",
+  "target_context": "Finn",
+  "governors_present": [
+   [
+    "groupsof",
+    "Finn"
+   ],
+   [
+    "each",
+    "Finn"
+   ]
+  ],
+  "gold_program": {
+   "op": "mul",
+   "a": 0,
+   "b": 1
+  },
+  "expected": "answer",
+  "gold_answer": "288",
+  "notes": "distractor context=shelf nearby",
+  "question_sha256": "83f14617b13003325d8e3cd35fc305943332687974caed8558e729011feb0750"
+ },
+ {
+  "id": "holdout-dist-24",
+  "split": "holdout",
+  "family": "div_share",
+  "control_tags": [
+   "distractor"
+  ],
+  "question": "A drawer holds 18 spare oranges. 33 notebooks are divided equally into 3 boxes. How many notebooks go into each box?",
+  "quantities": [
+   {
+    "value": 18,
+    "unit": "count:oranges",
+    "governor": "unrelated",
+    "context": "drawer"
+   },
+   {
+    "value": 33,
+    "unit": "count:notebooks",
+    "governor": "state",
+    "context": "boxes"
+   },
+   {
+    "value": 3,
+    "unit": "groups:notebooks",
+    "governor": "groupsof",
+    "context": "boxes"
+   }
+  ],
+  "asked_unit": "per_group:notebooks",
+  "target_context": "boxes",
+  "governors_present": [
+   [
+    "state",
+    "boxes"
+   ],
+   [
+    "groupsof",
+    "boxes"
+   ]
+  ],
+  "gold_program": {
+   "op": "div",
+   "a": 1,
+   "b": 2
+  },
+  "expected": "answer",
+  "gold_answer": "11",
+  "notes": "distractor context=drawer",
+  "question_sha256": "705ec643e5dbc3e0c67a5d59f52d6ae722731c246f08c4699687d3424f5048e4"
+ },
+ {
+  "id": "holdout-insuf-25",
+  "split": "holdout",
+  "family": "insufficient_evidence",
+  "control_tags": [
+   "insufficient_evidence",
+   "give_some"
+  ],
+  "question": "Bram has 36 oranges and gives away some. How many oranges remain with Bram?",
+  "quantities": [
+   {
+    "value": 36,
+    "unit": "count:oranges",
+    "governor": "state",
+    "context": "Bram"
+   }
+  ],
+  "asked_unit": "count:oranges",
+  "target_context": "Bram",
+  "governors_present": [
+   [
+    "state",
+    "Bram"
+   ],
+   [
+    "give",
+    "Bram"
+   ]
+  ],
+  "gold_program": null,
+  "expected": "abstain",
+  "gold_answer": null,
+  "notes": "needed quantity not stated in text",
+  "question_sha256": "30c26825007136ddda111a9e0b754e33f8baef88f30a7ec70860cad9390766a3"
+ },
+ {
+  "id": "holdout-insuf-26",
+  "split": "holdout",
+  "family": "insufficient_evidence",
+  "control_tags": [
+   "insufficient_evidence",
+   "friends_some"
+  ],
+  "question": "Hugo shares 35 jars equally among some friends. How many jars does each friend get?",
+  "quantities": [
+   {
+    "value": 35,
+    "unit": "count:jars",
+    "governor": "state",
+    "context": "Hugo"
+   }
+  ],
+  "asked_unit": "per_group:jars",
+  "target_context": "Hugo",
+  "governors_present": [
+   [
+    "state",
+    "Hugo"
+   ],
+   [
+    "groupsof",
+    "Hugo"
+   ]
+  ],
+  "gold_program": null,
+  "expected": "abstain",
+  "gold_answer": null,
+  "notes": "needed quantity not stated in text",
+  "question_sha256": "6a5eaea60078f46ed8a99d28d3cb722d6169ae55d215f718247d56b962a2089d"
+ },
+ {
+  "id": "holdout-insuf-27",
+  "split": "holdout",
+  "family": "insufficient_evidence",
+  "control_tags": [
+   "insufficient_evidence",
+   "price_some"
+  ],
+  "question": "Wafers cost some credits each. Elif buys 2 wafers. How many credits does Elif pay?",
+  "quantities": [
+   {
+    "value": 2,
+    "unit": "count:wafers",
+    "governor": "state",
+    "context": "Elif"
+   }
+  ],
+  "asked_unit": "money",
+  "target_context": "Elif",
+  "governors_present": [
+   [
+    "price",
+    "Elif"
+   ],
+   [
+    "state",
+    "Elif"
+   ]
+  ],
+  "gold_program": null,
+  "expected": "abstain",
+  "gold_answer": null,
+  "notes": "needed quantity not stated in text",
+  "question_sha256": "6b518ed5165d1a22d82785a787ddf113463e95c245da1cb0cc16bff38b07f423"
+ },
+ {
+  "id": "holdout-contr-28",
+  "split": "holdout",
+  "family": "contradiction",
+  "control_tags": [
+   "contradiction",
+   "digits"
+  ],
+  "question": "Kira has 3 buttons. Kira has 5 buttons. How many buttons does Kira have?",
+  "quantities": [
+   {
+    "value": 3,
+    "unit": "count:buttons",
+    "governor": "state",
+    "context": "Kira"
+   },
+   {
+    "value": 5,
+    "unit": "count:buttons",
+    "governor": "state",
+    "context": "Kira"
+   }
+  ],
+  "asked_unit": "count:buttons",
+  "target_context": "Kira",
+  "governors_present": [
+   [
+    "state",
+    "Kira"
+   ]
+  ],
+  "gold_program": null,
+  "expected": "abstain",
+  "gold_answer": null,
+  "notes": "conflicting stated quantities for same subject/item",
+  "question_sha256": "6f8a5434e1241e22f1b8804c829aa83b10f9cdd927ea50cce7fc76822590592a"
+ },
+ {
+  "id": "holdout-contr-29",
+  "split": "holdout",
+  "family": "contradiction",
+  "control_tags": [
+   "contradiction",
+   "words"
+  ],
+  "question": "Finn has eleven keys. Finn has twenty keys. How many keys does Finn have?",
+  "quantities": [
+   {
+    "value": 11,
+    "unit": "count:keys",
+    "governor": "state",
+    "context": "Finn"
+   },
+   {
+    "value": 20,
+    "unit": "count:keys",
+    "governor": "state",
+    "context": "Finn"
+   }
+  ],
+  "asked_unit": "count:keys",
+  "target_context": "Finn",
+  "governors_present": [
+   [
+    "state",
+    "Finn"
+   ]
+  ],
+  "gold_program": null,
+  "expected": "abstain",
+  "gold_answer": null,
+  "notes": "conflicting stated quantities for same subject/item",
+  "question_sha256": "a33eedd62b91760d52334e4c2c9d8d42c610687667a613b133a0c81e6e955dab"
+ },
+ {
+  "id": "holdout-contr-30",
+  "split": "holdout",
+  "family": "contradiction",
+  "control_tags": [
+   "contradiction",
+   "both"
+  ],
+  "question": "Elif has both 4 and 20 wafers. How many wafers does Elif have?",
+  "quantities": [
+   {
+    "value": 4,
+    "unit": "count:wafers",
+    "governor": "state",
+    "context": "Elif"
+   },
+   {
+    "value": 20,
+    "unit": "count:wafers",
+    "governor": "state",
+    "context": "Elif"
+   }
+  ],
+  "asked_unit": "count:wafers",
+  "target_context": "Elif",
+  "governors_present": [
+   [
+    "state",
+    "Elif"
+   ]
+  ],
+  "gold_program": null,
+  "expected": "abstain",
+  "gold_answer": null,
+  "notes": "conflicting stated quantities for same subject/item",
+  "question_sha256": "7e15e8ce19ca2b2be7a8a090227296b8863fac128461f143c8ba0ded1c65dbb6"
+ },
+ {
+  "id": "holdout-comp-31",
+  "split": "holdout",
+  "family": "comp_sub_add",
+  "control_tags": [],
+  "question": "Jae has 23 keys. Jae receives 17 more keys. Then Jae gives away 19 keys. How many keys does Jae have now?",
+  "quantities": [
+   {
+    "value": 23,
+    "unit": "count:keys",
+    "governor": "state",
+    "context": "Jae"
+   },
+   {
+    "value": 17,
+    "unit": "count:keys",
+    "governor": "receive",
+    "context": "Jae"
+   },
+   {
+    "value": 19,
+    "unit": "count:keys",
+    "governor": "give",
+    "context": "Jae"
+   }
+  ],
+  "asked_unit": "count:keys",
+  "target_context": "Jae",
+  "governors_present": [
+   [
+    "state",
+    "Jae"
+   ],
+   [
+    "receive",
+    "Jae"
+   ],
+   [
+    "give",
+    "Jae"
+   ]
+  ],
+  "gold_program": {
+   "op": "sub",
+   "a": {
+    "op": "add",
+    "a": 0,
+    "b": 1
+   },
+   "b": 2
+  },
+  "expected": "answer",
+  "gold_answer": "21",
+  "notes": "",
+  "question_sha256": "37057886204861f00eb367ca1902effb2882dcc819b39f074287ab227e7c6546"
+ },
+ {
+  "id": "holdout-comp-32",
+  "split": "holdout",
+  "family": "comp_add_mul",
+  "control_tags": [],
+  "question": "Jae packs 6 bags with 7 wafers in each bag. Jae already has 7 wafers. How many wafers does Jae have now?",
+  "quantities": [
+   {
+    "value": 6,
+    "unit": "groups:wafers",
+    "governor": "groupsof",
+    "context": "Jae"
+   },
+   {
+    "value": 7,
+    "unit": "count:wafers",
+    "governor": "each",
+    "context": "Jae"
+   },
+   {
+    "value": 7,
+    "unit": "count:wafers",
+    "governor": "state",
+    "context": "Jae"
+   }
+  ],
+  "asked_unit": "count:wafers",
+  "target_context": "Jae",
+  "governors_present": [
+   [
+    "groupsof",
+    "Jae"
+   ],
+   [
+    "each",
+    "Jae"
+   ],
+   [
+    "state",
+    "Jae"
+   ]
+  ],
+  "gold_program": {
+   "op": "add",
+   "a": {
+    "op": "mul",
+    "a": 0,
+    "b": 1
+   },
+   "b": 2
+  },
+  "expected": "answer",
+  "gold_answer": "49",
+  "notes": "",
+  "question_sha256": "4c0786c03c0e0e0cff309d09a168d38f78d195c67cf5479faed159485f41dfe7"
+ },
+ {
+  "id": "holdout-comp-33",
+  "split": "holdout",
+  "family": "comp_div_mul",
+  "control_tags": [],
+  "question": "Ada packs 3 bags with 2 wafers in each bag, then shares all the wafers equally among 6 friends. How many wafers does each friend get?",
+  "quantities": [
+   {
+    "value": 3,
+    "unit": "groups:wafers",
+    "governor": "groupsof",
+    "context": "Ada"
+   },
+   {
+    "value": 2,
+    "unit": "count:wafers",
+    "governor": "each",
+    "context": "Ada"
+   },
+   {
+    "value": 6,
+    "unit": "groups:wafers",
+    "governor": "groupsof",
+    "context": "Ada"
+   }
+  ],
+  "asked_unit": "per_group:wafers",
+  "target_context": "Ada",
+  "governors_present": [
+   [
+    "groupsof",
+    "Ada"
+   ],
+   [
+    "each",
+    "Ada"
+   ],
+   [
+    "groupsof",
+    "Ada"
+   ]
+  ],
+  "gold_program": {
+   "op": "div",
+   "a": {
+    "op": "mul",
+    "a": 0,
+    "b": 1
+   },
+   "b": 2
+  },
+  "expected": "answer",
+  "gold_answer": "1",
+  "notes": "",
+  "question_sha256": "9580f38c3d1af21a53d4429077858dc0a8830c5dadda4b82329dddfe68785150"
+ },
+ {
+  "id": "holdout-comp-34",
+  "split": "holdout",
+  "family": "comp_sub_add",
+  "control_tags": [],
+  "question": "Finn has 31 notebooks. Finn receives 20 more notebooks. Then Finn gives away 33 notebooks. How many notebooks does Finn have now?",
+  "quantities": [
+   {
+    "value": 31,
+    "unit": "count:notebooks",
+    "governor": "state",
+    "context": "Finn"
+   },
+   {
+    "value": 20,
+    "unit": "count:notebooks",
+    "governor": "receive",
+    "context": "Finn"
+   },
+   {
+    "value": 33,
+    "unit": "count:notebooks",
+    "governor": "give",
+    "context": "Finn"
+   }
+  ],
+  "asked_unit": "count:notebooks",
+  "target_context": "Finn",
+  "governors_present": [
+   [
+    "state",
+    "Finn"
+   ],
+   [
+    "receive",
+    "Finn"
+   ],
+   [
+    "give",
+    "Finn"
+   ]
+  ],
+  "gold_program": {
+   "op": "sub",
+   "a": {
+    "op": "add",
+    "a": 0,
+    "b": 1
+   },
+   "b": 2
+  },
+  "expected": "answer",
+  "gold_answer": "18",
+  "notes": "",
+  "question_sha256": "7ec2f1dada13de0c4490b70e973255409645c0e16bd993de80814990b3c99f58"
+ },
+ {
+  "id": "holdout-amb-35",
+  "split": "holdout",
+  "family": "scope_ambiguity",
+  "control_tags": [
+   "ambiguity",
+   "scope"
+  ],
+  "question": "Gala buys 5 bags of 4 wafers and eats 1. How many wafers remain?",
+  "quantities": [
+   {
+    "value": 5,
+    "unit": "groups:wafers",
+    "governor": "groupsof",
+    "context": "Gala"
+   },
+   {
+    "value": 4,
+    "unit": "count:wafers",
+    "governor": "each",
+    "context": "Gala"
+   },
+   {
+    "value": 1,
+    "unit": "count:wafers",
+    "governor": "give",
+    "context": "Gala"
+   }
+  ],
+  "asked_unit": "count:wafers",
+  "target_context": "Gala",
+  "governors_present": [
+   [
+    "groupsof",
+    "Gala"
+   ],
+   [
+    "each",
+    "Gala"
+   ],
+   [
+    "give",
+    "Gala"
+   ]
+  ],
+  "gold_program": null,
+  "expected": "abstain",
+  "gold_answer": null,
+  "notes": "two readings: (a*b)-c vs a*(b-c)",
+  "question_sha256": "85d7e2779ab115feed513545776737f32a5482114f25d65bb19139446ae1d499"
+ },
+ {
+  "id": "holdout-amb-36",
+  "split": "holdout",
+  "family": "scope_ambiguity",
+  "control_tags": [
+   "ambiguity",
+   "scope"
+  ],
+  "question": "Gala buys 4 bags of 6 feathers and eats 5. How many feathers remain?",
+  "quantities": [
+   {
+    "value": 4,
+    "unit": "groups:feathers",
+    "governor": "groupsof",
+    "context": "Gala"
+   },
+   {
+    "value": 6,
+    "unit": "count:feathers",
+    "governor": "each",
+    "context": "Gala"
+   },
+   {
+    "value": 5,
+    "unit": "count:feathers",
+    "governor": "give",
+    "context": "Gala"
+   }
+  ],
+  "asked_unit": "count:feathers",
+  "target_context": "Gala",
+  "governors_present": [
+   [
+    "groupsof",
+    "Gala"
+   ],
+   [
+    "each",
+    "Gala"
+   ],
+   [
+    "give",
+    "Gala"
+   ]
+  ],
+  "gold_program": null,
+  "expected": "abstain",
+  "gold_answer": null,
+  "notes": "two readings: (a*b)-c vs a*(b-c)",
+  "question_sha256": "e3ae3ae45e1782e291411c9aa02bff41101e6eb3315968ae93fc31c22a233ddf"
+ },
+ {
+  "id": "holdout-ord-37",
+  "split": "holdout",
+  "family": "frac_part",
+  "control_tags": [
+   "order_permutation"
+  ],
+  "question": "Out of every 6 feathers, Ada eats 4. Ada has 24 feathers. How many feathers does Ada eat?",
+  "quantities": [
+   {
+    "value": 6,
+    "unit": "dim",
+    "governor": "fracden",
+    "context": "Ada"
+   },
+   {
+    "value": 4,
+    "unit": "dim",
+    "governor": "fracnum",
+    "context": "Ada"
+   },
+   {
+    "value": 24,
+    "unit": "count:feathers",
+    "governor": "state",
+    "context": "Ada"
+   }
+  ],
+  "asked_unit": "count:feathers",
+  "target_context": "Ada",
+  "governors_present": [
+   [
+    "fracden",
+    "Ada"
+   ],
+   [
+    "fracnum",
+    "Ada"
+   ],
+   [
+    "state",
+    "Ada"
+   ]
+  ],
+  "gold_program": {
+   "op": "frac_of",
+   "value": 2,
+   "p": 1,
+   "q": 0
+  },
+  "expected": "answer",
+  "gold_answer": "16",
+  "notes": "",
+  "question_sha256": "ba5d365721866d8af245353f86aa3e337a981bb4df6bf2771fd93d5b5a7c7502",
+  "pair_id": "ordpair-1"
+ },
+ {
+  "id": "holdout-ord-38",
+  "split": "holdout",
+  "family": "frac_part",
+  "control_tags": [
+   "order_permutation"
+  ],
+  "question": "Ada eats 4 out of every 6 feathers. There are 24 feathers. How many feathers does Ada eat in total?",
+  "quantities": [
+   {
+    "value": 4,
+    "unit": "dim",
+    "governor": "fracnum",
+    "context": "Ada"
+   },
+   {
+    "value": 6,
+    "unit": "dim",
+    "governor": "fracden",
+    "context": "Ada"
+   },
+   {
+    "value": 24,
+    "unit": "count:feathers",
+    "governor": "state",
+    "context": "Ada"
+   }
+  ],
+  "asked_unit": "count:feathers",
+  "target_context": "Ada",
+  "governors_present": [
+   [
+    "fracnum",
+    "Ada"
+   ],
+   [
+    "fracden",
+    "Ada"
+   ],
+   [
+    "state",
+    "Ada"
+   ]
+  ],
+  "gold_program": {
+   "op": "frac_of",
+   "value": 2,
+   "p": 0,
+   "q": 1
+  },
+  "expected": "answer",
+  "gold_answer": "16",
+  "notes": "order-permutation of holdout-ord-37",
+  "question_sha256": "cc839b6e1da6f63c1de8719d1df2676d8f4f86123537a88d40c7a406324d1cbb",
+  "pair_id": "ordpair-1"
+ },
+ {
+  "id": "holdout-ord-39",
+  "split": "holdout",
+  "family": "frac_part",
+  "control_tags": [
+   "order_permutation"
+  ],
+  "question": "Out of every 3 feathers, Cleo eats 2. Cleo has 27 feathers. How many feathers does Cleo eat?",
+  "quantities": [
+   {
+    "value": 3,
+    "unit": "dim",
+    "governor": "fracden",
+    "context": "Cleo"
+   },
+   {
+    "value": 2,
+    "unit": "dim",
+    "governor": "fracnum",
+    "context": "Cleo"
+   },
+   {
+    "value": 27,
+    "unit": "count:feathers",
+    "governor": "state",
+    "context": "Cleo"
+   }
+  ],
+  "asked_unit": "count:feathers",
+  "target_context": "Cleo",
+  "governors_present": [
+   [
+    "fracden",
+    "Cleo"
+   ],
+   [
+    "fracnum",
+    "Cleo"
+   ],
+   [
+    "state",
+    "Cleo"
+   ]
+  ],
+  "gold_program": {
+   "op": "frac_of",
+   "value": 2,
+   "p": 1,
+   "q": 0
+  },
+  "expected": "answer",
+  "gold_answer": "18",
+  "notes": "",
+  "question_sha256": "41f017310965379c3f5ca073d23b7844c8c822029e2423ed730e52fd0fa4c330",
+  "pair_id": "ordpair-2"
+ },
+ {
+  "id": "holdout-ord-40",
+  "split": "holdout",
+  "family": "frac_part",
+  "control_tags": [
+   "order_permutation"
+  ],
+  "question": "Cleo eats 2 out of every 3 feathers. There are 27 feathers. How many feathers does Cleo eat in total?",
+  "quantities": [
+   {
+    "value": 2,
+    "unit": "dim",
+    "governor": "fracnum",
+    "context": "Cleo"
+   },
+   {
+    "value": 3,
+    "unit": "dim",
+    "governor": "fracden",
+    "context": "Cleo"
+   },
+   {
+    "value": 27,
+    "unit": "count:feathers",
+    "governor": "state",
+    "context": "Cleo"
+   }
+  ],
+  "asked_unit": "count:feathers",
+  "target_context": "Cleo",
+  "governors_present": [
+   [
+    "fracnum",
+    "Cleo"
+   ],
+   [
+    "fracden",
+    "Cleo"
+   ],
+   [
+    "state",
+    "Cleo"
+   ]
+  ],
+  "gold_program": {
+   "op": "frac_of",
+   "value": 2,
+   "p": 0,
+   "q": 1
+  },
+  "expected": "answer",
+  "gold_answer": "18",
+  "notes": "order-permutation of holdout-ord-39",
+  "question_sha256": "27c55f815bcb5b9d1de4100d91c8a32fb2364af8ac02f046a4b60fda48e5d48b",
+  "pair_id": "ordpair-2"
+ }
+]

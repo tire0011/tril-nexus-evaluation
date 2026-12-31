@@ -1,0 +1,773 @@
+{
+ "phase": "phase12-B-gate0",
+ "source_clone": "<EVAL_ROOT>/repo/tril-nexus-phase11-src (absolute local path redacted)",
+ "source_revision": "d4a53b14714d93a7deb8ae14088c5ec6c57d5215",
+ "scopes": [
+  "nexus015g.py",
+  "NEXUS-151",
+  "NEXUS-149BR1",
+  "NEXUS-149D",
+  "NEXUS-149F",
+  "NEXUS-150"
+ ],
+ "root_academy": [
+  "nexus_academy_learn.py",
+  "nexus_academy_procedural.py",
+  "nexus_academy_compose.py",
+  "nexus_academy_organize.py",
+  "nexus_academy_rules.py",
+  "nexus_academy_compiler.py"
+ ],
+ "findings": {
+  "nexus015g.py": {
+   "counts": {
+    "memoization": 5,
+    "derivation_trace": 6,
+    "persistence": 6,
+    "provenance": 16
+   },
+   "references": {
+    "memoization": [
+     "nexus015g.py:152: def __init__(self,solver=None):self.solver=solver;self.cache={};self.trace=[];self.calls=0",
+     "nexus015g.py:155: if mask not in self.cache:",
+     "nexus015g.py:168: self.cache[mask]=accepted;self.trace.append(dict(mask=mask,predictions=pred,selected=selected,accepted=accepte",
+     "nexus015g.py:169: return self.cache[mask]",
+     "nexus015g.py:372: r['exam_seconds']=time.monotonic()-t;r['hlr_trace']=sel.trace;r['hlr_branch_calls']=sel.calls;r['hlr_unique_ev"
+    ],
+    "derivation_trace": [
+     "nexus015g.py:7: import argparse, collections, copy, hashlib, json, random, re, time, traceback, zipfile",
+     "nexus015g.py:152: def __init__(self,solver=None):self.solver=solver;self.cache={};self.trace=[];self.calls=0",
+     "nexus015g.py:168: self.cache[mask]=accepted;self.trace.append(dict(mask=mask,predictions=pred,selected=selected,accepted=accepte",
+     "nexus015g.py:329: lib=Library(a.run);sel=Selector(solve);mem={};r['study']=study(lib,mem,sel,diagnostic,a.steps,a.seconds_per_it",
+     "nexus015g.py:372: r['exam_seconds']=time.monotonic()-t;r['hlr_trace']=sel.trace;r['hlr_branch_calls']=sel.calls;r['hlr_unique_ev",
+     "nexus015g.py:385: except Exception as exc:r.update(status='ERROR',error=str(exc),traceback=traceback.format_exc());print(r['trac"
+    ],
+    "persistence": [
+     "nexus015g.py:35: # of downloaded code. The actual program bodies are parsed into inert ASTs.",
+     "nexus015g.py:174: No Python eval, arithmetic answer oracle, or execution of downloaded code.",
+     "nexus015g.py:286: test('persistent serialization',VM(json.loads(json.dumps(mem)),Selector()).run(('call','walk',[('num',4),('num",
+     "nexus015g.py:318: r9=m.r.r9;models,_,_=r9.load_models(SimpleNamespace(small=False,audit_only=False,checkpoints=a.checkpoints),de",
+     "nexus015g.py:325: # No examination answers are loaded into study. Diagnostic operands are",
+     "nexus015g.py:377: r['gates']={'source_acquired':bool(lib.source_hash and mem),'persistent_memory':c.sha(path)==memory_hash and c"
+    ],
+    "provenance": [
+     "nexus015g.py:7: import argparse, collections, copy, hashlib, json, random, re, time, traceback, zipfile",
+     "nexus015g.py:220: def __init__(self,run,fixture=None):self.run=run;self.fixture=fixture;self.index=None;self.events=[];self.sour",
+     "nexus015g.py:231: (self.run/'source.snapshot').write_bytes(raw);c.write(self.run/'source_provenance.json',meta)",
+     "nexus015g.py:232: self.source_hash=hashlib.sha256(raw).hexdigest();self.index=source_index(raw.decode('utf-8-sig'));self.events.",
+     "nexus015g.py:242: mem[name]=dict(params=src['params'],ast=ast,dependencies=deps,source_sha256=self.source_hash,definition_sha256",
+     "nexus015g.py:304: test('memory contains procedures not exam answers',all(set(v)=={'params','ast','dependencies','source_sha256',",
+     "nexus015g.py:311: prev=c.read(a.previous/'summary.json');pm=a.previous/'adaptive_memory.json';CHECK(prev['status']=='SYSTEM_PRER",
+     "nexus015g.py:314: if str(p) in protected:CHECK(c.sha(p)==protected[str(p)],'protected hash mismatch')",
+     "nexus015g.py:317: cp=a.checkpoints/'NEXUS-014DR2'/'selected.pt';dr2=c.read(cp.parent/'summary.json');CHECK(dr2['global_promotion",
+     "nexus015g.py:318: r9=m.r.r9;models,_,_=r9.load_models(SimpleNamespace(small=False,audit_only=False,checkpoints=a.checkpoints),de",
+     "nexus015g.py:331: path=a.run/'formal_memory.json';c.write(path,mem);memory_hash=c.sha(path);mem=c.read(path);r['memory_sha256']=",
+     "nexus015g.py:332: np=a.run/'notation_map.json';c.write(np,nt);notation_hash=c.sha(np);nt=c.read(np);r['notation_sha256']=notatio"
+    ]
+   }
+  },
+  "NEXUS-151\\nlsynth151.py": {
+   "counts": {
+    "provenance": 12
+   },
+   "references": {
+    "provenance": [
+     "NEXUS-151\\nlsynth151.py:11: from hashlib import sha256",
+     "NEXUS-151\\nlsynth151.py:77: question_sha256=sha256(question.encode('utf-8')).hexdigest(),",
+     "NEXUS-151\\nlsynth151.py:268: if row['question_sha256'] in forbidden:",
+     "NEXUS-151\\nlsynth151.py:270: forbidden.add(row['question_sha256'])",
+     "NEXUS-151\\nlsynth151.py:275: def build_splits(forbidden_hashes=()):",
+     "NEXUS-151\\nlsynth151.py:276: forbidden = set(forbidden_hashes)",
+     "NEXUS-151\\nlsynth151.py:281: all_hashes = [row['question_sha256'] for row in all_rows]",
+     "NEXUS-151\\nlsynth151.py:282: prior = set(forbidden_hashes)",
+     "NEXUS-151\\nlsynth151.py:289: hashes_unique=len(all_hashes) == len(set(all_hashes)),",
+     "NEXUS-151\\nlsynth151.py:291: for h in all_hashes),",
+     "NEXUS-151\\nlsynth151.py:293: {r['question_sha256'] for r in transfer_probe}",
+     "NEXUS-151\\nlsynth151.py:294: & {r['question_sha256'] for r in train + dev}),"
+    ]
+   }
+  },
+  "NEXUS-151\\run.py": {
+   "counts": {
+    "derivation_trace": 3,
+    "persistence": 26,
+    "provenance": 53
+   },
+   "references": {
+    "derivation_trace": [
+     "NEXUS-151\\run.py:904: import traceback",
+     "NEXUS-151\\run.py:907: error=traceback.format_exc())",
+     "NEXUS-151\\run.py:909: print(json.dumps(dict(stage='ERROR', detail=traceback.format_exc()),"
+    ],
+    "persistence": [
+     "NEXUS-151\\run.py:75: raise RuntimeError('fixed 149BR1 math_runtime149b was not loaded')",
+     "NEXUS-151\\run.py:77: raise RuntimeError('fixed 149BR1 curriculum149b was not loaded')",
+     "NEXUS-151\\run.py:79: raise RuntimeError('fixed 149CR3 math_model149c was not loaded')",
+     "NEXUS-151\\run.py:81: raise RuntimeError('fixed 149CR3 curriculum149c was not loaded')",
+     "NEXUS-151\\run.py:83: raise RuntimeError('149CR3 curve module was not loaded')",
+     "NEXUS-151\\run.py:85: raise RuntimeError('149D active_abstention149d was not loaded')",
+     "NEXUS-151\\run.py:87: raise RuntimeError('149D paraphrase149d was not loaded')",
+     "NEXUS-151\\run.py:89: raise RuntimeError('149D math_model149d was not loaded')",
+     "NEXUS-151\\run.py:91: raise RuntimeError('149E composition149e was not loaded')",
+     "NEXUS-151\\run.py:93: raise RuntimeError('149E math_model149e was not loaded')",
+     "NEXUS-151\\run.py:95: raise RuntimeError('149F verification149f was not loaded')",
+     "NEXUS-151\\run.py:97: raise RuntimeError('149F lexical149f was not loaded')"
+    ],
+    "provenance": [
+     "NEXUS-151\\run.py:28: from hashlib import sha256",
+     "NEXUS-151\\run.py:153: return sha256(Path(path).read_bytes()).hexdigest()",
+     "NEXUS-151\\run.py:261: provenance_status='UNKNOWN', promotion='NONE')",
+     "NEXUS-151\\run.py:284: lineage[label] = dict(path=str(path), sha256=actual,",
+     "NEXUS-151\\run.py:285: expected_sha256=expected, unchanged=True)",
+     "NEXUS-151\\run.py:288: base_hashes = {row['question_sha256']",
+     "NEXUS-151\\run.py:291: para = paraphrase.build_splits(base_hashes)",
+     "NEXUS-151\\run.py:292: para_hashes = {row['question_sha256']",
+     "NEXUS-151\\run.py:296: comp = composition.build_splits(base_hashes, para_hashes)",
+     "NEXUS-151\\run.py:297: comp_hashes = {row['question_sha256']",
+     "NEXUS-151\\run.py:301: prior_hashes = base_hashes | para_hashes | comp_hashes",
+     "NEXUS-151\\run.py:302: old_lex = old_lexical.build_splits(prior_hashes)"
+    ]
+   }
+  },
+  "NEXUS-151\\slot_runtime151.py": {
+   "counts": {
+    "derivation_trace": 15,
+    "provenance": 1
+   },
+   "references": {
+    "derivation_trace": [
+     "NEXUS-151\\slot_runtime151.py:4: quantities to a literal program, executes stepwise with working-memory trace",
+     "NEXUS-151\\slot_runtime151.py:127: trace = []",
+     "NEXUS-151\\slot_runtime151.py:138: trace.append(dict(step=counter[0], op='const',",
+     "NEXUS-151\\slot_runtime151.py:145: trace_len = len(trace)",
+     "NEXUS-151\\slot_runtime151.py:171: trace.append(dict(step=step_id, op=op, status='ok',",
+     "NEXUS-151\\slot_runtime151.py:177: del trace[trace_len:]",
+     "NEXUS-151\\slot_runtime151.py:179: trace.append(dict(step=step_id, op=op, status='failed',",
+     "NEXUS-151\\slot_runtime151.py:187: ok=False, answer=None, trace=trace, steps=len(trace),",
+     "NEXUS-151\\slot_runtime151.py:189: rolled_back=any(step.get('rolled_back') for step in trace),",
+     "NEXUS-151\\slot_runtime151.py:195: ok=False, answer=None, trace=trace, steps=len(trace),",
+     "NEXUS-151\\slot_runtime151.py:200: ok=False, answer=None, trace=trace, steps=len(trace),",
+     "NEXUS-151\\slot_runtime151.py:204: ok=True, answer=answer, trace=trace, steps=len(trace),"
+    ],
+    "provenance": [
+     "NEXUS-151\\slot_runtime151.py:327: provenance=dict("
+    ]
+   }
+  },
+  "NEXUS-151\\slotmodel151.py": {
+   "counts": {
+    "chunk": 2,
+    "derivation_trace": 5,
+    "persistence": 2,
+    "provenance": 3
+   },
+   "references": {
+    "chunk": [
+     "NEXUS-151\\slotmodel151.py:53: chunk = dev_src[start:start + batch_size].to(device)",
+     "NEXUS-151\\slotmodel151.py:54: ids = model.generate(chunk, max_new=20)"
+    ],
+    "derivation_trace": [
+     "NEXUS-151\\slotmodel151.py:181: attempts=[], trace=[]),",
+     "NEXUS-151\\slotmodel151.py:214: 1 for step in accepted['trace']",
+     "NEXUS-151\\slotmodel151.py:218: trace=accepted['trace'])",
+     "NEXUS-151\\slotmodel151.py:245: attempts=attempts, trace=[])",
+     "NEXUS-151\\slotmodel151.py:271: attempts=attempts, trace=[])"
+    ],
+    "persistence": [
+     "NEXUS-151\\slotmodel151.py:106: model.load_state_dict(tracker.best_state)",
+     "NEXUS-151\\slotmodel151.py:109: torch.save(dict("
+    ],
+    "provenance": [
+     "NEXUS-151\\slotmodel151.py:128: provenance=dict(schema_version=slot_runtime.SCHEMA_VERSION,",
+     "NEXUS-151\\slotmodel151.py:169: question_sha256=row.get('question_sha256'),",
+     "NEXUS-151\\slotmodel151.py:282: question_sha256=row.get('question_sha256'),"
+    ]
+   }
+  },
+  "NEXUS-149BR1\\curriculum149b.py": {
+   "counts": {
+    "provenance": 7
+   },
+   "references": {
+    "provenance": [
+     "NEXUS-149BR1\\curriculum149b.py:8: from hashlib import sha256",
+     "NEXUS-149BR1\\curriculum149b.py:16: def _hash(text):",
+     "NEXUS-149BR1\\curriculum149b.py:17: return sha256(text.encode('utf-8')).hexdigest()",
+     "NEXUS-149BR1\\curriculum149b.py:22: question_sha256=_hash(question))",
+     "NEXUS-149BR1\\curriculum149b.py:108: if row['question_sha256'] in seen:",
+     "NEXUS-149BR1\\curriculum149b.py:110: seen.add(row['question_sha256'])",
+     "NEXUS-149BR1\\curriculum149b.py:117: hashes_unique=len(seen) == len(train) + len(dev) + len(exam),"
+    ]
+   }
+  },
+  "NEXUS-149BR1\\run.py": {
+   "counts": {
+    "persistence": 1,
+    "provenance": 1
+   },
+   "references": {
+    "persistence": [
+     "NEXUS-149BR1\\run.py:24: _spec.loader.exec_module(_runner)"
+    ],
+    "provenance": [
+     "NEXUS-149BR1\\run.py:4: curriculum149b.py (unique question hashes across splits) and reuses"
+    ]
+   }
+  },
+  "NEXUS-149D\\active_abstention149d.py": {
+   "counts": {
+    "derivation_trace": 1,
+    "provenance": 7
+   },
+   "references": {
+    "derivation_trace": [
+     "NEXUS-149D\\active_abstention149d.py:18: derivation='transparent_schema_from_runtime_failure_cues',"
+    ],
+    "provenance": [
+     "NEXUS-149D\\active_abstention149d.py:13: def _provenance(cases):",
+     "NEXUS-149D\\active_abstention149d.py:39: provenance=_provenance(['native_execution_succeeded']),",
+     "NEXUS-149D\\active_abstention149d.py:104: provenance=_provenance(['no_identifiable_failure_cue']),",
+     "NEXUS-149D\\active_abstention149d.py:114: provenance=_provenance(sources),",
+     "NEXUS-149D\\active_abstention149d.py:124: provenance=dict(schema_version=SCHEMA_VERSION,",
+     "NEXUS-149D\\active_abstention149d.py:135: provenance=dict(",
+     "NEXUS-149D\\active_abstention149d.py:168: and oov['provenance']['uses_gold_labels'] is False),"
+    ]
+   }
+  },
+  "NEXUS-149D\\math_model149d.py": {
+   "counts": {
+    "persistence": 11,
+    "provenance": 1
+   },
+   "references": {
+    "persistence": [
+     "NEXUS-149D\\math_model149d.py:3: New versioned module. Loads the frozen NEXUS-149CR3 candidate checkpoint",
+     "NEXUS-149D\\math_model149d.py:22: def _torch_load(path):",
+     "NEXUS-149D\\math_model149d.py:24: return torch.load(path, map_location='cpu', weights_only=False)",
+     "NEXUS-149D\\math_model149d.py:26: return torch.load(path, map_location='cpu')",
+     "NEXUS-149D\\math_model149d.py:29: def load_parent(path, device):",
+     "NEXUS-149D\\math_model149d.py:30: ckpt = _torch_load(path)",
+     "NEXUS-149D\\math_model149d.py:35: model.load_state_dict(ckpt['model'])",
+     "NEXUS-149D\\math_model149d.py:68: model.load_state_dict(state)",
+     "NEXUS-149D\\math_model149d.py:74: parent_model, base_vocab, ckpt = load_parent(parent_path, device)",
+     "NEXUS-149D\\math_model149d.py:114: model.load_state_dict(tracker.best_state)",
+     "NEXUS-149D\\math_model149d.py:117: torch.save(dict("
+    ],
+    "provenance": [
+     "NEXUS-149D\\math_model149d.py:193: question_sha256=row.get('question_sha256'),"
+    ]
+   }
+  },
+  "NEXUS-149D\\paraphrase149d.py": {
+   "counts": {
+    "provenance": 11
+   },
+   "references": {
+    "provenance": [
+     "NEXUS-149D\\paraphrase149d.py:12: from hashlib import sha256",
+     "NEXUS-149D\\paraphrase149d.py:32: question_sha256=sha256(question.encode('utf-8')).hexdigest(),",
+     "NEXUS-149D\\paraphrase149d.py:45: if row['question_sha256'] in forbidden:",
+     "NEXUS-149D\\paraphrase149d.py:47: forbidden.add(row['question_sha256'])",
+     "NEXUS-149D\\paraphrase149d.py:52: def build_splits(base_hashes=()):",
+     "NEXUS-149D\\paraphrase149d.py:54: base_set = set(base_hashes)",
+     "NEXUS-149D\\paraphrase149d.py:59: all_hashes = [row['question_sha256']",
+     "NEXUS-149D\\paraphrase149d.py:68: hashes_unique=len(all_hashes) == len(set(all_hashes)),",
+     "NEXUS-149D\\paraphrase149d.py:69: disjoint_from_base=all(h not in base_set for h in all_hashes),",
+     "NEXUS-149D\\paraphrase149d.py:71: {r['question_sha256'] for r in transfer_probe}",
+     "NEXUS-149D\\paraphrase149d.py:72: & {r['question_sha256']"
+    ]
+   }
+  },
+  "NEXUS-149D\\run.py": {
+   "counts": {
+    "derivation_trace": 3,
+    "persistence": 15,
+    "provenance": 45
+   },
+   "references": {
+    "derivation_trace": [
+     "NEXUS-149D\\run.py:605: import traceback",
+     "NEXUS-149D\\run.py:608: error=traceback.format_exc())",
+     "NEXUS-149D\\run.py:610: print(json.dumps(dict(stage='ERROR', detail=traceback.format_exc()),"
+    ],
+    "persistence": [
+     "NEXUS-149D\\run.py:54: raise RuntimeError('fixed 149BR1 math_runtime149b was not loaded')",
+     "NEXUS-149D\\run.py:56: raise RuntimeError('fixed 149BR1 curriculum149b was not loaded')",
+     "NEXUS-149D\\run.py:58: raise RuntimeError('fixed 149CR3 math_model149c was not loaded')",
+     "NEXUS-149D\\run.py:60: raise RuntimeError('fixed 149CR3 curriculum149c was not loaded')",
+     "NEXUS-149D\\run.py:62: raise RuntimeError('149CR3 curve module was not loaded')",
+     "NEXUS-149D\\run.py:64: raise RuntimeError('149D active_abstention149d was not loaded')",
+     "NEXUS-149D\\run.py:66: raise RuntimeError('149D paraphrase149d was not loaded')",
+     "NEXUS-149D\\run.py:68: raise RuntimeError('149D math_model149d was not loaded')",
+     "NEXUS-149D\\run.py:105: def _load_runner():",
+     "NEXUS-149D\\run.py:109: spec.loader.exec_module(mod)",
+     "NEXUS-149D\\run.py:245: parent_model, parent_vocab, _parent_ckpt = model149d.load_parent(",
+     "NEXUS-149D\\run.py:338: questions = [json.loads(line) for line in"
+    ],
+    "provenance": [
+     "NEXUS-149D\\run.py:21: from hashlib import sha256",
+     "NEXUS-149D\\run.py:75: PARENT_SHA256 = (",
+     "NEXUS-149D\\run.py:96: return sha256(Path(path).read_bytes()).hexdigest()",
+     "NEXUS-149D\\run.py:173: provenance_status='UNKNOWN', promotion='NONE')",
+     "NEXUS-149D\\run.py:182: sidecar = args.parent_checkpoint.with_suffix('.sha256')",
+     "NEXUS-149D\\run.py:185: if parent_sha != PARENT_SHA256 or sidecar_sha != PARENT_SHA256:",
+     "NEXUS-149D\\run.py:186: raise RuntimeError('frozen 149CR3 parent checkpoint integrity failed')",
+     "NEXUS-149D\\run.py:189: sha256=parent_sha,",
+     "NEXUS-149D\\run.py:190: sidecar_sha256=sidecar_sha,",
+     "NEXUS-149D\\run.py:191: expected_sha256=PARENT_SHA256,",
+     "NEXUS-149D\\run.py:196: base_hashes = {row['question_sha256']",
+     "NEXUS-149D\\run.py:199: para = paraphrase.build_splits(base_hashes)"
+    ]
+   }
+  },
+  "NEXUS-149F\\charmodel149f.py": {
+   "counts": {
+    "chunk": 2,
+    "persistence": 2,
+    "provenance": 1
+   },
+   "references": {
+    "chunk": [
+     "NEXUS-149F\\charmodel149f.py:179: chunk = dev_src[start:start + batch_size].to(device)",
+     "NEXUS-149F\\charmodel149f.py:180: ids = model.generate(chunk, max_new=20)"
+    ],
+    "persistence": [
+     "NEXUS-149F\\charmodel149f.py:232: model.load_state_dict(tracker.best_state)",
+     "NEXUS-149F\\charmodel149f.py:235: torch.save(dict("
+    ],
+    "provenance": [
+     "NEXUS-149F\\charmodel149f.py:358: question_sha256=row.get('question_sha256'),"
+    ]
+   }
+  },
+  "NEXUS-149F\\lexical149f.py": {
+   "counts": {
+    "provenance": 12
+   },
+   "references": {
+    "provenance": [
+     "NEXUS-149F\\lexical149f.py:10: from hashlib import sha256",
+     "NEXUS-149F\\lexical149f.py:37: question_sha256=sha256(question.encode('utf-8')).hexdigest(),",
+     "NEXUS-149F\\lexical149f.py:145: if row['question_sha256'] in forbidden:",
+     "NEXUS-149F\\lexical149f.py:147: forbidden.add(row['question_sha256'])",
+     "NEXUS-149F\\lexical149f.py:152: def build_splits(forbidden_hashes=()):",
+     "NEXUS-149F\\lexical149f.py:153: forbidden = set(forbidden_hashes)",
+     "NEXUS-149F\\lexical149f.py:158: all_hashes = [row['question_sha256'] for row in all_rows]",
+     "NEXUS-149F\\lexical149f.py:159: base_set = set(forbidden_hashes)",
+     "NEXUS-149F\\lexical149f.py:166: hashes_unique=len(all_hashes) == len(set(all_hashes)),",
+     "NEXUS-149F\\lexical149f.py:168: for h in all_hashes),",
+     "NEXUS-149F\\lexical149f.py:170: {r['question_sha256'] for r in transfer_probe}",
+     "NEXUS-149F\\lexical149f.py:171: & {r['question_sha256'] for r in train + dev}),"
+    ]
+   }
+  },
+  "NEXUS-149F\\run.py": {
+   "counts": {
+    "derivation_trace": 3,
+    "persistence": 20,
+    "provenance": 58
+   },
+   "references": {
+    "derivation_trace": [
+     "NEXUS-149F\\run.py:812: import traceback",
+     "NEXUS-149F\\run.py:815: error=traceback.format_exc())",
+     "NEXUS-149F\\run.py:817: print(json.dumps(dict(stage='ERROR', detail=traceback.format_exc()),"
+    ],
+    "persistence": [
+     "NEXUS-149F\\run.py:63: raise RuntimeError('fixed 149BR1 math_runtime149b was not loaded')",
+     "NEXUS-149F\\run.py:65: raise RuntimeError('fixed 149BR1 curriculum149b was not loaded')",
+     "NEXUS-149F\\run.py:67: raise RuntimeError('fixed 149CR3 math_model149c was not loaded')",
+     "NEXUS-149F\\run.py:69: raise RuntimeError('fixed 149CR3 curriculum149c was not loaded')",
+     "NEXUS-149F\\run.py:71: raise RuntimeError('149CR3 curve module was not loaded')",
+     "NEXUS-149F\\run.py:73: raise RuntimeError('149D active_abstention149d was not loaded')",
+     "NEXUS-149F\\run.py:75: raise RuntimeError('149D paraphrase149d was not loaded')",
+     "NEXUS-149F\\run.py:77: raise RuntimeError('149D math_model149d was not loaded')",
+     "NEXUS-149F\\run.py:79: raise RuntimeError('149E composition149e was not loaded')",
+     "NEXUS-149F\\run.py:81: raise RuntimeError('149E math_model149e was not loaded')",
+     "NEXUS-149F\\run.py:83: raise RuntimeError('149F verification149f was not loaded')",
+     "NEXUS-149F\\run.py:85: raise RuntimeError('149F lexical149f was not loaded')"
+    ],
+    "provenance": [
+     "NEXUS-149F\\run.py:24: from hashlib import sha256",
+     "NEXUS-149F\\run.py:94: PARENT_SHA256 = (",
+     "NEXUS-149F\\run.py:124: return sha256(Path(path).read_bytes()).hexdigest()",
+     "NEXUS-149F\\run.py:217: provenance_status='UNKNOWN', promotion='NONE')",
+     "NEXUS-149F\\run.py:233: sidecar = args.parent_checkpoint.with_suffix('.sha256')",
+     "NEXUS-149F\\run.py:236: if parent_sha != PARENT_SHA256 or sidecar_sha != PARENT_SHA256:",
+     "NEXUS-149F\\run.py:237: raise RuntimeError('frozen 149E parent checkpoint integrity failed')",
+     "NEXUS-149F\\run.py:240: sha256=parent_sha,",
+     "NEXUS-149F\\run.py:241: sidecar_sha256=sidecar_sha,",
+     "NEXUS-149F\\run.py:242: expected_sha256=PARENT_SHA256,",
+     "NEXUS-149F\\run.py:247: base_hashes = {row['question_sha256']",
+     "NEXUS-149F\\run.py:250: para = paraphrase.build_splits(base_hashes)"
+    ]
+   }
+  },
+  "NEXUS-149F\\verification149f.py": {
+   "counts": {
+    "derivation_trace": 2,
+    "provenance": 2
+   },
+   "references": {
+    "derivation_trace": [
+     "NEXUS-149F\\verification149f.py:245: derivation='transparent_runtime_verification_failure',",
+     "NEXUS-149F\\verification149f.py:266: derivation='transparent_runtime_confidence_gate',"
+    ],
+    "provenance": [
+     "NEXUS-149F\\verification149f.py:241: provenance=dict(",
+     "NEXUS-149F\\verification149f.py:262: provenance=dict("
+    ]
+   }
+  },
+  "NEXUS-150\\chain150.py": {
+   "counts": {
+    "persistence": 1,
+    "provenance": 14
+   },
+   "references": {
+    "persistence": [
+     "NEXUS-150\\chain150.py:32: f'{item}. Each of the {c} shelves is loaded with that same '"
+    ],
+    "provenance": [
+     "NEXUS-150\\chain150.py:14: from hashlib import sha256",
+     "NEXUS-150\\chain150.py:69: question_sha256=sha256(question.encode('utf-8')).hexdigest(),",
+     "NEXUS-150\\chain150.py:88: if row['question_sha256'] in forbidden:",
+     "NEXUS-150\\chain150.py:90: forbidden.add(row['question_sha256'])",
+     "NEXUS-150\\chain150.py:95: def build_splits(forbidden_hashes=()):",
+     "NEXUS-150\\chain150.py:96: forbidden = set(forbidden_hashes)",
+     "NEXUS-150\\chain150.py:102: all_hashes = [row['question_sha256'] for row in all_rows]",
+     "NEXUS-150\\chain150.py:103: prior = set(forbidden_hashes)",
+     "NEXUS-150\\chain150.py:112: hashes_unique=len(all_hashes) == len(set(all_hashes)),",
+     "NEXUS-150\\chain150.py:114: for h in all_hashes),",
+     "NEXUS-150\\chain150.py:116: {r['question_sha256'] for r in transfer_probe}",
+     "NEXUS-150\\chain150.py:117: & {r['question_sha256'] for r in train + dev + stress_probe}),"
+    ]
+   }
+  },
+  "NEXUS-150\\charmodel150.py": {
+   "counts": {
+    "derivation_trace": 5,
+    "persistence": 10,
+    "provenance": 3
+   },
+   "references": {
+    "derivation_trace": [
+     "NEXUS-150\\charmodel150.py:250: attempts=[], trace=[]),",
+     "NEXUS-150\\charmodel150.py:290: 1 for step in accepted['trace']",
+     "NEXUS-150\\charmodel150.py:294: trace=accepted['trace'])",
+     "NEXUS-150\\charmodel150.py:321: attempts=attempts, trace=[])",
+     "NEXUS-150\\charmodel150.py:346: trace=[])"
+    ],
+    "persistence": [
+     "NEXUS-150\\charmodel150.py:3: New versioned module. Loads the frozen NEXUS-149FR1 char checkpoint read-only,",
+     "NEXUS-150\\charmodel150.py:29: def _torch_load(path):",
+     "NEXUS-150\\charmodel150.py:31: return torch.load(path, map_location='cpu', weights_only=False)",
+     "NEXUS-150\\charmodel150.py:33: return torch.load(path, map_location='cpu')",
+     "NEXUS-150\\charmodel150.py:36: def load_parent_char(path, device):",
+     "NEXUS-150\\charmodel150.py:37: ckpt = _torch_load(path)",
+     "NEXUS-150\\charmodel150.py:43: model.load_state_dict(ckpt['model'])",
+     "NEXUS-150\\charmodel150.py:55: load_parent_char(parent_path, device))",
+     "NEXUS-150\\charmodel150.py:106: model.load_state_dict(tracker.best_state)",
+     "NEXUS-150\\charmodel150.py:109: torch.save(dict("
+    ],
+    "provenance": [
+     "NEXUS-150\\charmodel150.py:239: question_sha256=row.get('question_sha256'),",
+     "NEXUS-150\\charmodel150.py:280: provenance=dict(schema_version=verify.SCHEMA_VERSION,",
+     "NEXUS-150\\charmodel150.py:357: question_sha256=row.get('question_sha256'),"
+    ]
+   }
+  },
+  "NEXUS-150\\planner150.py": {
+   "counts": {
+    "derivation_trace": 15,
+    "provenance": 1
+   },
+   "references": {
+    "derivation_trace": [
+     "NEXUS-150\\planner150.py:4: working memory and trace, checks each step (division-by-zero, unsupported",
+     "NEXUS-150\\planner150.py:34: trace = []",
+     "NEXUS-150\\planner150.py:45: trace.append(dict(step=counter[0], op='const', value=str(value),",
+     "NEXUS-150\\planner150.py:52: trace_len = len(trace)",
+     "NEXUS-150\\planner150.py:78: trace.append(dict(step=step_id, op=op,",
+     "NEXUS-150\\planner150.py:87: del trace[trace_len:]",
+     "NEXUS-150\\planner150.py:89: trace.append(dict(step=step_id, op=op, status='failed',",
+     "NEXUS-150\\planner150.py:96: return dict(ok=False, answer=None, trace=trace, steps=len(trace),",
+     "NEXUS-150\\planner150.py:98: rolled_back=any(step.get('rolled_back') for step in trace),",
+     "NEXUS-150\\planner150.py:103: return dict(ok=False, answer=None, trace=trace, steps=len(trace),",
+     "NEXUS-150\\planner150.py:107: return dict(ok=False, answer=None, trace=trace, steps=len(trace),",
+     "NEXUS-150\\planner150.py:110: return dict(ok=True, answer=answer, trace=trace, steps=len(trace),"
+    ],
+    "provenance": [
+     "NEXUS-150\\planner150.py:222: provenance=dict("
+    ]
+   }
+  },
+  "NEXUS-150\\run.py": {
+   "counts": {
+    "derivation_trace": 4,
+    "persistence": 24,
+    "provenance": 70
+   },
+   "references": {
+    "derivation_trace": [
+     "NEXUS-150\\run.py:14: working-memory planner with per-step trace, rollback on failed step,",
+     "NEXUS-150\\run.py:957: import traceback",
+     "NEXUS-150\\run.py:960: error=traceback.format_exc())",
+     "NEXUS-150\\run.py:962: print(json.dumps(dict(stage='ERROR', detail=traceback.format_exc()),"
+    ],
+    "persistence": [
+     "NEXUS-150\\run.py:72: raise RuntimeError('fixed 149BR1 math_runtime149b was not loaded')",
+     "NEXUS-150\\run.py:74: raise RuntimeError('fixed 149BR1 curriculum149b was not loaded')",
+     "NEXUS-150\\run.py:76: raise RuntimeError('fixed 149CR3 math_model149c was not loaded')",
+     "NEXUS-150\\run.py:78: raise RuntimeError('fixed 149CR3 curriculum149c was not loaded')",
+     "NEXUS-150\\run.py:80: raise RuntimeError('149CR3 curve module was not loaded')",
+     "NEXUS-150\\run.py:82: raise RuntimeError('149D active_abstention149d was not loaded')",
+     "NEXUS-150\\run.py:84: raise RuntimeError('149D paraphrase149d was not loaded')",
+     "NEXUS-150\\run.py:86: raise RuntimeError('149D math_model149d was not loaded')",
+     "NEXUS-150\\run.py:88: raise RuntimeError('149E composition149e was not loaded')",
+     "NEXUS-150\\run.py:90: raise RuntimeError('149E math_model149e was not loaded')",
+     "NEXUS-150\\run.py:92: raise RuntimeError('149F verification149f was not loaded')",
+     "NEXUS-150\\run.py:94: raise RuntimeError('149F lexical149f was not loaded')"
+    ],
+    "provenance": [
+     "NEXUS-150\\run.py:28: from hashlib import sha256",
+     "NEXUS-150\\run.py:111: PARENT_SHA256 = (",
+     "NEXUS-150\\run.py:142: return sha256(Path(path).read_bytes()).hexdigest()",
+     "NEXUS-150\\run.py:252: provenance_status='UNKNOWN', promotion='NONE')",
+     "NEXUS-150\\run.py:271: sidecar = args.parent_checkpoint.with_suffix('.sha256')",
+     "NEXUS-150\\run.py:274: if parent_sha != PARENT_SHA256 or sidecar_sha != PARENT_SHA256:",
+     "NEXUS-150\\run.py:275: raise RuntimeError('frozen 149FR1 parent checkpoint integrity failed')",
+     "NEXUS-150\\run.py:278: sha256=parent_sha,",
+     "NEXUS-150\\run.py:279: sidecar_sha256=sidecar_sha,",
+     "NEXUS-150\\run.py:280: expected_sha256=PARENT_SHA256,",
+     "NEXUS-150\\run.py:285: base_hashes = {row['question_sha256']",
+     "NEXUS-150\\run.py:288: para = paraphrase.build_splits(base_hashes)"
+    ]
+   }
+  },
+  "nexus_academy_learn.py": {
+   "counts": {
+    "chunk": 4,
+    "derivation_trace": 2,
+    "persistence": 13,
+    "provenance": 10
+   },
+   "references": {
+    "chunk": [
+     "nexus_academy_learn.py:135: chunk=eligible[j:j+batch];pred.update({r['id']:int(z.argmax()) for r,z in zip(chunk,logits(model,r1,chunk,d,to",
+     "nexus_academy_learn.py:196: chunk=verified[i:i+a.batch];require(not seen&{r['id'] for r in chunk},'repeated new composition');seen.update(",
+     "nexus_academy_learn.py:198: replay=rng.sample(prior,min(len(prior),max(1,len(chunk)//3)));batch=chunk+replay",
+     "nexus_academy_learn.py:201: key=list(hist['train'])[updates%len(hist['train'])];rr,mm=hist['train'][key];rt=r1.tensorize(rng.sample(rr,min"
+    ],
+    "derivation_trace": [
+     "nexus_academy_learn.py:4: import argparse, collections as C, copy, hashlib, json, random, time, traceback, zipfile",
+     "nexus_academy_learn.py:250: except Exception as e:report.update(status='ERROR',error=str(e),traceback=traceback.format_exc());print(report"
+    ],
+    "persistence": [
+     "nexus_academy_learn.py:146: def load_inputs(a,report):",
+     "nexus_academy_learn.py:147: plan,scope,units,attrib,hashes=rc.load_curriculum(a.curriculum);pack=rc.read(a.rules);cfg=rc.read(a.config);sa",
+     "nexus_academy_learn.py:150: require(all(len(v)==saved['composition_counts'][k] for k,v in data.items()),'composition count mismatch')",
+     "nexus_academy_learn.py:153: paths.append(a.cues);report['curriculum_inputs']={str(p):rc.sha(p) for p in paths};report['composition_counts'",
+     "nexus_academy_learn.py:160: from nexus.checkpoint import save",
+     "nexus_academy_learn.py:162: data,ev=load_inputs(a,report);prev=rc.read(a.previous/'summary.json');cp=a.previous/'selected.pt'",
+     "nexus_academy_learn.py:166: old_train,old_dev,old_exam=dr.c.old_rows(lang);parser=dr.load_candidate(cp,d);models,_,_=m.r.r9.load_models(Si",
+     "nexus_academy_learn.py:208: else:model.load_state_dict(best_state);lr=max(a.lr/64,lr*.5)",
+     "nexus_academy_learn.py:209: model.load_state_dict(best_state);best=best_state;fresh=live(dv);final=assess_(dv,fresh);mastered=final['corre",
+     "nexus_academy_learn.py:211: completed.append(recipe);floors[recipe]=final['correct'];prior.extend(verified);path=a.run/f'lesson_{len(compl",
+     "nexus_academy_learn.py:212: else:model.load_state_dict(start);rec['rollback']=True",
+     "nexus_academy_learn.py:219: require(all(rc.sha(p)==h for p,h in protected.items()),'protected state changed');path=a.run/'selected_structu"
+    ],
+    "provenance": [
+     "nexus_academy_learn.py:4: import argparse, collections as C, copy, hashlib, json, random, time, traceback, zipfile",
+     "nexus_academy_learn.py:25: require(f['source_id']==row['source_id'] and f['unit_id']==u['id'],'bad fact provenance')",
+     "nexus_academy_learn.py:71: for token,node in nodes.items():meaning[node]={'binding_key':token[0],'value_hash':token[1]}",
+     "nexus_academy_learn.py:147: plan,scope,units,attrib,hashes=rc.load_curriculum(a.curriculum);pack=rc.read(a.rules);cfg=rc.read(a.config);sa",
+     "nexus_academy_learn.py:152: paths=[a.rules,a.config,*[a.curriculum/n for n in hashes],*[a.composition/n for n in ('summary.json','composed",
+     "nexus_academy_learn.py:164: require(rc.sha(cp)==prev['candidate_sha256'],'DR2 hash mismatch');protected={**prev['protected_after'],str(cp)",
+     "nexus_academy_learn.py:165: require(all(Path(p).is_file() and rc.sha(p)==h for p,h in protected.items()),'protected hash mismatch')",
+     "nexus_academy_learn.py:211: completed.append(recipe);floors[recipe]=final['correct'];prior.extend(verified);path=a.run/f'lesson_{len(compl",
+     "nexus_academy_learn.py:219: require(all(rc.sha(p)==h for p,h in protected.items()),'protected state changed');path=a.run/'selected_structu",
+     "nexus_academy_learn.py:254: if not report['protected_unchanged']:report['status']='INTEGRITY_FAILURE'"
+    ]
+   }
+  },
+  "nexus_academy_procedural.py": {
+   "counts": {
+    "derivation_trace": 8,
+    "library_rewrite": 1,
+    "persistence": 2,
+    "provenance": 3
+   },
+   "references": {
+    "derivation_trace": [
+     "nexus_academy_procedural.py:7: import argparse, collections as C, itertools, json, random, re, time, traceback, zipfile",
+     "nexus_academy_procedural.py:289: verified,ref=verify_hypotheses(base,hypotheses,probes);accepted=[];trace=[]",
+     "nexus_academy_procedural.py:296: trace.append({'hypothesis':h,'validation':ev,'status':'INSUFFICIENT_OR_CONTRADICTORY_STUDY_EVIDENCE'});continu",
+     "nexus_academy_procedural.py:297: ok,decision,obs=hlr_hypothesis(runtime,h,ev,SEED+len(trace)*2)",
+     "nexus_academy_procedural.py:298: trace.append({'hypothesis':h,'validation':ev,'hlr':decision,'observations':obs,'status':'ACCEPTED' if ok else ",
+     "nexus_academy_procedural.py:300: after=sum(v['correct'] for v in evaluated(probes,base+accepted));report['formative']={'before':before,'after':",
+     "nexus_academy_procedural.py:315: except Exception as e:report.update(status='ERROR',error=str(e),traceback=traceback.format_exc());print(report",
+     "nexus_academy_procedural.py:323: for name in ('study_split.json','hypothesis_trace.json','procedures.json'):"
+    ],
+    "library_rewrite": [
+     "nexus_academy_procedural.py:162: # Numeric results and symbolic intermediate rewrites, from explicit worked solution only."
+    ],
+    "persistence": [
+     "nexus_academy_procedural.py:282: snapshots,protected,manifest=o.load_snapshots(a.baseline);report['protected_before']=protected",
+     "nexus_academy_procedural.py:301: # Restore all observed study examples for final assessment, never its keys."
+    ],
+    "provenance": [
+     "nexus_academy_procedural.py:302: all_observed=unique_rules(explicit+[r for v in blocks for r in v['pairs']+v['steps']]+[rule(parse_term(f['expr",
+     "nexus_academy_procedural.py:308: require(sha(a.run/'procedures.json')==report['procedures_sha256'],'procedure memory changed in exam');report['",
+     "nexus_academy_procedural.py:319: if not report['protected_unchanged']:report['status']='INTEGRITY_FAILURE'"
+    ]
+   }
+  },
+  "nexus_academy_compose.py": {
+   "counts": {
+    "persistence": 3,
+    "provenance": 6
+   },
+   "references": {
+    "persistence": [
+     "nexus_academy_compose.py:2: No neural model, external calls, exam loading, or promotion. Outputs are practice",
+     "nexus_academy_compose.py:85: plan,scope,units,attrib,hashes=rules.load_curriculum(a.curriculum)",
+     "nexus_academy_compose.py:91: summary={'subject':plan['subject'],'level':plan['level'],'rule_count':len(c),'rule_structured_counts':{k:sum(l"
+    ],
+    "provenance": [
+     "nexus_academy_compose.py:5: import argparse, collections, hashlib, json, time, zipfile",
+     "nexus_academy_compose.py:20: rules.require(f['source_id']==rec['source_id'] and f['unit_id']==unit['id'],'study provenance mismatch')",
+     "nexus_academy_compose.py:72: sid=rec['source_id']; rules.require(rec['evidence_sha256']==reviewed[sid]['evidence_sha256'],'review manifest ",
+     "nexus_academy_compose.py:85: plan,scope,units,attrib,hashes=rules.load_curriculum(a.curriculum)",
+     "nexus_academy_compose.py:86: input_files={str(a.curriculum/n):h for n,h in hashes.items()}; input_files.update({str(f):rules.sha(f) for f i",
+     "nexus_academy_compose.py:91: summary={'subject':plan['subject'],'level':plan['level'],'rule_count':len(c),'rule_structured_counts':{k:sum(l"
+    ]
+   }
+  },
+  "nexus_academy_organize.py": {
+   "counts": {
+    "derivation_trace": 9,
+    "persistence": 5,
+    "provenance": 7
+   },
+   "references": {
+    "derivation_trace": [
+     "nexus_academy_organize.py:8: import argparse, collections as C, copy, hashlib, json, random, re, time, traceback, zipfile",
+     "nexus_academy_organize.py:167: memory=StudyMemory();experience=ResourceExperience();attempts=C.Counter();trace=[];available=list(cards);byid=",
+     "nexus_academy_organize.py:178: rec['experience_after']=experience.serial();rec['feedback_after']=copy.deepcopy(fb);rec['facts']=len(memory.fa",
+     "nexus_academy_organize.py:180: after=runtime.evaluate(probes,memory,'formative');return memory,trace,initial,feedback_from(after,skills),expe",
+     "nexus_academy_organize.py:202: runtime=Runtime(a,report);memory,trace,initial,after,experience=organize(runtime,cards,blocks,probes,skills,a.",
+     "nexus_academy_organize.py:203: write(a.run/'study_memory.json',dict(memory.serial(),organization_experience=experience));write(a.run/'organiz",
+     "nexus_academy_organize.py:204: report['organization']={'attempts':len(trace),'acquired':len(memory.selected),'relevant_selections':sum(t['rel",
+     "nexus_academy_organize.py:252: except Exception as e:report.update(status='ERROR',error=str(e),traceback=traceback.format_exc());print(report",
+     "nexus_academy_organize.py:260: if (a.run/'organization_trace.json').is_file():z.write(a.run/'organization_trace.json','organization_trace.jso"
+    ],
+    "persistence": [
+     "nexus_academy_organize.py:24: def load_snapshots(path):",
+     "nexus_academy_organize.py:120: from nexus.checkpoint import load",
+     "nexus_academy_organize.py:127: self.parser=dr.load_candidate(cp,self.d);self.parser.eval().requires_grad_(False);self.models,_,_=m.r.r9.load_",
+     "nexus_academy_organize.py:129: r2=academy.Archive(a.reports,'NEXUS-013DAR2',a.r2_report);protected.update(r2.inputs);require(all(Path(p).is_f",
+     "nexus_academy_organize.py:198: snapshots,protected,manifest=load_snapshots(a.baseline);report['protected_before']=protected"
+    ],
+    "provenance": [
+     "nexus_academy_organize.py:8: import argparse, collections as C, copy, hashlib, json, random, re, time, traceback, zipfile",
+     "nexus_academy_organize.py:32: p=path/'acquired'/(name+'.snapshot');require(p.is_file() and sha(p)==meta['sha256'],'source snapshot mismatch ",
+     "nexus_academy_organize.py:124: require(prev['stage']=='NEXUS-014DR2' and prev['global_promotion'] and all(prev['gates'].values()) and prev['p",
+     "nexus_academy_organize.py:129: r2=academy.Archive(a.reports,'NEXUS-013DAR2',a.r2_report);protected.update(r2.inputs);require(all(Path(p).is_f",
+     "nexus_academy_organize.py:210: frozen={k:v.serial() for k,v in [('organized',memory),('fixed_order',fixed),('random_order',random_memory)]};w",
+     "nexus_academy_organize.py:218: require(sha(a.run/'frozen_plans.json')==report['plan_sha256'],'plan altered during exam');report['status']='OR",
+     "nexus_academy_organize.py:256: if not report['protected_unchanged']:report['status']='INTEGRITY_FAILURE'"
+    ]
+   }
+  },
+  "nexus_academy_rules.py": {
+   "counts": {
+    "persistence": 4,
+    "provenance": 9
+   },
+   "references": {
+    "persistence": [
+     "nexus_academy_rules.py:13: def read(p): return json.loads(Path(p).read_text(encoding='utf-8-sig'))",
+     "nexus_academy_rules.py:30: def load_curriculum(path):",
+     "nexus_academy_rules.py:48: return {'schema_version':VERSION,'subject':plan['subject'],'level':plan['level'],'rule_review_rows':share,'non",
+     "nexus_academy_rules.py:99: plan,scope,units,attrib,inputs=load_curriculum(a.curriculum);review=make_review(plan,scope,units,attrib);compi"
+    ],
+    "provenance": [
+     "nexus_academy_rules.py:5: import argparse, collections, hashlib, itertools, json, re, time, zipfile",
+     "nexus_academy_rules.py:16: def digest(o): return hashlib.sha256(dump(o).encode('utf-8')).hexdigest()",
+     "nexus_academy_rules.py:17: def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()",
+     "nexus_academy_rules.py:26: item['evidence_sha256']=digest(item)",
+     "nexus_academy_rules.py:31: summary=read(path/'summary.json'); hashes=summary['output_hashes']",
+     "nexus_academy_rules.py:35: require(all(inputs[n]==hashes[n] for n in names),'curriculum input hash mismatch')",
+     "nexus_academy_rules.py:46: else: withheld.append({'source_id':r['source_id'],'unit_id':r['unit_id'],'source':r['source'],'evidence_sha256",
+     "nexus_academy_rules.py:57: require(ref.get('evidence_sha256')==evidence[ref['source_id']]['evidence_sha256'],'source review hash mismatch",
+     "nexus_academy_rules.py:101: summary={'subject':plan['subject'],'level':plan['level'],'rule_review_total':len(review['rule_review_rows'])+l"
+    ]
+   }
+  },
+  "nexus_academy_compiler.py": {
+   "counts": {
+    "persistence": 2,
+    "provenance": 13
+   },
+   "references": {
+    "persistence": [
+     "nexus_academy_compiler.py:2: No model imports, training, inference, checkpoint writes, or downloads.",
+     "nexus_academy_compiler.py:12: def read(p): return json.loads(Path(p).read_text(encoding='utf-8-sig'))"
+    ],
+    "provenance": [
+     "nexus_academy_compiler.py:5: import argparse, collections as C, hashlib, itertools, json, random, re, time, unicodedata, zipfile",
+     "nexus_academy_compiler.py:15: def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()",
+     "nexus_academy_compiler.py:16: def ident(o): return hashlib.sha256(dump(o).encode()).hexdigest()",
+     "nexus_academy_compiler.py:82: require(hashlib.sha256(json.dumps(ids,ensure_ascii=False).encode()).hexdigest()==legacy['ids_sha256'],'legacy ",
+     "nexus_academy_compiler.py:83: if pack.get('legacy_ids_sha256'):require(legacy['ids_sha256']==pack['legacy_ids_sha256'],'unexpected legacy be",
+     "nexus_academy_compiler.py:97: return quarantine,protected,iso,{'count':len(ids),'ids_sha256':legacy['ids_sha256'],'direct_source_records':le",
+     "nexus_academy_compiler.py:285: summary=read(a.baseline/'summary.json');expect=summary['local_material_hashes'];require(sha(src)==expect['teac",
+     "nexus_academy_compiler.py:286: if pack.get('baseline_records_sha256'):require(sha(src)==pack['baseline_records_sha256'],'unexpected original ",
+     "nexus_academy_compiler.py:287: for name in ('summary.json','provenance.json','attribution.json','source_catalog.json'):",
+     "nexus_academy_compiler.py:289: if name in summary.get('output_hashes',{}):require(inputs[str(path)]==summary['output_hashes'][name],'baseline",
+     "nexus_academy_compiler.py:297: summary['exercise_pool_total']=sum(u['exercise_pool'] for u in unit_counts);summary['units_without_exercises']",
+     "nexus_academy_compiler.py:302: for n in ('provenance.json','attribution.json','source_catalog.json'):write(a.run/n,read(a.baseline/n))"
+    ]
+   }
+  }
+ },
+ "gate0_answers": {
+  "native_execution_trace_interface": {
+   "found": true,
+   "detail": "nexus015g.py solver keeps self.trace and self.cache (memoization) inside __call__; slot_runtime151 execute_bound_stepwise returns a stepwise trace",
+   "evidence": "S"
+  },
+  "chunk_construction_from_verified_trace": {
+   "found": false,
+   "detail": "no interface constructs a reusable procedure/chunk from a verified trace in the inspected runnable lineages; Library.open/import_def import trusted source definitions (import is not discovery)",
+   "evidence": "S"
+  },
+  "semantic_equivalence_interface": {
+   "found": false,
+   "detail": "no native semantic-equivalence checker for candidate procedures found in the runnable lineages; Phase 12 arm (a) cross-checks execution against an independent evaluator externally",
+   "evidence": "S"
+  },
+  "persistence_interface": {
+   "found": true,
+   "detail": "nexus015g Library/serialization and NEXUS lineages JSON run artifacts exist; restart persistence was verified in earlier phases for specific components only",
+   "evidence": "S/E"
+  },
+  "integrity_provenance_gates": {
+   "found": true,
+   "detail": "run.py lineage hash checks, module pinning (149BR1 assertion), integrity() gates in Engine lineage; all left enabled and untouched",
+   "evidence": "S"
+  },
+  "equivalent_mechanism_previously_investigated": {
+   "found": true,
+   "detail": "Phase 11 mechanism map classified procedural learning/chunking as external_diagnostic_harness; Academy LGG induction is external Python; no Soar-like native chunk creation verified",
+   "evidence": "S"
+  }
+ },
+ "classification": {
+  "tril_status": "missing_in_runnable_interfaces",
+  "klass": "n/a",
+  "evidence": "S",
+  "note": "Gate 0: no native trace->chunk interface exists in the runnable lineages inspected at the pinned revision. This is NOT an architecture-wide absence claim (sparse/LFS-limited clone; other lineages not executed). A native chunking test is therefore BLOCKED on interface absence + unavailable checkpoints; an external prototype would be labeled external/harness, not native discovery."
+ }
+}

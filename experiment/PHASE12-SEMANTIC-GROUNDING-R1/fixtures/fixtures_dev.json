@@ -1,0 +1,696 @@
+[
+ {
+  "id": "dev-add_total-01",
+  "split": "dev",
+  "family": "add_total",
+  "control_tags": [],
+  "question": "Lev has 2 keys. Later Lev receives 11 more keys. How many keys does Lev have now?",
+  "quantities": [
+   {
+    "value": 2,
+    "unit": "count:keys",
+    "governor": "state",
+    "context": "Lev"
+   },
+   {
+    "value": 11,
+    "unit": "count:keys",
+    "governor": "receive",
+    "context": "Lev"
+   }
+  ],
+  "asked_unit": "count:keys",
+  "target_context": "Lev",
+  "governors_present": [
+   [
+    "state",
+    "Lev"
+   ],
+   [
+    "receive",
+    "Lev"
+   ]
+  ],
+  "gold_program": {
+   "op": "add",
+   "a": 0,
+   "b": 1
+  },
+  "expected": "answer",
+  "gold_answer": "13",
+  "notes": "",
+  "question_sha256": "c356e0239eacbe3c949b2b224c605b6c91fa2fbadb2becab05399f946f1a2983"
+ },
+ {
+  "id": "dev-add_total-02",
+  "split": "dev",
+  "family": "add_total",
+  "control_tags": [],
+  "question": "There are twelve wafers in Iris bag and eighteen wafers on the table. What is the total number of wafers?",
+  "quantities": [
+   {
+    "value": 12,
+    "unit": "count:wafers",
+    "governor": "state",
+    "context": "Iris"
+   },
+   {
+    "value": 18,
+    "unit": "count:wafers",
+    "governor": "state",
+    "context": "Iris"
+   }
+  ],
+  "asked_unit": "count:wafers",
+  "target_context": "Iris",
+  "governors_present": [
+   [
+    "state",
+    "Iris"
+   ],
+   [
+    "state",
+    "Iris"
+   ]
+  ],
+  "gold_program": {
+   "op": "add",
+   "a": 0,
+   "b": 1
+  },
+  "expected": "answer",
+  "gold_answer": "30",
+  "notes": "",
+  "question_sha256": "c280f99c88d5df1bb2709153c6602155869838a1da37e165f8191956dc315e58"
+ },
+ {
+  "id": "dev-sub_remove-03",
+  "split": "dev",
+  "family": "sub_remove",
+  "control_tags": [],
+  "question": "A box holds 48 feathers, but 11 feathers are removed. How many feathers are left in the box?",
+  "quantities": [
+   {
+    "value": 48,
+    "unit": "count:feathers",
+    "governor": "state",
+    "context": "box"
+   },
+   {
+    "value": 11,
+    "unit": "count:feathers",
+    "governor": "give",
+    "context": "box"
+   }
+  ],
+  "asked_unit": "count:feathers",
+  "target_context": "box",
+  "governors_present": [
+   [
+    "state",
+    "box"
+   ],
+   [
+    "give",
+    "box"
+   ]
+  ],
+  "gold_program": {
+   "op": "sub",
+   "a": 0,
+   "b": 1
+  },
+  "expected": "answer",
+  "gold_answer": "37",
+  "notes": "",
+  "question_sha256": "903cda6e16d411d045a6036d4a85ea9c85db9ff5b93ceb74931a4e4f73daa518"
+ },
+ {
+  "id": "dev-sub_remove-04",
+  "split": "dev",
+  "family": "sub_remove",
+  "control_tags": [],
+  "question": "Lev starts with 89 jars and gives away 68 jars. How many jars remain with Lev?",
+  "quantities": [
+   {
+    "value": 89,
+    "unit": "count:jars",
+    "governor": "state",
+    "context": "Lev"
+   },
+   {
+    "value": 68,
+    "unit": "count:jars",
+    "governor": "give",
+    "context": "Lev"
+   }
+  ],
+  "asked_unit": "count:jars",
+  "target_context": "Lev",
+  "governors_present": [
+   [
+    "state",
+    "Lev"
+   ],
+   [
+    "give",
+    "Lev"
+   ]
+  ],
+  "gold_program": {
+   "op": "sub",
+   "a": 0,
+   "b": 1
+  },
+  "expected": "answer",
+  "gold_answer": "21",
+  "notes": "",
+  "question_sha256": "3bf12b72ac71756d4e4aa7ae71c6db7b9ec8990bbc2ee3dd7639a9b015d2cfc9"
+ },
+ {
+  "id": "dev-mul_groups-05",
+  "split": "dev",
+  "family": "mul_groups",
+  "control_tags": [],
+  "question": "Jae packs 9 bags and puts 4 tiles in every bag. How many tiles are in all the bags?",
+  "quantities": [
+   {
+    "value": 9,
+    "unit": "groups:tiles",
+    "governor": "groupsof",
+    "context": "Jae"
+   },
+   {
+    "value": 4,
+    "unit": "count:tiles",
+    "governor": "each",
+    "context": "Jae"
+   }
+  ],
+  "asked_unit": "count:tiles",
+  "target_context": "Jae",
+  "governors_present": [
+   [
+    "groupsof",
+    "Jae"
+   ],
+   [
+    "each",
+    "Jae"
+   ]
+  ],
+  "gold_program": {
+   "op": "mul",
+   "a": 0,
+   "b": 1
+  },
+  "expected": "answer",
+  "gold_answer": "36",
+  "notes": "",
+  "question_sha256": "021abef54fcd8cbba51a8fa6e992923d8238f9eb1088b5ead09359d7fb745301"
+ },
+ {
+  "id": "dev-mul_groups-06",
+  "split": "dev",
+  "family": "mul_groups",
+  "control_tags": [],
+  "question": "There are 8 shelves, and each shelf contains 23 oranges. What is the total number of oranges on the shelves?",
+  "quantities": [
+   {
+    "value": 8,
+    "unit": "groups:oranges",
+    "governor": "groupsof",
+    "context": "shelves"
+   },
+   {
+    "value": 23,
+    "unit": "count:oranges",
+    "governor": "each",
+    "context": "shelves"
+   }
+  ],
+  "asked_unit": "count:oranges",
+  "target_context": "shelves",
+  "governors_present": [
+   [
+    "groupsof",
+    "shelves"
+   ],
+   [
+    "each",
+    "shelves"
+   ]
+  ],
+  "gold_program": {
+   "op": "mul",
+   "a": 0,
+   "b": 1
+  },
+  "expected": "answer",
+  "gold_answer": "184",
+  "notes": "",
+  "question_sha256": "a25b7836bb0c9712473ee64b37584227e08c3e1ea08fcf6cb124bc4001efea8e"
+ },
+ {
+  "id": "dev-div_share-07",
+  "split": "dev",
+  "family": "div_share",
+  "control_tags": [],
+  "question": "Hugo shares 40 wafers equally among 4 friends. How many wafers does each friend get?",
+  "quantities": [
+   {
+    "value": 40,
+    "unit": "count:wafers",
+    "governor": "state",
+    "context": "Hugo"
+   },
+   {
+    "value": 4,
+    "unit": "groups:wafers",
+    "governor": "groupsof",
+    "context": "Hugo"
+   }
+  ],
+  "asked_unit": "per_group:wafers",
+  "target_context": "Hugo",
+  "governors_present": [
+   [
+    "state",
+    "Hugo"
+   ],
+   [
+    "groupsof",
+    "Hugo"
+   ]
+  ],
+  "gold_program": {
+   "op": "div",
+   "a": 0,
+   "b": 1
+  },
+  "expected": "answer",
+  "gold_answer": "10",
+  "notes": "",
+  "question_sha256": "974a33dedfcdf5506203619de7f1de3d6122a1838ac9a716c5d619c374127fb5"
+ },
+ {
+  "id": "dev-div_share-08",
+  "split": "dev",
+  "family": "div_share",
+  "control_tags": [],
+  "question": "44 mugs are divided equally into 4 boxes. How many mugs go into each box?",
+  "quantities": [
+   {
+    "value": 44,
+    "unit": "count:mugs",
+    "governor": "state",
+    "context": "boxes"
+   },
+   {
+    "value": 4,
+    "unit": "groups:mugs",
+    "governor": "groupsof",
+    "context": "boxes"
+   }
+  ],
+  "asked_unit": "per_group:mugs",
+  "target_context": "boxes",
+  "governors_present": [
+   [
+    "state",
+    "boxes"
+   ],
+   [
+    "groupsof",
+    "boxes"
+   ]
+  ],
+  "gold_program": {
+   "op": "div",
+   "a": 0,
+   "b": 1
+  },
+  "expected": "answer",
+  "gold_answer": "11",
+  "notes": "",
+  "question_sha256": "7f9f7d6b921f3710d72162f4e547e85b44391ffcabd1096394bed383d255444f"
+ },
+ {
+  "id": "dev-mul_price-09",
+  "split": "dev",
+  "family": "mul_price",
+  "control_tags": [],
+  "question": "A single jar costs 10 credits. Elif buys 8 of them. What is the total cost in credits?",
+  "quantities": [
+   {
+    "value": 10,
+    "unit": "rate:jars",
+    "governor": "price",
+    "context": "Elif"
+   },
+   {
+    "value": 8,
+    "unit": "count:jars",
+    "governor": "state",
+    "context": "Elif"
+   }
+  ],
+  "asked_unit": "money",
+  "target_context": "Elif",
+  "governors_present": [
+   [
+    "price",
+    "Elif"
+   ],
+   [
+    "state",
+    "Elif"
+   ]
+  ],
+  "gold_program": {
+   "op": "mul",
+   "a": 0,
+   "b": 1
+  },
+  "expected": "answer",
+  "gold_answer": "80",
+  "notes": "",
+  "question_sha256": "af284e396f91ff2ecfc512bf307da5618864168c9b424d7288f8178877d3796c"
+ },
+ {
+  "id": "dev-mul_price-10",
+  "split": "dev",
+  "family": "mul_price",
+  "control_tags": [],
+  "question": "A single jar costs 9 credits. Gala buys 12 of them. What is the total cost in credits?",
+  "quantities": [
+   {
+    "value": 9,
+    "unit": "rate:jars",
+    "governor": "price",
+    "context": "Gala"
+   },
+   {
+    "value": 12,
+    "unit": "count:jars",
+    "governor": "state",
+    "context": "Gala"
+   }
+  ],
+  "asked_unit": "money",
+  "target_context": "Gala",
+  "governors_present": [
+   [
+    "price",
+    "Gala"
+   ],
+   [
+    "state",
+    "Gala"
+   ]
+  ],
+  "gold_program": {
+   "op": "mul",
+   "a": 0,
+   "b": 1
+  },
+  "expected": "answer",
+  "gold_answer": "108",
+  "notes": "",
+  "question_sha256": "c7f2f62697d40fdf48d491a7f3ead7e6fd100ec5b4e69c7e1edf186606dbd3d4"
+ },
+ {
+  "id": "dev-div_rate-11",
+  "split": "dev",
+  "family": "div_rate",
+  "control_tags": [],
+  "question": "Iris pays 30 credits for 6 buttons. What is the price of a single button in credits?",
+  "quantities": [
+   {
+    "value": 30,
+    "unit": "money",
+    "governor": "pay",
+    "context": "Iris"
+   },
+   {
+    "value": 6,
+    "unit": "count:buttons",
+    "governor": "state",
+    "context": "Iris"
+   }
+  ],
+  "asked_unit": "rate:buttons",
+  "target_context": "Iris",
+  "governors_present": [
+   [
+    "pay",
+    "Iris"
+   ],
+   [
+    "state",
+    "Iris"
+   ]
+  ],
+  "gold_program": {
+   "op": "div",
+   "a": 0,
+   "b": 1
+  },
+  "expected": "answer",
+  "gold_answer": "5",
+  "notes": "",
+  "question_sha256": "f73ab26c06a719afc8bc36dd7a191eeb9052f5461433649b4f7c16c813a3bc0f"
+ },
+ {
+  "id": "dev-div_rate-12",
+  "split": "dev",
+  "family": "div_rate",
+  "control_tags": [],
+  "question": "Elif pays 80 credits for 8 notebooks. What is the price of a single notebook in credits?",
+  "quantities": [
+   {
+    "value": 80,
+    "unit": "money",
+    "governor": "pay",
+    "context": "Elif"
+   },
+   {
+    "value": 8,
+    "unit": "count:notebooks",
+    "governor": "state",
+    "context": "Elif"
+   }
+  ],
+  "asked_unit": "rate:notebooks",
+  "target_context": "Elif",
+  "governors_present": [
+   [
+    "pay",
+    "Elif"
+   ],
+   [
+    "state",
+    "Elif"
+   ]
+  ],
+  "gold_program": {
+   "op": "div",
+   "a": 0,
+   "b": 1
+  },
+  "expected": "answer",
+  "gold_answer": "10",
+  "notes": "",
+  "question_sha256": "14eeec487e3e7f5906671749efc6a04d970ca9bdb8e31e0e53ea99c804ea04c1"
+ },
+ {
+  "id": "dev-frac_part-13",
+  "split": "dev",
+  "family": "frac_part",
+  "control_tags": [],
+  "question": "Out of every 6 notebooks, Iris eats 5. Iris has 30 notebooks. How many notebooks does Iris eat?",
+  "quantities": [
+   {
+    "value": 6,
+    "unit": "dim",
+    "governor": "fracden",
+    "context": "Iris"
+   },
+   {
+    "value": 5,
+    "unit": "dim",
+    "governor": "fracnum",
+    "context": "Iris"
+   },
+   {
+    "value": 30,
+    "unit": "count:notebooks",
+    "governor": "state",
+    "context": "Iris"
+   }
+  ],
+  "asked_unit": "count:notebooks",
+  "target_context": "Iris",
+  "governors_present": [
+   [
+    "fracden",
+    "Iris"
+   ],
+   [
+    "fracnum",
+    "Iris"
+   ],
+   [
+    "state",
+    "Iris"
+   ]
+  ],
+  "gold_program": {
+   "op": "frac_of",
+   "value": 2,
+   "p": 1,
+   "q": 0
+  },
+  "expected": "answer",
+  "gold_answer": "25",
+  "notes": "",
+  "question_sha256": "1ef1034ef79368bf5e2d80e33f0f886b0b2b981c9ff7812569afae2a47cad823"
+ },
+ {
+  "id": "dev-frac_part-14",
+  "split": "dev",
+  "family": "frac_part",
+  "control_tags": [],
+  "question": "Out of every five notebooks, Gala eats one. Gala has fifteen notebooks. How many notebooks does Gala eat?",
+  "quantities": [
+   {
+    "value": 5,
+    "unit": "dim",
+    "governor": "fracden",
+    "context": "Gala"
+   },
+   {
+    "value": 1,
+    "unit": "dim",
+    "governor": "fracnum",
+    "context": "Gala"
+   },
+   {
+    "value": 15,
+    "unit": "count:notebooks",
+    "governor": "state",
+    "context": "Gala"
+   }
+  ],
+  "asked_unit": "count:notebooks",
+  "target_context": "Gala",
+  "governors_present": [
+   [
+    "fracden",
+    "Gala"
+   ],
+   [
+    "fracnum",
+    "Gala"
+   ],
+   [
+    "state",
+    "Gala"
+   ]
+  ],
+  "gold_program": {
+   "op": "frac_of",
+   "value": 2,
+   "p": 1,
+   "q": 0
+  },
+  "expected": "answer",
+  "gold_answer": "3",
+  "notes": "",
+  "question_sha256": "9fb478c6b9022a569333f7d7c22f518ce407000bd1a4ad1563a058198a50e896"
+ },
+ {
+  "id": "dev-compare_more-15",
+  "split": "dev",
+  "family": "compare_more",
+  "control_tags": [],
+  "question": "Iris has 15 feathers. Gala has 5 feathers. How many more feathers does Iris have than Gala?",
+  "quantities": [
+   {
+    "value": 15,
+    "unit": "count:feathers",
+    "governor": "state",
+    "context": "pair"
+   },
+   {
+    "value": 5,
+    "unit": "count:feathers",
+    "governor": "state",
+    "context": "pair"
+   }
+  ],
+  "asked_unit": "count:feathers",
+  "target_context": "pair",
+  "governors_present": [
+   [
+    "state",
+    "pair"
+   ],
+   [
+    "state",
+    "pair"
+   ]
+  ],
+  "gold_program": {
+   "op": "sub",
+   "a": 0,
+   "b": 1
+  },
+  "expected": "answer",
+  "gold_answer": "10",
+  "notes": "",
+  "question_sha256": "c32bc4856e951733badc93361d5421cd110310b8e0fe12c05c3ec6e279966453"
+ },
+ {
+  "id": "dev-compare_more-16",
+  "split": "dev",
+  "family": "compare_more",
+  "control_tags": [],
+  "question": "Gala has 11 notebooks. Hugo has 7 notebooks. How many more notebooks does Gala have than Hugo?",
+  "quantities": [
+   {
+    "value": 11,
+    "unit": "count:notebooks",
+    "governor": "state",
+    "context": "pair"
+   },
+   {
+    "value": 7,
+    "unit": "count:notebooks",
+    "governor": "state",
+    "context": "pair"
+   }
+  ],
+  "asked_unit": "count:notebooks",
+  "target_context": "pair",
+  "governors_present": [
+   [
+    "state",
+    "pair"
+   ],
+   [
+    "state",
+    "pair"
+   ]
+  ],
+  "gold_program": {
+   "op": "sub",
+   "a": 0,
+   "b": 1
+  },
+  "expected": "answer",
+  "gold_answer": "4",
+  "notes": "",
+  "question_sha256": "d98caab2df99dfafbc17ae09401c76545199485c7af34e0cca0d5b5216a0102b"
+ }
+]

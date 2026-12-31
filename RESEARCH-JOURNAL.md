@@ -313,6 +313,16 @@ Phase 7B–9 = published in reviewed history · Phase 10 = local `31515dfb70f1cb
 
 ---
 
+## Phase 12 — Semantic grounding vs formal synthesis + Gate 0 chunking audit (2026-12-30, pinned source `d4a53b1`)
+- **Preregistration discipline [VERIFIED process]:** fixtures (24 train / 16 dev / 44 holdout, independent bounded fixtures in the NEXUS-151 slot domain, disjoint from upstream curricula and the exposed GSM8K diagnostic), arms, D1–D4 evidence rules, budgets and thresholds frozen and committed (`0af739b`) BEFORE the held-out run; dev used only for harness validation.
+- **A1 runtime audit [S/E]:** per-answer NEXUS-151 path mapped (guards → neural beam [LFS-blocked] → `verify_slot_program` → bind → stepwise execution → native cross-check → confidence threshold). No semantic role/entity/relation/unit predicate in the runnable interface; covered-signature check is a memorization gate; module pinning (149BR1) verified; both module selfchecks pass; 108/112 run artifacts are LFS pointers incl. `slot151.pt` → neural arm BLOCKED/UNKNOWN, no substitute reported as native.
+- **A3 matched arms, holdout [E]:** oracle (a) 36/36 correct with 36/36 triple cross-checks (stepwise==independent==native). Structural arm (b): 7 correct / 29 wrong / 5 control-violating, precision 0.171 — **formal validity ≠ semantic justification reproduced on fresh data**. Order control: accepted answer changed under candidate-order shuffles in **41/44** cases (ordering artifact). Runtime arm (c) = (b) + conflict guard: abstained 3/3 on contradictions (b and d wrongly accepted 3/3) — guards and grounding are complementary. Evidence-reference arm (d) (EXTERNAL classical reference, frozen D1–D4): precision 0.780; correct on all governor-distinguishable minimal pairs, distractors 4/4, novel compositions 4/4 (b/c wrong 4/4), evidence-gap 3/3 via D4; blind on compare-vs-join, sub direction, contradictions, scope ambiguity — all declared pre-holdout. Arm b2 == b on all 44 (memorization gate inert under first-passing acceptance).
+- **B Gate 0 [S]:** no native trace→chunk construction or procedure-equivalence interface in runnable lineages (all "chunk" hits are tensor batch slices); native chunking test BLOCKED; external prototype proposed, not implemented (outstanding item). Not an architecture-wide absence claim.
+- **Attribution:** arms (b)/(c) exercise actual lineage runtime modules with external candidate enumeration (neural generation blocked); arm (d) is an external classical reference, not native TRIL; arm (a) is an execution upper bound. No external LLM in any runtime path; scoring outside the runtime; no upstream modification; no push.
+- Detail: `PHASE12-SEMANTIC-GROUNDING.md`, `PHASE12-CAUSAL-COMPETENCY-TRANSFER.md`; `results/phase12-results.json`, `results/phase12-evidence.jsonl` (8 records); `experiment/PHASE12-SEMANTIC-GROUNDING-R1/`; `scripts/15-run-phase12.ps1`.
+
+---
+
 ## Cross-cutting corrections & dead ends (to prevent repeated work)
 - **[DISPROVEN] "cvc5 is blocked (no standalone binary)."** → Python API works; use
   `cvc5.Solver(cvc5.TermManager())` (no-arg constructor raises TypeError), `mkGrammar` 2-arg + `addRules`,

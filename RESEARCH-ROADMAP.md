@@ -33,19 +33,36 @@ Detailed proposals are **linked, not duplicated**.
   assisted Adaptive L# showed no consistent savings; no cross-environment transfer was observed.
   `nexus015g` lacks the tested active-learning interface, but this is not an architecture-wide absence
   proof — [VERIFIED corrected Phase 10/11 evidence].
+- **Phase 12 (executed, frozen preregistration `0af739b`):** on 44 held-out independent fixtures, the
+  runnable NEXUS-151 structural certification path accepted 7 correct vs 29 wrong answers (precision
+  0.171) and its accepted answer changed under candidate-order shuffles in 41/44 cases — **formal
+  validity is not semantic justification, reproduced on fresh data** [VERIFIED, fixture-bound]. The
+  contradiction guard, fail-closed abstention, execution-conditional-on-correct-spec (36/36 triple
+  cross-checked), and provenance/module pinning all work [VERIFIED]. No semantic role/unit grounding
+  predicate exists in the runnable interface (interface-scoped, not architecture-wide) [VERIFIED S/E].
+  An external frozen evidence-rules reference reached 0.780 precision with declared blind spots —
+  guards and grounding are complementary [VERIFIED, external attribution]. Gate 0 found no native
+  trace→chunk interface in runnable lineages; the native chunking test is BLOCKED and an external
+  prototype is proposed but not implemented [VERIFIED source-scoped / OUTSTANDING].
 
 ## 2. Architectural hypotheses (the live Option A vs Option B debate)
 
 | Option | Hypothesis | Current evidence | Verdict so far |
 |---|---|---|---|
 | **A** — Route newer progressive acquisition/induction through the NEXUS-128 candidate-local **HRL selection** architecture. | Learned selection could cut search cost / improve generalization. | Frontier ≈ BFS in accuracy but ~1000–1500× slower and size-capped **for reachability** [VERIFIED]. Non-reachability (utility/ranking) selection **untested** [UNRESOLVED E6]. | **Not justified now** for reachability-based selection. Keep open only for non-reachability utility scoring. |
-| **B** — Develop or integrate a **native, revisable hypothesis-generation** mechanism inside the core. | Targets the integrated native generation/revision gap without assuming other lineages are empty. | `nexus015g` interface gaps verified; bounded/external mechanisms exist elsewhere [S/E/NV]. External cvc5/Stitch prove reference value, not native discovery. | **Favored only after Gate-0 source/interface audit.** Smallest current candidate is native verified-derivation chunking; broader induction remains a later option. |
+| **B** — Develop or integrate a **native, revisable hypothesis-generation** mechanism inside the core. | Targets the integrated native generation/revision gap without assuming other lineages are empty. | `nexus015g` interface gaps verified; bounded/external mechanisms exist elsewhere [S/E/NV]. External cvc5/Stitch prove reference value, not native discovery. Phase 12 Gate 0: no trace→chunk interface in runnable lineages [S]. | **Gate-0 audit executed (Phase 12): native chunking BLOCKED on interface absence.** Redirect to a semantic-grounding evidence-predicate layer in the existing slot runtime (Phase 12 A recommendation); broader induction remains a later option. |
 
-**Recommendation [HYPOTHESIS]:** prioritize a **source-gated native verified-derivation chunking**
-experiment using existing TRIL execution/verification/persistence interfaces, with independent equivalence
-and negative controls. Use cvc5/Stitch/Soar/OpenNARS as **references and oracles**, not as permanent
-runtime dependencies or evidence of native discovery. Revisit Option A only if a non-reachability
-selection task shows a learned advantage; do not prioritize Adaptive L# as a proven revision win.
+**Recommendation [HYPOTHESIS, updated after Phase 12]:** the Phase 11 candidate (source-gated native
+verified-derivation chunking) is now **Gate-0-blocked**: no trace→chunk or procedure-equivalence
+interface exists in the runnable lineages at `d4a53b1`, and checkpoints are LFS-unavailable. The
+smallest justified next step is instead a **semantic-grounding interface** in the existing NEXUS-151
+slot runtime: add an evidence-predicate layer (role/unit/context binding over a bounded observation
+callback, evidence-gap abstention via completeness rules, and retention of the existing conflict
+guard) — Phase 12 measured that structural certification alone accepts wrong specs at 0.171 precision
+while a frozen external evidence-rule reference reached 0.780 with declared blind spots, and that
+guards and grounding are complementary. Implement natively only after owner approval; keep the
+external prototype clearly labeled. The external chunking prototype (Phase 12 B §3) remains an
+outstanding option once a trace→chunk interface exists.
 
 ## 3. Open research questions [UNRESOLVED]
 

@@ -1,0 +1,597 @@
+{
+ "phase": "phase12-A1-runtime-audit",
+ "source_clone": "<EVAL_ROOT>/repo/tril-nexus-phase11-src (absolute local path redacted)",
+ "source_revision": "d4a53b14714d93a7deb8ae14088c5ec6c57d5215",
+ "source_clean": true,
+ "modules": {
+  "quantities151": {
+   "path": "NEXUS-151\\quantities151.py",
+   "sha256": "0e51a929fb45d39b9ab278fb5d6f2aa6ba93c885a9c6104a8f197dd20223b74b",
+   "parent_dir": "NEXUS-151"
+  },
+  "slot_runtime151": {
+   "path": "NEXUS-151\\slot_runtime151.py",
+   "sha256": "8a215588d1fa782c472b69223892a46be7333a0bfa7bfd753c9e72808db44ca3",
+   "parent_dir": "NEXUS-151"
+  },
+  "math_runtime149b": {
+   "path": "NEXUS-149BR1\\math_runtime149b.py",
+   "sha256": "a0decd4ba915499aa19fd4e21e5342c33fd328be92195444b46585acdb65dd50",
+   "parent_dir": "NEXUS-149BR1"
+  },
+  "active_abstention149d": {
+   "path": "NEXUS-149D\\active_abstention149d.py",
+   "sha256": "0d9b1e23bf3ebcb51f770d4eeade2ad3cc3f4d8db00eaca990dd8b43411ff811",
+   "parent_dir": "NEXUS-149D"
+  },
+  "verification149f": {
+   "path": "NEXUS-149F\\verification149f.py",
+   "sha256": "c11a7cb84ca52785dcfb90ef5d15f187d5fd9751a74affd31ec6886e902a9e63",
+   "parent_dir": "NEXUS-149F"
+  }
+ },
+ "selfchecks": {
+  "quantities151": {
+   "checks": {
+    "extraction_mixed": true,
+    "literal_conversion": true,
+    "token_roundtrip": true,
+    "fraction_alias_conversion": true,
+    "collect_slots": true,
+    "vocabulary": true
+   },
+   "all_ok": true
+  },
+  "slot_runtime151": {
+   "checks": {
+    "slot_verification_and_execution": true,
+    "slot_out_of_range_rejected": true,
+    "insufficient_distinct_rejected": true,
+    "division_by_zero_rollback": true,
+    "recovery_after_verification_failure": true,
+    "diagnosis_active": true
+   },
+   "all_ok": true
+  }
+ },
+ "artifact_availability": {
+  "NEXUS-151/runs/slot-v1": {
+   "NEXUS-151\\runs\\slot-v1\\academy-manifest.json": {
+    "lfs_pointer": true,
+    "size": 129
+   },
+   "NEXUS-151\\runs\\slot-v1\\base-exam-after.json": {
+    "lfs_pointer": true,
+    "size": 131
+   },
+   "NEXUS-151\\runs\\slot-v1\\chain-after-results.json": {
+    "lfs_pointer": true,
+    "size": 130
+   },
+   "NEXUS-151\\runs\\slot-v1\\composition-after-results.json": {
+    "lfs_pointer": true,
+    "size": 130
+   },
+   "NEXUS-151\\runs\\slot-v1\\confidence-calibration.json": {
+    "lfs_pointer": true,
+    "size": 128
+   },
+   "NEXUS-151\\runs\\slot-v1\\curriculum-manifest.json": {
+    "lfs_pointer": true,
+    "size": 129
+   },
+   "NEXUS-151\\runs\\slot-v1\\dev-results.json": {
+    "lfs_pointer": true,
+    "size": 132
+   },
+   "NEXUS-151\\runs\\slot-v1\\discipline-probes.json": {
+    "lfs_pointer": true,
+    "size": 130
+   },
+   "NEXUS-151\\runs\\slot-v1\\gsm8k-diagnostic-151.json": {
+    "lfs_pointer": true,
+    "size": 131
+   },
+   "NEXUS-151\\runs\\slot-v1\\lexical-after-results.json": {
+    "lfs_pointer": true,
+    "size": 130
+   },
+   "NEXUS-151\\runs\\slot-v1\\manifest.json": {
+    "lfs_pointer": true,
+    "size": 128
+   },
+   "NEXUS-151\\runs\\slot-v1\\models\\slot151.pt": {
+    "lfs_pointer": true,
+    "size": 132
+   },
+   "NEXUS-151\\runs\\slot-v1\\models\\slot151.sha256": {
+    "lfs_pointer": false,
+    "size": 66
+   },
+   "NEXUS-151\\runs\\slot-v1\\nlsynth-gold-evaluator.json": {
+    "lfs_pointer": true,
+    "size": 131
+   },
+   "NEXUS-151\\runs\\slot-v1\\nlsynth-manifest.json": {
+    "lfs_pointer": true,
+    "size": 128
+   },
+   "NEXUS-151\\runs\\slot-v1\\nlsynth-questions.jsonl": {
+    "lfs_pointer": true,
+    "size": 131
+   },
+   "NEXUS-151\\runs\\slot-v1\\paraphrase-after-results.json": {
+    "lfs_pointer": true,
+    "size": 130
+   },
+   "NEXUS-151\\runs\\slot-v1\\REPORT.md": {
+    "lfs_pointer": false,
+    "size": 12950
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention-replay.json": {
+    "lfs_pointer": true,
+    "size": 132
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\conditional_equal\\conversation.jsonl": {
+    "lfs_pointer": true,
+    "size": 130
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\conditional_equal\\snapshots\\1798630963570516700\\language.jsonl": {
+    "lfs_pointer": true,
+    "size": 132
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\conditional_equal\\snapshots\\1798630963570516700\\seal.json": {
+    "lfs_pointer": true,
+    "size": 128
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\conditional_equal\\snapshots\\1798630963570516700\\state.jsonl": {
+    "lfs_pointer": true,
+    "size": 128
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\conditional_equal\\snapshots\\1798630964160694100\\language.jsonl": {
+    "lfs_pointer": true,
+    "size": 132
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\conditional_equal\\snapshots\\1798630964160694100\\seal.json": {
+    "lfs_pointer": true,
+    "size": 128
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\conditional_equal\\snapshots\\1798630964160694100\\state.jsonl": {
+    "lfs_pointer": true,
+    "size": 129
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\conditional_equal\\snapshots\\1798630964270590300\\language.jsonl": {
+    "lfs_pointer": true,
+    "size": 132
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\conditional_equal\\snapshots\\1798630964270590300\\seal.json": {
+    "lfs_pointer": true,
+    "size": 128
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\conditional_equal\\snapshots\\1798630964270590300\\state.jsonl": {
+    "lfs_pointer": true,
+    "size": 130
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\contradictory_clarification\\conversation.jsonl": {
+    "lfs_pointer": true,
+    "size": 131
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\contradictory_clarification\\snapshots\\1798630958768821500\\language.jsonl": {
+    "lfs_pointer": true,
+    "size": 132
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\contradictory_clarification\\snapshots\\1798630958768821500\\seal.json": {
+    "lfs_pointer": true,
+    "size": 128
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\contradictory_clarification\\snapshots\\1798630958768821500\\state.jsonl": {
+    "lfs_pointer": true,
+    "size": 129
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\contradictory_clarification\\snapshots\\1798630959442957200\\language.jsonl": {
+    "lfs_pointer": true,
+    "size": 132
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\contradictory_clarification\\snapshots\\1798630959442957200\\seal.json": {
+    "lfs_pointer": true,
+    "size": 128
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\contradictory_clarification\\snapshots\\1798630959442957200\\state.jsonl": {
+    "lfs_pointer": true,
+    "size": 129
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\contradictory_clarification\\snapshots\\1798630962006998100\\language.jsonl": {
+    "lfs_pointer": true,
+    "size": 132
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\contradictory_clarification\\snapshots\\1798630962006998100\\seal.json": {
+    "lfs_pointer": true,
+    "size": 128
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\contradictory_clarification\\snapshots\\1798630962006998100\\state.jsonl": {
+    "lfs_pointer": true,
+    "size": 130
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\contradictory_clarification\\snapshots\\1798630962408163300\\language.jsonl": {
+    "lfs_pointer": true,
+    "size": 132
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\contradictory_clarification\\snapshots\\1798630962408163300\\seal.json": {
+    "lfs_pointer": true,
+    "size": 128
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\contradictory_clarification\\snapshots\\1798630962408163300\\state.jsonl": {
+    "lfs_pointer": true,
+    "size": 130
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\contradictory_clarification\\snapshots\\1798630962833371400\\language.jsonl": {
+    "lfs_pointer": true,
+    "size": 132
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\contradictory_clarification\\snapshots\\1798630962833371400\\seal.json": {
+    "lfs_pointer": true,
+    "size": 128
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\contradictory_clarification\\snapshots\\1798630962833371400\\state.jsonl": {
+    "lfs_pointer": true,
+    "size": 130
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\contradictory_clarification\\snapshots\\1798630963039371200\\language.jsonl": {
+    "lfs_pointer": true,
+    "size": 132
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\contradictory_clarification\\snapshots\\1798630963039371200\\seal.json": {
+    "lfs_pointer": true,
+    "size": 128
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\contradictory_clarification\\snapshots\\1798630963039371200\\state.jsonl": {
+    "lfs_pointer": true,
+    "size": 130
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\contradictory_clarification\\snapshots\\1798630963215637500\\language.jsonl": {
+    "lfs_pointer": true,
+    "size": 132
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\contradictory_clarification\\snapshots\\1798630963215637500\\seal.json": {
+    "lfs_pointer": true,
+    "size": 128
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\contradictory_clarification\\snapshots\\1798630963215637500\\state.jsonl": {
+    "lfs_pointer": true,
+    "size": 130
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\independent_learning\\conversation.jsonl": {
+    "lfs_pointer": true,
+    "size": 131
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\independent_learning\\snapshots\\1798630952770946800\\language.jsonl": {
+    "lfs_pointer": true,
+    "size": 132
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\independent_learning\\snapshots\\1798630952770946800\\seal.json": {
+    "lfs_pointer": true,
+    "size": 128
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\independent_learning\\snapshots\\1798630952770946800\\state.jsonl": {
+    "lfs_pointer": true,
+    "size": 129
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\independent_learning\\snapshots\\1798630953393076800\\language.jsonl": {
+    "lfs_pointer": true,
+    "size": 132
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\independent_learning\\snapshots\\1798630953393076800\\seal.json": {
+    "lfs_pointer": true,
+    "size": 128
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\independent_learning\\snapshots\\1798630953393076800\\state.jsonl": {
+    "lfs_pointer": true,
+    "size": 129
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\independent_learning\\snapshots\\1798630956316243900\\language.jsonl": {
+    "lfs_pointer": true,
+    "size": 132
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\independent_learning\\snapshots\\1798630956316243900\\seal.json": {
+    "lfs_pointer": true,
+    "size": 128
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\independent_learning\\snapshots\\1798630956316243900\\state.jsonl": {
+    "lfs_pointer": true,
+    "size": 130
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\independent_learning\\snapshots\\1798630956548618300\\language.jsonl": {
+    "lfs_pointer": true,
+    "size": 132
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\independent_learning\\snapshots\\1798630956548618300\\seal.json": {
+    "lfs_pointer": true,
+    "size": 128
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\independent_learning\\snapshots\\1798630956548618300\\state.jsonl": {
+    "lfs_pointer": true,
+    "size": 130
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\independent_learning\\snapshots\\1798630957308892600\\language.jsonl": {
+    "lfs_pointer": true,
+    "size": 132
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\independent_learning\\snapshots\\1798630957308892600\\seal.json": {
+    "lfs_pointer": true,
+    "size": 128
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\independent_learning\\snapshots\\1798630957308892600\\state.jsonl": {
+    "lfs_pointer": true,
+    "size": 130
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\independent_learning\\snapshots\\1798630957390089000\\language.jsonl": {
+    "lfs_pointer": true,
+    "size": 132
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\independent_learning\\snapshots\\1798630957390089000\\seal.json": {
+    "lfs_pointer": true,
+    "size": 128
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\independent_learning\\snapshots\\1798630957390089000\\state.jsonl": {
+    "lfs_pointer": true,
+    "size": 130
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\independent_learning\\snapshots\\1798630958046170100\\language.jsonl": {
+    "lfs_pointer": true,
+    "size": 132
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\independent_learning\\snapshots\\1798630958046170100\\seal.json": {
+    "lfs_pointer": true,
+    "size": 128
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\independent_learning\\snapshots\\1798630958046170100\\state.jsonl": {
+    "lfs_pointer": true,
+    "size": 130
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\independent_learning\\snapshots\\1798630958329245100\\language.jsonl": {
+    "lfs_pointer": true,
+    "size": 132
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\independent_learning\\snapshots\\1798630958329245100\\seal.json": {
+    "lfs_pointer": true,
+    "size": 128
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\independent_learning\\snapshots\\1798630958329245100\\state.jsonl": {
+    "lfs_pointer": true,
+    "size": 131
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\known_john_regression\\conversation.jsonl": {
+    "lfs_pointer": true,
+    "size": 130
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\known_john_regression\\snapshots\\1798630951451384100\\language.jsonl": {
+    "lfs_pointer": true,
+    "size": 132
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\known_john_regression\\snapshots\\1798630951451384100\\seal.json": {
+    "lfs_pointer": true,
+    "size": 128
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\known_john_regression\\snapshots\\1798630951451384100\\state.jsonl": {
+    "lfs_pointer": true,
+    "size": 129
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\known_john_regression\\snapshots\\1798630952402206500\\language.jsonl": {
+    "lfs_pointer": true,
+    "size": 132
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\known_john_regression\\snapshots\\1798630952402206500\\seal.json": {
+    "lfs_pointer": true,
+    "size": 128
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\known_john_regression\\snapshots\\1798630952402206500\\state.jsonl": {
+    "lfs_pointer": true,
+    "size": 129
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\known_john_regression\\snapshots\\1798630952518977800\\language.jsonl": {
+    "lfs_pointer": true,
+    "size": 132
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\known_john_regression\\snapshots\\1798630952518977800\\seal.json": {
+    "lfs_pointer": true,
+    "size": 128
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\known_john_regression\\snapshots\\1798630952518977800\\state.jsonl": {
+    "lfs_pointer": true,
+    "size": 130
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\polarity_and_missing\\conversation.jsonl": {
+    "lfs_pointer": true,
+    "size": 130
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\polarity_and_missing\\snapshots\\1798630964567229800\\language.jsonl": {
+    "lfs_pointer": true,
+    "size": 132
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\polarity_and_missing\\snapshots\\1798630964567229800\\seal.json": {
+    "lfs_pointer": true,
+    "size": 128
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\polarity_and_missing\\snapshots\\1798630964567229800\\state.jsonl": {
+    "lfs_pointer": true,
+    "size": 128
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\polarity_and_missing\\snapshots\\1798630965231843900\\language.jsonl": {
+    "lfs_pointer": true,
+    "size": 132
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\polarity_and_missing\\snapshots\\1798630965231843900\\seal.json": {
+    "lfs_pointer": true,
+    "size": 128
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\polarity_and_missing\\snapshots\\1798630965231843900\\state.jsonl": {
+    "lfs_pointer": true,
+    "size": 129
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\polarity_and_missing\\snapshots\\1798630965442787800\\language.jsonl": {
+    "lfs_pointer": true,
+    "size": 132
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\polarity_and_missing\\snapshots\\1798630965442787800\\seal.json": {
+    "lfs_pointer": true,
+    "size": 128
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\polarity_and_missing\\snapshots\\1798630965442787800\\state.jsonl": {
+    "lfs_pointer": true,
+    "size": 129
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\polarity_and_missing\\snapshots\\1798630967760230100\\language.jsonl": {
+    "lfs_pointer": true,
+    "size": 132
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\polarity_and_missing\\snapshots\\1798630967760230100\\seal.json": {
+    "lfs_pointer": true,
+    "size": 128
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\polarity_and_missing\\snapshots\\1798630967760230100\\state.jsonl": {
+    "lfs_pointer": true,
+    "size": 130
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\polarity_and_missing\\snapshots\\1798630968222380500\\language.jsonl": {
+    "lfs_pointer": true,
+    "size": 132
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\polarity_and_missing\\snapshots\\1798630968222380500\\seal.json": {
+    "lfs_pointer": true,
+    "size": 128
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\polarity_and_missing\\snapshots\\1798630968222380500\\state.jsonl": {
+    "lfs_pointer": true,
+    "size": 130
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\polarity_and_missing\\snapshots\\1798630968509693900\\language.jsonl": {
+    "lfs_pointer": true,
+    "size": 132
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\polarity_and_missing\\snapshots\\1798630968509693900\\seal.json": {
+    "lfs_pointer": true,
+    "size": 128
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\polarity_and_missing\\snapshots\\1798630968509693900\\state.jsonl": {
+    "lfs_pointer": true,
+    "size": 130
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\polarity_and_missing\\snapshots\\1798630968791303300\\language.jsonl": {
+    "lfs_pointer": true,
+    "size": 132
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\polarity_and_missing\\snapshots\\1798630968791303300\\seal.json": {
+    "lfs_pointer": true,
+    "size": 128
+   },
+   "NEXUS-151\\runs\\slot-v1\\retention_sessions\\polarity_and_missing\\snapshots\\1798630968791303300\\state.jsonl": {
+    "lfs_pointer": true,
+    "size": 130
+   },
+   "NEXUS-151\\runs\\slot-v1\\summary.json": {
+    "lfs_pointer": true,
+    "size": 130
+   },
+   "NEXUS-151\\runs\\slot-v1\\training-curve.csv": {
+    "lfs_pointer": false,
+    "size": 384
+   },
+   "NEXUS-151\\runs\\slot-v1\\training-curve.svg": {
+    "lfs_pointer": false,
+    "size": 6293
+   },
+   "NEXUS-151\\runs\\slot-v1\\transfer-results.json": {
+    "lfs_pointer": true,
+    "size": 131
+   }
+  },
+  "neural_checkpoint": {
+   "path": "NEXUS-151\\runs\\slot-v1\\models\\slot151.pt",
+   "lfs_pointer": true,
+   "available": false,
+   "classification": "BLOCKED/UNKNOWN: trained slot-model checkpoint is an unfetched Git LFS pointer; neural candidate generation cannot be executed locally"
+  }
+ },
+ "guard_probes": {
+  "conflict_digits": [
+   "conflicting_stated_quantities:ada:crayons:5!=7"
+  ],
+  "conflict_words": [
+   "conflicting_stated_quantities:ada:crayons:5!=7"
+  ],
+  "conflict_both": [
+   "conflicting_stated_quantities:ada:crayons:5!=7"
+  ],
+  "clean_case": [],
+  "abstention_missing_quantities": "active",
+  "slot_diagnosis_active": "active"
+ },
+ "certification_path": {
+  "per_answer_entry": "NEXUS-151/slotmodel151.py evaluate_rows_slot",
+  "guards": [
+   "empty input",
+   "verification149f.detect_conflict",
+   "no extracted quantities"
+  ],
+  "candidate_generation": "charmodel150 beam search over the trained char-encoder/slot-decoder (NEURAL; checkpoint unavailable locally)",
+  "verification_predicates": [
+   "covered whole-program signature (memorization gate: signature must appear in train+dev rows; run.py:421)",
+   "slot range (slot < len(quantities))",
+   ">=2 distinct slots",
+   "fraction invariants (whole match; 0<p<q)",
+   "stepwise execution with rollback",
+   "native arithmetic cross-check (math_runtime149b.execute)"
+  ],
+  "acceptance": "verification ok AND execution ok AND native agreement AND confidence >= calibrated threshold (0.8)",
+  "semantic_role_predicates": "NONE in the runnable interface (no entity/role/relation/unit grounding predicate in verify_slot_program)",
+  "abstention": "slot_runtime151.diagnose_slot_failure / active_abstention149d.diagnose: active/passive taxonomy from runtime failure cues only, fail_closed_no_answer_generation",
+  "related_lineage_note": "NEXUS-149F verification149f.verify_program has a stronger quantity_coverage_mismatch predicate (Counter question numbers == program quantities) that NEXUS-151 slot_runtime151 deliberately does not use (unused distractor quantities allowed)"
+ },
+ "classifications": {
+  "neural_candidate_generation": {
+   "tril_status": "not_independently_verifiable",
+   "klass": "learned_neural",
+   "evidence": "S/NV",
+   "note": "checkpoint is an LFS pointer; arm BLOCKED/UNKNOWN"
+  },
+  "structural_verification": {
+   "tril_status": "already_implemented_natively",
+   "klass": "external_deterministic_python_in_lineage_runtime",
+   "evidence": "S/E",
+   "note": "executed locally via selfchecks + arms"
+  },
+  "stepwise_execution_and_native_crosscheck": {
+   "tril_status": "already_implemented_natively",
+   "klass": "external_deterministic_python_in_lineage_runtime",
+   "evidence": "S/E"
+  },
+  "conflict_guard": {
+   "tril_status": "already_implemented_natively",
+   "klass": "external_deterministic_python_in_lineage_runtime",
+   "evidence": "S/E",
+   "note": "detect_conflict probes executed"
+  },
+  "active_abstention_diagnosis": {
+   "tril_status": "already_implemented_natively",
+   "klass": "external_deterministic_python_in_lineage_runtime",
+   "evidence": "S/E"
+  },
+  "semantic_role_grounding_predicate": {
+   "tril_status": "missing_in_runnable_interface",
+   "klass": "n/a",
+   "evidence": "S",
+   "note": "absent in the NEXUS-151 per-answer interface; NOT an architecture-wide absence claim (other lineages such as NEXUS-149F carry stronger coverage predicates)"
+  },
+  "confidence_threshold_calibration": {
+   "tril_status": "not_independently_verifiable",
+   "klass": "learned_neural",
+   "evidence": "S/NV",
+   "note": "requires the unavailable checkpoint and dev curves"
+  }
+ },
+ "module_pinning": {
+  "math_runtime149b_parent": "NEXUS-149BR1",
+  "pinned_ok": true,
+  "note": "upstream NEXUS-151/run.py explicitly excludes NEXUS-149B and asserts math_runtime149b loads from NEXUS-149BR1; NEXUS-149B/math_runtime149b.py rejects bare numeric leaves while 149BR1 accepts them"
+ }
+}

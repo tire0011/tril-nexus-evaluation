@@ -7,8 +7,8 @@ scripts, and evidence. It does **not** redistribute the upstream project, its so
 or its model checkpoints.
 
 > **Status:** Phases 1–9 are published in `tire0011/tril-nexus-evaluation`; Phase 10 is a local commit
-> pending publication review; **Phase 11 is local only and not pushed**. No push or upstream comment is
-> performed by the Phase 11 runner.
+> pending publication review; **Phases 11 and 12 are local only and not pushed**. No push or upstream
+> comment is performed by the Phase 11/12 runners.
 >
 > **Historical-claim notice:** original phase reports are preserved. Later corrections govern current
 > conclusions: component-scoped absence is not architecture-wide absence, missing artifacts are not
@@ -23,7 +23,7 @@ or its model checkpoints.
 |---|---|
 | Project | TRIL-Nexus |
 | Repository | https://github.com/DragOOneD01/TRIL-Nexus |
-| Commits evaluated | `91e14de5a00123b599ab3a6c4228b9351dd6d887` (Phases 1–5); `9f7b6c44…` (Task 2/3 and Phase 7A); `06fea2940a991c0231ee3426b346e583097cd8bc` (Phases 6–10); `d4a53b14714d93a7deb8ae14088c5ec6c57d5215` (Phase 11 current-source audit) |
+| Commits evaluated | `91e14de5a00123b599ab3a6c4228b9351dd6d887` (Phases 1–5); `9f7b6c44…` (Task 2/3 and Phase 7A); `06fea2940a991c0231ee3426b346e583097cd8bc` (Phases 6–10); `d4a53b14714d93a7deb8ae14088c5ec6c57d5215` (Phase 11 current-source audit; Phase 12 pinned runtime audit + executed arms) |
 | Upstream license | **AGPL-3.0-only** (see `THIRD-PARTY-NOTICES.md`) |
 | Redistributed here? | **No.** Upstream source, checkpoints, and LFS artifacts are *not* included. |
 
@@ -62,6 +62,7 @@ or its model checkpoints.
 - **Phase 9 (adaptive knowledge selection, transfer & revision; committed locally `c3c6114`):** **adaptive utility-based selection prevents degradation** as the library grows (complete library 15× slower, adaptive flat); **random selection can catastrophically fail** (timeout); **type compatibility ≠ predictive utility**. Orchestration-level **revision** (JTMS-inspired) detects/retracts-archives/cascades/reverifies/preserves, distinguishing empirical-hypothesis correction from verified-procedure context-invalidation. Cross-domain transfer is **bounded by sort/representation** (within-sort positive; cross-sort rejected; list unrepresentable). Objectively, a plain **Python evaluator is ~92× faster** than the native Peano VM; the tested native VM synthesis/revision interfaces remain absent; other current lineages contain related hybrid/external mechanisms. See `PHASE9-ADAPTIVE-KNOWLEDGE-SELECTION.md`, `PHASE9-CROSS-DOMAIN-TRANSFER.md`, `PHASE9-KNOWLEDGE-REVISION.md`.
 - **Phase 10 (autonomous experimental learning — corrected in Phase 11):** AALpy 2.1.0 learned finite-state models and persisted them, but the original **6–8× active-learning headline is withdrawn**. With total actions/resets matched and identical held-out sequences, active/passive-total mean accuracy was **0.998125/0.995000** at budget 250 and **1.0/1.0** at budgets 1000/5000 (11/12 pairs exactly equal). Original adaptation was complete relearning; Adaptive L# showed no consistent total-cost savings. Official **XLand-MiniGrid (`xminigrid`)** and **Symbolic Alchemy** now run locally; Alchemy passed **88/88 official tests** after canonical binary/dependency setup. All learning remains external to TRIL; `nexus015g` findings are component-scoped. See `PHASE10-CORRECTIONS-PHASE11.md` (authoritative) and the preserved original Phase 10 reports.
 - **Phase 11 (cognitive architectures and current TRIL map; local only, not pushed):** official **Soar** chunking ablation produced 1 versus 0 new productions; **OpenNARS** C tests/four examples and **Hyperon** scripts/tests passed; **ICARUS** remains documentation-only (`NOT_RUN / UNKNOWN`). Current TRIL source `d4a53b1` contains bounded/external/hybrid induction, planning, memory, verification and revision mechanisms, so architecture-wide claims that no related mechanism exists are unsupported; narrower integrated-native absence remains UNKNOWN. Several current upstream reports are explicitly FAIL or artifact-limited and remain non-promotable. The smallest proposed next experiment is source-gated **native verified-derivation chunking** with independent equivalence, reuse, persistence and negative controls — **NOT_RUN**, no TRIL modification. See `PHASE11-COGNITIVE-ARCHITECTURE-RESEARCH.md`, `PHASE11-TRIL-MECHANISM-MAP.md`, and `PHASE11-TRIL-IMPROVEMENT-PROPOSAL.md`.
+- **Phase 12 (semantic grounding vs formal synthesis; executed locally, frozen preregistration `0af739b`, not pushed):** on 44 held-out **independently constructed** fixtures (not a benchmark; disjoint from upstream curricula and the exposed GSM8K diagnostic), the runnable NEXUS-151 structural certification path accepted **7 correct vs 29 wrong** answers (precision 0.171) and its accepted answer changed under candidate-order shuffles in **41/44** cases — **formal validity is not semantic justification, reproduced on fresh data**. Working mechanisms verified: execution conditional on correct spec (36/36, triple cross-check), contradiction guard (3/3 abstentions), fail-closed evidence-gap abstention, active abstention diagnosis, module pinning/provenance gates. No semantic role/unit grounding predicate exists in the runnable interface (interface-scoped finding). An **external** frozen evidence-rules reference reached 0.780 precision with pre-declared blind spots (compare-vs-join, contradictions, scope ambiguity) — guards and grounding are complementary; no single arm suffices. Neural candidate generation is BLOCKED/UNKNOWN (LFS checkpoint); no substitute reported as native. Gate 0 (B): no native trace→chunk interface in runnable lineages → native chunking test BLOCKED; external prototype proposed, not implemented. See `PHASE12-SEMANTIC-GROUNDING.md` and `PHASE12-CAUSAL-COMPETENCY-TRANSFER.md`.
 
 **Bottom line:** TRIL-Nexus is a substantial body of work with native symbolic execution/storage and many
 bounded, hybrid, and external mechanisms. Current evidence does not reproduce an integrated general-
@@ -105,6 +106,8 @@ tril-nexus-evaluation/
 ├── PHASE11-TRIL-MECHANISM-MAP.md            # current TRIL responsibility/classification/evidence map
 ├── PHASE11-TRIL-IMPROVEMENT-PROPOSAL.md     # smallest source-gated native experiment (NOT_RUN)
 ├── PHASE11-ARCHITECTURE-DIAGRAM.md          # observed/proposed responsibility and evidence flows
+├── PHASE12-SEMANTIC-GROUNDING.md           # Phase 12 A: runtime audit + frozen matched-arm evaluation
+├── PHASE12-CAUSAL-COMPETENCY-TRANSFER.md   # Phase 12 B: Gate 0 audit; native chunking BLOCKED, prototype proposed
 ├── RESEARCH-JOURNAL.md                     # chronological experiments/discoveries/failures/corrections
 ├── RESEARCH-FINDINGS.md                    # consolidated findings (verified/maintainer/hypotheses/disproven/unresolved)
 ├── RESEARCH-ROADMAP.md                     # open questions, architectural hypotheses, dependencies, next experiments
@@ -123,9 +126,10 @@ tril-nexus-evaluation/
 │   ├── PHASE8-INTEGRATED-R1/      # Phase 8 integrated continual-learning cycle + results
 │   ├── PHASE9-ADAPTIVE-LEARNING-R1/ # Phase 9 adaptive selection / transfer / revision + results
 │   ├── PHASE10-ACTIVE-LEARNING-R1/  # Phase 10 original AALpy harness + env probe + results
-│   └── PHASE11-COGNITIVE-ARCH-R1/ # Phase 11 paired re-audits + official reference probes + results
-├── scripts/                  # reproducible PowerShell/bash scripts (01–14 + owner-run)
-├── results/                  # Phase 1/2 + Tasks + Phases 6–11 evidence (JSON/JSONL)
+│   ├── PHASE11-COGNITIVE-ARCH-R1/ # Phase 11 paired re-audits + official reference probes + results
+│   └── PHASE12-SEMANTIC-GROUNDING-R1/ # Phase 12 fixtures + preregistration + arm runner + audits + outputs
+├── scripts/                  # reproducible PowerShell/bash scripts (01–15 + owner-run)
+├── results/                  # Phase 1/2 + Tasks + Phases 6–12 evidence (JSON/JSONL)
 └── repo/tril-nexus/          # ← clone upstream HERE (gitignored; not included)
 ```
 
@@ -288,6 +292,12 @@ receipt, and never edits the official clone. Full setup details are in `PHASE10-
 # (requires the isolated environments/source copies above; WSL2 for optional OpenNARS arm)
 .\scripts\14-run-phase11.ps1
 # Optional shortcuts: -SkipOfficialArchitecture and/or -SkipAlchemyFullSuite
+
+# Phase 12 — semantic grounding matched arms + Gate 0 audit (read-only pinned source clone
+# and Python environment under the local evaluation root; set PHASE12_TRIL_SRC / edit the
+# script parameters — absolute local paths are intentionally not stored here;
+# holdout runs only after the preregistration freeze commit; -SkipHoldout for audit/dev only)
+.\scripts\15-run-phase12.ps1
 ```
 
 Owner-run steps (training / sealed examinations / full Engine boot) are **not** executed here;

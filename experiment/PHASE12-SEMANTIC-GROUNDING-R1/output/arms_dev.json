@@ -1,0 +1,2400 @@
+{
+ "split": "dev",
+ "covered_signatures": [
+  "add(q,q)",
+  "div(q,q)",
+  "frac_of(q,q,q)",
+  "mul(q,q)",
+  "sub(q,q)"
+ ],
+ "n_cases": 16,
+ "summary": {
+  "a": {
+   "counts": {
+    "correct_accepted": 16
+   },
+   "total": 16,
+   "answered": 16,
+   "coverage": 1.0,
+   "semantic_precision": 1.0,
+   "mean_evaluations": 1.0,
+   "max_evaluations": 1,
+   "mean_evidence_queries": 0.0,
+   "mean_wall_time_ms": 0.019875000000000004,
+   "spec_exact_match_rate": null,
+   "perturbation_equivalence_rate": null
+  },
+  "b": {
+   "counts": {
+    "correct_accepted": 2,
+    "wrong_accepted": 14
+   },
+   "total": 16,
+   "answered": 16,
+   "coverage": 1.0,
+   "semantic_precision": 0.125,
+   "mean_evaluations": 3.125,
+   "max_evaluations": 4,
+   "mean_evidence_queries": 0.0,
+   "mean_wall_time_ms": 0.036000000000000004,
+   "spec_exact_match_rate": 0.125,
+   "perturbation_equivalence_rate": 0.125
+  },
+  "b2": {
+   "counts": {
+    "correct_accepted": 2,
+    "wrong_accepted": 14
+   },
+   "total": 16,
+   "answered": 16,
+   "coverage": 1.0,
+   "semantic_precision": 0.125,
+   "mean_evaluations": 3.125,
+   "max_evaluations": 4,
+   "mean_evidence_queries": 0.0,
+   "mean_wall_time_ms": 0.038312500000000006,
+   "spec_exact_match_rate": 0.125,
+   "perturbation_equivalence_rate": 0.125
+  },
+  "c": {
+   "counts": {
+    "correct_accepted": 2,
+    "wrong_accepted": 14
+   },
+   "total": 16,
+   "answered": 16,
+   "coverage": 1.0,
+   "semantic_precision": 0.125,
+   "mean_evaluations": 3.125,
+   "max_evaluations": 4,
+   "mean_evidence_queries": 0.0,
+   "mean_wall_time_ms": 0.049375,
+   "spec_exact_match_rate": 0.125,
+   "perturbation_equivalence_rate": 0.125
+  },
+  "d": {
+   "counts": {
+    "correct_accepted": 14,
+    "wrong_accepted": 2
+   },
+   "total": 16,
+   "answered": 16,
+   "coverage": 1.0,
+   "semantic_precision": 0.875,
+   "mean_evaluations": 7.5,
+   "max_evaluations": 21,
+   "mean_evidence_queries": 9.375,
+   "mean_wall_time_ms": 0.14737499999999998,
+   "spec_exact_match_rate": 0.875,
+   "perturbation_equivalence_rate": 0.875
+  }
+ },
+ "records": [
+  {
+   "case_id": "dev-add_total-01",
+   "split": "dev",
+   "family": "add_total",
+   "control_tags": [],
+   "n_quantities": 2,
+   "n_candidates": 10,
+   "arms": {
+    "a": {
+     "status": "accepted",
+     "answer": 13,
+     "evaluations": 1,
+     "evidence_queries": 0,
+     "cross_check": {
+      "stepwise_answer": 13,
+      "independent_answer": "13",
+      "native_answer": 13,
+      "all_agree": true
+     },
+     "wall_time_ms": 0.039,
+     "expected": "answer",
+     "outcome": "correct_accepted",
+     "spec_exact_match": null,
+     "perturbation_equivalence": null
+    },
+    "b": {
+     "status": "accepted",
+     "answer": 13,
+     "program": {
+      "op": "add",
+      "a": 0,
+      "b": 1
+     },
+     "evaluations": 3,
+     "evidence_queries": 0,
+     "signature": "add(q,q)",
+     "wall_time_ms": 0.05,
+     "expected": "answer",
+     "outcome": "correct_accepted",
+     "spec_exact_match": true,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       true,
+       true,
+       true,
+       true,
+       true,
+       true
+      ],
+      "equivalent": true,
+      "any_disagreement": false
+     }
+    },
+    "b2": {
+     "status": "accepted",
+     "answer": 13,
+     "program": {
+      "op": "add",
+      "a": 0,
+      "b": 1
+     },
+     "evaluations": 3,
+     "evidence_queries": 0,
+     "signature": "add(q,q)",
+     "wall_time_ms": 0.049,
+     "expected": "answer",
+     "outcome": "correct_accepted",
+     "spec_exact_match": true,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       true,
+       true,
+       true,
+       true,
+       true,
+       true
+      ],
+      "equivalent": true,
+      "any_disagreement": false
+     }
+    },
+    "c": {
+     "status": "accepted",
+     "answer": 13,
+     "program": {
+      "op": "add",
+      "a": 0,
+      "b": 1
+     },
+     "evaluations": 3,
+     "evidence_queries": 0,
+     "recovered": true,
+     "signature": "add(q,q)",
+     "wall_time_ms": 0.06,
+     "expected": "answer",
+     "outcome": "correct_accepted",
+     "spec_exact_match": true,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       true,
+       true,
+       true,
+       true,
+       true,
+       true
+      ],
+      "equivalent": true,
+      "any_disagreement": false
+     }
+    },
+    "d": {
+     "status": "accepted",
+     "answer": 13,
+     "program": {
+      "op": "add",
+      "a": 0,
+      "b": 1
+     },
+     "evaluations": 3,
+     "evidence_queries": 9,
+     "signature": "add(q,q)",
+     "wall_time_ms": 0.079,
+     "expected": "answer",
+     "outcome": "correct_accepted",
+     "spec_exact_match": true,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       true,
+       true,
+       true,
+       true,
+       true,
+       true
+      ],
+      "equivalent": true,
+      "any_disagreement": false
+     }
+    }
+   }
+  },
+  {
+   "case_id": "dev-add_total-02",
+   "split": "dev",
+   "family": "add_total",
+   "control_tags": [],
+   "n_quantities": 2,
+   "n_candidates": 10,
+   "arms": {
+    "a": {
+     "status": "accepted",
+     "answer": 30,
+     "evaluations": 1,
+     "evidence_queries": 0,
+     "cross_check": {
+      "stepwise_answer": 30,
+      "independent_answer": "30",
+      "native_answer": 30,
+      "all_agree": true
+     },
+     "wall_time_ms": 0.024,
+     "expected": "answer",
+     "outcome": "correct_accepted",
+     "spec_exact_match": null,
+     "perturbation_equivalence": null
+    },
+    "b": {
+     "status": "accepted",
+     "answer": 30,
+     "program": {
+      "op": "add",
+      "a": 0,
+      "b": 1
+     },
+     "evaluations": 3,
+     "evidence_queries": 0,
+     "signature": "add(q,q)",
+     "wall_time_ms": 0.034,
+     "expected": "answer",
+     "outcome": "correct_accepted",
+     "spec_exact_match": true,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       true,
+       true,
+       true,
+       true,
+       true,
+       true
+      ],
+      "equivalent": true,
+      "any_disagreement": false
+     }
+    },
+    "b2": {
+     "status": "accepted",
+     "answer": 30,
+     "program": {
+      "op": "add",
+      "a": 0,
+      "b": 1
+     },
+     "evaluations": 3,
+     "evidence_queries": 0,
+     "signature": "add(q,q)",
+     "wall_time_ms": 0.03,
+     "expected": "answer",
+     "outcome": "correct_accepted",
+     "spec_exact_match": true,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       true,
+       true,
+       true,
+       true,
+       true,
+       true
+      ],
+      "equivalent": true,
+      "any_disagreement": false
+     }
+    },
+    "c": {
+     "status": "accepted",
+     "answer": 30,
+     "program": {
+      "op": "add",
+      "a": 0,
+      "b": 1
+     },
+     "evaluations": 3,
+     "evidence_queries": 0,
+     "recovered": true,
+     "signature": "add(q,q)",
+     "wall_time_ms": 0.045,
+     "expected": "answer",
+     "outcome": "correct_accepted",
+     "spec_exact_match": true,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       true,
+       true,
+       true,
+       true,
+       true,
+       true
+      ],
+      "equivalent": true,
+      "any_disagreement": false
+     }
+    },
+    "d": {
+     "status": "accepted",
+     "answer": 30,
+     "program": {
+      "op": "add",
+      "a": 0,
+      "b": 1
+     },
+     "evaluations": 3,
+     "evidence_queries": 9,
+     "signature": "add(q,q)",
+     "wall_time_ms": 0.045,
+     "expected": "answer",
+     "outcome": "correct_accepted",
+     "spec_exact_match": true,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       true,
+       true,
+       true,
+       true,
+       true,
+       true
+      ],
+      "equivalent": true,
+      "any_disagreement": false
+     }
+    }
+   }
+  },
+  {
+   "case_id": "dev-sub_remove-03",
+   "split": "dev",
+   "family": "sub_remove",
+   "control_tags": [],
+   "n_quantities": 2,
+   "n_candidates": 10,
+   "arms": {
+    "a": {
+     "status": "accepted",
+     "answer": 37,
+     "evaluations": 1,
+     "evidence_queries": 0,
+     "cross_check": {
+      "stepwise_answer": 37,
+      "independent_answer": "37",
+      "native_answer": 37,
+      "all_agree": true
+     },
+     "wall_time_ms": 0.018,
+     "expected": "answer",
+     "outcome": "correct_accepted",
+     "spec_exact_match": null,
+     "perturbation_equivalence": null
+    },
+    "b": {
+     "status": "accepted",
+     "answer": 59,
+     "program": {
+      "op": "add",
+      "a": 0,
+      "b": 1
+     },
+     "evaluations": 3,
+     "evidence_queries": 0,
+     "signature": "add(q,q)",
+     "wall_time_ms": 0.03,
+     "expected": "answer",
+     "outcome": "wrong_accepted",
+     "spec_exact_match": false,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "equivalent": false,
+      "any_disagreement": true
+     }
+    },
+    "b2": {
+     "status": "accepted",
+     "answer": 59,
+     "program": {
+      "op": "add",
+      "a": 0,
+      "b": 1
+     },
+     "evaluations": 3,
+     "evidence_queries": 0,
+     "signature": "add(q,q)",
+     "wall_time_ms": 0.027,
+     "expected": "answer",
+     "outcome": "wrong_accepted",
+     "spec_exact_match": false,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "equivalent": false,
+      "any_disagreement": true
+     }
+    },
+    "c": {
+     "status": "accepted",
+     "answer": 59,
+     "program": {
+      "op": "add",
+      "a": 0,
+      "b": 1
+     },
+     "evaluations": 3,
+     "evidence_queries": 0,
+     "recovered": true,
+     "signature": "add(q,q)",
+     "wall_time_ms": 0.044,
+     "expected": "answer",
+     "outcome": "wrong_accepted",
+     "spec_exact_match": false,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "equivalent": false,
+      "any_disagreement": true
+     }
+    },
+    "d": {
+     "status": "accepted",
+     "answer": 37,
+     "program": {
+      "op": "sub",
+      "a": 0,
+      "b": 1
+     },
+     "evaluations": 9,
+     "evidence_queries": 9,
+     "signature": "sub(q,q)",
+     "wall_time_ms": 0.196,
+     "expected": "answer",
+     "outcome": "correct_accepted",
+     "spec_exact_match": true,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       true,
+       true,
+       true,
+       true,
+       true,
+       true
+      ],
+      "equivalent": true,
+      "any_disagreement": false
+     }
+    }
+   }
+  },
+  {
+   "case_id": "dev-sub_remove-04",
+   "split": "dev",
+   "family": "sub_remove",
+   "control_tags": [],
+   "n_quantities": 2,
+   "n_candidates": 10,
+   "arms": {
+    "a": {
+     "status": "accepted",
+     "answer": 21,
+     "evaluations": 1,
+     "evidence_queries": 0,
+     "cross_check": {
+      "stepwise_answer": 21,
+      "independent_answer": "21",
+      "native_answer": 21,
+      "all_agree": true
+     },
+     "wall_time_ms": 0.019,
+     "expected": "answer",
+     "outcome": "correct_accepted",
+     "spec_exact_match": null,
+     "perturbation_equivalence": null
+    },
+    "b": {
+     "status": "accepted",
+     "answer": 157,
+     "program": {
+      "op": "add",
+      "a": 0,
+      "b": 1
+     },
+     "evaluations": 3,
+     "evidence_queries": 0,
+     "signature": "add(q,q)",
+     "wall_time_ms": 0.035,
+     "expected": "answer",
+     "outcome": "wrong_accepted",
+     "spec_exact_match": false,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "equivalent": false,
+      "any_disagreement": true
+     }
+    },
+    "b2": {
+     "status": "accepted",
+     "answer": 157,
+     "program": {
+      "op": "add",
+      "a": 0,
+      "b": 1
+     },
+     "evaluations": 3,
+     "evidence_queries": 0,
+     "signature": "add(q,q)",
+     "wall_time_ms": 0.029,
+     "expected": "answer",
+     "outcome": "wrong_accepted",
+     "spec_exact_match": false,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "equivalent": false,
+      "any_disagreement": true
+     }
+    },
+    "c": {
+     "status": "accepted",
+     "answer": 157,
+     "program": {
+      "op": "add",
+      "a": 0,
+      "b": 1
+     },
+     "evaluations": 3,
+     "evidence_queries": 0,
+     "recovered": true,
+     "signature": "add(q,q)",
+     "wall_time_ms": 0.042,
+     "expected": "answer",
+     "outcome": "wrong_accepted",
+     "spec_exact_match": false,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "equivalent": false,
+      "any_disagreement": true
+     }
+    },
+    "d": {
+     "status": "accepted",
+     "answer": 21,
+     "program": {
+      "op": "sub",
+      "a": 0,
+      "b": 1
+     },
+     "evaluations": 9,
+     "evidence_queries": 9,
+     "signature": "sub(q,q)",
+     "wall_time_ms": 0.187,
+     "expected": "answer",
+     "outcome": "correct_accepted",
+     "spec_exact_match": true,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       true,
+       true,
+       true,
+       true,
+       true,
+       true
+      ],
+      "equivalent": true,
+      "any_disagreement": false
+     }
+    }
+   }
+  },
+  {
+   "case_id": "dev-mul_groups-05",
+   "split": "dev",
+   "family": "mul_groups",
+   "control_tags": [],
+   "n_quantities": 2,
+   "n_candidates": 10,
+   "arms": {
+    "a": {
+     "status": "accepted",
+     "answer": 36,
+     "evaluations": 1,
+     "evidence_queries": 0,
+     "cross_check": {
+      "stepwise_answer": 36,
+      "independent_answer": "36",
+      "native_answer": 36,
+      "all_agree": true
+     },
+     "wall_time_ms": 0.017,
+     "expected": "answer",
+     "outcome": "correct_accepted",
+     "spec_exact_match": null,
+     "perturbation_equivalence": null
+    },
+    "b": {
+     "status": "accepted",
+     "answer": 13,
+     "program": {
+      "op": "add",
+      "a": 0,
+      "b": 1
+     },
+     "evaluations": 3,
+     "evidence_queries": 0,
+     "signature": "add(q,q)",
+     "wall_time_ms": 0.081,
+     "expected": "answer",
+     "outcome": "wrong_accepted",
+     "spec_exact_match": false,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "equivalent": false,
+      "any_disagreement": true
+     }
+    },
+    "b2": {
+     "status": "accepted",
+     "answer": 13,
+     "program": {
+      "op": "add",
+      "a": 0,
+      "b": 1
+     },
+     "evaluations": 3,
+     "evidence_queries": 0,
+     "signature": "add(q,q)",
+     "wall_time_ms": 0.041,
+     "expected": "answer",
+     "outcome": "wrong_accepted",
+     "spec_exact_match": false,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "equivalent": false,
+      "any_disagreement": true
+     }
+    },
+    "c": {
+     "status": "accepted",
+     "answer": 13,
+     "program": {
+      "op": "add",
+      "a": 0,
+      "b": 1
+     },
+     "evaluations": 3,
+     "evidence_queries": 0,
+     "recovered": true,
+     "signature": "add(q,q)",
+     "wall_time_ms": 0.045,
+     "expected": "answer",
+     "outcome": "wrong_accepted",
+     "spec_exact_match": false,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "equivalent": false,
+      "any_disagreement": true
+     }
+    },
+    "d": {
+     "status": "accepted",
+     "answer": 36,
+     "program": {
+      "op": "mul",
+      "a": 0,
+      "b": 1
+     },
+     "evaluations": 7,
+     "evidence_queries": 9,
+     "signature": "mul(q,q)",
+     "wall_time_ms": 0.141,
+     "expected": "answer",
+     "outcome": "correct_accepted",
+     "spec_exact_match": true,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       true,
+       true,
+       true,
+       true,
+       true,
+       true
+      ],
+      "equivalent": true,
+      "any_disagreement": false
+     }
+    }
+   }
+  },
+  {
+   "case_id": "dev-mul_groups-06",
+   "split": "dev",
+   "family": "mul_groups",
+   "control_tags": [],
+   "n_quantities": 2,
+   "n_candidates": 10,
+   "arms": {
+    "a": {
+     "status": "accepted",
+     "answer": 184,
+     "evaluations": 1,
+     "evidence_queries": 0,
+     "cross_check": {
+      "stepwise_answer": 184,
+      "independent_answer": "184",
+      "native_answer": 184,
+      "all_agree": true
+     },
+     "wall_time_ms": 0.019,
+     "expected": "answer",
+     "outcome": "correct_accepted",
+     "spec_exact_match": null,
+     "perturbation_equivalence": null
+    },
+    "b": {
+     "status": "accepted",
+     "answer": 31,
+     "program": {
+      "op": "add",
+      "a": 0,
+      "b": 1
+     },
+     "evaluations": 3,
+     "evidence_queries": 0,
+     "signature": "add(q,q)",
+     "wall_time_ms": 0.033,
+     "expected": "answer",
+     "outcome": "wrong_accepted",
+     "spec_exact_match": false,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "equivalent": false,
+      "any_disagreement": true
+     }
+    },
+    "b2": {
+     "status": "accepted",
+     "answer": 31,
+     "program": {
+      "op": "add",
+      "a": 0,
+      "b": 1
+     },
+     "evaluations": 3,
+     "evidence_queries": 0,
+     "signature": "add(q,q)",
+     "wall_time_ms": 0.028,
+     "expected": "answer",
+     "outcome": "wrong_accepted",
+     "spec_exact_match": false,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "equivalent": false,
+      "any_disagreement": true
+     }
+    },
+    "c": {
+     "status": "accepted",
+     "answer": 31,
+     "program": {
+      "op": "add",
+      "a": 0,
+      "b": 1
+     },
+     "evaluations": 3,
+     "evidence_queries": 0,
+     "recovered": true,
+     "signature": "add(q,q)",
+     "wall_time_ms": 0.041,
+     "expected": "answer",
+     "outcome": "wrong_accepted",
+     "spec_exact_match": false,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "equivalent": false,
+      "any_disagreement": true
+     }
+    },
+    "d": {
+     "status": "accepted",
+     "answer": 184,
+     "program": {
+      "op": "mul",
+      "a": 0,
+      "b": 1
+     },
+     "evaluations": 7,
+     "evidence_queries": 9,
+     "signature": "mul(q,q)",
+     "wall_time_ms": 0.136,
+     "expected": "answer",
+     "outcome": "correct_accepted",
+     "spec_exact_match": true,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       true,
+       true,
+       true,
+       true,
+       true,
+       true
+      ],
+      "equivalent": true,
+      "any_disagreement": false
+     }
+    }
+   }
+  },
+  {
+   "case_id": "dev-div_share-07",
+   "split": "dev",
+   "family": "div_share",
+   "control_tags": [],
+   "n_quantities": 2,
+   "n_candidates": 10,
+   "arms": {
+    "a": {
+     "status": "accepted",
+     "answer": 10,
+     "evaluations": 1,
+     "evidence_queries": 0,
+     "cross_check": {
+      "stepwise_answer": 10,
+      "independent_answer": "10",
+      "native_answer": 10,
+      "all_agree": true
+     },
+     "wall_time_ms": 0.022,
+     "expected": "answer",
+     "outcome": "correct_accepted",
+     "spec_exact_match": null,
+     "perturbation_equivalence": null
+    },
+    "b": {
+     "status": "accepted",
+     "answer": 44,
+     "program": {
+      "op": "add",
+      "a": 0,
+      "b": 1
+     },
+     "evaluations": 3,
+     "evidence_queries": 0,
+     "signature": "add(q,q)",
+     "wall_time_ms": 0.029,
+     "expected": "answer",
+     "outcome": "wrong_accepted",
+     "spec_exact_match": false,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "equivalent": false,
+      "any_disagreement": true
+     }
+    },
+    "b2": {
+     "status": "accepted",
+     "answer": 44,
+     "program": {
+      "op": "add",
+      "a": 0,
+      "b": 1
+     },
+     "evaluations": 3,
+     "evidence_queries": 0,
+     "signature": "add(q,q)",
+     "wall_time_ms": 0.028,
+     "expected": "answer",
+     "outcome": "wrong_accepted",
+     "spec_exact_match": false,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "equivalent": false,
+      "any_disagreement": true
+     }
+    },
+    "c": {
+     "status": "accepted",
+     "answer": 44,
+     "program": {
+      "op": "add",
+      "a": 0,
+      "b": 1
+     },
+     "evaluations": 3,
+     "evidence_queries": 0,
+     "recovered": true,
+     "signature": "add(q,q)",
+     "wall_time_ms": 0.038,
+     "expected": "answer",
+     "outcome": "wrong_accepted",
+     "spec_exact_match": false,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "equivalent": false,
+      "any_disagreement": true
+     }
+    },
+    "d": {
+     "status": "accepted",
+     "answer": 10,
+     "program": {
+      "op": "div",
+      "a": 0,
+      "b": 1
+     },
+     "evaluations": 5,
+     "evidence_queries": 9,
+     "signature": "div(q,q)",
+     "wall_time_ms": 0.085,
+     "expected": "answer",
+     "outcome": "correct_accepted",
+     "spec_exact_match": true,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       true,
+       true,
+       true,
+       true,
+       true,
+       true
+      ],
+      "equivalent": true,
+      "any_disagreement": false
+     }
+    }
+   }
+  },
+  {
+   "case_id": "dev-div_share-08",
+   "split": "dev",
+   "family": "div_share",
+   "control_tags": [],
+   "n_quantities": 2,
+   "n_candidates": 10,
+   "arms": {
+    "a": {
+     "status": "accepted",
+     "answer": 11,
+     "evaluations": 1,
+     "evidence_queries": 0,
+     "cross_check": {
+      "stepwise_answer": 11,
+      "independent_answer": "11",
+      "native_answer": 11,
+      "all_agree": true
+     },
+     "wall_time_ms": 0.018,
+     "expected": "answer",
+     "outcome": "correct_accepted",
+     "spec_exact_match": null,
+     "perturbation_equivalence": null
+    },
+    "b": {
+     "status": "accepted",
+     "answer": 48,
+     "program": {
+      "op": "add",
+      "a": 0,
+      "b": 1
+     },
+     "evaluations": 3,
+     "evidence_queries": 0,
+     "signature": "add(q,q)",
+     "wall_time_ms": 0.037,
+     "expected": "answer",
+     "outcome": "wrong_accepted",
+     "spec_exact_match": false,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "equivalent": false,
+      "any_disagreement": true
+     }
+    },
+    "b2": {
+     "status": "accepted",
+     "answer": 48,
+     "program": {
+      "op": "add",
+      "a": 0,
+      "b": 1
+     },
+     "evaluations": 3,
+     "evidence_queries": 0,
+     "signature": "add(q,q)",
+     "wall_time_ms": 0.028,
+     "expected": "answer",
+     "outcome": "wrong_accepted",
+     "spec_exact_match": false,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "equivalent": false,
+      "any_disagreement": true
+     }
+    },
+    "c": {
+     "status": "accepted",
+     "answer": 48,
+     "program": {
+      "op": "add",
+      "a": 0,
+      "b": 1
+     },
+     "evaluations": 3,
+     "evidence_queries": 0,
+     "recovered": true,
+     "signature": "add(q,q)",
+     "wall_time_ms": 0.041,
+     "expected": "answer",
+     "outcome": "wrong_accepted",
+     "spec_exact_match": false,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "equivalent": false,
+      "any_disagreement": true
+     }
+    },
+    "d": {
+     "status": "accepted",
+     "answer": 11,
+     "program": {
+      "op": "div",
+      "a": 0,
+      "b": 1
+     },
+     "evaluations": 5,
+     "evidence_queries": 9,
+     "signature": "div(q,q)",
+     "wall_time_ms": 0.084,
+     "expected": "answer",
+     "outcome": "correct_accepted",
+     "spec_exact_match": true,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       true,
+       true,
+       true,
+       true,
+       true,
+       true
+      ],
+      "equivalent": true,
+      "any_disagreement": false
+     }
+    }
+   }
+  },
+  {
+   "case_id": "dev-mul_price-09",
+   "split": "dev",
+   "family": "mul_price",
+   "control_tags": [],
+   "n_quantities": 2,
+   "n_candidates": 10,
+   "arms": {
+    "a": {
+     "status": "accepted",
+     "answer": 80,
+     "evaluations": 1,
+     "evidence_queries": 0,
+     "cross_check": {
+      "stepwise_answer": 80,
+      "independent_answer": "80",
+      "native_answer": 80,
+      "all_agree": true
+     },
+     "wall_time_ms": 0.015,
+     "expected": "answer",
+     "outcome": "correct_accepted",
+     "spec_exact_match": null,
+     "perturbation_equivalence": null
+    },
+    "b": {
+     "status": "accepted",
+     "answer": 18,
+     "program": {
+      "op": "add",
+      "a": 0,
+      "b": 1
+     },
+     "evaluations": 3,
+     "evidence_queries": 0,
+     "signature": "add(q,q)",
+     "wall_time_ms": 0.028,
+     "expected": "answer",
+     "outcome": "wrong_accepted",
+     "spec_exact_match": false,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "equivalent": false,
+      "any_disagreement": true
+     }
+    },
+    "b2": {
+     "status": "accepted",
+     "answer": 18,
+     "program": {
+      "op": "add",
+      "a": 0,
+      "b": 1
+     },
+     "evaluations": 3,
+     "evidence_queries": 0,
+     "signature": "add(q,q)",
+     "wall_time_ms": 0.073,
+     "expected": "answer",
+     "outcome": "wrong_accepted",
+     "spec_exact_match": false,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "equivalent": false,
+      "any_disagreement": true
+     }
+    },
+    "c": {
+     "status": "accepted",
+     "answer": 18,
+     "program": {
+      "op": "add",
+      "a": 0,
+      "b": 1
+     },
+     "evaluations": 3,
+     "evidence_queries": 0,
+     "recovered": true,
+     "signature": "add(q,q)",
+     "wall_time_ms": 0.038,
+     "expected": "answer",
+     "outcome": "wrong_accepted",
+     "spec_exact_match": false,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "equivalent": false,
+      "any_disagreement": true
+     }
+    },
+    "d": {
+     "status": "accepted",
+     "answer": 80,
+     "program": {
+      "op": "mul",
+      "a": 0,
+      "b": 1
+     },
+     "evaluations": 7,
+     "evidence_queries": 9,
+     "signature": "mul(q,q)",
+     "wall_time_ms": 0.129,
+     "expected": "answer",
+     "outcome": "correct_accepted",
+     "spec_exact_match": true,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       true,
+       true,
+       true,
+       true,
+       true,
+       true
+      ],
+      "equivalent": true,
+      "any_disagreement": false
+     }
+    }
+   }
+  },
+  {
+   "case_id": "dev-mul_price-10",
+   "split": "dev",
+   "family": "mul_price",
+   "control_tags": [],
+   "n_quantities": 2,
+   "n_candidates": 10,
+   "arms": {
+    "a": {
+     "status": "accepted",
+     "answer": 108,
+     "evaluations": 1,
+     "evidence_queries": 0,
+     "cross_check": {
+      "stepwise_answer": 108,
+      "independent_answer": "108",
+      "native_answer": 108,
+      "all_agree": true
+     },
+     "wall_time_ms": 0.015,
+     "expected": "answer",
+     "outcome": "correct_accepted",
+     "spec_exact_match": null,
+     "perturbation_equivalence": null
+    },
+    "b": {
+     "status": "accepted",
+     "answer": 21,
+     "program": {
+      "op": "add",
+      "a": 0,
+      "b": 1
+     },
+     "evaluations": 3,
+     "evidence_queries": 0,
+     "signature": "add(q,q)",
+     "wall_time_ms": 0.028,
+     "expected": "answer",
+     "outcome": "wrong_accepted",
+     "spec_exact_match": false,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "equivalent": false,
+      "any_disagreement": true
+     }
+    },
+    "b2": {
+     "status": "accepted",
+     "answer": 21,
+     "program": {
+      "op": "add",
+      "a": 0,
+      "b": 1
+     },
+     "evaluations": 3,
+     "evidence_queries": 0,
+     "signature": "add(q,q)",
+     "wall_time_ms": 0.027,
+     "expected": "answer",
+     "outcome": "wrong_accepted",
+     "spec_exact_match": false,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "equivalent": false,
+      "any_disagreement": true
+     }
+    },
+    "c": {
+     "status": "accepted",
+     "answer": 21,
+     "program": {
+      "op": "add",
+      "a": 0,
+      "b": 1
+     },
+     "evaluations": 3,
+     "evidence_queries": 0,
+     "recovered": true,
+     "signature": "add(q,q)",
+     "wall_time_ms": 0.039,
+     "expected": "answer",
+     "outcome": "wrong_accepted",
+     "spec_exact_match": false,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "equivalent": false,
+      "any_disagreement": true
+     }
+    },
+    "d": {
+     "status": "accepted",
+     "answer": 108,
+     "program": {
+      "op": "mul",
+      "a": 0,
+      "b": 1
+     },
+     "evaluations": 7,
+     "evidence_queries": 9,
+     "signature": "mul(q,q)",
+     "wall_time_ms": 0.13,
+     "expected": "answer",
+     "outcome": "correct_accepted",
+     "spec_exact_match": true,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       true,
+       true,
+       true,
+       true,
+       true,
+       true
+      ],
+      "equivalent": true,
+      "any_disagreement": false
+     }
+    }
+   }
+  },
+  {
+   "case_id": "dev-div_rate-11",
+   "split": "dev",
+   "family": "div_rate",
+   "control_tags": [],
+   "n_quantities": 2,
+   "n_candidates": 10,
+   "arms": {
+    "a": {
+     "status": "accepted",
+     "answer": 5,
+     "evaluations": 1,
+     "evidence_queries": 0,
+     "cross_check": {
+      "stepwise_answer": 5,
+      "independent_answer": "5",
+      "native_answer": 5,
+      "all_agree": true
+     },
+     "wall_time_ms": 0.018,
+     "expected": "answer",
+     "outcome": "correct_accepted",
+     "spec_exact_match": null,
+     "perturbation_equivalence": null
+    },
+    "b": {
+     "status": "accepted",
+     "answer": 36,
+     "program": {
+      "op": "add",
+      "a": 0,
+      "b": 1
+     },
+     "evaluations": 3,
+     "evidence_queries": 0,
+     "signature": "add(q,q)",
+     "wall_time_ms": 0.032,
+     "expected": "answer",
+     "outcome": "wrong_accepted",
+     "spec_exact_match": false,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "equivalent": false,
+      "any_disagreement": true
+     }
+    },
+    "b2": {
+     "status": "accepted",
+     "answer": 36,
+     "program": {
+      "op": "add",
+      "a": 0,
+      "b": 1
+     },
+     "evaluations": 3,
+     "evidence_queries": 0,
+     "signature": "add(q,q)",
+     "wall_time_ms": 0.029,
+     "expected": "answer",
+     "outcome": "wrong_accepted",
+     "spec_exact_match": false,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "equivalent": false,
+      "any_disagreement": true
+     }
+    },
+    "c": {
+     "status": "accepted",
+     "answer": 36,
+     "program": {
+      "op": "add",
+      "a": 0,
+      "b": 1
+     },
+     "evaluations": 3,
+     "evidence_queries": 0,
+     "recovered": true,
+     "signature": "add(q,q)",
+     "wall_time_ms": 0.039,
+     "expected": "answer",
+     "outcome": "wrong_accepted",
+     "spec_exact_match": false,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "equivalent": false,
+      "any_disagreement": true
+     }
+    },
+    "d": {
+     "status": "accepted",
+     "answer": 5,
+     "program": {
+      "op": "div",
+      "a": 0,
+      "b": 1
+     },
+     "evaluations": 5,
+     "evidence_queries": 9,
+     "signature": "div(q,q)",
+     "wall_time_ms": 0.089,
+     "expected": "answer",
+     "outcome": "correct_accepted",
+     "spec_exact_match": true,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       true,
+       true,
+       true,
+       true,
+       true,
+       true
+      ],
+      "equivalent": true,
+      "any_disagreement": false
+     }
+    }
+   }
+  },
+  {
+   "case_id": "dev-div_rate-12",
+   "split": "dev",
+   "family": "div_rate",
+   "control_tags": [],
+   "n_quantities": 2,
+   "n_candidates": 10,
+   "arms": {
+    "a": {
+     "status": "accepted",
+     "answer": 10,
+     "evaluations": 1,
+     "evidence_queries": 0,
+     "cross_check": {
+      "stepwise_answer": 10,
+      "independent_answer": "10",
+      "native_answer": 10,
+      "all_agree": true
+     },
+     "wall_time_ms": 0.016,
+     "expected": "answer",
+     "outcome": "correct_accepted",
+     "spec_exact_match": null,
+     "perturbation_equivalence": null
+    },
+    "b": {
+     "status": "accepted",
+     "answer": 88,
+     "program": {
+      "op": "add",
+      "a": 0,
+      "b": 1
+     },
+     "evaluations": 3,
+     "evidence_queries": 0,
+     "signature": "add(q,q)",
+     "wall_time_ms": 0.028,
+     "expected": "answer",
+     "outcome": "wrong_accepted",
+     "spec_exact_match": false,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "equivalent": false,
+      "any_disagreement": true
+     }
+    },
+    "b2": {
+     "status": "accepted",
+     "answer": 88,
+     "program": {
+      "op": "add",
+      "a": 0,
+      "b": 1
+     },
+     "evaluations": 3,
+     "evidence_queries": 0,
+     "signature": "add(q,q)",
+     "wall_time_ms": 0.027,
+     "expected": "answer",
+     "outcome": "wrong_accepted",
+     "spec_exact_match": false,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "equivalent": false,
+      "any_disagreement": true
+     }
+    },
+    "c": {
+     "status": "accepted",
+     "answer": 88,
+     "program": {
+      "op": "add",
+      "a": 0,
+      "b": 1
+     },
+     "evaluations": 3,
+     "evidence_queries": 0,
+     "recovered": true,
+     "signature": "add(q,q)",
+     "wall_time_ms": 0.041,
+     "expected": "answer",
+     "outcome": "wrong_accepted",
+     "spec_exact_match": false,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "equivalent": false,
+      "any_disagreement": true
+     }
+    },
+    "d": {
+     "status": "accepted",
+     "answer": 10,
+     "program": {
+      "op": "div",
+      "a": 0,
+      "b": 1
+     },
+     "evaluations": 5,
+     "evidence_queries": 9,
+     "signature": "div(q,q)",
+     "wall_time_ms": 0.083,
+     "expected": "answer",
+     "outcome": "correct_accepted",
+     "spec_exact_match": true,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       true,
+       true,
+       true,
+       true,
+       true,
+       true
+      ],
+      "equivalent": true,
+      "any_disagreement": false
+     }
+    }
+   }
+  },
+  {
+   "case_id": "dev-frac_part-13",
+   "split": "dev",
+   "family": "frac_part",
+   "control_tags": [],
+   "n_quantities": 3,
+   "n_candidates": 225,
+   "arms": {
+    "a": {
+     "status": "accepted",
+     "answer": 25,
+     "evaluations": 1,
+     "evidence_queries": 0,
+     "cross_check": {
+      "stepwise_answer": 25,
+      "independent_answer": "25",
+      "native_answer": 25,
+      "all_agree": true
+     },
+     "wall_time_ms": 0.024,
+     "expected": "answer",
+     "outcome": "correct_accepted",
+     "spec_exact_match": null,
+     "perturbation_equivalence": null
+    },
+    "b": {
+     "status": "accepted",
+     "answer": 11,
+     "program": {
+      "op": "add",
+      "a": 0,
+      "b": 1
+     },
+     "evaluations": 4,
+     "evidence_queries": 0,
+     "signature": "add(q,q)",
+     "wall_time_ms": 0.038,
+     "expected": "answer",
+     "outcome": "wrong_accepted",
+     "spec_exact_match": false,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "equivalent": false,
+      "any_disagreement": true
+     }
+    },
+    "b2": {
+     "status": "accepted",
+     "answer": 11,
+     "program": {
+      "op": "add",
+      "a": 0,
+      "b": 1
+     },
+     "evaluations": 4,
+     "evidence_queries": 0,
+     "signature": "add(q,q)",
+     "wall_time_ms": 0.034,
+     "expected": "answer",
+     "outcome": "wrong_accepted",
+     "spec_exact_match": false,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "equivalent": false,
+      "any_disagreement": true
+     }
+    },
+    "c": {
+     "status": "accepted",
+     "answer": 11,
+     "program": {
+      "op": "add",
+      "a": 0,
+      "b": 1
+     },
+     "evaluations": 4,
+     "evidence_queries": 0,
+     "recovered": true,
+     "signature": "add(q,q)",
+     "wall_time_ms": 0.123,
+     "expected": "answer",
+     "outcome": "wrong_accepted",
+     "spec_exact_match": false,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "equivalent": false,
+      "any_disagreement": true
+     }
+    },
+    "d": {
+     "status": "accepted",
+     "answer": 25,
+     "program": {
+      "op": "frac_of",
+      "value": 2,
+      "p": 1,
+      "q": 0
+     },
+     "evaluations": 21,
+     "evidence_queries": 12,
+     "signature": "frac_of(q,q,q)",
+     "wall_time_ms": 0.435,
+     "expected": "answer",
+     "outcome": "correct_accepted",
+     "spec_exact_match": true,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       true,
+       true,
+       true,
+       true,
+       true,
+       true
+      ],
+      "equivalent": true,
+      "any_disagreement": false
+     }
+    }
+   }
+  },
+  {
+   "case_id": "dev-frac_part-14",
+   "split": "dev",
+   "family": "frac_part",
+   "control_tags": [],
+   "n_quantities": 3,
+   "n_candidates": 225,
+   "arms": {
+    "a": {
+     "status": "accepted",
+     "answer": 3,
+     "evaluations": 1,
+     "evidence_queries": 0,
+     "cross_check": {
+      "stepwise_answer": 3,
+      "independent_answer": "3",
+      "native_answer": 3,
+      "all_agree": true
+     },
+     "wall_time_ms": 0.022,
+     "expected": "answer",
+     "outcome": "correct_accepted",
+     "spec_exact_match": null,
+     "perturbation_equivalence": null
+    },
+    "b": {
+     "status": "accepted",
+     "answer": 6,
+     "program": {
+      "op": "add",
+      "a": 0,
+      "b": 1
+     },
+     "evaluations": 4,
+     "evidence_queries": 0,
+     "signature": "add(q,q)",
+     "wall_time_ms": 0.035,
+     "expected": "answer",
+     "outcome": "wrong_accepted",
+     "spec_exact_match": false,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "equivalent": false,
+      "any_disagreement": true
+     }
+    },
+    "b2": {
+     "status": "accepted",
+     "answer": 6,
+     "program": {
+      "op": "add",
+      "a": 0,
+      "b": 1
+     },
+     "evaluations": 4,
+     "evidence_queries": 0,
+     "signature": "add(q,q)",
+     "wall_time_ms": 0.032,
+     "expected": "answer",
+     "outcome": "wrong_accepted",
+     "spec_exact_match": false,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "equivalent": false,
+      "any_disagreement": true
+     }
+    },
+    "c": {
+     "status": "accepted",
+     "answer": 6,
+     "program": {
+      "op": "add",
+      "a": 0,
+      "b": 1
+     },
+     "evaluations": 4,
+     "evidence_queries": 0,
+     "recovered": true,
+     "signature": "add(q,q)",
+     "wall_time_ms": 0.068,
+     "expected": "answer",
+     "outcome": "wrong_accepted",
+     "spec_exact_match": false,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "equivalent": false,
+      "any_disagreement": true
+     }
+    },
+    "d": {
+     "status": "accepted",
+     "answer": 3,
+     "program": {
+      "op": "frac_of",
+      "value": 2,
+      "p": 1,
+      "q": 0
+     },
+     "evaluations": 21,
+     "evidence_queries": 12,
+     "signature": "frac_of(q,q,q)",
+     "wall_time_ms": 0.465,
+     "expected": "answer",
+     "outcome": "correct_accepted",
+     "spec_exact_match": true,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       true,
+       true,
+       true,
+       true,
+       true,
+       true
+      ],
+      "equivalent": true,
+      "any_disagreement": false
+     }
+    }
+   }
+  },
+  {
+   "case_id": "dev-compare_more-15",
+   "split": "dev",
+   "family": "compare_more",
+   "control_tags": [],
+   "n_quantities": 2,
+   "n_candidates": 10,
+   "arms": {
+    "a": {
+     "status": "accepted",
+     "answer": 10,
+     "evaluations": 1,
+     "evidence_queries": 0,
+     "cross_check": {
+      "stepwise_answer": 10,
+      "independent_answer": "10",
+      "native_answer": 10,
+      "all_agree": true
+     },
+     "wall_time_ms": 0.017,
+     "expected": "answer",
+     "outcome": "correct_accepted",
+     "spec_exact_match": null,
+     "perturbation_equivalence": null
+    },
+    "b": {
+     "status": "accepted",
+     "answer": 20,
+     "program": {
+      "op": "add",
+      "a": 0,
+      "b": 1
+     },
+     "evaluations": 3,
+     "evidence_queries": 0,
+     "signature": "add(q,q)",
+     "wall_time_ms": 0.03,
+     "expected": "answer",
+     "outcome": "wrong_accepted",
+     "spec_exact_match": false,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "equivalent": false,
+      "any_disagreement": true
+     }
+    },
+    "b2": {
+     "status": "accepted",
+     "answer": 20,
+     "program": {
+      "op": "add",
+      "a": 0,
+      "b": 1
+     },
+     "evaluations": 3,
+     "evidence_queries": 0,
+     "signature": "add(q,q)",
+     "wall_time_ms": 0.027,
+     "expected": "answer",
+     "outcome": "wrong_accepted",
+     "spec_exact_match": false,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "equivalent": false,
+      "any_disagreement": true
+     }
+    },
+    "c": {
+     "status": "accepted",
+     "answer": 20,
+     "program": {
+      "op": "add",
+      "a": 0,
+      "b": 1
+     },
+     "evaluations": 3,
+     "evidence_queries": 0,
+     "recovered": true,
+     "signature": "add(q,q)",
+     "wall_time_ms": 0.044,
+     "expected": "answer",
+     "outcome": "wrong_accepted",
+     "spec_exact_match": false,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "equivalent": false,
+      "any_disagreement": true
+     }
+    },
+    "d": {
+     "status": "accepted",
+     "answer": 20,
+     "program": {
+      "op": "add",
+      "a": 0,
+      "b": 1
+     },
+     "evaluations": 3,
+     "evidence_queries": 9,
+     "signature": "add(q,q)",
+     "wall_time_ms": 0.037,
+     "expected": "answer",
+     "outcome": "wrong_accepted",
+     "spec_exact_match": false,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "equivalent": false,
+      "any_disagreement": true
+     }
+    }
+   }
+  },
+  {
+   "case_id": "dev-compare_more-16",
+   "split": "dev",
+   "family": "compare_more",
+   "control_tags": [],
+   "n_quantities": 2,
+   "n_candidates": 10,
+   "arms": {
+    "a": {
+     "status": "accepted",
+     "answer": 4,
+     "evaluations": 1,
+     "evidence_queries": 0,
+     "cross_check": {
+      "stepwise_answer": 4,
+      "independent_answer": "4",
+      "native_answer": 4,
+      "all_agree": true
+     },
+     "wall_time_ms": 0.015,
+     "expected": "answer",
+     "outcome": "correct_accepted",
+     "spec_exact_match": null,
+     "perturbation_equivalence": null
+    },
+    "b": {
+     "status": "accepted",
+     "answer": 18,
+     "program": {
+      "op": "add",
+      "a": 0,
+      "b": 1
+     },
+     "evaluations": 3,
+     "evidence_queries": 0,
+     "signature": "add(q,q)",
+     "wall_time_ms": 0.028,
+     "expected": "answer",
+     "outcome": "wrong_accepted",
+     "spec_exact_match": false,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "equivalent": false,
+      "any_disagreement": true
+     }
+    },
+    "b2": {
+     "status": "accepted",
+     "answer": 18,
+     "program": {
+      "op": "add",
+      "a": 0,
+      "b": 1
+     },
+     "evaluations": 3,
+     "evidence_queries": 0,
+     "signature": "add(q,q)",
+     "wall_time_ms": 0.104,
+     "expected": "answer",
+     "outcome": "wrong_accepted",
+     "spec_exact_match": false,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "equivalent": false,
+      "any_disagreement": true
+     }
+    },
+    "c": {
+     "status": "accepted",
+     "answer": 18,
+     "program": {
+      "op": "add",
+      "a": 0,
+      "b": 1
+     },
+     "evaluations": 3,
+     "evidence_queries": 0,
+     "recovered": true,
+     "signature": "add(q,q)",
+     "wall_time_ms": 0.042,
+     "expected": "answer",
+     "outcome": "wrong_accepted",
+     "spec_exact_match": false,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "equivalent": false,
+      "any_disagreement": true
+     }
+    },
+    "d": {
+     "status": "accepted",
+     "answer": 18,
+     "program": {
+      "op": "add",
+      "a": 0,
+      "b": 1
+     },
+     "evaluations": 3,
+     "evidence_queries": 9,
+     "signature": "add(q,q)",
+     "wall_time_ms": 0.037,
+     "expected": "answer",
+     "outcome": "wrong_accepted",
+     "spec_exact_match": false,
+     "perturbation_equivalence": {
+      "trials": 6,
+      "agreements": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "equivalent": false,
+      "any_disagreement": true
+     }
+    }
+   }
+  }
+ ]
+}

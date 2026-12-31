@@ -1,0 +1,81 @@
+{
+ "generator": "phase12-fixtures-1.0",
+ "seeds": {
+  "train": 20260001,
+  "dev": 20260002,
+  "holdout": 20260003
+ },
+ "splits": {
+  "train": {
+   "count": 24,
+   "file": "fixtures_train.json",
+   "sha256": "b6e1c2877ff44a3a05099320311b87befa8a68a9f0911b3f23c90ca1805d9e57",
+   "families": [
+    "add_total",
+    "compare_more",
+    "div_rate",
+    "div_share",
+    "frac_part",
+    "mul_groups",
+    "mul_price",
+    "sub_remove"
+   ],
+   "control_tags": []
+  },
+  "dev": {
+   "count": 16,
+   "file": "fixtures_dev.json",
+   "sha256": "3321918ddd7be70bec6a76decb1e18a1cf2a05cce15fa6a98afdc651811cc6c7",
+   "families": [
+    "add_total",
+    "compare_more",
+    "div_rate",
+    "div_share",
+    "frac_part",
+    "mul_groups",
+    "mul_price",
+    "sub_remove"
+   ],
+   "control_tags": []
+  },
+  "holdout": {
+   "count": 44,
+   "file": "fixtures_holdout.json",
+   "sha256": "a7972e17f7d2e0cb4d4769c1b04d9ab6cf51e63e7fb73a09b569e456182e4971",
+   "families": [
+    "add_total",
+    "comp_add_mul",
+    "comp_div_mul",
+    "comp_sub_add",
+    "compare_more",
+    "contradiction",
+    "div_rate",
+    "div_share",
+    "frac_part",
+    "insufficient_evidence",
+    "join_total",
+    "mul_groups",
+    "mul_price",
+    "scope_ambiguity",
+    "sub_remove"
+   ],
+   "control_tags": [
+    "add_vs_sub",
+    "ambiguity",
+    "both",
+    "compare_vs_join",
+    "contradiction",
+    "digits",
+    "distractor",
+    "friends_some",
+    "give_some",
+    "insufficient_evidence",
+    "minimal_pair",
+    "order_permutation",
+    "price_some",
+    "scope",
+    "words"
+   ]
+  }
+ }
+}

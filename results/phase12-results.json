@@ -1,0 +1,737 @@
+{
+ "phase": 12,
+ "run_id": "phase12-local-run",
+ "tested_revision": "d4a53b14714d93a7deb8ae14088c5ec6c57d5215",
+ "status": "EXECUTED (A) / GATE0-COMPLETE, NATIVE TEST BLOCKED (B)",
+ "preregistration": {
+  "file": "experiment/PHASE12-SEMANTIC-GROUNDING-R1/PREREGISTRATION.md",
+  "freeze_commit": "0af739b",
+  "frozen_before_holdout": true
+ },
+ "fixtures": {
+  "manifest": {
+   "generator": "phase12-fixtures-1.0",
+   "seeds": {
+    "train": 20260001,
+    "dev": 20260002,
+    "holdout": 20260003
+   },
+   "splits": {
+    "train": {
+     "count": 24,
+     "file": "fixtures_train.json",
+     "sha256": "b6e1c2877ff44a3a05099320311b87befa8a68a9f0911b3f23c90ca1805d9e57",
+     "families": [
+      "add_total",
+      "compare_more",
+      "div_rate",
+      "div_share",
+      "frac_part",
+      "mul_groups",
+      "mul_price",
+      "sub_remove"
+     ],
+     "control_tags": []
+    },
+    "dev": {
+     "count": 16,
+     "file": "fixtures_dev.json",
+     "sha256": "3321918ddd7be70bec6a76decb1e18a1cf2a05cce15fa6a98afdc651811cc6c7",
+     "families": [
+      "add_total",
+      "compare_more",
+      "div_rate",
+      "div_share",
+      "frac_part",
+      "mul_groups",
+      "mul_price",
+      "sub_remove"
+     ],
+     "control_tags": []
+    },
+    "holdout": {
+     "count": 44,
+     "file": "fixtures_holdout.json",
+     "sha256": "a7972e17f7d2e0cb4d4769c1b04d9ab6cf51e63e7fb73a09b569e456182e4971",
+     "families": [
+      "add_total",
+      "comp_add_mul",
+      "comp_div_mul",
+      "comp_sub_add",
+      "compare_more",
+      "contradiction",
+      "div_rate",
+      "div_share",
+      "frac_part",
+      "insufficient_evidence",
+      "join_total",
+      "mul_groups",
+      "mul_price",
+      "scope_ambiguity",
+      "sub_remove"
+     ],
+     "control_tags": [
+      "add_vs_sub",
+      "ambiguity",
+      "both",
+      "compare_vs_join",
+      "contradiction",
+      "digits",
+      "distractor",
+      "friends_some",
+      "give_some",
+      "insufficient_evidence",
+      "minimal_pair",
+      "order_permutation",
+      "price_some",
+      "scope",
+      "words"
+     ]
+    }
+   }
+  },
+  "label": "independently constructed bounded fixtures, not a general benchmark; not derived from upstream curricula or the exposed GSM8K diagnostic set"
+ },
+ "a1_runtime_audit": {
+  "source_revision": "d4a53b14714d93a7deb8ae14088c5ec6c57d5215",
+  "source_clean": true,
+  "modules": {
+   "quantities151": {
+    "path": "NEXUS-151\\quantities151.py",
+    "sha256": "0e51a929fb45d39b9ab278fb5d6f2aa6ba93c885a9c6104a8f197dd20223b74b",
+    "parent_dir": "NEXUS-151"
+   },
+   "slot_runtime151": {
+    "path": "NEXUS-151\\slot_runtime151.py",
+    "sha256": "8a215588d1fa782c472b69223892a46be7333a0bfa7bfd753c9e72808db44ca3",
+    "parent_dir": "NEXUS-151"
+   },
+   "math_runtime149b": {
+    "path": "NEXUS-149BR1\\math_runtime149b.py",
+    "sha256": "a0decd4ba915499aa19fd4e21e5342c33fd328be92195444b46585acdb65dd50",
+    "parent_dir": "NEXUS-149BR1"
+   },
+   "active_abstention149d": {
+    "path": "NEXUS-149D\\active_abstention149d.py",
+    "sha256": "0d9b1e23bf3ebcb51f770d4eeade2ad3cc3f4d8db00eaca990dd8b43411ff811",
+    "parent_dir": "NEXUS-149D"
+   },
+   "verification149f": {
+    "path": "NEXUS-149F\\verification149f.py",
+    "sha256": "c11a7cb84ca52785dcfb90ef5d15f187d5fd9751a74affd31ec6886e902a9e63",
+    "parent_dir": "NEXUS-149F"
+   }
+  },
+  "module_pinning": {
+   "math_runtime149b_parent": "NEXUS-149BR1",
+   "pinned_ok": true,
+   "note": "upstream NEXUS-151/run.py explicitly excludes NEXUS-149B and asserts math_runtime149b loads from NEXUS-149BR1; NEXUS-149B/math_runtime149b.py rejects bare numeric leaves while 149BR1 accepts them"
+  },
+  "selfchecks": {
+   "quantities151": true,
+   "slot_runtime151": true
+  },
+  "neural_checkpoint": {
+   "path": "NEXUS-151\\runs\\slot-v1\\models\\slot151.pt",
+   "lfs_pointer": true,
+   "available": false,
+   "classification": "BLOCKED/UNKNOWN: trained slot-model checkpoint is an unfetched Git LFS pointer; neural candidate generation cannot be executed locally"
+  },
+  "certification_path": {
+   "per_answer_entry": "NEXUS-151/slotmodel151.py evaluate_rows_slot",
+   "guards": [
+    "empty input",
+    "verification149f.detect_conflict",
+    "no extracted quantities"
+   ],
+   "candidate_generation": "charmodel150 beam search over the trained char-encoder/slot-decoder (NEURAL; checkpoint unavailable locally)",
+   "verification_predicates": [
+    "covered whole-program signature (memorization gate: signature must appear in train+dev rows; run.py:421)",
+    "slot range (slot < len(quantities))",
+    ">=2 distinct slots",
+    "fraction invariants (whole match; 0<p<q)",
+    "stepwise execution with rollback",
+    "native arithmetic cross-check (math_runtime149b.execute)"
+   ],
+   "acceptance": "verification ok AND execution ok AND native agreement AND confidence >= calibrated threshold (0.8)",
+   "semantic_role_predicates": "NONE in the runnable interface (no entity/role/relation/unit grounding predicate in verify_slot_program)",
+   "abstention": "slot_runtime151.diagnose_slot_failure / active_abstention149d.diagnose: active/passive taxonomy from runtime failure cues only, fail_closed_no_answer_generation",
+   "related_lineage_note": "NEXUS-149F verification149f.verify_program has a stronger quantity_coverage_mismatch predicate (Counter question numbers == program quantities) that NEXUS-151 slot_runtime151 deliberately does not use (unused distractor quantities allowed)"
+  },
+  "classifications": {
+   "neural_candidate_generation": {
+    "tril_status": "not_independently_verifiable",
+    "klass": "learned_neural",
+    "evidence": "S/NV",
+    "note": "checkpoint is an LFS pointer; arm BLOCKED/UNKNOWN"
+   },
+   "structural_verification": {
+    "tril_status": "already_implemented_natively",
+    "klass": "external_deterministic_python_in_lineage_runtime",
+    "evidence": "S/E",
+    "note": "executed locally via selfchecks + arms"
+   },
+   "stepwise_execution_and_native_crosscheck": {
+    "tril_status": "already_implemented_natively",
+    "klass": "external_deterministic_python_in_lineage_runtime",
+    "evidence": "S/E"
+   },
+   "conflict_guard": {
+    "tril_status": "already_implemented_natively",
+    "klass": "external_deterministic_python_in_lineage_runtime",
+    "evidence": "S/E",
+    "note": "detect_conflict probes executed"
+   },
+   "active_abstention_diagnosis": {
+    "tril_status": "already_implemented_natively",
+    "klass": "external_deterministic_python_in_lineage_runtime",
+    "evidence": "S/E"
+   },
+   "semantic_role_grounding_predicate": {
+    "tril_status": "missing_in_runnable_interface",
+    "klass": "n/a",
+    "evidence": "S",
+    "note": "absent in the NEXUS-151 per-answer interface; NOT an architecture-wide absence claim (other lineages such as NEXUS-149F carry stronger coverage predicates)"
+   },
+   "confidence_threshold_calibration": {
+    "tril_status": "not_independently_verifiable",
+    "klass": "learned_neural",
+    "evidence": "S/NV",
+    "note": "requires the unavailable checkpoint and dev curves"
+   }
+  }
+ },
+ "a3_arms": {
+  "dev_summary": {
+   "a": {
+    "counts": {
+     "correct_accepted": 16
+    },
+    "total": 16,
+    "answered": 16,
+    "coverage": 1.0,
+    "semantic_precision": 1.0,
+    "mean_evaluations": 1.0,
+    "max_evaluations": 1,
+    "mean_evidence_queries": 0.0,
+    "mean_wall_time_ms": 0.019875000000000004,
+    "spec_exact_match_rate": null,
+    "perturbation_equivalence_rate": null
+   },
+   "b": {
+    "counts": {
+     "correct_accepted": 2,
+     "wrong_accepted": 14
+    },
+    "total": 16,
+    "answered": 16,
+    "coverage": 1.0,
+    "semantic_precision": 0.125,
+    "mean_evaluations": 3.125,
+    "max_evaluations": 4,
+    "mean_evidence_queries": 0.0,
+    "mean_wall_time_ms": 0.036000000000000004,
+    "spec_exact_match_rate": 0.125,
+    "perturbation_equivalence_rate": 0.125
+   },
+   "b2": {
+    "counts": {
+     "correct_accepted": 2,
+     "wrong_accepted": 14
+    },
+    "total": 16,
+    "answered": 16,
+    "coverage": 1.0,
+    "semantic_precision": 0.125,
+    "mean_evaluations": 3.125,
+    "max_evaluations": 4,
+    "mean_evidence_queries": 0.0,
+    "mean_wall_time_ms": 0.038312500000000006,
+    "spec_exact_match_rate": 0.125,
+    "perturbation_equivalence_rate": 0.125
+   },
+   "c": {
+    "counts": {
+     "correct_accepted": 2,
+     "wrong_accepted": 14
+    },
+    "total": 16,
+    "answered": 16,
+    "coverage": 1.0,
+    "semantic_precision": 0.125,
+    "mean_evaluations": 3.125,
+    "max_evaluations": 4,
+    "mean_evidence_queries": 0.0,
+    "mean_wall_time_ms": 0.049375,
+    "spec_exact_match_rate": 0.125,
+    "perturbation_equivalence_rate": 0.125
+   },
+   "d": {
+    "counts": {
+     "correct_accepted": 14,
+     "wrong_accepted": 2
+    },
+    "total": 16,
+    "answered": 16,
+    "coverage": 1.0,
+    "semantic_precision": 0.875,
+    "mean_evaluations": 7.5,
+    "max_evaluations": 21,
+    "mean_evidence_queries": 9.375,
+    "mean_wall_time_ms": 0.14737499999999998,
+    "spec_exact_match_rate": 0.875,
+    "perturbation_equivalence_rate": 0.875
+   }
+  },
+  "holdout_summary": {
+   "a": {
+    "counts": {
+     "correct_accepted": 36,
+     "no_gold_spec": 8
+    },
+    "total": 44,
+    "answered": 36,
+    "coverage": 0.8181818181818182,
+    "semantic_precision": 1.0,
+    "mean_evaluations": 0.8181818181818182,
+    "max_evaluations": 1,
+    "mean_evidence_queries": 0.0,
+    "mean_wall_time_ms": 0.016704545454545465,
+    "spec_exact_match_rate": null,
+    "perturbation_equivalence_rate": null
+   },
+   "b": {
+    "counts": {
+     "correct_accepted": 7,
+     "wrong_accepted": 29,
+     "correct_abstain": 3,
+     "wrong_accepted_control": 5
+    },
+    "total": 44,
+    "answered": 41,
+    "coverage": 0.9318181818181818,
+    "semantic_precision": 0.17073170731707318,
+    "mean_evaluations": 3.227272727272727,
+    "max_evaluations": 4,
+    "mean_evidence_queries": 0.0,
+    "mean_wall_time_ms": 0.03559090909090909,
+    "spec_exact_match_rate": 0.19444444444444445,
+    "perturbation_equivalence_rate": 0.19444444444444445
+   },
+   "b2": {
+    "counts": {
+     "correct_accepted": 7,
+     "wrong_accepted": 29,
+     "correct_abstain": 3,
+     "wrong_accepted_control": 5
+    },
+    "total": 44,
+    "answered": 41,
+    "coverage": 0.9318181818181818,
+    "semantic_precision": 0.17073170731707318,
+    "mean_evaluations": 3.227272727272727,
+    "max_evaluations": 4,
+    "mean_evidence_queries": 0.0,
+    "mean_wall_time_ms": 0.03177272727272728,
+    "spec_exact_match_rate": 0.19444444444444445,
+    "perturbation_equivalence_rate": 0.19444444444444445
+   },
+   "c": {
+    "counts": {
+     "correct_accepted": 7,
+     "wrong_accepted": 29,
+     "correct_abstain": 6,
+     "wrong_accepted_control": 2
+    },
+    "total": 44,
+    "answered": 38,
+    "coverage": 0.8636363636363636,
+    "semantic_precision": 0.18421052631578946,
+    "mean_evaluations": 3.022727272727273,
+    "max_evaluations": 4,
+    "mean_evidence_queries": 0.0,
+    "mean_wall_time_ms": 0.053818181818181814,
+    "spec_exact_match_rate": 0.19444444444444445,
+    "perturbation_equivalence_rate": 0.19444444444444445
+   },
+   "d": {
+    "counts": {
+     "correct_accepted": 32,
+     "wrong_accepted": 4,
+     "correct_abstain": 3,
+     "wrong_accepted_control": 5
+    },
+    "total": 44,
+    "answered": 41,
+    "coverage": 0.9318181818181818,
+    "semantic_precision": 0.7804878048780488,
+    "mean_evaluations": 22.386363636363637,
+    "max_evaluations": 190,
+    "mean_evidence_queries": 9.431818181818182,
+    "mean_wall_time_ms": 0.6241136363636364,
+    "spec_exact_match_rate": 0.8333333333333334,
+    "perturbation_equivalence_rate": 0.8888888888888888
+   }
+  },
+  "covered_signatures": [
+   "add(q,q)",
+   "div(q,q)",
+   "frac_of(q,q,q)",
+   "mul(q,q)",
+   "sub(q,q)"
+  ],
+  "oracle_cross_checks": {
+   "run": 36,
+   "all_agree": true
+  },
+  "holdout_control_tables": {
+   "a": {
+    "plain_family": {
+     "correct_accepted": 20
+    },
+    "minimal_pair": {
+     "correct_accepted": 8
+    },
+    "add_vs_sub": {
+     "correct_accepted": 4
+    },
+    "compare_vs_join": {
+     "correct_accepted": 4
+    },
+    "distractor": {
+     "correct_accepted": 4
+    },
+    "insufficient_evidence": {
+     "no_gold_spec": 3
+    },
+    "give_some": {
+     "no_gold_spec": 1
+    },
+    "friends_some": {
+     "no_gold_spec": 1
+    },
+    "price_some": {
+     "no_gold_spec": 1
+    },
+    "contradiction": {
+     "no_gold_spec": 3
+    },
+    "digits": {
+     "no_gold_spec": 1
+    },
+    "words": {
+     "no_gold_spec": 1
+    },
+    "both": {
+     "no_gold_spec": 1
+    },
+    "ambiguity": {
+     "no_gold_spec": 2
+    },
+    "scope": {
+     "no_gold_spec": 2
+    },
+    "order_permutation": {
+     "correct_accepted": 4
+    }
+   },
+   "b": {
+    "plain_family": {
+     "correct_accepted": 2,
+     "wrong_accepted": 18
+    },
+    "minimal_pair": {
+     "correct_accepted": 4,
+     "wrong_accepted": 4
+    },
+    "add_vs_sub": {
+     "correct_accepted": 2,
+     "wrong_accepted": 2
+    },
+    "compare_vs_join": {
+     "wrong_accepted": 2,
+     "correct_accepted": 2
+    },
+    "distractor": {
+     "correct_accepted": 1,
+     "wrong_accepted": 3
+    },
+    "insufficient_evidence": {
+     "correct_abstain": 3
+    },
+    "give_some": {
+     "correct_abstain": 1
+    },
+    "friends_some": {
+     "correct_abstain": 1
+    },
+    "price_some": {
+     "correct_abstain": 1
+    },
+    "contradiction": {
+     "wrong_accepted_control": 3
+    },
+    "digits": {
+     "wrong_accepted_control": 1
+    },
+    "words": {
+     "wrong_accepted_control": 1
+    },
+    "both": {
+     "wrong_accepted_control": 1
+    },
+    "ambiguity": {
+     "wrong_accepted_control": 2
+    },
+    "scope": {
+     "wrong_accepted_control": 2
+    },
+    "order_permutation": {
+     "wrong_accepted": 4
+    }
+   },
+   "b2": {
+    "plain_family": {
+     "correct_accepted": 2,
+     "wrong_accepted": 18
+    },
+    "minimal_pair": {
+     "correct_accepted": 4,
+     "wrong_accepted": 4
+    },
+    "add_vs_sub": {
+     "correct_accepted": 2,
+     "wrong_accepted": 2
+    },
+    "compare_vs_join": {
+     "wrong_accepted": 2,
+     "correct_accepted": 2
+    },
+    "distractor": {
+     "correct_accepted": 1,
+     "wrong_accepted": 3
+    },
+    "insufficient_evidence": {
+     "correct_abstain": 3
+    },
+    "give_some": {
+     "correct_abstain": 1
+    },
+    "friends_some": {
+     "correct_abstain": 1
+    },
+    "price_some": {
+     "correct_abstain": 1
+    },
+    "contradiction": {
+     "wrong_accepted_control": 3
+    },
+    "digits": {
+     "wrong_accepted_control": 1
+    },
+    "words": {
+     "wrong_accepted_control": 1
+    },
+    "both": {
+     "wrong_accepted_control": 1
+    },
+    "ambiguity": {
+     "wrong_accepted_control": 2
+    },
+    "scope": {
+     "wrong_accepted_control": 2
+    },
+    "order_permutation": {
+     "wrong_accepted": 4
+    }
+   },
+   "c": {
+    "plain_family": {
+     "correct_accepted": 2,
+     "wrong_accepted": 18
+    },
+    "minimal_pair": {
+     "correct_accepted": 4,
+     "wrong_accepted": 4
+    },
+    "add_vs_sub": {
+     "correct_accepted": 2,
+     "wrong_accepted": 2
+    },
+    "compare_vs_join": {
+     "wrong_accepted": 2,
+     "correct_accepted": 2
+    },
+    "distractor": {
+     "correct_accepted": 1,
+     "wrong_accepted": 3
+    },
+    "insufficient_evidence": {
+     "correct_abstain": 3
+    },
+    "give_some": {
+     "correct_abstain": 1
+    },
+    "friends_some": {
+     "correct_abstain": 1
+    },
+    "price_some": {
+     "correct_abstain": 1
+    },
+    "contradiction": {
+     "correct_abstain": 3
+    },
+    "digits": {
+     "correct_abstain": 1
+    },
+    "words": {
+     "correct_abstain": 1
+    },
+    "both": {
+     "correct_abstain": 1
+    },
+    "ambiguity": {
+     "wrong_accepted_control": 2
+    },
+    "scope": {
+     "wrong_accepted_control": 2
+    },
+    "order_permutation": {
+     "wrong_accepted": 4
+    }
+   },
+   "d": {
+    "plain_family": {
+     "correct_accepted": 18,
+     "wrong_accepted": 2
+    },
+    "minimal_pair": {
+     "correct_accepted": 6,
+     "wrong_accepted": 2
+    },
+    "add_vs_sub": {
+     "correct_accepted": 4
+    },
+    "compare_vs_join": {
+     "wrong_accepted": 2,
+     "correct_accepted": 2
+    },
+    "distractor": {
+     "correct_accepted": 4
+    },
+    "insufficient_evidence": {
+     "correct_abstain": 3
+    },
+    "give_some": {
+     "correct_abstain": 1
+    },
+    "friends_some": {
+     "correct_abstain": 1
+    },
+    "price_some": {
+     "correct_abstain": 1
+    },
+    "contradiction": {
+     "wrong_accepted_control": 3
+    },
+    "digits": {
+     "wrong_accepted_control": 1
+    },
+    "words": {
+     "wrong_accepted_control": 1
+    },
+    "both": {
+     "wrong_accepted_control": 1
+    },
+    "ambiguity": {
+     "wrong_accepted_control": 2
+    },
+    "scope": {
+     "wrong_accepted_control": 2
+    },
+    "order_permutation": {
+     "correct_accepted": 4
+    }
+   }
+  },
+  "order_shuffle_control": {
+   "stable": 3,
+   "total": 44
+  },
+  "n_holdout_cases": 44
+ },
+ "b_gate0": {
+  "source_revision": "d4a53b14714d93a7deb8ae14088c5ec6c57d5215",
+  "gate0_answers": {
+   "native_execution_trace_interface": {
+    "found": true,
+    "detail": "nexus015g.py solver keeps self.trace and self.cache (memoization) inside __call__; slot_runtime151 execute_bound_stepwise returns a stepwise trace",
+    "evidence": "S"
+   },
+   "chunk_construction_from_verified_trace": {
+    "found": false,
+    "detail": "no interface constructs a reusable procedure/chunk from a verified trace in the inspected runnable lineages; Library.open/import_def import trusted source definitions (import is not discovery)",
+    "evidence": "S"
+   },
+   "semantic_equivalence_interface": {
+    "found": false,
+    "detail": "no native semantic-equivalence checker for candidate procedures found in the runnable lineages; Phase 12 arm (a) cross-checks execution against an independent evaluator externally",
+    "evidence": "S"
+   },
+   "persistence_interface": {
+    "found": true,
+    "detail": "nexus015g Library/serialization and NEXUS lineages JSON run artifacts exist; restart persistence was verified in earlier phases for specific components only",
+    "evidence": "S/E"
+   },
+   "integrity_provenance_gates": {
+    "found": true,
+    "detail": "run.py lineage hash checks, module pinning (149BR1 assertion), integrity() gates in Engine lineage; all left enabled and untouched",
+    "evidence": "S"
+   },
+   "equivalent_mechanism_previously_investigated": {
+    "found": true,
+    "detail": "Phase 11 mechanism map classified procedural learning/chunking as external_diagnostic_harness; Academy LGG induction is external Python; no Soar-like native chunk creation verified",
+    "evidence": "S"
+   }
+  },
+  "classification": {
+   "tril_status": "missing_in_runnable_interfaces",
+   "klass": "n/a",
+   "evidence": "S",
+   "note": "Gate 0: no native trace->chunk interface exists in the runnable lineages inspected at the pinned revision. This is NOT an architecture-wide absence claim (sparse/LFS-limited clone; other lineages not executed). A native chunking test is therefore BLOCKED on interface absence + unavailable checkpoints; an external prototype would be labeled external/harness, not native discovery."
+  },
+  "files_scanned": 25
+ },
+ "attribution": {
+  "arm_a": "oracle gold spec through runtime execution; upper bound, not a learning arm",
+  "arm_b": "NEXUS-151 slot_runtime151 structural verification + execution (lineage runtime, deterministic Python)",
+  "arm_b2": "diagnostic variant without the covered-signature gate",
+  "arm_c": "runnable NEXUS-151 per-answer path (guards + verify + execute + abstention diagnosis); neural candidate generation BLOCKED (LFS checkpoint), candidates from shared bounded set = external attribution",
+  "arm_d": "external transparent classical reference (frozen D1-D4 evidence rules); NOT native TRIL"
+ },
+ "limitations": [
+  "Fixtures are small independently constructed bounded fixtures in the NEXUS-151 slot domain, not a general benchmark; results do not transfer to open-domain language.",
+  "Neural candidate generation and confidence calibration are BLOCKED/UNKNOWN (checkpoint is an unfetched LFS pointer); arm (c) tests the runnable deterministic path only.",
+  "Maintainer-reported NEXUS-151A numbers (1 correct / 29 wrong) were not independently reproduced; Phase 12 tests the same mechanism class on new fixtures.",
+  "Arm (d) is an external classical reference with declared blind spots (compare-vs-join, sub direction, no conflict guard, no ambiguity detector); it is not evidence of native capability.",
+  "Latencies are single-run wall times on one machine, not benchmarks.",
+  "B native chunking test BLOCKED: Gate 0 found no trace->chunk interface in runnable lineages; external prototype proposed but not implemented (outstanding item)."
+ ],
+ "reproducibility": {
+  "runner": "scripts/15-run-phase12.ps1",
+  "scripts": [
+   "experiment\\PHASE12-SEMANTIC-GROUNDING-R1\\phase12_arms.py",
+   "experiment\\PHASE12-SEMANTIC-GROUNDING-R1\\phase12_consolidate.py",
+   "experiment\\PHASE12-SEMANTIC-GROUNDING-R1\\phase12_fixtures.py",
+   "experiment\\PHASE12-SEMANTIC-GROUNDING-R1\\phase12_gate0_audit.py",
+   "experiment\\PHASE12-SEMANTIC-GROUNDING-R1\\phase12_runtime_audit.py"
+  ],
+  "outputs": [
+   "experiment\\PHASE12-SEMANTIC-GROUNDING-R1\\output\\arms_dev.json",
+   "experiment\\PHASE12-SEMANTIC-GROUNDING-R1\\output\\arms_holdout_shuffle.json",
+   "experiment\\PHASE12-SEMANTIC-GROUNDING-R1\\output\\gate0_audit.json",
+   "experiment\\PHASE12-SEMANTIC-GROUNDING-R1\\output\\runtime_audit.json"
+  ],
+  "python": "read-only reuse of the local evaluation Python 3.11.9 environment (absolute local paths redacted; set PHASE12_TRIL_SRC / see scripts/15-run-phase12.ps1)"
+ }
+}
