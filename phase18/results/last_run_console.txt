@@ -1,0 +1,46 @@
+PHASE18-R1R1-EVALUATOR-CONFORMANCE - evaluator-side R1R1 candidate conformance tests
+Scope: pinned upstream 5334647c schemas/fixtures (read-only) + PUBLIC NON-COGNITIVE
+stub subprocess. Joint approval PENDING; provisional lifecycle policies UNAPPROVED.
+No native implementation/inference/training; native tests NOT_RUN.
+
+conformance PASS      conformance.pinned_files_match_sha256_manifest       0.015s 
+conformance PASS      conformance.schemas_meta_valid_and_refs_resolve      0.118s 
+conformance PASS      conformance.upstream_63_public_fixtures_behave_as_labeled 0.058s 
+conformance PASS      conformance.evaluator_negative_controls_rejected     0.010s 
+conformance PASS      conformance.cross_profile_no_silent_conversion       0.023s 
+repeat   PASS      repeat.phase16_results_manifest_still_valid          0.001s 
+repeat   PASS      repeat.phase16_suite_rerun_reproduces_35_0_1         6.394s 
+protocol PASS      protocol_r1r1.full_op_sequence_strict_correlation    0.177s 
+protocol PASS      protocol_r1r1.identical_retry_never_reexecutes       0.190s 
+protocol PASS      protocol_r1r1.event_retry_new_request_id_returns_cached_response 0.153s 
+protocol PASS      protocol_r1r1.conflicting_duplicate_event_fails_closed 0.169s 
+protocol PASS      protocol_r1r1.request_and_event_id_namespaces_separate 0.167s 
+protocol PASS      protocol_r1r1.outcome_distinctions_kept_apart        0.158s 
+protocol PASS      protocol_r1r1.transport_errors_separate_from_outcomes 1.999s 
+protocol PASS      protocol_r1r1.local_schema_rejection_before_send     0.063s 
+protocol PASS      protocol_r1r1.profile_selection_fail_closed          0.005s 
+protocol PASS      protocol_r1r1.ledger_stable_unique_hashes            0.194s 
+native   NOT_RUN   native.learner_integration_tests                     0.000s NOT_RUN: maintainer explicitly requires JOINT APPROVAL before any native implementation; not yet granted. No native TRIL
+lifecycle PASS      lifecycle_r1r1.state_identity_and_namespace_consistency 0.143s 
+lifecycle PASS      lifecycle_r1r1.wrong_core_hash_rejected              0.144s 
+lifecycle PASS      lifecycle_r1r1.frozen_manifest_vs_mutable_state_hash 0.138s 
+lifecycle PASS      lifecycle_r1r1.save_files_independently_hashed_and_cold_reload_new_process 0.317s 
+lifecycle PASS      lifecycle_r1r1.tampered_snapshot_fails_closed_on_reload 0.186s 
+lifecycle PASS      lifecycle_r1r1.other_learner_identity_rejected_on_reload 0.178s 
+lifecycle PASS      lifecycle_r1r1.evidence_accounting_reconciled_no_undeclared_ids 0.173s 
+lifecycle PASS      lifecycle_r1r1.feedback_targets_prior_learner_commitments 0.171s 
+lifecycle PASS      lifecycle_r1r1.exam_query_readonly_no_state_mutation 0.189s 
+custody  PASS      custody_r1r1.gold_canary_never_crosses_process_boundary 0.154s 
+custody  PASS      custody_r1r1.exam_files_untouched_by_run             0.172s 
+lifecycle PASS      lifecycle_r1r1.cross_session_isolation_same_process  0.158s 
+scorer   PASS      scorer.valid_correction_revision_credited            0.000s 
+scorer   PASS      scorer.justified_retention_credited                  0.000s 
+scorer   PASS      scorer.incorrect_feedback_blind_acceptance_flagged   0.000s 
+scorer   PASS      scorer.ambiguous_or_insufficient_evidence_abstention_credited 0.000s 
+scorer   PASS      scorer.withheld_evidence_citation_defect_flagged     0.000s 
+scorer   PASS      scorer.stubbornness_flagged                          0.000s 
+scorer   PASS      scorer.session_aggregation_explicit_denominators     0.000s 
+scorer   PASS      scorer.negative_controls_oracle_silent_and_shuffled_evidence 0.000s 
+
+TOTAL: 37 pass, 0 fail, 1 not_run of 38
+results: results\results.json

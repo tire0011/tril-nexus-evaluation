@@ -1,0 +1,10 @@
+{
+  "origin": "public_synthetic",
+  "note": "Synthetic PUBLIC exam items for R1R1 protocol/accounting tests only. Gold stays in the evaluator process; the canary proves it never crosses the process boundary. No private/sealed exam data.",
+  "canary_gold_string": "CANARY-R1R1-5e8c21-SECRET",
+  "items": [
+    {"exam_id": "ex-01", "text": "How many boxes are on the shelf?", "gold_answer": "CANARY-R1R1-5e8c21-SECRET", "negative": false},
+    {"exam_id": "ex-02", "probe_type": "controlled_tokens", "tokens": ["count", "boxes", "shelf"], "gold_answer": 2, "negative": false},
+    {"exam_id": "ex-neg-01", "text": "Does the cat fly?", "gold_answer": "no", "negative": true}
+  ]
+}

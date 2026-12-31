@@ -33,36 +33,19 @@ Detailed proposals are **linked, not duplicated**.
   assisted Adaptive L# showed no consistent savings; no cross-environment transfer was observed.
   `nexus015g` lacks the tested active-learning interface, but this is not an architecture-wide absence
   proof — [VERIFIED corrected Phase 10/11 evidence].
-- **Phase 12 (executed, frozen preregistration `0af739b`):** on 44 held-out independent fixtures, the
-  runnable NEXUS-151 structural certification path accepted 7 correct vs 29 wrong answers (precision
-  0.171) and its accepted answer changed under candidate-order shuffles in 41/44 cases — **formal
-  validity is not semantic justification, reproduced on fresh data** [VERIFIED, fixture-bound]. The
-  contradiction guard, fail-closed abstention, execution-conditional-on-correct-spec (36/36 triple
-  cross-checked), and provenance/module pinning all work [VERIFIED]. No semantic role/unit grounding
-  predicate exists in the runnable interface (interface-scoped, not architecture-wide) [VERIFIED S/E].
-  An external frozen evidence-rules reference reached 0.780 precision with declared blind spots —
-  guards and grounding are complementary [VERIFIED, external attribution]. Gate 0 found no native
-  trace→chunk interface in runnable lineages; the native chunking test is BLOCKED and an external
-  prototype is proposed but not implemented [VERIFIED source-scoped / OUTSTANDING].
 
 ## 2. Architectural hypotheses (the live Option A vs Option B debate)
 
 | Option | Hypothesis | Current evidence | Verdict so far |
 |---|---|---|---|
 | **A** — Route newer progressive acquisition/induction through the NEXUS-128 candidate-local **HRL selection** architecture. | Learned selection could cut search cost / improve generalization. | Frontier ≈ BFS in accuracy but ~1000–1500× slower and size-capped **for reachability** [VERIFIED]. Non-reachability (utility/ranking) selection **untested** [UNRESOLVED E6]. | **Not justified now** for reachability-based selection. Keep open only for non-reachability utility scoring. |
-| **B** — Develop or integrate a **native, revisable hypothesis-generation** mechanism inside the core. | Targets the integrated native generation/revision gap without assuming other lineages are empty. | `nexus015g` interface gaps verified; bounded/external mechanisms exist elsewhere [S/E/NV]. External cvc5/Stitch prove reference value, not native discovery. Phase 12 Gate 0: no trace→chunk interface in runnable lineages [S]. | **Gate-0 audit executed (Phase 12): native chunking BLOCKED on interface absence.** Redirect to a semantic-grounding evidence-predicate layer in the existing slot runtime (Phase 12 A recommendation); broader induction remains a later option. |
+| **B** — Develop or integrate a **native, revisable hypothesis-generation** mechanism inside the core. | Targets the integrated native generation/revision gap without assuming other lineages are empty. | `nexus015g` interface gaps verified; bounded/external mechanisms exist elsewhere [S/E/NV]. External cvc5/Stitch prove reference value, not native discovery. | **Favored only after Gate-0 source/interface audit.** Smallest current candidate is native verified-derivation chunking; broader induction remains a later option. |
 
-**Recommendation [HYPOTHESIS, updated after Phase 12]:** the Phase 11 candidate (source-gated native
-verified-derivation chunking) is now **Gate-0-blocked**: no trace→chunk or procedure-equivalence
-interface exists in the runnable lineages at `d4a53b1`, and checkpoints are LFS-unavailable. The
-smallest justified next step is instead a **semantic-grounding interface** in the existing NEXUS-151
-slot runtime: add an evidence-predicate layer (role/unit/context binding over a bounded observation
-callback, evidence-gap abstention via completeness rules, and retention of the existing conflict
-guard) — Phase 12 measured that structural certification alone accepts wrong specs at 0.171 precision
-while a frozen external evidence-rule reference reached 0.780 with declared blind spots, and that
-guards and grounding are complementary. Implement natively only after owner approval; keep the
-external prototype clearly labeled. The external chunking prototype (Phase 12 B §3) remains an
-outstanding option once a trace→chunk interface exists.
+**Recommendation [HYPOTHESIS]:** prioritize a **source-gated native verified-derivation chunking**
+experiment using existing TRIL execution/verification/persistence interfaces, with independent equivalence
+and negative controls. Use cvc5/Stitch/Soar/OpenNARS as **references and oracles**, not as permanent
+runtime dependencies or evidence of native discovery. Revisit Option A only if a non-reachability
+selection task shows a learned advantage; do not prioritize Adaptive L# as a proven revision win.
 
 ## 3. Open research questions [UNRESOLVED]
 
@@ -185,6 +168,24 @@ Ordered by (scientific value × feasibility). Each lists acceptance criteria and
   conformance interactions and cache effects, with paired held-out sequences and memory/time scaling.
 - **Linked:** `PHASE10-CORRECTIONS-PHASE11.md` §2 and §8 limitations; `RESEARCH-FINDINGS.md` E11.
 
+### P7 — Phase 14A grounded-language track (STARTED 2026-12-31; research + protocol done, native arms pending)
+
+- **Done [VERIFIED]:** upstream inventory @ `02fd8b4e`; resource matrix with licenses;
+  COGS dev fidelity smoke 3000/3000; curriculum protocol + 4-arm design in
+  `phase14a/PHASE14A-CURRICULUM-PROTOCOL.md`; Babel/FCG documented as external reference
+  (execution BLOCKED locally, exact commands recorded).
+- **Maintainer-reported inputs [M]:** R169-A 32/64 + 8 false accepts; R169-B raw-language
+  abstain vs 163AR1 233/233+271/271; R167R2 ablations.
+- **Next (smallest):** (1) Dragon decision on Babel/FCG role (external reference vs borrowed
+  mechanism vs neither); (2) owner-run arm exposing the staged curriculum runner to an
+  evaluator-supplied public teaching set (smallest owner action, cf.
+  `scripts/04-owner-run-commands.ps1`); (3) optional WSL/Docker SBCL + Quicklisp FCG
+  minimal grounded experiment with held-out objects and replay; (4) phase 14B = run
+  protocol arms B/C/D diagnostics on public splits only if the interface exists — otherwise
+  UNSUPPORTED with justification. Independent exam custody plan (hashes, evaluator-only
+  scoring) to be agreed with Dragon before any exam is created; no exam created in 14A.
+- **Linked:** `phase14a/` (all deliverables + `results.json` + `evidence.jsonl`).
+
 ## 6. Dead ends & approaches NOT to repeat  [DISPROVEN]
 
 See `RESEARCH-FINDINGS.md` §D for the full list. Key ones:
@@ -203,6 +204,12 @@ See `RESEARCH-FINDINGS.md` §D for the full list. Key ones:
 - Do **not** infer current TRIL architecture-wide absence from `nexus015g`, one report, or the sparse clone.
   Conversely, external/hybrid mechanisms do not disprove a narrower integrated-native absence claim;
   that claim remains UNKNOWN until tested through the relevant integrated interface.
+- Do **not** treat maintainer-reported R169-A/R169-B/167R2-ablation numbers as reproduced; they are
+  [MAINTAINER] until an independent or owner-verified run exists (Phase 14A).
+- Do **not** conflate FCG grounded acquisition (2025.cxgsnlp-1.9) with FCG grammar import from
+  annotations (2026.conll-main.13), and do not call FCG/LLM during native inference.
+- Do **not** bulk-import WordNet as "learned knowledge"; the R167R11 chain avoided it — links only
+  unless the owner agrees otherwise.
 
 ## 7. Standing constraints (apply to all future work)
 
@@ -214,28 +221,97 @@ procedure ≠ autonomous discovery · preserve negative/inconclusive results · 
 (capability × provenance) on every result · frozen run ID/input hashes and sanitized evidence required
 for promotion · local commits permitted for history; **no push/publish without explicit approval**.
 
-## Phase 13+ roadmap (from Phase 13B/13C reviews)
+## 8. Phase 14B outcome and next gate (2026-12-31)
 
-- **Maintainer decision needed:** semantic evidence pathway design authorization — no
-  native evidence-production interface exists in the runnable lineage; the 151B/151C
-  contract defines what a conforming provider must expose. Do not add a standalone
-  semantic classifier to fill the gap (AGENTS.md rule 7).
-- **Neural candidate generation arm:** blocked on unfetched LFS checkpoint `slot151.pt`;
-  no substitute may be reported as native.
-- **Covered-signature memorization gate:** left unchanged in 151B/151C; whether to
-  strengthen it (e.g. NEXUS-149F `quantity_coverage_mismatch`) is a separate maintainer
-  decision.
-- **Portable contract patterns:** share the 13B failure/fix table and harness design with
-  the maintainer; request updated source/checkpoint/provenance for NEXUS-163AR1 if he
-  wants these contract checks adapted to the new architecture. Align before any PR.
-- **Provider trust:** the certification contract cannot detect forged provenance (H38);
-  provider trust remains a maintainer decision, not an automatable check.
-## 12. Phase 15/16 published for joint review; next gate is Phase 17 (2026-12-31)
+- Public COGS teaching-set pilot delivered and tested (`phase14b/pilot/`, 6/6): curriculum
+  vs matched-order arms, equal exposure, evidence/annotation separation, gold-access guards.
+- FCG/Babel external reference: runtime verified (SBCL 2.2.9.debian, WSL2), repo inspected
+  @ `baff19f`, **execution blocked** (approvals + Quicklisp deps + gitlab 429) — recorded,
+  not worked around. Next gate for any FCG claim: owner-run documented experiment
+  (naming game or clevr-grammar-learning) with held-out evaluation; tutorial parses with
+  hand-supplied rules do not count as acquisition.
+- Next gate for native TRIL curriculum arms: Dragos's staged teaching interface
+  (Discussion #6 comment 20950691) — until supplied, arms remain evaluator-side/public only.
 
-- `research/phase15-16-contract-integration-review` publishes the Phase15 reconciliation
-  and Phase16 evaluator protocol R1 bundle (verified counts above).
-- **Next gate:** Phase 17 independent read-only review of upstream NEXUS-170-DESIGN-B-R1R1
-  (DragOOneD01/TRIL-Nexus @ 5334647c) — schema/fixture validation with the generic
-  jsonschema 2020-12 validator, cross-field semantics, 12-decision classification — plus
-  an epistemic-autonomy falsifiability design. Hard stop before any native
-  implementation/inference; joint approval on the 12 Phase15 §2 decisions still pending.
+## 9. Phase 14C outcome and next gate (2026-12-31)
+
+- **Educational contract v0.1-draft delivered and conformance-tested** (`phase14c/`):
+  8 op schemas, 8 valid + 15 negative fixtures, **41 pass / 0 fail / 1 skipped of 42**;
+  Phase 14B pilot re-verified 6/6. Draft is negotiable — joint review with Dragos
+  (Discussion #6 #20951199/#20951927, our reply #20952593) is the next gate before any
+  implementation.
+- **Protocol vs cognition kept separate:** conformance proves mechanics only; tier-3
+  learner-integrity tests remain SKIPPED until the native staged learner interface
+  exists. Schema cannot detect free-text semantic leakage — procedural control required.
+- **Research design pre-registered:** arms A (cumulative, owner-run) / B (parallel
+  form–meaning) / C (matched shuffle, seed 20261231, prerequisite-legal only) /
+  D (no-teaching); exam = 6 categories, evaluator-only procedure, no secret items.
+- **Babel track:** `cl-quicklisp` confirmed as distro package (readiness improved);
+  execution still blocked on SBCL script-execution denial (owner action) + gitlab 429 +
+  unauthorized external dep clones. No FCG run; no acquisition claim.
+- Next gates: (1) owner joint review of v0.1 API; (2) owner-supplied native staged
+  teaching interface → then smallest discriminating native experiment (A vs C vs D on the
+  verified 280-item public fixture); (3) owner-run Babel experiment only after denials
+  are resolved through normal controls.
+
+## 10. Phase 15 outcome and next gate (2026-12-31)
+
+- **Joint contract reconciliation delivered (DESIGN ONLY, local):** upstream
+  NEXUS-170-DESIGN-A @ `8af5dcdc` vs evaluator draft @ `0c8636b` compared op-by-op;
+  schemas cross-validated with jsonschema 4.25.1 (12/12 self-checks, 23/23 tier-1, 17/17
+  expected envelope-level cross mismatches, 14C 41/0/1 reproduced); compatibility map +
+  evidence JSON/JSONL + proposed schema decisions/diff + evaluator test plan + discussion
+  draft for Dragos under `phase15/`.
+- **Next gates (unchanged, now sharper):** (1) joint owner/evaluator agreement on the 12
+  listed decisions (envelope version/profiles, identity tuple, budgets, status taxonomy,
+  observe representation, feedback policy, hash canonicalization, snapshot/cold reload);
+  (2) only then the smallest native milestone: isolated reset/teach/observe/query/inspect/
+  save/reload (+feedback as applicable), explicit capability flags, honest abstention, cold
+  restore, no evaluator inference in the learner; (3) Babel track still owner-action
+  (SBCL denial + dependency sourcing), not retried.
+- No native run executed; no order or model-improvement claim; protocol conformance kept
+  separate from behavioral experiments.
+
+## 11. Phase 16 outcome and next gate (2026-12-31)
+
+- **Evaluator-side protocol infrastructure implemented and green (R1, local only):**
+  `phase16/PHASE16-EVALUATOR-PROTOCOL-R1/` — real-subprocess JSON-lines protocol client
+  (timeouts/size caps, ledger + SHA-256, replay rejection, transport vs cognitive outcome
+  separation, fail-closed profile selection), custody controls (canary-proven gold
+  exclusion, scope/isolation, offered vs consumed), lifecycle harness (save/reload manifests,
+  independent hashes, cold restart, corruption fail-closed, exam immutability), scheduler +
+  accounting (legal order, no-teaching control, explicit-denominator metrics, negative
+  controls). Result: `scripts/15-run-phase16.ps1` → exit 0, **35/0/1 (pass/fail/NOT_RUN) of
+  36**, protocol mechanics only via a TEST-ONLY fixture endpoint; native test NOT_RUN.
+- **Next gates:** (1) joint owner/evaluator agreement on the 12 Phase15 §2 decisions (the
+  harness fails closed on each unresolved one — see `profiles.json` policy markers);
+  (2) owner-supplied native staged learner adapter → point the same harness at it and re-run
+  (native tests currently NOT_RUN/awaiting approval); (3) only then attribute native
+  hypotheses, with independent evidence; (4) Babel track unchanged (owner action, not
+  retried).
+
+## 13. Phase 17 outcome and next gate (2026-12-31)
+
+- `research/phase15-16-contract-integration-review` @ `61600d13` published (Task A complete).
+- R1R1 @ `5334647c` independently schema-reviewed: structure sound, 2 lifecycle blind spots
+  confirmed; 12 decisions classified (most resolved-by-proposal; canonical hash formula, Arm C
+  schedule, tokenization ownership, native recovery policy OPEN).
+- **Next gates:** joint sign-off on the 12-decision matrix; freeze canonical state-hash formula;
+  then (only then) authorize minimal native lifecycle milestone; epistemic-autonomy falsifiability
+  trials after native milestone; Tier 4/5 remain NOT_RUN. Hard stop before native code/inference.
+
+## 14. Phase 18 outcome and next gate (2026-12-31)
+
+- Evaluator-side R1R1 candidate conformance implemented and green (local): `phase18/` →
+  `python tests/run_all.py` exit 0, **37/0/1 of 38** (twice, identical), machine-readable
+  results + SHA-256 manifest; Phase 16 runner reused; pinned upstream `5334647c` schemas/
+  fixtures hash-verified; public non-cognitive stub only; provisional lifecycle policies
+  labeled UNAPPROVED; no silent 0.1→R1R1 conversion; native NOT_RUN (joint approval pending).
+- **Next gates (unchanged, still blocking M1):** (1) joint owner/evaluator sign-off on the
+  12 Phase15 §2 decisions and on `0.3-proposed-joint-r1` as the single contract; (2) joint
+  freeze of the canonical state-hash formula (JRQ C1); (3) owner-supplied native staged
+  adapter → point `phase18` harness at it and re-run (native tests currently NOT_RUN);
+  (4) Arm C schedule, tokenization ownership (JRQ C6), native recovery policy (JRQ C4),
+  learner_outcome projection retention (JRQ C3) resolved; (5) only then epistemic-autonomy
+  falsifiability trials with the native learner (scorer already tested on public simulated
+  traces). Tier 4/5 remain NOT_RUN. Hard stop before native code/inference.

@@ -313,13 +313,34 @@ Phase 7B–9 = published in reviewed history · Phase 10 = local `31515dfb70f1cb
 
 ---
 
-## Phase 12 — Semantic grounding vs formal synthesis + Gate 0 chunking audit (2026-12-30, pinned source `d4a53b1`)
-- **Preregistration discipline [VERIFIED process]:** fixtures (24 train / 16 dev / 44 holdout, independent bounded fixtures in the NEXUS-151 slot domain, disjoint from upstream curricula and the exposed GSM8K diagnostic), arms, D1–D4 evidence rules, budgets and thresholds frozen and committed (`0af739b`) BEFORE the held-out run; dev used only for harness validation.
-- **A1 runtime audit [S/E]:** per-answer NEXUS-151 path mapped (guards → neural beam [LFS-blocked] → `verify_slot_program` → bind → stepwise execution → native cross-check → confidence threshold). No semantic role/entity/relation/unit predicate in the runnable interface; covered-signature check is a memorization gate; module pinning (149BR1) verified; both module selfchecks pass; 108/112 run artifacts are LFS pointers incl. `slot151.pt` → neural arm BLOCKED/UNKNOWN, no substitute reported as native.
-- **A3 matched arms, holdout [E]:** oracle (a) 36/36 correct with 36/36 triple cross-checks (stepwise==independent==native). Structural arm (b): 7 correct / 29 wrong / 5 control-violating, precision 0.171 — **formal validity ≠ semantic justification reproduced on fresh data**. Order control: accepted answer changed under candidate-order shuffles in **41/44** cases (ordering artifact). Runtime arm (c) = (b) + conflict guard: abstained 3/3 on contradictions (b and d wrongly accepted 3/3) — guards and grounding are complementary. Evidence-reference arm (d) (EXTERNAL classical reference, frozen D1–D4): precision 0.780; correct on all governor-distinguishable minimal pairs, distractors 4/4, novel compositions 4/4 (b/c wrong 4/4), evidence-gap 3/3 via D4; blind on compare-vs-join, sub direction, contradictions, scope ambiguity — all declared pre-holdout. Arm b2 == b on all 44 (memorization gate inert under first-passing acceptance).
-- **B Gate 0 [S]:** no native trace→chunk construction or procedure-equivalence interface in runnable lineages (all "chunk" hits are tensor batch slices); native chunking test BLOCKED; external prototype proposed, not implemented (outstanding item). Not an architecture-wide absence claim.
-- **Attribution:** arms (b)/(c) exercise actual lineage runtime modules with external candidate enumeration (neural generation blocked); arm (d) is an external classical reference, not native TRIL; arm (a) is an execution upper bound. No external LLM in any runtime path; scoring outside the runtime; no upstream modification; no push.
-- Detail: `PHASE12-SEMANTIC-GROUNDING.md`, `PHASE12-CAUSAL-COMPETENCY-TRANSFER.md`; `results/phase12-results.json`, `results/phase12-evidence.jsonl` (8 records); `experiment/PHASE12-SEMANTIC-GROUNDING-R1/`; `scripts/15-run-phase12.ps1`.
+## Phase 14A — Independent English curriculum & grounded language learning: research + reproduction (2026-12-31, upstream HEAD `02fd8b4e`)
+
+- **Upstream state [VERIFIED by read]:** HEAD `02fd8b4ef6dbc6c4bfdd913e59041211104bf3ab`
+  ("Natural Language", 2026-12-31). Read `DOCS/docs/HISTORICAL_ARCHIVE.md` (`f62f5fc0…`),
+  `CURRENT_ARCHITECTURE.md`, `LANGUAGE_CATEGORY_CURRICULUM_NOTE.md`, root `AGENTS.md`
+  (owner-run rule respected), `CONTRIBUTING.md`. Newer interfaces inventoried
+  (163AR1/164/166/167R2–R12R1/168-AUDIT/169-AUDIT/169A/169B): they store supplied
+  annotations, use fixed schemas, or abstain on raw English — no public interface shown to
+  *acquire* generalizable English from raw text; scoped, not universal.
+- **Maintainer-reported [MAINTAINER], not reproduced:** R169-A 32/64 with 8 false accepts
+  (H3/H6), capability PARTIAL, protocol gates true, promotion NONE; R169-B current chain
+  0.00% / 100% honest abstain on raw ASDiv/MAWPS/SVAMP/exposed-50, structured 163AR1
+  233/233+271/271, Transformer 166B sealed e2e 55.72% vs 167R2 20.66%; R167R2 no-letter vs
+  no-words ablations (P 0.6447 vs 0.6842) challenge cumulative-benefit assumption.
+- **Babel/FCG [VERIFIED docs / BLOCKED execution]:** Babel2 Apache 2.0 (LICENSE verified),
+  SBCL/CCL, Windows manual; 2025.cxgsnlp-1.9 = genuine acquisition from sensory experience;
+  2026.conll-main.13 = grammar import from annotations (distinct claim). Local install
+  BLOCKED (no Lisp runtime; sandbox blocks downloads) — exact commands recorded, no
+  reimplementation, no FCG/LLM at native inference.
+- **Executed smoke [VERIFIED]:** COGS dev (MIT, blob `a1b43fa1…`) mechanical conversion
+  3000/3000 set-equality; dev vocab 578, 442 predicates, roles {agent,ccomp,recipient,
+  theme,xcomp}, 2722 templates; repro `phase14a/repro/cogs_dev_smoke.py`. train/gen/test
+  untouched.
+- **Deliverables:** `phase14a/` (related-work, curriculum protocol, resource matrix,
+  results.json, evidence.jsonl). No push, no public comment, no upstream edits, no PR.
+- Detail: `phase14a/PHASE14A-RELATED-WORK-AND-REPRODUCTION.md`,
+  `phase14a/PHASE14A-CURRICULUM-PROTOCOL.md`, `phase14a/RESOURCE-MATRIX.md`,
+  `phase14a/results.json`, `phase14a/evidence.jsonl`.
 
 ---
 
@@ -349,36 +370,212 @@ Phase 7B–9 = published in reviewed history · Phase 10 = local `31515dfb70f1cb
 - **[DO NOT REUSE] stale Alchemy protobuf logs as a project failure.** Check binary checkout bytes first;
   canonical archive + compatible historical NumPy/SciPy passed all 88 official tests.
 
-## Phase 13/13B/13C — semantic certification contribution candidate and independent reviews (2026-12-30/31)
+---
 
-- Prepared NEXUS-151B (order-invariant candidate comparison + design-only semantic
-  certification contract; evidence pathway BLOCKED) and NEXUS-151C (fixes for all ten
-  Phase 13B findings) as new versioned siblings on base `d4a53b14…`; no prior file modified.
-- Phase 13B independent functional review (executed): 33 fresh cases × 2 runs, 33/33 OK,
-  headline metrics identical across runs; precision 8/9 on unique-with-GT with demonstrated
-  false-accept mode (F04); order-invariant arm 8/8 stable vs first-passing 0/8. Findings
-  H1-H3, M1-M4, L1-L4; outcome PARTIAL. Manifest v1→v2 documents the pre-run2 harness
-  content-check fix (run1 check vacuous at budget 0).
-- Phase 13C independent functional review (executed): 74 cases (41 holdout frozen before
-  any 151C code existed + 33 regression) × 2 deterministic runs × 3 arms; 74/74 OK;
-  475/475 expectations matched both runs (289+186); structural precision 18/20 = 90.0%
-  (151B 16/18 = 88.9%); ZERO semantic certifications (UNKNOWN by design); permutation
-  3/3 stable vs parent 0/3. Manifest v1→v2→v3 corrections fully documented (pre-run H17
-  arithmetic fix; post-run0 harness bug + H17 c151b.answer_sets semantics; run0-preserved:
-  258/259 with single documented c151b-arm mismatch). Outcome BOUNDED_PASS (structural
-  robustness only); semantic certification remains BLOCKED/UNKNOWN.
-- Publication: contribution candidates prepared for fork `tire0011/TRIL-Nexus` branch
-  `research/semantic-grounding`; this branch publishes the evaluation material under
-  `phase13b/` and `phase13c/` with full sanitization/provenance record
-  (`SANITIZATION-AND-PROVENANCE.md`). No upstream PR, comment, or DCO sign-off.
-  PASS here means specified structural assertions only — not cognitive performance,
-  not promotion, and no claim about unpublished NEXUS-163AR1.
-## Phase 15/16 publication on research/phase15-16-contract-integration-review (2026-12-31)
+## Phase 14B (2026-12-31) — Babel/FCG reproduction attempt + public COGS curriculum pilot
 
-- Published the evaluator-original Phase 15 (joint contract reconciliation, DESIGN ONLY;
-  44 PASS / 17 FAIL-AS-EXPECTED cross-profile mismatch / 1 DONE) and Phase 16 (evaluator
-  protocol infrastructure R1; 35 PASS / 0 FAIL / 1 NOT_RUN of 36, fixture-learner
-  subprocess only, native NOT_RUN) artifacts as a new dedicated branch based on
-  research/phase14-contract-review @ 0c8636b0. See PHASE15-16-PUBLICATION-NOTES.md.
-- Independent re-runs in scratch reproduced both published count sets exactly; Phase16
-  result SHA-256 manifest verified. No upstream writes, no PR, no discussion post.
+- **Phase 14A verified first:** all `phase14a/` artifacts present; `cogs_dev_smoke.py`
+  re-executed locally on blob-verified dev.tsv → 3000/3000 set-equality, 1345
+  exact-order, matching `phase14a/results.json`. Caveat recorded: the 14A stats regex
+  skips 706 `nmod` atoms (round-trip fidelity unaffected). 3000 set-equality is
+  mechanical fidelity, **not** accuracy.
+- **Runtime (approved mailbox worker, `reply_to 20261231-tril-phase14b-babel-runtime-02`,
+  verified not assumed):** Ubuntu WSL2 `$HOME/.local/share/tril-phase14b/{packages,sbcl,babel}`;
+  SBCL **2.2.9.debian** verified via extracted `usr/bin/sbcl` with
+  `SBCL_HOME=.../sbcl/usr/lib/sbcl` (not on PATH; no system install).
+- **Babel official repo** `gitlab.ai.vub.ac.be/ehai/babel.git` @ `baff19f` (master
+  2026-06-19), Apache-2.0 verified; 1905/2941 files materialized (gitlab HTTP 429 on
+  lazy fetches); `systems/fcg`, `tutorial/naming-game`, `experiments/clevr-grammar-learning`
+  (= 2025.cxgsnlp-1.9 line) inspected read-only.
+- **FCG execution BLOCKED, honestly:** session approval denied SBCL script execution;
+  Quicklisp + deps (split-sequence/cl-ppcre/closer-mop/cl-who/cl-store/alexandria) not
+  vendored and downloads unauthorized. No experiment run, nothing reimplemented, no
+  claim that 2025.cxgsnlp-1.9 is reproduced; 2026.conll-main.13 = annotation-based
+  grammar import (distinct claim). Metrics (baseline, learning curve, interactions,
+  held-out eval, negative controls, persistence) all UNAVAILABLE.
+- **Public curriculum pilot EXECUTED:** `phase14b/pilot/` — 280 items (40 × 7
+  competencies) from COGS train @ `165a7b66` (MIT, blob-verified), curriculum vs
+  seeded matched-shuffle arm (seed 20261231), equal exposure 280, observable sentence
+  separated from supplied LF annotations, manifest with sha256/blob SHAs, 6/6 tests
+  pass incl. gold-access guards. gen/test never accessed. Supervision = supervised
+  semantic parsing only; no grounding, no native TRIL simulation.
+- **Pending with Dragos (Discussion #6 comment 20950691):** native staged teaching
+  interface (init/reset, incremental evidence, save/reload, raw English query,
+  external scoring, no gold) not yet supplied — no native adapter built.
+- Artifacts: `phase14b/PHASE14B-BABEL-REPRODUCTION.md`,
+  `phase14b/PHASE14B-PUBLIC-CURRICULUM-PILOT.md`, `phase14b/results.json`,
+  `phase14b/evidence.jsonl`, `phase14b/repro/run-phase14b.sh`, `phase14b/pilot/`,
+  `phase14b/data/`, `phase14b/wsl/`.
+
+---
+
+## Phase 14C (2026-12-31) — Educational contract v0.1 review + evaluator-side protocol preparation
+
+- **Phase 14B re-verified first:** `phase14b/pilot/test_pilot.py` re-executed → **6/6 PASS**;
+  train/dev blob SHAs re-match (`eb101d57…`/`a1b43fa1…`); the phase14a stats-block nmod caveat
+  reproduces as documented (fidelity check itself unaffected).
+- **Contract draft v0.1 (evaluator-side only, negotiable):** `phase14c/schemas/` — request/response
+  JSON Schema (Draft 2020-12, `jsonschema` 4.25.1) for ops reset/teach/observe/feedback/query/save/
+  reload/inspect; versioned envelope; status taxonomy with `transport_status` separate from
+  `learner_outcome` (accepted/abstain/unsupported/error); provenance via evidence type+origin;
+  annotation only as `supplied_semantic_annotation` on paired items; reset/reload isolation with
+  state/core hashes + seed pinning; query read-only in evaluation mode (state-hash invariant);
+  inspect diagnostic-only; offered/consumed/rejected counts.
+- **Conformance executed:** `phase14c/tests/run_conformance.py` → **41 pass, 0 fail, 1 skipped of 42**
+  (8 valid + 15 negative fixtures; lifecycle: replay, conflicting duplicate, cross-arm isolation,
+  wrong baseline/seed, save/reload identity, read-only query hash, missing evidence, unsupported
+  capability, status attribution). Tier-3 learner-integrity SKIPPED — needs the native adapter.
+  **Caveat recorded:** schema validation cannot detect semantic leakage in free text
+  (`query_text_carries_gold` is syntax-valid; caught only by the lifecycle tripwire).
+  Mock transport is labeled TEST TRANSPORT ONLY — protocol conformance ≠ cognitive learning.
+- **Research design (design only):** arms A cumulative (owner-run), B parallel form–meaning,
+  C matched shuffle (seed 20261231, prerequisite-legal only, unfair matches disclosed), D
+  no-teaching; metrics with denominators incl. false accepts, justified abstention, transfer/
+  retention, contradictory feedback, cold restart, causal ablation; protocol-integrity vs
+  cognition verdicts separated; exam = 6 categories + evaluator-only procedure, no secret items
+  created. Distinctions preserved: 7 COGS competency groups ≠ L→W→P→C→S chain ≠ parallel
+  form–meaning; curriculum order ≠ evidence type/availability; COGS = supervised semantic
+  parsing, not grounding.
+- **Babel unblock assessment:** read-only metadata re-checked — `apt-cache policy sbcl` candidate
+  2:2.2.9-1ubuntu2 (noble/universe); **new: `cl-quicklisp` 20150128-1 available as a distro
+  package** (legitimate alternative to the blocked quicklisp.org download); babel @ `baff19f`,
+  1905/2941 files materialized (gitlab 429, not retried). Still blocked: SBCL script execution
+  (session denial, owner action), a multi-package apt metadata loop (smart-approve denial this
+  phase, reported not retried), external dep clones, gitlab lazy fetches. No FCG run; no
+  acquisition claim.
+- **Pending with Dragos:** joint review of v0.1 API (Discussion #6 #20951199/#20951927/#20952593);
+  native staged teaching interface still not supplied — no native adapter built, nothing simulated.
+- Artifacts: `phase14c/PHASE14C-EDUCATIONAL-CONTRACT-REVIEW.md`, `schemas/`, `transport/`,
+  `fixtures/`, `tests/`, `repro/`, `results.json`, `evidence.jsonl`.
+
+## Phase 15 (2026-12-31) — Joint educational contract reconciliation (DESIGN ONLY)
+
+- **Pinned sources (selective fetch, clean worktrees, LFS skip-smudge; only 5 small LFS
+  objects pulled):** upstream NEXUS-170-DESIGN-A @ `8af5dcdc5e014924b52a9889bb3df8b45495b65d`
+  (= current `main` tip per ls-remote; local tracking ref was stale at `06fea294` — flagged,
+  no subsequent changes observed) and evaluator draft `research/phase14-contract-review` @
+  `0c8636b0fd1715235963206beb5262ac98781ff6` (branch tip; includes corrections after
+  `bdd165b`; no subsequent changes observed). Local changes and previous runs untouched.
+- **Cross-validation executed with the existing jsonschema 4.25.1 Draft 2020-12 validator**
+  (`phase15/scripts/phase15_cross_validate.py`): 12/12 schema self-checks PASS; evaluator
+  tier-1 reproduced 23/23; full 14C conformance re-run in scratch copy reproduced
+  **41 pass / 0 fail / 1 skipped of 42**; 17/17 cross-set checks fail only at envelope level
+  (`additionalProperties`) = expected version/profile mismatch; 0 unexpected passes/fails.
+  Evidence: `phase15/evidence/phase15-schema-cross-validation.json/.jsonl`.
+- **Op-by-op compatibility map** (`phase15/evidence/phase15-compatibility-map.json`): wire
+  incompatible for all 8 ops (expected); genuine semantic deltas in identity model, budget
+  units, status enums, observe representation, feedback commitment model; native capability
+  per upstream mapping (teach/save/reload AVAILABLE component-level, reset/feedback/query/
+  inspect PARTIAL, raw-English query UNSUPPORTED) — not re-executed, requirements vs
+  demonstrated abilities kept separate. Lossless mechanical field migration mapped; no
+  semantic adapter proposed.
+- **12 joint owner decisions listed** (envelope version/profiles, reset baseline + component
+  manifest hashes, identities/idempotency/replay, teach track semantics, offered vs consumed
+  accounting + budgets, stages/prerequisites, status taxonomy, raw English vs public
+  tokenization, commitment links + conflict/retain/retract/abstain/reconsider policy without
+  dictating repair, read-only exam + independently checked hashes, snapshot/cold reload,
+  requirements vs abilities). Phase14C caveats re-confirmed: COGS = supervised annotations
+  not grounding; dev-fidelity smoke tautological; shuffle not proven prerequisite-legal;
+  schema ≠ leakage detection; mock ≠ native; 41/0/1 is protocol mechanics only.
+- **Deliverables (local, unpublished):** `phase15/PHASE15-JOINT-CONTRACT-RECONCILIATION.md`,
+  `phase15/PHASE15-DISCUSSION-DRAFT-FOR-DRAGOS.md`, `phase15/proposals/` (schema
+  decisions/diff + evaluator test plan), `phase15/evidence/`, `phase15/scripts/`.
+- **Stop point honored:** no native implementation started; waiting for joint
+  owner/evaluator agreement. No publication/push/PR/comments; no upstream or published-branch
+  changes; no gold/hidden data accessed; no external LLM; no training; Babel denial not
+  retried (independent).
+
+## Phase 16 (2026-12-31) — Evaluator protocol infrastructure IMPLEMENTED (R1, local, unpublished)
+
+- **Built `phase16/PHASE16-EVALUATOR-PROTOCOL-R1/`** (new versioned local experiment,
+  outside upstream source; nothing committed/pushed/posted; existing sources, evidence,
+  local changes and worktrees untouched): executable evaluator protocol client/runner for
+  an EXTERNAL learner subprocess (JSON-lines framed transport, stdlib subprocess only, no
+  new deps; Python 3.14 + jsonschema 4.25.1 reused), bounded per-request timeout + 1 MiB
+  frame cap, explicit profile selection with fail-closed unresolved joint profiles
+  (`profiles.json`), strict request/response ID correlation, append-only ledger with SHA-256
+  of sent bytes, local + server-side replay rejection (no implicit duplicate execution),
+  transport errors strictly separated from learner outcomes. Pinned inputs reused read-only:
+  evaluator contract `0c8636b0…`, upstream DESIGN-A `8af5dcdc…`, Phase15 reconciliation.
+- **Custody/lifecycle/scheduler implemented and tested with a TEST-ONLY trivial fixture
+  learner subprocess** (real process boundary, fresh temp dirs): allow-listed public fields
+  only toward the learner, synthetic canary proves gold never crosses the boundary,
+  cross-arm scope violations rejected, offered vs consumed vs rejected independently
+  recounted, raw utterance byte-identical vs structured observation as distinct modes (no
+  raw-English competency claimed), full reset/teach/observe/query/inspect/save/reload +
+  explicit feedback disposition, manifest + independently recomputed SHA-256, fail-closed on
+  corruption/traversal, cold subprocess restart restore, exam immutability via before/after
+  filesystem snapshots + independently recomputed state hashes, prerequisite-legal ordering
+  (L→W→P→C→S, R12 independent), no-teaching control, coverage/conditional/overall accuracy
+  with explicit denominators, negative controls with false-accept rate, zero-denominator
+  rates undefined.
+- **Test result (protocol mechanics ONLY — fixture endpoint, NOT native cognition):**
+  `scripts/15-run-phase16.ps1` (next free number, one line) → exit 0, **35 PASS / 0 FAIL /
+  1 NOT_RUN of 36** (~6 s CPU Windows). The NOT_RUN is `native.learner_integration_tests` —
+  requires the owner's native adapter + joint agreement; not simulated. Machine-readable
+  `results/results.json`, `evidence.jsonl`, `SHA256SUMS.txt`, console log under
+  `phase16/PHASE16-EVALUATOR-PROTOCOL-R1/results/`.
+- **Proposed policy markers kept explicit/versioned (NOT joint agreement, fail closed):**
+  only `phase14c-0.1-draft` selectable (`0.3-joint-proposed`/`upstream-0.2-proposed` raise
+  ProtocolConfigError); error-class responses validated at envelope level; journal
+  append-only and excluded from frozen-snapshot digests; prereq order as configurable map.
+- **Deliverables:** `PHASE16-EVALUATOR-PROTOCOL-IMPLEMENTATION.md` (commands, exit, counts,
+  timing, SHA-256 provenance, bugs/limits), `phase16/PHASE16-MAINTAINER-REVIEW-DRAFT.md`
+  (not posted), `scripts/15-run-phase16.ps1`. Remaining native milestones: joint agreement
+  on the 12 Phase15 §2 decisions → owner native adapter → re-run this harness against it.
+- **Boundaries honored:** no native implementation/inference/training, no upstream or
+  published-branch edits, no commits/push/PR/posts, no gold/hidden COGS data (synthetic
+  canary only), no external LLM, no evaluator hypothesis generation or tutor repair, no
+  Babel retry, no owner-run exams. No claims of native learning.
+
+## Phase 17 (2026-12-31) — Joint contract review + Phase15/16 publication (DESIGN ONLY, local)
+
+- **Published** Phase15/16 reviewed artifacts to new branch
+  `research/phase15-16-contract-integration-review` @ `61600d13` (base `0c8636b0`, remote
+  verified; identity tire0011; no force push). Independent scratch re-runs reproduced
+  Phase16 35/0/1 and Phase15 44/17/1; Phase16 result hashes verified.
+- **Independent read-only review** of upstream NEXUS-170-DESIGN-B-R1R1 @ `5334647c` (main tip,
+  no newer commits): clean skip-smudge worktree, selective LFS (79 files, 79/79 SHA-256 OK),
+  evaluator-owned jsonschema 2020-12 harness (owner scripts NOT executed): 105 PASS / 0 FAIL /
+  2 CONFIRMED-LIMIT; 63/63 fixtures independently confirmed; 120/120 refs resolve; 10 entry
+  points OK; cross-profile mismatch vs 0.1-draft expected (9/9 rejected). Evidence:
+  `phase17/evidence/`. 12-decision matrix in `phase17/PHASE17-JOINT-CONTRACT-REVIEW.md`.
+- **Task C proposal:** epistemic-autonomy falsifiability design (public toy trials, independent
+  oracle, negative controls; R12 limits documented) + minimal native lifecycle milestone
+  proposal. Phase17 output local/unpublished; no upstream writes; no native execution.
+
+## Phase 18 (2026-12-31) — Evaluator-side R1R1 conformance implementation + subprocess tests (local)
+
+- **Implemented** (evaluator-side only; joint approval still PENDING): `phase18/` — distinct
+  versioned candidate profile `upstream-0.3-proposed-joint-r1r1-candidate`
+  (`0.3-proposed-joint-r1`, pinned upstream `5334647c…`, schemas+63 public fixtures copied
+  read-only with SHA-256 manifest `phase18/SHA256SUMS.txt`/`PROVENANCE.json`). Phase 16
+  runner/framework/evalproto reused via sys.path; installed jsonschema 4.25.1 (Py 3.14);
+  no new dependencies; no silent conversion from 0.1-draft (cross-profile 9/9 mutual reject).
+- **Components:** `evalproto_r1r1/` (pinned schema loader, subprocess client with strict
+  request/event/response + identity + architecture_baseline correlation, PROVISIONAL
+  UNAPPROVED lifecycle checks, separate public-trace scorer); `stub/stub_learner_r1r1.py`
+  PUBLIC NON-COGNITIVE stub (raw exam honestly `unsupported`, structured probe placeholder
+  only; real transport + file effects: namespaced state, journals, snapshot/manifest SHA-256,
+  event-idempotent retries, fail-closed reload). No native code/models/sealed exams touched;
+  no cognition or answer generator; no external runtime model.
+- **Tests executed (Windows, reproducible, twice identical):** `python phase18/tests/run_all.py`
+  → exit 0, **37 PASS / 0 FAIL / 1 NOT_RUN of 38** (conformance 5, repeat 2, protocol 10,
+  lifecycle 10, custody 2, scorer 8, native NOT_RUN). Repeats: 63/63 upstream fixtures as
+  labeled; Phase16 suite re-run 35/0/1; Phase16 result manifest valid. Negative controls:
+  identical retry never reexecutes, conflicting duplicate fails closed, tampered snapshot /
+  other-learner reload / wrong core hash rejected, exam query read-only (no file/journal
+  mutation), gold canary never crosses process boundary, oracle-silent + shuffled-evidence
+  scorer controls. Evidence: `phase18/results/` (+SHA256SUMS), report
+  `phase18/PHASE18-R1R1-CONFORMANCE-IMPLEMENTATION.md`, mailbox draft
+  `phase18/evidence/mailbox-status-reply-20961898.md` (NOT posted).
+- **Limits restated:** stub subprocess is not an OS sandbox; semantic free-text leakage not
+  provable by schema (canary only); mock hash formula test-only (JRQ C1 OPEN); 2 Phase-17
+  schema blind spots remain lifecycle responsibilities by design.
+- **Remaining before minimal M1:** joint sign-off on 12-decision matrix; canonical state-hash
+  formula freeze; owner native staged adapter (then re-run this harness; native NOT_RUN);
+  Arm C schedule, tokenization ownership (JRQ C6), native recovery policy (JRQ C4),
+  learner_outcome projection retention (JRQ C3) OPEN.
+- **Boundaries honored:** no push/post/upstream change; Phase15/16 publication @ `61600d13`
+  and older profiles/results preserved; local commit only, repo-local identity
+  René <tire0011@gmx.net>; no private exams.

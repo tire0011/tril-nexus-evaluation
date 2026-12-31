@@ -29,3 +29,7 @@ Thumbs.db
 *.pt
 *.pth
 *.bin
+
+# Phase18 pinned upstream fetch cache (AGPL-3.0-only upstream artifacts,
+# fetched + SHA-256 verified, intentionally NOT committed)
+phase18/.upstream-cache/

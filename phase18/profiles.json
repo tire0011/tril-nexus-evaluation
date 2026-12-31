@@ -1,0 +1,42 @@
+{
+  "experiment": "PHASE18-R1R1-EVALUATOR-CONFORMANCE",
+  "purpose": "Evaluator-side conformance integration with the upstream NEXUS-170-DESIGN-B-R1R1 candidate wire profile (0.3-proposed-joint-r1), pinned at upstream commit 5334647cba1ce42146328754347ecf628b49901b. The R1R1 candidate is implemented evaluator-side ONLY and remains PENDING JOINT APPROVAL; it is not the final contract. No silent semantic conversion from the older 0.1-draft profile: the two profiles are wire-incompatible and cross-validated as mutually rejecting. Older profiles and results are preserved untouched (phase14c/phase16 remain as published).",
+  "active_profile": "upstream-0.3-proposed-joint-r1r1-candidate",
+  "profiles": {
+    "phase14c-0.1-draft": {
+      "status": "SUPPORTED_PRESERVED",
+      "protocol": "tril-nexus-educational-contract",
+      "version": "0.1-draft",
+      "schemas": "../phase14c/schemas",
+      "provenance": "pinned evaluator contract 0c8636b0fd1715235963206beb5262ac98781ff6 (research/phase14-contract-review), reused read-only; preserved, not modified",
+      "note": "Older evaluator draft profile. Kept for regression/cross-profile checks only in Phase 18."
+    },
+    "upstream-0.3-proposed-joint-r1r1-candidate": {
+      "status": "CANDIDATE_PENDING_JOINT_APPROVAL",
+      "protocol": "tril-nexus-educational-contract",
+      "version": "0.3-proposed-joint-r1",
+      "schema_version": "tril-educational-interface/0.3-proposed-joint-r1",
+      "schemas": ".upstream-cache/schemas-r1r1",
+      "pinned_upstream_commit": "5334647cba1ce42146328754347ecf628b49901b",
+      "provenance": "NEXUS-170-DESIGN-B-R1R1 schemas+fixtures fetched read-only from public upstream 5334647c by fetch_upstream_r1r1.py into ignored cache .upstream-cache/ with strict SHA-256 verification (PROVENANCE.json / SHA256SUMS.txt); AGPL-3.0-only upstream artifacts are NOT vendored in this MIT repo; owner-run scripts NOT executed; native code NOT executed",
+      "note": "Evaluator-side conformance candidate against Dragos's proposed joint contract R1R1. Selectable for evaluator-side tests ONLY. Joint approval NOT granted: provisional lifecycle policies implemented here are UNAPPROVED and are labeled as such; nothing here is claimed as the final joint contract. Mock core/state hash formulas are test-only and are NOT the joint canonical formula (JRQ C1 open)."
+    }
+  },
+  "unapproved_provisional_lifecycle_policies": [
+    "event retry idempotency: identical event_id retries return the cached response and never reexecute (PROVISIONAL, unapproved)",
+    "conflicting duplicate (same event_id, different payload hash) fails closed (PROVISIONAL, unapproved)",
+    "request_id and event_id are separate namespaces; request_id unique per session, event_id unique per session (PROVISIONAL, unapproved)",
+    "stub-side mock core hash formula sha256 over {protocol,baseline_ref,seed} is TEST-ONLY, not the joint canonical state-hash formula (JRQ C1 OPEN)",
+    "reload identity tuple = experiment_id+learner_id+run_id+session_id+arm_id+seed must match the snapshot manifest exactly (PROVISIONAL, unapproved)",
+    "evidence accounting reconciliation arithmetic (offered/processed/consumed/rejected vs items[]) enforced evaluator-side as a lifecycle check (PROVISIONAL, unapproved)"
+  ],
+  "unresolved_joint_decisions_kept_explicit": [
+    "joint approval of 0.3-proposed-joint-r1 as THE single contract (PENDING - maintainer requires joint approval before native implementation)",
+    "canonical state-hash formula / serialization (JRQ C1 OPEN - marked unresolved, not invented)",
+    "serialization/status policy details not fixed by upstream fields (marked UNRESOLVED, not invented)",
+    "Arm C legal constrained schedule (OPEN)",
+    "raw-language tokenization ownership (JRQ C6 OPEN - raw stays honestly unsupported)",
+    "native recovery/reconsideration policy behind learner-owned conflict/retract (JRQ C4 OPEN)",
+    "long-term retention of the learner_outcome projection (JRQ C3 OPEN)"
+  ]
+}

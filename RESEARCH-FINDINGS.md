@@ -17,7 +17,7 @@ Low = code-inspection only or single-source.
 **Capability attribution:** who/what causally produces the behavior —
 `native` (TRIL core) · `external` (outside Python/tool) · `hybrid` · `adapter` (custom eval code) · `absent`.
 
-**Tested revisions:** `91e14de` (Phases 1–5) · `9f7b6c4` (Task 2/3, 7A) · `06fea294` (Phases 6–10) · `d4a53b14714d93a7deb8ae14088c5ec6c57d5215` (Phase 11 current-source audit; Phase 12 pinned runtime audit and executed arms).
+**Tested revisions:** `91e14de` (Phases 1–5) · `9f7b6c4` (Task 2/3, 7A) · `06fea294` (Phases 6–10) · `d4a53b14714d93a7deb8ae14088c5ec6c57d5215` (Phase 11 current-source audit).
 
 > **Current-review scope:** earlier rows preserve phase-specific evidence and wording. Any absence claim
 > applies only to the explicitly tested component/interface/revision, not automatically to the complete
@@ -135,16 +135,15 @@ Low = code-inspection only or single-source.
 | A12.3 | **Recommended smallest next experiment:** source-gated native verified-derivation chunking in the existing formal VM, with independent equivalence, unseen-input reuse, restart persistence, no-chunk/exact-memoization/invalid-chunk/external-generator controls. If chunking already exists, test native revision provenance instead. | Hypothesis/proposal only | `native` proposed; no result yet | `PHASE11-TRIL-IMPROVEMENT-PROPOSAL.md`; `PHASE11-ARCHITECTURE-DIAGRAM.md` | **NOT_RUN / UNKNOWN**; thresholds are proposed, not achieved; no upstream modification |
 | A12.4 | **HRL integration and Adaptive L# are not default priorities.** Current docs call HRL integration proposed/not implemented; prior HRL evidence is reachability-specific; Adaptive L# showed no consistent total-cost advantage in the re-audit. | Medium (bounded evidence) | comparative assessment | `PHASE11-TRIL-IMPROVEMENT-PROPOSAL.md` §9; Phase 7A and Phase 11 re-audit | does not prove HRL or adaptive methods can never help under other tasks/oracles |
 
-### A.13 Phase 12 — semantic grounding vs formal synthesis (executed, frozen preregistration)
+### A.13 Phase 14A — grounded language learning research + reproduction
 
 | # | Finding | Confidence | Attribution | Evidence | Limitations |
 |---|---------|-----------|-------------|----------|-------------|
-| A13.1 | **Formal/executable validity is not semantic justification — independently reproduced on fresh fixtures.** On 44 held-out independent fixtures, the runnable NEXUS-151 structural certification path (arm b) accepted 7 correct vs 29 wrong (+5 control-violating) answers; semantic precision 0.171; spec exact match 0.194. Same mechanism class as the maintainer-reported 1/29 audit (M), now measured (E) on previously unobserved data. | High (executed, frozen pre-holdout) | lineage runtime verification/execution; candidate set external (neural generation LFS-blocked) | `PHASE12-SEMANTIC-GROUNDING.md`; `results/phase12-results.json`; `results/phase12-evidence.jsonl` P12-E01 | small bounded slot-domain fixtures, not a general benchmark; neural beam path untested |
-| A13.2 | **The structural arm's accepted answer is a candidate-ordering artifact.** Under 3 seeded candidate-order shuffles (same set), the accepted answer/outcome changed in 41/44 holdout cases. | High | lineage runtime + external enumeration | P12-E02; `output/arms_holdout_shuffle.json` | shuffles permute order only; a confidence-ranked selector untested |
-| A13.3 | **What works in the runnable interface:** execution conditional on a correct spec (oracle arm 36/36, triple cross-check stepwise==independent==native); contradiction guard (arm c abstained 3/3 via `detect_conflict` while arms b/d wrongly accepted 3/3); fail-closed abstention on missing quantities (3/3 all arms); active abstention diagnosis; module pinning (149BR1 assertion) and provenance gates. | High | lineage runtime (deterministic Python in NEXUS-151 path) | P12-E03/E04/E07; `output/runtime_audit.json` | guard matches specific surface patterns; not a general contradiction detector |
-| A13.4 | **No semantic role/entity/relation/unit grounding predicate exists in the runnable NEXUS-151 per-answer interface**; the covered-signature check is a memorization gate (inert under first-passing acceptance: arm b2 == arm b on all 44 cases). Interface-scoped finding, not architecture-wide absence. | High (source + executed) | `absent` in tested interface | P12-E01; `PHASE12-SEMANTIC-GROUNDING.md` §1 | other lineages (e.g., NEXUS-149F `quantity_coverage_mismatch`) carry stronger predicates; sparse clone |
-| A13.5 | **An external evidence-based grounding reference (frozen D1–D4 rules) reached 0.780 semantic precision**, correct on all governor-distinguishable minimal pairs, distractors (4/4), novel compositions (4/4, where b/c were wrong 4/4), and evidence-gap cases (3/3 via D4); blind on compare-vs-join, sub direction, contradictions, scope ambiguity — exactly the blind spots declared pre-holdout. Guards and grounding are complementary; no single arm suffices. | Medium (executed but external reference, fixture-bound) | `external` classical reference — NOT native TRIL | P12-E05/E06 | rules designed alongside fixture families (frozen pre-holdout); small sample; not a learned grounder |
-| A13.6 | **Gate 0 (B): no native trace→chunk construction or procedure-equivalence interface exists in the runnable lineages** at `d4a53b1` (all "chunk" hits are tensor batch slices; traces/memoization exist in `nexus015g` solver and `execute_bound_stepwise`). Native chunking test BLOCKED; external prototype proposed, not implemented. | Medium (source-scoped) | n/a (interface audit) | `PHASE12-CAUSAL-COMPETENCY-TRANSFER.md`; P12-E08; `output/gate0_audit.json` | sparse/LFS clone; not architecture-wide; uninspected lineages may differ |
+| A13.1 | Upstream HEAD `02fd8b4e` inventoried; newer language interfaces (163AR1…169B) store supplied annotations, use fixed schemas, or abstain on raw English — no public interface shown to acquire English from raw text (scoped, not universal). | High (public doc read) | n/a | `phase14a/PHASE14A-RELATED-WORK-AND-REPRODUCTION.md`; `phase14a/evidence.jsonl` | Public REPORT.md/README inspection; owner-run runs not re-executed. |
+| A13.2 | R169-A 32/64, 8 false accepts; R169-B current chain 100% abstain on raw language, structured 163AR1 233/233+271/271; R167R2 ablations challenge cumulative benefit. | Low–Medium | maintainer-reported | upstream REPORT.md files @ `02fd8b4e`; `phase14a/results.json` | **[MAINTAINER]** — not independently reproduced. |
+| A13.3 | Babel/FCG: Apache-2.0 Babel2 verified; 2025.cxgsnlp-1.9 (acquisition from sensory experience) vs 2026.conll-main.13 (annotation import) are distinct claims; local FCG execution **BLOCKED** (no Lisp runtime, downloads policy-blocked) with exact next-step commands; no reimplementation. | High (docs/license); execution BLOCKED | `external` reference | `phase14a/results.json`, `phase14a/evidence.jsonl` | No FCG run executed in this phase. |
+| A13.4 | COGS dev mechanical conversion fidelity **3000/3000 set-equality** (1345/3000 exact-order; separator normalization only); dev vocab 578, 442 predicates, 5 roles, 2722 templates. | High | mechanical conversion, `orchestration` (no inference) | `phase14a/repro/cogs_dev_smoke.py`; `phase14a/results.json` | Representation fidelity only; gen/test never accessed. |
+| A13.5 | Resource matrix: COGS MIT (executed), SLOG/gSCAN/BLiMP/EWoK/AmbiEnt/bAbI usable under CC/MIT with protected gold untouched, CHILDES registration-gated, WordNet link-only (R167R11 policy preserved), English Profile non-commercial breadth reference. | High (license pages) | n/a | `phase14a/RESOURCE-MATRIX.md` | No bulk downloads; links where license/privacy unresolved. |
 
 ---
 
@@ -244,23 +243,61 @@ Source: Discussion #6, comments `20882173` (Dec 29) and `20899271` (Dec 30); ful
 - **Dual-axis taxonomy** (capability × provenance) applied from Phase 6 onward; UNKNOWN/MISMATCH
   provenance is non-promotable. Historical Phase 1–5 verdicts preserved unchanged.
 
-## Phase 13B/13C findings (independent functional reviews, executed)
+## Phase 14B findings (2026-12-31)
 
-- **NEXUS-151B (Phase 13B review, PARTIAL):** order-invariant comparison delivers
-  label-level invariance when budget suffices (8/8 seeds) and honest abstention, but
-  `unique` is not semantic certification (demonstrated false-accept F04; precision 8/9
-  on unique-with-GT), canonicalization both inflates ambiguity (commutative blindness)
-  and collapses distinct bindings (value-based keys), batch-abort and contract-enforcement
-  holes exist (M1, M3), and output flags overclaim (M2, M4). Do not promote as-is.
-- **NEXUS-151C (Phase 13C review, BOUNDED_PASS structural only):** all ten 13B findings
-  verified fixed with 151B baseline contrast; 74 cases × 2 deterministic runs × 3 arms,
-  475/475 frozen expectations matched; structural precision 18/20 = 90.0% on unique-with-GT
-  with 2 intentional H1-probe false accepts; ZERO semantic certifications (semantic outcome
-  always UNKNOWN — no native evidence provider; contract cannot detect forged provenance,
-  H38). Reusable mechanism = structural robustness layer (slot-identity canonical keys,
-  exact completion detection, per-candidate isolation, structural/semantic output
-  separation). Not a promotion; no claim about unpublished NEXUS-163AR1.
-- Evaluator-side corrections are documented, not hidden: 13B manifest v1→v2 (harness
-  content-check fix; v1 fixtures superseded in place, hash preserved); 13C manifest
-  v1→v2→v3 (pre-run H17 arithmetic fix; post-preserved-run0 harness bug + H17 c151b-arm
-  expectation-semantics fix; no 151C-arm expectation ever altered).
+- **Phase 14A verified:** artifacts intact; COGS dev 3000/3000 set-equality
+  re-executed and matches `phase14a/results.json` (stats-block nmod caveat noted).
+- **Grounded-acquisition reference (FCG/Babel) runtime status:** SBCL 2.2.9.debian
+  verified working in Ubuntu WSL2 (`~/.local/share/tril-phase14b/sbcl`, apt package
+  extracted, `SBCL_HOME` set); official Babel repo cloned @ `baff19f` (Apache-2.0).
+  **No FCG experiment executed** — blocked by session approval on SBCL script
+  execution, missing Quicklisp-hosted deps (downloads unauthorized), and gitlab 429 on
+  remaining lazy fetches. 2025.cxgsnlp-1.9 NOT claimed reproduced; 2026.conll-main.13
+  correctly classified as annotation-based grammar import, not grounded acquisition.
+  FCG remains an external reference; never in the TRIL runtime.
+- **Public curriculum pilot executed (VERIFIED):** `phase14b/pilot/` — 280 public COGS
+  train items across 7 competency stages, curriculum vs matched-shuffle (seed
+  20261231) arms with equal exposure (280), observable evidence separated from
+  supplied LF supervision, manifest with hashes, 6/6 tests pass, gen/test untouched.
+  COGS = supervised semantic parsing; not grounding evidence.
+- **Machine-readable:** `phase14b/results.json`, `phase14b/evidence.jsonl`.
+
+## Phase 14C findings (2026-12-31)
+
+- **Phase 14B pilot re-verified:** 6/6 tests pass on re-execution; input blob SHAs match.
+- **Educational contract v0.1-draft delivered (evaluator-side, negotiable):** JSON Schema
+  (Draft 2020-12) for reset/teach/observe/feedback/query/save/reload/inspect with versioned
+  envelope, separated transport vs learner status, provenance-tagged evidence, read-only
+  evaluation query with state-hash invariant, save/reload identity hashes, diagnostic-only
+  inspect, offered/consumed/rejected accounting. Conformance: **41 pass / 0 fail / 1 skipped
+  of 42** (`phase14c/results.json`). Mock transport explicitly test-only.
+- **Key negative result / caveat:** JSON Schema alone cannot detect semantic leakage inside
+  allowed free-text fields — one negative control is syntax-valid and caught only by a
+  lifecycle tripwire; final protocol must pair schema with procedural content review.
+- **Tier-3 (actual learner integrity) not run:** native staged learner interface still not
+  supplied by the maintainer; not simulated. Protocol conformance demonstrated ≠ cognitive
+  learning demonstrated.
+- **Design distinctions recorded:** 7 COGS competency groups vs full L→W→P→C→S vs parallel
+  form–meaning are different claims; curriculum stage/order ≠ evidence type/availability;
+  COGS train/dev = supervised semantic parsing only, never grounding evidence.
+- **Babel readiness improved but execution still blocked:** `cl-quicklisp` 20150128-1 is a
+  legitimate Ubuntu noble/universe package (avoids the blocked quicklisp.org download); SBCL
+  script execution remains session-denied (owner action), a multi-package apt metadata query
+  was smart-approve-denied this phase (reported, not retried), gitlab lazy fetches remain
+  HTTP 429. No FCG experiment executed; 2025.cxgsnlp-1.9 not claimed reproduced.
+- **Machine-readable:** `phase14c/results.json`, `phase14c/evidence.jsonl`.
+
+- **Phase 18 (2026-12-31): evaluator-side R1R1 conformance is implementable and green without
+  native code.** `phase18/` implements the upstream `5334647c` candidate wire profile
+  (`0.3-proposed-joint-r1`) as a distinct versioned profile with pinned, hash-verified
+  schemas/fixtures; 37/0/1 of 38 subprocess/schema/scorer tests pass (reproduced twice),
+  reusing the Phase 16 runner and generic jsonschema. Provisional lifecycle policies
+  (event-retry idempotency, fail-closed conflicting duplicates, separate request/event ID
+  namespaces, identity/namespace consistency, fail-closed reload on tamper or wrong
+  identity/hash, evidence accounting reconciliation, read-only exam, commitment-targeted
+  feedback) all behave as specified against a public non-cognitive stub — but they remain
+  UNAPPROVED proposals, not the final contract. No silent 0.1→R1R1 conversion exists
+  (profiles mutually reject). Limits: stub subprocess is not a sandbox; schema cannot prove
+  absence of semantic leakage (canary-tested only); canonical state-hash formula (JRQ C1)
+  still OPEN and marked, not invented. Minimal M1 still requires joint approval + owner
+  native adapter; native tests remain NOT_RUN.

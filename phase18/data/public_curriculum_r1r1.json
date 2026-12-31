@@ -1,0 +1,9 @@
+{
+  "origin": "public_synthetic",
+  "note": "Small transparent synthetic PUBLIC curriculum for R1R1 teach ops. Stages follow the Phase15 L->W->P->C->S/TIER4 chain; R12 independent.",
+  "arms": [
+    {"name": "arm-A_supervised", "stages": ["L", "W", "P", "C"], "curriculum_track": "supervised_form_meaning", "no_teaching": false},
+    {"name": "arm-B_situated", "stages": ["L", "W"], "curriculum_track": "situated_grounding", "no_teaching": false},
+    {"name": "arm-D_noteaching", "stages": [], "curriculum_track": "supervised_form_meaning", "no_teaching": true}
+  ]
+}
