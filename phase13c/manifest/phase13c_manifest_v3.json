@@ -1,0 +1,21 @@
+{
+  "schema": "phase13c.manifest.v3",
+  "frozen_at": "2026-12-31T01:00Z",
+  "supersedes": [
+    "manifest/phase13c_manifest.json (v1)",
+    "manifest/phase13c_manifest_v2.json (v2)"
+  ],
+  "corrections": [
+    "v1->v2: pre-run correction of an evaluator arithmetic error in holdout case H17 (sub(q0,q1) with quantities [4,6] is -2, not 2). Corrected by re-deriving arithmetic from the question text before any candidate evaluation.",
+    "v2->v3 (instrument debugging after preserved pre-correction run output/run0-precorrection): (a) harness bug fix - run_budget content-check set signature used unhashable lists (TypeError crashed the H18 worker); fixed via json.dumps signature; also raw docstring (SyntaxWarning) and case_id/suite recorded in worker error payloads. (b) evaluator expectation-semantics correction in holdout H17 c151b.answer_sets only: the harness emits the sorted list of distinct-passing answers PER SEED (151B arm has 3 distinct keys with answers 10,10,-2 -> [\"-2\",\"10\",\"10\"]), not the deduplicated answer set; the v2 expectation wrongly assumed set semantics. NO 151C-arm expectation was altered, no holdout question/candidate/ground-truth content changed, and no candidate (NEXUS-151C/151B/parent) code was modified. All 258 evaluated 151C-arm expectations matched in the pre-correction run; semantic_certified_count_c151c was 0."
+  ],
+  "frozen_before": "the formal evaluation runs (output/run1, output/run2); fixtures, adaptation and harness frozen before formal candidate evaluation",
+  "files": {
+    "fixtures/phase13c_holdout_fixtures.json": "b3221dae1bdf2006ff1ea469d73d0dc2d4c9e514139632e9c722a8eb8d58062c",
+    "fixtures/phase13b_regression_adaptation.json": "09838d10cc1fcb0d6b05b76657e3e2b9376f8c3bff6910c8abe54a56051aca96",
+    "harness/phase13c_harness.py": "d8ed2d25a0c69f827662a004ab40f975eb5c17e72ee83ebe3626b31c83e482b8"
+  },
+  "external_inputs_read_only": {
+    "phase13b/fixtures/phase13f_fixtures.json": "6adc1c7fb16749b318673adfc879c35ea899e4b7ed9656f653690575dbad0c77"
+  }
+}

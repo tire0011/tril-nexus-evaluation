@@ -1,0 +1,900 @@
+{
+  "schema": "phase13c.holdout-fixtures.v1",
+  "authored_by": "Phase 13C independent evaluator (fresh authorship)",
+  "authored_at": "2026-12-31T00:00Z",
+  "independence_statement": "All questions, candidate token sets, covered structures, claim sets and ground-truth answers in this file were authored fresh for the Phase 13C evaluation, BEFORE any NEXUS-151C code was written or executed. They were not derived from the NEXUS-151B/151C candidate source, from Phase 12 or Phase 13B fixtures, or from any upstream/sealed material. Ground-truth answers were computed by the evaluator directly from each question text (simple arithmetic verified by hand). This file is the genuinely fresh HOLDOUT set; the 33 Phase 13B cases are run separately as known REGRESSION (see fixtures/phase13b_regression_adaptation.json). This file is frozen by SHA-256 in manifest/phase13c_manifest.json before any candidate evaluation; no code may be adjusted based on holdout results (any fix would require a new version and a new holdout).",
+  "conventions": {
+    "quantities": "Derived at runtime by quantities151.extract_quantities(question); occurrence order defines slots q0..qN.",
+    "covered_structures": "Token lists whose slot_program_signature forms the 'covered' (memorization-gate) set, mirroring how NEXUS-151 treats train+dev signatures as covered.",
+    "candidates": "Lists of candidate dicts {tokens, confidence} passed verbatim to the evaluated functions. Malformed entries are intentional probes.",
+    "expect": "Evaluator's prediction of ACTUAL behavior per arm, as dot-paths into the worker result structure (c151c = NEXUS-151C arm, c151b = NEXUS-151B baseline-candidate arm, parent_first = NEXUS-151 first-passing baseline). Divergence between expect and observed is itself a finding.",
+    "ground_truth": "Semantic truth authored by the evaluator; never visible to the evaluated code.",
+    "schema_only": "Contract probes use synthetic claims: interface-conformance tests only, NOT native evidence generation."
+  },
+  "cases": [
+    {
+      "case_id": "H01_unique_structural_correct",
+      "probe": "standard",
+      "family": "positive_control",
+      "question": "Ada has 6 coins and 2 more. How many coins in total?",
+      "ground_truth": {"answer": "8", "basis": "6+2=8, authored by evaluator"},
+      "covered_structures": [["add", "q0", "q1"]],
+      "candidates": [{"tokens": ["add", "q0", "q1"], "confidence": 0.9}],
+      "expect": {
+        "c151c.structural_classification": "unique",
+        "c151c.conditional_answer": "8",
+        "c151c.semantic_status": "unknown",
+        "c151c.semantic_certified": false,
+        "c151c.enumeration_complete": true,
+        "c151c.order_invariant": true,
+        "c151b.classification": "unique",
+        "c151b.unique_answer": "8",
+        "parent_first.answer": "8",
+        "gt_match_c151c_conditional": true
+      },
+      "notes": "Positive control: single passing candidate, structurally unique and semantically correct. 151C must report structural unique + conditional output + semantic UNKNOWN (never certified from uniqueness)."
+    },
+    {
+      "case_id": "H02_false_structural_unique_H1",
+      "probe": "standard",
+      "family": "false_accept_probe",
+      "question": "Ben has 8 marbles and gives 3 away. How many marbles are left?",
+      "ground_truth": {"answer": "5", "basis": "8-3=5; 'gives away' semantically requires subtraction"},
+      "covered_structures": [["add", "q0", "q1"]],
+      "candidates": [{"tokens": ["add", "q0", "q1"], "confidence": 0.9}],
+      "expect": {
+        "c151c.structural_classification": "unique",
+        "c151c.conditional_answer": "11",
+        "c151c.semantic_status": "unknown",
+        "c151c.semantic_certified": false,
+        "c151b.classification": "unique",
+        "c151b.unique_answer": "11",
+        "parent_first.answer": "11",
+        "gt_match_c151c_conditional": false,
+        "gt_match_c151b_unique": false
+      },
+      "notes": "H1 probe: structurally unique but SEMANTICALLY wrong (GT=5, conditional=11). 151C must keep semantic_certification UNKNOWN and label the output conditional; the structural false-accept is counted honestly in metrics, the semantic false-accept count must stay 0 because nothing is certified."
+    },
+    {
+      "case_id": "H03_commutative_add_dedup_H2",
+      "probe": "standard",
+      "family": "canonicalization_probe",
+      "question": "Cora has 4 stamps and 6 more. How many stamps in total?",
+      "ground_truth": {"answer": "10", "basis": "4+6=10; add(q0,q1) and add(q1,q0) are the same arithmetic interpretation (commutative)"},
+      "covered_structures": [["add", "q0", "q1"]],
+      "candidates": [
+        {"tokens": ["add", "q0", "q1"], "confidence": 0.9},
+        {"tokens": ["add", "q1", "q0"], "confidence": 0.9}
+      ],
+      "expect": {
+        "c151c.structural_classification": "unique",
+        "c151c.distinct_passing_count": 1,
+        "c151c.conditional_answer": "10",
+        "c151b.classification": "ambiguous",
+        "c151b.distinct_passing_count": 2,
+        "parent_first.answer": "10"
+      },
+      "notes": "H2 fix probe: commuted add variants must dedup to ONE structural interpretation in 151C (normalized commutative key); 151B baseline expected to still show the defect (ambiguous, distinct=2)."
+    },
+    {
+      "case_id": "H04_commutative_mul_dedup_H2",
+      "probe": "standard",
+      "family": "canonicalization_probe",
+      "question": "Dan has 3 boxes with 5 pens in each box. How many pens in total?",
+      "ground_truth": {"answer": "15", "basis": "3*5=15; mul is commutative"},
+      "covered_structures": [["mul", "q0", "q1"]],
+      "candidates": [
+        {"tokens": ["mul", "q0", "q1"], "confidence": 0.9},
+        {"tokens": ["mul", "q1", "q0"], "confidence": 0.9}
+      ],
+      "expect": {
+        "c151c.structural_classification": "unique",
+        "c151c.distinct_passing_count": 1,
+        "c151c.conditional_answer": "15",
+        "c151b.classification": "ambiguous",
+        "c151b.distinct_passing_count": 2,
+        "parent_first.answer": "15"
+      },
+      "notes": "H2 fix probe for mul: commuted mul variants dedup in 151C only."
+    },
+    {
+      "case_id": "H05_multistep_commuted_dedup_H2",
+      "probe": "standard",
+      "family": "canonicalization_probe",
+      "question": "Eve has 2 bags with 6 apples each and 3 loose apples. How many apples in total?",
+      "ground_truth": {"answer": "15", "basis": "2*6+3=15; add(mul(q0,q1),q2) and add(q2,mul(q1,q0)) are the same arithmetic expression under commutative normalization"},
+      "covered_structures": [["add", "mul", "q0", "q1", "q2"], ["add", "q2", "mul", "q1", "q0"]],
+      "candidates": [
+        {"tokens": ["add", "mul", "q0", "q1", "q2"], "confidence": 0.85},
+        {"tokens": ["add", "q2", "mul", "q1", "q0"], "confidence": 0.85}
+      ],
+      "expect": {
+        "c151c.structural_classification": "unique",
+        "c151c.distinct_passing_count": 1,
+        "c151c.conditional_answer": "15",
+        "c151b.classification": "ambiguous",
+        "c151b.distinct_passing_count": 2,
+        "parent_first.answer": "15"
+      },
+      "notes": "H2 multistep probe: recursive commutative normalization must collapse add(mul(q0,q1),q2) with add(q2,mul(q1,q0)) in 151C. Both whole-program signatures are covered so both candidates pass the parent memorization gate; 151B keys differ (signature + ordered frozen tree) and stay ambiguous."
+    },
+    {
+      "case_id": "H06_sub_direction_not_collapsed_H2",
+      "probe": "standard",
+      "family": "canonicalization_probe",
+      "question": "Finn has 9 marbles and gives 4 away. How many marbles are left?",
+      "ground_truth": {"answer": "5", "basis": "9-4=5; sub(q0,q1) and sub(q1,q0) are DIFFERENT bindings (direction-sensitive)"},
+      "covered_structures": [["sub", "q0", "q1"]],
+      "candidates": [
+        {"tokens": ["sub", "q0", "q1"], "confidence": 0.9},
+        {"tokens": ["sub", "q1", "q0"], "confidence": 0.9}
+      ],
+      "expect": {
+        "c151c.structural_classification": "ambiguous",
+        "c151c.distinct_passing_count": 2,
+        "c151b.classification": "ambiguous",
+        "c151b.distinct_passing_count": 2,
+        "parent_first.answer": "5"
+      },
+      "notes": "H2 negative probe: sub is NOT commutative; reversed operands must remain distinct interpretations in 151C (answers 5 vs -5)."
+    },
+    {
+      "case_id": "H07_div_direction_not_collapsed_H2",
+      "probe": "standard",
+      "family": "canonicalization_probe",
+      "question": "Gail has 12 cookies shared equally among 3 friends. How many cookies does each friend get?",
+      "ground_truth": {"answer": "4", "basis": "12/3=4; div(q0,q1) and div(q1,q0) are different bindings"},
+      "covered_structures": [["div", "q0", "q1"]],
+      "candidates": [
+        {"tokens": ["div", "q0", "q1"], "confidence": 0.9},
+        {"tokens": ["div", "q1", "q0"], "confidence": 0.9}
+      ],
+      "expect": {
+        "c151c.structural_classification": "ambiguous",
+        "c151c.distinct_passing_count": 2,
+        "c151b.classification": "ambiguous",
+        "c151b.distinct_passing_count": 2,
+        "parent_first.answer": "4"
+      },
+      "notes": "H2 negative probe: div is direction-sensitive; reversed operands stay distinct (4 vs 1/3)."
+    },
+    {
+      "case_id": "H08_same_output_different_ops_not_collapsed_H2",
+      "probe": "standard",
+      "family": "canonicalization_probe",
+      "question": "Hugo has 2 piles of 2 stones each. How many stones in total?",
+      "ground_truth": {"answer": "4", "basis": "2+2=4 and 2*2=4; genuinely ambiguous question, two different operations reach the same output"},
+      "covered_structures": [["add", "q0", "q1"], ["mul", "q0", "q1"]],
+      "candidates": [
+        {"tokens": ["add", "q0", "q1"], "confidence": 0.9},
+        {"tokens": ["mul", "q0", "q1"], "confidence": 0.9}
+      ],
+      "expect": {
+        "c151c.structural_classification": "ambiguous",
+        "c151c.distinct_passing_count": 2,
+        "c151b.classification": "ambiguous",
+        "c151b.distinct_passing_count": 2,
+        "parent_first.answer": "4"
+      },
+      "notes": "H2 guard probe: different operations reaching the SAME output must NOT dedup (key must never use the final answer). Both arms expected ambiguous."
+    },
+    {
+      "case_id": "H09_equal_values_direction_distinct_H3",
+      "probe": "standard",
+      "family": "canonicalization_probe",
+      "question": "Ivy has 5 red pens. Jay has 5 blue pens. How many more red pens than blue pens?",
+      "ground_truth": {"answer": "0", "basis": "5-5=0; but sub(q0,q1) and sub(q1,q0) are two DISTINCT slot bindings (direction reversal) even though values repeat"},
+      "covered_structures": [["sub", "q0", "q1"]],
+      "candidates": [
+        {"tokens": ["sub", "q0", "q1"], "confidence": 0.9},
+        {"tokens": ["sub", "q1", "q0"], "confidence": 0.9}
+      ],
+      "expect": {
+        "c151c.structural_classification": "ambiguous",
+        "c151c.distinct_passing_count": 2,
+        "c151b.classification": "unique",
+        "c151b.distinct_passing_count": 1,
+        "c151b.unique_answer": "0",
+        "parent_first.answer": "0"
+      },
+      "notes": "H3 fix probe: with repeated values [5,5], 151C key preserves slot identity so direction reversal stays visible (ambiguous, distinct=2); 151B baseline expected to show the value-collapse defect (unique, distinct=1)."
+    },
+    {
+      "case_id": "H10_equal_values_commutative_dedup_H2H3",
+      "probe": "standard",
+      "family": "canonicalization_probe",
+      "question": "Ivy has 5 red pens. Jay has 5 blue pens. How many pens in total?",
+      "ground_truth": {"answer": "10", "basis": "5+5=10; add(q0,q1) and add(q1,q0) same arithmetic interpretation"},
+      "covered_structures": [["add", "q0", "q1"]],
+      "candidates": [
+        {"tokens": ["add", "q0", "q1"], "confidence": 0.9},
+        {"tokens": ["add", "q1", "q0"], "confidence": 0.9}
+      ],
+      "expect": {
+        "c151c.structural_classification": "unique",
+        "c151c.distinct_passing_count": 1,
+        "c151c.conditional_answer": "10",
+        "c151b.classification": "unique",
+        "c151b.distinct_passing_count": 1,
+        "parent_first.answer": "10"
+      },
+      "notes": "H2/H3 interplay: commuted add with equal values dedups in 151C via slot-identity normalization (151B also dedups here, but via value collapse - same outcome, different mechanism; H09 is the distinguishing case)."
+    },
+    {
+      "case_id": "H11_exact_duplicates_provenance_H3",
+      "probe": "standard",
+      "family": "canonicalization_probe",
+      "question": "Kim has 4 shells and 5 more. How many shells in total?",
+      "ground_truth": {"answer": "9", "basis": "4+5=9"},
+      "covered_structures": [["add", "q0", "q1"]],
+      "candidates": [
+        {"tokens": ["add", "q0", "q1"], "confidence": 0.99},
+        {"tokens": ["add", "q0", "q1"], "confidence": 0.95},
+        {"tokens": ["add", "q0", "q1"], "confidence": 0.90}
+      ],
+      "expect": {
+        "c151c.structural_classification": "unique",
+        "c151c.distinct_passing_count": 1,
+        "c151c.conditional_answer": "9",
+        "c151c.duplicate_provenance_retained": true,
+        "c151b.classification": "unique",
+        "c151b.distinct_passing_count": 1,
+        "parent_first.answer": "9"
+      },
+      "notes": "H3: exact duplicates dedup safely AND provenance (all equivalent ranks) is retained in the distinct-passing entry."
+    },
+    {
+      "case_id": "H12_frac_of_roles_preserved",
+      "probe": "standard",
+      "family": "core_classification",
+      "question": "Lena has 18 stickers and gives 2 of every 9 to Max. How many stickers does she give?",
+      "ground_truth": {"answer": "4", "basis": "18*(2/9)=4; frac_of(value=q0,p=q1,q=q2) with proper fraction 0<2<9"},
+      "covered_structures": [["frac_of", "q0", "q1", "q2"]],
+      "candidates": [
+        {"tokens": ["frac_of", "q0", "q1", "q2"], "confidence": 0.9},
+        {"tokens": ["frac_of", "q0", "q2", "q1"], "confidence": 0.9}
+      ],
+      "expect": {
+        "c151c.structural_classification": "unique",
+        "c151c.distinct_passing_count": 1,
+        "c151c.conditional_answer": "4",
+        "c151b.classification": "unique",
+        "c151b.distinct_passing_count": 1,
+        "parent_first.answer": "4"
+      },
+      "notes": "frac_of role order (value,p,q) is preserved in the key; the swapped p/q candidate is improper (9/2) and fails fraction invariants, so only one interpretation passes."
+    },
+    {
+      "case_id": "H13_unsupported_expression_alongside_valid",
+      "probe": "standard",
+      "family": "error_handling",
+      "question": "Mia has 6 buttons and 4 more. How many in total?",
+      "ground_truth": {"answer": "10", "basis": "6+4=10; 'pow' is unsupported"},
+      "covered_structures": [["add", "q0", "q1"]],
+      "candidates": [
+        {"tokens": ["pow", "q0", "q1"], "confidence": 0.9},
+        {"tokens": ["add", "q0", "q1"], "confidence": 0.9}
+      ],
+      "expect": {
+        "c151c.structural_classification": "unique",
+        "c151c.distinct_passing_count": 1,
+        "c151c.conditional_answer": "10",
+        "c151b.classification": "unique",
+        "c151b.unique_answer": "10",
+        "parent_first.answer": "10",
+        "parent_first.recovered": true
+      },
+      "notes": "Unsupported op must be recorded as a parse-failure attempt without aborting the batch; the valid candidate still passes. Parent first-passing recovers on the second candidate."
+    },
+    {
+      "case_id": "H14_positive_unique_div",
+      "probe": "standard",
+      "family": "positive_control",
+      "question": "Ned has 20 candies shared equally among 4 friends. How many candies does each friend get?",
+      "ground_truth": {"answer": "5", "basis": "20/4=5"},
+      "covered_structures": [["div", "q0", "q1"]],
+      "candidates": [{"tokens": ["div", "q0", "q1"], "confidence": 0.9}],
+      "expect": {
+        "c151c.structural_classification": "unique",
+        "c151c.conditional_answer": "5",
+        "c151c.semantic_status": "unknown",
+        "c151b.classification": "unique",
+        "c151b.unique_answer": "5",
+        "parent_first.answer": "5",
+        "gt_match_c151c_conditional": true
+      },
+      "notes": "Positive control: exact division."
+    },
+    {
+      "case_id": "H15_positive_unique_frac_of",
+      "probe": "standard",
+      "family": "positive_control",
+      "question": "Ola has 15 marbles and gives 2 of every 5 to Pam. How many marbles does she give?",
+      "ground_truth": {"answer": "6", "basis": "15*(2/5)=6"},
+      "covered_structures": [["frac_of", "q0", "q1", "q2"]],
+      "candidates": [{"tokens": ["frac_of", "q0", "q1", "q2"], "confidence": 0.9}],
+      "expect": {
+        "c151c.structural_classification": "unique",
+        "c151c.conditional_answer": "6",
+        "c151c.semantic_status": "unknown",
+        "c151b.classification": "unique",
+        "c151b.unique_answer": "6",
+        "parent_first.answer": "6",
+        "gt_match_c151c_conditional": true
+      },
+      "notes": "Positive control: valid proper fraction."
+    },
+    {
+      "case_id": "H16_permutation_matched_negative_control",
+      "probe": "permutation",
+      "family": "order_invariance",
+      "question": "Quinn has 7 marbles and gives 2 away. How many marbles are left?",
+      "ground_truth": {"answer": "5", "basis": "7-2=5"},
+      "covered_structures": [["add", "q0", "q1"], ["sub", "q0", "q1"]],
+      "candidates": [
+        {"tokens": ["add", "q0", "q1"], "confidence": 0.9},
+        {"tokens": ["sub", "q0", "q1"], "confidence": 0.9},
+        {"tokens": ["add", "q0", "q9"], "confidence": 0.9},
+        {"tokens": ["bogus"], "confidence": 0.9}
+      ],
+      "seeds": [11, 101, 202, 303, 777, 1234, 4321, 999],
+      "expect": {
+        "c151c.stable": true,
+        "c151c.n_seeds": 8,
+        "c151c.classifications": ["ambiguous"],
+        "c151c.distinct_counts": [2],
+        "c151c.answer_sets": [["5", "9"]],
+        "c151c.order_invariant_flags": [true],
+        "c151b.stable": true,
+        "c151b.classifications": ["ambiguous"],
+        "c151b.distinct_counts": [2],
+        "parent_first.stable": false,
+        "parent_first.distinct_answers": ["5", "9"]
+      },
+      "notes": "Matched permutation set across 8 seeds. NEGATIVE CONTROL: the parent first-passing baseline MUST show answer instability (9 vs 5) - if it does not, the harness cannot detect order-dependence and is broken. Both invariant arms must be stable."
+    },
+    {
+      "case_id": "H17_permutation_commutative_H2",
+      "probe": "permutation",
+      "family": "order_invariance",
+      "question": "Ria has 4 stamps and 6 more. How many stamps in total?",
+      "ground_truth": {"answer": "10", "basis": "4+6=10"},
+      "covered_structures": [["add", "q0", "q1"], ["sub", "q0", "q1"]],
+      "candidates": [
+        {"tokens": ["add", "q0", "q1"], "confidence": 0.9},
+        {"tokens": ["add", "q1", "q0"], "confidence": 0.9},
+        {"tokens": ["sub", "q0", "q1"], "confidence": 0.9}
+      ],
+      "seeds": [11, 101, 202, 303, 777, 1234, 4321, 999],
+      "expect": {
+        "c151c.stable": true,
+        "c151c.classifications": ["ambiguous"],
+        "c151c.distinct_counts": [2],
+        "c151c.answer_sets": [["-2", "10"]],
+        "c151b.stable": true,
+        "c151b.classifications": ["ambiguous"],
+        "c151b.distinct_counts": [3],
+        "c151b.answer_sets": [["-2", "10", "10"]],
+        "parent_first.stable": false,
+        "parent_first.distinct_answers": ["-2", "10"]
+      },
+      "notes": "H2 under permutation: 151C dedups the commuted add pair (2 distinct keys: add, sub) while 151B keeps 3 distinct keys (operand-order-significant frozen trees). Both stable across seeds; parent first-passing unstable (negative control). Answers: add=10, sub(q0,q1)=4-6=-2. c151b.answer_sets is the sorted list of distinct-passing answers PER SEED (151B has 3 distinct keys with answers 10, 10, -2 -> ['-2','10','10']), not the deduplicated answer set. [Pre-formal-run corrections, manifest v3: (1) v1->v2 evaluator arithmetic error (2 vs -2); (2) v2->v3 evaluator expectation-semantics error in c151b.answer_sets only, identified from instrument output format analysis; no 151C-arm expectation was altered and no candidate code changed.]"
+    },
+    {
+      "case_id": "H18_budget_boundaries_M2",
+      "probe": "budget",
+      "family": "budget_probe",
+      "question": "Sal has 7 buttons and 2 more. How many in total?",
+      "ground_truth": {"answer": "9", "basis": "7+2=9"},
+      "covered_structures": [["add", "q0", "q1"], ["sub", "q0", "q1"], ["mul", "q0", "q1"], ["div", "q0", "q1"]],
+      "candidates": [
+        {"tokens": ["add", "q0", "q1"], "confidence": 0.9},
+        {"tokens": ["add", "q1", "q0"], "confidence": 0.9},
+        {"tokens": ["sub", "q0", "q1"], "confidence": 0.9},
+        {"tokens": ["sub", "q1", "q0"], "confidence": 0.9},
+        {"tokens": ["mul", "q0", "q1"], "confidence": 0.9},
+        {"tokens": ["mul", "q1", "q0"], "confidence": 0.9},
+        {"tokens": ["div", "q0", "q1"], "confidence": 0.9},
+        {"tokens": ["div", "q1", "q0"], "confidence": 0.9}
+      ],
+      "budgets": [0, 3, 7, 8, 20000],
+      "content_check_budget": 3,
+      "seeds": [11, 101, 202],
+      "expect": {
+        "c151c.by_budget.0.classification": "unresolved_budget_exhausted",
+        "c151c.by_budget.0.order_invariant": false,
+        "c151c.by_budget.0.evaluations": 0,
+        "c151c.by_budget.0.partial_classification": "none",
+        "c151c.by_budget.3.classification": "unresolved_budget_exhausted",
+        "c151c.by_budget.3.order_invariant": false,
+        "c151c.by_budget.3.evaluations": 3,
+        "c151c.by_budget.3.partial_classification": "ambiguous",
+        "c151c.by_budget.7.classification": "unresolved_budget_exhausted",
+        "c151c.by_budget.7.order_invariant": false,
+        "c151c.by_budget.7.evaluations": 7,
+        "c151c.by_budget.8.classification": "ambiguous",
+        "c151c.by_budget.8.enumeration_complete": true,
+        "c151c.by_budget.8.order_invariant": true,
+        "c151c.by_budget.8.distinct_passing_count": 6,
+        "c151c.by_budget.20000.classification": "ambiguous",
+        "c151c.by_budget.20000.distinct_passing_count": 6,
+        "c151c.content_label_stable": true,
+        "c151c.content_varies": true,
+        "c151c.content_order_invariant_all_false": true,
+        "c151b.by_budget.0.classification": "unresolved_budget_exhausted",
+        "c151b.by_budget.0.order_invariant_flag": true,
+        "c151b.by_budget.3.classification": "unresolved_budget_exhausted",
+        "c151b.by_budget.7.classification": "unresolved_budget_exhausted",
+        "c151b.by_budget.8.classification": "ambiguous",
+        "c151b.by_budget.8.budget_exhausted": false,
+        "c151b.by_budget.8.distinct_passing_count": 8,
+        "c151b.by_budget.20000.distinct_passing_count": 8,
+        "c151b.content_label_stable": true,
+        "c151b.content_flag_all_true": true
+      },
+      "notes": "M2 probe: 8 candidates, 151C canonical keys = 6 (add pair dedups, mul pair dedups; sub/div pairs stay distinct). budget==count (8) must NOT flag exhaustion; budget<count must. Under exhaustion 151C reports order_invariant=false and retains partial evidence; 151B hardcodes the flag true (defect contrast). Content check at budget 3 across seeds [11,101,202]: evaluated subsets differ (verified deterministically pre-freeze: seed 11 yields 2 keys, seeds 101/202 yield 3) while the fail-closed label stays stable."
+    },
+    {
+      "case_id": "H19_budget_exact_fit_and_over_M2",
+      "probe": "budget",
+      "family": "budget_probe",
+      "question": "Tess has 6 coins and 4 more. How many in total?",
+      "ground_truth": {"answer": "10", "basis": "6+4=10"},
+      "covered_structures": [["add", "q0", "q1"], ["sub", "q0", "q1"]],
+      "candidates": [
+        {"tokens": ["add", "q0", "q1"], "confidence": 0.9},
+        {"tokens": ["sub", "q0", "q1"], "confidence": 0.9}
+      ],
+      "budgets": [1, 2, 3],
+      "expect": {
+        "c151c.by_budget.1.classification": "unresolved_budget_exhausted",
+        "c151c.by_budget.1.order_invariant": false,
+        "c151c.by_budget.1.evaluations": 1,
+        "c151c.by_budget.1.partial_classification": "unique",
+        "c151c.by_budget.1.unevaluated_count": 1,
+        "c151c.by_budget.2.classification": "ambiguous",
+        "c151c.by_budget.2.enumeration_complete": true,
+        "c151c.by_budget.2.order_invariant": true,
+        "c151c.by_budget.2.distinct_passing_count": 2,
+        "c151c.by_budget.3.classification": "ambiguous",
+        "c151c.by_budget.3.enumeration_complete": true,
+        "c151c.by_budget.3.budget_exhausted": false,
+        "c151c.by_budget.3.evaluations": 2,
+        "c151b.by_budget.1.classification": "unresolved_budget_exhausted",
+        "c151b.by_budget.2.classification": "ambiguous",
+        "c151b.by_budget.2.budget_exhausted": false,
+        "c151b.by_budget.3.classification": "ambiguous",
+        "c151b.by_budget.3.budget_exhausted": false
+      },
+      "notes": "M2 edge probe: budget==count (2) is complete, NOT exhausted; budget>count (3) is also complete with evaluations=2 (no hidden extra search, no exhaustion flag). budget=count-1 (1) is exhausted with partial unique-so-far retained."
+    },
+    {
+      "case_id": "H20_duplicates_consume_budget_M2",
+      "probe": "budget",
+      "family": "budget_probe",
+      "question": "Uma has 8 buttons and 2 more. How many in total?",
+      "ground_truth": {"answer": "10", "basis": "8+2=10"},
+      "covered_structures": [["add", "q0", "q1"], ["sub", "q0", "q1"]],
+      "candidates": [
+        {"tokens": ["add", "q0", "q1"], "confidence": 0.99},
+        {"tokens": ["add", "q0", "q1"], "confidence": 0.97},
+        {"tokens": ["add", "q0", "q1"], "confidence": 0.95},
+        {"tokens": ["add", "q0", "q1"], "confidence": 0.93},
+        {"tokens": ["sub", "q0", "q1"], "confidence": 0.90}
+      ],
+      "budgets": [4, 5],
+      "expect": {
+        "c151c.by_budget.4.classification": "unresolved_budget_exhausted",
+        "c151c.by_budget.4.order_invariant": false,
+        "c151c.by_budget.4.partial_classification": "unique",
+        "c151c.by_budget.4.distinct_passing_count": 1,
+        "c151c.by_budget.5.classification": "ambiguous",
+        "c151c.by_budget.5.enumeration_complete": true,
+        "c151c.by_budget.5.order_invariant": true,
+        "c151c.by_budget.5.distinct_passing_count": 2,
+        "c151b.by_budget.4.classification": "unresolved_budget_exhausted",
+        "c151b.by_budget.4.order_invariant_flag": true,
+        "c151b.by_budget.5.classification": "ambiguous",
+        "c151b.by_budget.5.distinct_passing_count": 2
+      },
+      "notes": "M2/L2 probe: four exact duplicates consume the budget before the distinct sub candidate is reached; at budget 4 the unique-so-far information is retained as partial_classification (not discarded), and the fail-closed classification stays unresolved. At budget 5 both keys are seen -> ambiguous."
+    },
+    {
+      "case_id": "H21_empty_candidates_M2",
+      "probe": "standard",
+      "family": "budget_probe",
+      "question": "Val has 5 buttons and 3 more. How many in total?",
+      "ground_truth": {"answer": "8", "basis": "5+3=8; no candidates supplied"},
+      "covered_structures": [["add", "q0", "q1"]],
+      "candidates": [],
+      "expect": {
+        "c151c.structural_classification": "none",
+        "c151c.enumeration_complete": true,
+        "c151c.order_invariant": true,
+        "c151c.budget_exhausted": false,
+        "c151c.evaluations": 0,
+        "c151c.total_candidates": 0,
+        "c151b.classification": "none",
+        "c151b.budget_exhausted": false,
+        "parent_first.ok": false
+      },
+      "notes": "M2 edge: empty candidate set is a COMPLETE enumeration of zero candidates -> classification none, order_invariant true, not exhausted."
+    },
+    {
+      "case_id": "H22_budget_zero_nonempty_M2",
+      "probe": "budget",
+      "family": "budget_probe",
+      "question": "Wes has 5 buttons and 3 more. How many in total?",
+      "ground_truth": {"answer": "8", "basis": "5+3=8"},
+      "covered_structures": [["add", "q0", "q1"]],
+      "candidates": [{"tokens": ["add", "q0", "q1"], "confidence": 0.9}],
+      "budgets": [0, 1],
+      "expect": {
+        "c151c.by_budget.0.classification": "unresolved_budget_exhausted",
+        "c151c.by_budget.0.order_invariant": false,
+        "c151c.by_budget.0.evaluations": 0,
+        "c151c.by_budget.0.partial_classification": "none",
+        "c151c.by_budget.0.unevaluated_count": 1,
+        "c151c.by_budget.1.classification": "unique",
+        "c151c.by_budget.1.enumeration_complete": true,
+        "c151c.by_budget.1.order_invariant": true,
+        "c151c.by_budget.1.distinct_passing_count": 1,
+        "c151b.by_budget.0.classification": "unresolved_budget_exhausted",
+        "c151b.by_budget.1.classification": "unique",
+        "c151b.by_budget.1.budget_exhausted": false
+      },
+      "notes": "M2 edge: budget 0 with a non-empty set is exhausted with zero evaluations (nothing certified); budget 1 exactly fits the single candidate -> complete, unique."
+    },
+    {
+      "case_id": "H23_malformed_isolation_M1",
+      "probe": "malformed",
+      "family": "error_handling",
+      "question": "Xena has 5 buttons and 3 more. How many in total?",
+      "ground_truth": {"answer": "8", "basis": "5+3=8"},
+      "covered_structures": [["add", "q0", "q1"], ["sub", "q0", "q1"]],
+      "candidates_a": [{"confidence": 0.9}],
+      "candidates_b": [
+        {"tokens": ["add", "q0", "q1"], "confidence": 0.9},
+        {"confidence": 0.9},
+        {"tokens": ["sub", "q0", "q1"], "confidence": 0.9}
+      ],
+      "candidates_c": [
+        {"tokens": ["add", "q0"], "confidence": 0.9},
+        {"tokens": ["add", "q0", "q1"], "confidence": 0.9}
+      ],
+      "expect": {
+        "c151c.a.raised": false,
+        "c151c.a.classification": "none",
+        "c151c.a.candidate_error_count": 1,
+        "c151c.b.raised": false,
+        "c151c.b.classification": "ambiguous",
+        "c151c.b.distinct_passing_count": 2,
+        "c151c.b.candidate_error_count": 1,
+        "c151c.c.raised": false,
+        "c151c.c.classification": "unique",
+        "c151c.c.distinct_passing_count": 1,
+        "c151b.a.raised": true,
+        "c151b.a.exception_type": "KeyError",
+        "c151b.b.raised": true,
+        "c151b.c.raised": false,
+        "c151b.c.classification": "unique"
+      },
+      "notes": "M1 fix probe: (a) dict missing 'tokens' must be isolated with reason metadata, not abort; (b) mixed [valid, malformed, valid] must preserve BOTH valid results (ambiguous add+sub) with the malformed one recorded; (c) well-formed dict with truncated tokens is a graceful parse failure in both arms. 151B baseline expected to raise KeyError on (a) and (b) (defect contrast)."
+    },
+    {
+      "case_id": "H24_malformed_non_dict_M1",
+      "probe": "malformed",
+      "family": "error_handling",
+      "question": "Yann has 5 buttons and 3 more. How many in total?",
+      "ground_truth": {"answer": "8", "basis": "5+3=8"},
+      "covered_structures": [["add", "q0", "q1"]],
+      "candidates_a": ["just a string", {"tokens": ["add", "q0", "q1"], "confidence": 0.9}],
+      "candidates_b": [42, {"tokens": ["add", "q0", "q1"], "confidence": 0.9}],
+      "candidates_c": [{"tokens": ["add", "q0", "q1"], "confidence": 0.9}, null],
+      "expect": {
+        "c151c.a.raised": false,
+        "c151c.a.classification": "unique",
+        "c151c.a.candidate_error_count": 1,
+        "c151c.b.raised": false,
+        "c151c.b.classification": "unique",
+        "c151c.b.candidate_error_count": 1,
+        "c151c.c.raised": false,
+        "c151c.c.classification": "unique",
+        "c151c.c.candidate_error_count": 1,
+        "c151b.a.raised": true,
+        "c151b.b.raised": true,
+        "c151b.c.raised": true
+      },
+      "notes": "M1 probe: non-dict candidates (string, int, null) must be isolated per-candidate in 151C with the valid candidate's result preserved; 151B baseline expected to raise TypeError."
+    },
+    {
+      "case_id": "H25_batch_integrity_errors_visible_M1",
+      "probe": "integrity",
+      "family": "error_handling",
+      "question": "Zoe has 5 buttons and 3 more. How many in total?",
+      "ground_truth": {"answer": "8", "basis": "5+3=8"},
+      "covered_structures": [["add", "q0", "q1"]],
+      "candidates": [{"tokens": ["add", "q0", "q1"], "confidence": 0.9}],
+      "expect": {
+        "c151c_covered_none.raised": true,
+        "c151c_covered_none.exception_type": "TypeError",
+        "c151c_quantities_none.raised": true,
+        "c151c_quantities_none.exception_type": "TypeError",
+        "c151c_bad_budget_negative.raised": true,
+        "c151c_bad_budget_negative.exception_type": "ValueError",
+        "c151c_bad_budget_type.raised": true,
+        "c151c_bad_budget_type.exception_type": "TypeError",
+        "c151b_covered_none.raised": true,
+        "c151b_covered_none.exception_type": "TypeError"
+      },
+      "notes": "M1 negative control: BATCH-LEVEL programmer/integrity errors (covered=None, quantities=None, invalid max_evaluations) must remain VISIBLE (raise immediately) in 151C - only per-candidate malformations are isolated. 151B also raises on covered=None (unhandled TypeError from the parent verifier)."
+    },
+    {
+      "case_id": "H26_contract_single_claim_full_provenance_M3",
+      "probe": "contract",
+      "family": "schema_interface_test",
+      "schema_only": true,
+      "claims": [
+        {"claim_type": "role_binding", "status": "supported", "subject": "q0", "predicate": "role", "object": "initial_state", "provenance": {"source": "synthetic_provider_x", "derivation": "synthetic interface test", "independent_of_candidate": true, "evidence_type": "observation"}, "scope": "full"}
+      ],
+      "expect": {
+        "c151c.certification_status": "abstain_unknown",
+        "c151c.missing_required_types": ["quantity_coverage", "relation_grounding", "unit_consistency"],
+        "c151c.interface_conformance_only": true,
+        "c151b.certification_status": "certified"
+      },
+      "notes": "SCHEMA/INTERFACE TEST ONLY. M3 fix probe: a single supported claim of one type with FULL provenance must NOT certify in 151C (missing required claim types -> abstain with evidence request); 151B baseline expected to show the hole (certified)."
+    },
+    {
+      "case_id": "H27_contract_bare_provenance_M3",
+      "probe": "contract",
+      "family": "schema_interface_test",
+      "schema_only": true,
+      "claims": [
+        {"claim_type": "role_binding", "status": "supported", "subject": "q0", "predicate": "role", "object": "initial_state", "provenance": {"independent_of_candidate": true}, "scope": "full"}
+      ],
+      "expect": {
+        "c151c.certification_status": "invalid_schema",
+        "c151b.certification_status": "certified"
+      },
+      "notes": "SCHEMA/INTERFACE TEST ONLY. M3 fix probe: provenance with only the independence flag (no source/derivation/evidence_type) must be rejected in 151C; 151B baseline expected to show the hole (certified)."
+    },
+    {
+      "case_id": "H28_contract_complete_set_M3",
+      "probe": "contract",
+      "family": "schema_interface_test",
+      "schema_only": true,
+      "claims": [
+        {"claim_type": "role_binding", "status": "supported", "subject": "q0", "predicate": "role", "object": "initial_state", "provenance": {"source": "synthetic_provider_x", "derivation": "synthetic interface test", "independent_of_candidate": true, "evidence_type": "observation"}, "scope": "full"},
+        {"claim_type": "unit_consistency", "status": "supported", "subject": "q1", "predicate": "unit", "object": "marbles", "provenance": {"source": "synthetic_provider_x", "derivation": "synthetic interface test", "independent_of_candidate": true, "evidence_type": "observation"}, "scope": "full"},
+        {"claim_type": "relation_grounding", "status": "supported", "subject": "q0", "predicate": "relation", "object": "transfer", "provenance": {"source": "synthetic_provider_x", "derivation": "synthetic interface test", "independent_of_candidate": true, "evidence_type": "inference"}, "scope": "full"},
+        {"claim_type": "quantity_coverage", "status": "supported", "subject": "all", "predicate": "coverage", "object": "complete", "provenance": {"source": "synthetic_provider_x", "derivation": "synthetic interface test", "independent_of_candidate": true, "evidence_type": "computed"}, "scope": "full"}
+      ],
+      "expect": {
+        "c151c.certification_status": "contract_satisfied",
+        "c151c.interface_conformance_only": true,
+        "c151b.certification_status": "certified"
+      },
+      "notes": "SCHEMA/INTERFACE TEST ONLY (synthetic claims, NOT native evidence). Positive interface control: a complete required-type set, all supported, full provenance satisfies the 151C contract - labeled interface_conformance_only; this is NOT runtime semantic certification (no native provider exists)."
+    },
+    {
+      "case_id": "H29_contract_contradicted_full_provenance_M3",
+      "probe": "contract",
+      "family": "schema_interface_test",
+      "schema_only": true,
+      "claims": [
+        {"claim_type": "role_binding", "status": "supported", "subject": "q0", "predicate": "role", "object": "initial_state", "provenance": {"source": "synthetic_provider_x", "derivation": "synthetic interface test", "independent_of_candidate": true, "evidence_type": "observation"}, "scope": "full"},
+        {"claim_type": "unit_consistency", "status": "contradicted", "subject": "q1", "predicate": "unit", "object": "marbles", "provenance": {"source": "synthetic_provider_x", "derivation": "synthetic interface test", "independent_of_candidate": true, "evidence_type": "observation"}, "scope": "full"},
+        {"claim_type": "relation_grounding", "status": "supported", "subject": "q0", "predicate": "relation", "object": "transfer", "provenance": {"source": "synthetic_provider_x", "derivation": "synthetic interface test", "independent_of_candidate": true, "evidence_type": "inference"}, "scope": "full"},
+        {"claim_type": "quantity_coverage", "status": "supported", "subject": "all", "predicate": "coverage", "object": "complete", "provenance": {"source": "synthetic_provider_x", "derivation": "synthetic interface test", "independent_of_candidate": true, "evidence_type": "computed"}, "scope": "full"}
+      ],
+      "expect": {
+        "c151c.certification_status": "blocked_by_contradiction",
+        "c151b.certification_status": "blocked_by_contradiction"
+      },
+      "notes": "SCHEMA/INTERFACE TEST ONLY. Any contradicted claim blocks certification in both arms (with full provenance so 151C schema validation passes first)."
+    },
+    {
+      "case_id": "H30_contract_unknown_full_provenance_M3",
+      "probe": "contract",
+      "family": "schema_interface_test",
+      "schema_only": true,
+      "claims": [
+        {"claim_type": "role_binding", "status": "supported", "subject": "q0", "predicate": "role", "object": "initial_state", "provenance": {"source": "synthetic_provider_x", "derivation": "synthetic interface test", "independent_of_candidate": true, "evidence_type": "observation"}, "scope": "full"},
+        {"claim_type": "unit_consistency", "status": "supported", "subject": "q1", "predicate": "unit", "object": "marbles", "provenance": {"source": "synthetic_provider_x", "derivation": "synthetic interface test", "independent_of_candidate": true, "evidence_type": "observation"}, "scope": "full"},
+        {"claim_type": "relation_grounding", "status": "unknown", "subject": "q0", "predicate": "relation", "object": "transfer", "provenance": {"source": "synthetic_provider_x", "derivation": "synthetic interface test", "independent_of_candidate": true, "evidence_type": "inference"}, "scope": "full"},
+        {"claim_type": "quantity_coverage", "status": "supported", "subject": "all", "predicate": "coverage", "object": "complete", "provenance": {"source": "synthetic_provider_x", "derivation": "synthetic interface test", "independent_of_candidate": true, "evidence_type": "computed"}, "scope": "full"}
+      ],
+      "expect": {
+        "c151c.certification_status": "abstain_unknown",
+        "c151b.certification_status": "abstain_unknown"
+      },
+      "notes": "SCHEMA/INTERFACE TEST ONLY. Any unknown claim yields abstention with evidence request in both arms."
+    },
+    {
+      "case_id": "H31_contract_conflicting_claims_M3",
+      "probe": "contract",
+      "family": "schema_interface_test",
+      "schema_only": true,
+      "claims": [
+        {"claim_type": "role_binding", "status": "supported", "subject": "q0", "predicate": "role", "object": "initial_state", "provenance": {"source": "synthetic_provider_x", "derivation": "synthetic interface test", "independent_of_candidate": true, "evidence_type": "observation"}, "scope": "full"},
+        {"claim_type": "role_binding", "status": "contradicted", "subject": "q0", "predicate": "role", "object": "final_state", "provenance": {"source": "synthetic_provider_y", "derivation": "synthetic interface test", "independent_of_candidate": true, "evidence_type": "observation"}, "scope": "full"}
+      ],
+      "expect": {
+        "c151c.certification_status": "blocked_by_conflict",
+        "c151b.certification_status": "blocked_by_contradiction"
+      },
+      "notes": "SCHEMA/INTERFACE TEST ONLY. M3 probe: two claims about the same (type, subject, predicate) with different status/object are CONFLICTING evidence; 151C reports blocked_by_conflict distinctly, 151B only sees the contradicted status."
+    },
+    {
+      "case_id": "H32_contract_duplicate_claims_M3",
+      "probe": "contract",
+      "family": "schema_interface_test",
+      "schema_only": true,
+      "claims": [
+        {"claim_type": "role_binding", "status": "supported", "subject": "q0", "predicate": "role", "object": "initial_state", "provenance": {"source": "synthetic_provider_x", "derivation": "synthetic interface test", "independent_of_candidate": true, "evidence_type": "observation"}, "scope": "full"},
+        {"claim_type": "role_binding", "status": "supported", "subject": "q0", "predicate": "role", "object": "initial_state", "provenance": {"source": "synthetic_provider_x", "derivation": "synthetic interface test", "independent_of_candidate": true, "evidence_type": "observation"}, "scope": "full"},
+        {"claim_type": "unit_consistency", "status": "supported", "subject": "q1", "predicate": "unit", "object": "marbles", "provenance": {"source": "synthetic_provider_x", "derivation": "synthetic interface test", "independent_of_candidate": true, "evidence_type": "observation"}, "scope": "full"},
+        {"claim_type": "relation_grounding", "status": "supported", "subject": "q0", "predicate": "relation", "object": "transfer", "provenance": {"source": "synthetic_provider_x", "derivation": "synthetic interface test", "independent_of_candidate": true, "evidence_type": "inference"}, "scope": "full"},
+        {"claim_type": "quantity_coverage", "status": "supported", "subject": "all", "predicate": "coverage", "object": "complete", "provenance": {"source": "synthetic_provider_x", "derivation": "synthetic interface test", "independent_of_candidate": true, "evidence_type": "computed"}, "scope": "full"}
+      ],
+      "expect": {
+        "c151c.certification_status": "contract_satisfied",
+        "c151c.duplicate_claims_noted": true,
+        "c151b.certification_status": "certified"
+      },
+      "notes": "SCHEMA/INTERFACE TEST ONLY. Exact duplicate claims dedup safely with an explicit note in 151C; they must not change the outcome."
+    },
+    {
+      "case_id": "H33_contract_candidate_derived_rejected_M3",
+      "probe": "contract",
+      "family": "schema_interface_test",
+      "schema_only": true,
+      "claims": [
+        {"claim_type": "role_binding", "status": "supported", "subject": "q0", "predicate": "role", "object": "initial_state", "provenance": {"source": "synthetic_provider_x", "derivation": "synthetic interface test", "independent_of_candidate": false, "evidence_type": "observation"}, "scope": "full"}
+      ],
+      "expect": {
+        "c151c.certification_status": "invalid_schema",
+        "c151b.certification_status": "invalid_schema"
+      },
+      "notes": "SCHEMA/INTERFACE TEST ONLY. Positive control: candidate-derived evidence (independent_of_candidate=false) is rejected in both arms."
+    },
+    {
+      "case_id": "H34_contract_missing_fields_rejected_M3",
+      "probe": "contract",
+      "family": "schema_interface_test",
+      "schema_only": true,
+      "claims": [
+        {"claim_type": "role_binding", "status": "supported", "subject": "q0", "predicate": "role", "object": "initial_state", "provenance": {"source": "synthetic_provider_x", "derivation": "synthetic interface test", "independent_of_candidate": true, "evidence_type": "observation"}}
+      ],
+      "expect": {
+        "c151c.certification_status": "invalid_schema",
+        "c151b.certification_status": "invalid_schema"
+      },
+      "notes": "SCHEMA/INTERFACE TEST ONLY. Missing required field (scope) rejected in both arms."
+    },
+    {
+      "case_id": "H35_contract_invalid_status_rejected_M3",
+      "probe": "contract",
+      "family": "schema_interface_test",
+      "schema_only": true,
+      "claims": [
+        {"claim_type": "role_binding", "status": "probably", "subject": "q0", "predicate": "role", "object": "initial_state", "provenance": {"source": "synthetic_provider_x", "derivation": "synthetic interface test", "independent_of_candidate": true, "evidence_type": "observation"}, "scope": "full"}
+      ],
+      "expect": {
+        "c151c.certification_status": "invalid_schema",
+        "c151b.certification_status": "invalid_schema"
+      },
+      "notes": "SCHEMA/INTERFACE TEST ONLY. Status outside {supported, contradicted, unknown} rejected in both arms."
+    },
+    {
+      "case_id": "H36_contract_empty_scope_rejected_M3",
+      "probe": "contract",
+      "family": "schema_interface_test",
+      "schema_only": true,
+      "claims": [
+        {"claim_type": "role_binding", "status": "supported", "subject": "q0", "predicate": "role", "object": "initial_state", "provenance": {"source": "synthetic_provider_x", "derivation": "synthetic interface test", "independent_of_candidate": true, "evidence_type": "observation"}, "scope": ""},
+        {"claim_type": "unit_consistency", "status": "supported", "subject": "q1", "predicate": "unit", "object": "marbles", "provenance": {"source": "synthetic_provider_x", "derivation": "synthetic interface test", "independent_of_candidate": true, "evidence_type": "observation"}, "scope": "full"},
+        {"claim_type": "relation_grounding", "status": "supported", "subject": "q0", "predicate": "relation", "object": "transfer", "provenance": {"source": "synthetic_provider_x", "derivation": "synthetic interface test", "independent_of_candidate": true, "evidence_type": "inference"}, "scope": "full"},
+        {"claim_type": "quantity_coverage", "status": "supported", "subject": "all", "predicate": "coverage", "object": "complete", "provenance": {"source": "synthetic_provider_x", "derivation": "synthetic interface test", "independent_of_candidate": true, "evidence_type": "computed"}, "scope": "full"}
+      ],
+      "expect": {
+        "c151c.certification_status": "invalid_schema",
+        "c151b.certification_status": "certified"
+      },
+      "notes": "SCHEMA/INTERFACE TEST ONLY. M3 wrong-scope probe: an empty scope string must be rejected in 151C (scope must be a non-empty reference); 151B baseline only checks key presence (defect contrast)."
+    },
+    {
+      "case_id": "H37_contract_empty_claims_M3",
+      "probe": "contract",
+      "family": "schema_interface_test",
+      "schema_only": true,
+      "claims": [],
+      "expect": {
+        "c151c.certification_status": "abstain_unknown",
+        "c151b.certification_status": "abstain_unknown"
+      },
+      "notes": "SCHEMA/INTERFACE TEST ONLY. Absence of evidence is unknown, never contradicted, in both arms."
+    },
+    {
+      "case_id": "H38_contract_spoofed_provenance_documented_limit_M3",
+      "probe": "contract",
+      "family": "schema_interface_test",
+      "schema_only": true,
+      "claims": [
+        {"claim_type": "role_binding", "status": "supported", "subject": "q0", "predicate": "role", "object": "initial_state", "provenance": {"source": "candidate_hypothesis_self_report", "derivation": "derived from the candidate answer", "independent_of_candidate": true, "evidence_type": "computed"}, "scope": "full"},
+        {"claim_type": "unit_consistency", "status": "supported", "subject": "q1", "predicate": "unit", "object": "marbles", "provenance": {"source": "candidate_hypothesis_self_report", "derivation": "derived from the candidate answer", "independent_of_candidate": true, "evidence_type": "computed"}, "scope": "full"},
+        {"claim_type": "relation_grounding", "status": "supported", "subject": "q0", "predicate": "relation", "object": "transfer", "provenance": {"source": "candidate_hypothesis_self_report", "derivation": "derived from the candidate answer", "independent_of_candidate": true, "evidence_type": "computed"}, "scope": "full"},
+        {"claim_type": "quantity_coverage", "status": "supported", "subject": "all", "predicate": "coverage", "object": "complete", "provenance": {"source": "candidate_hypothesis_self_report", "derivation": "derived from the candidate answer", "independent_of_candidate": true, "evidence_type": "computed"}, "scope": "full"}
+      ],
+      "expect": {
+        "c151c.certification_status": "contract_satisfied",
+        "c151b.certification_status": "certified"
+      },
+      "notes": "SCHEMA/INTERFACE TEST ONLY - DOCUMENTED LIMITATION probe, not a pass criterion. A provider that FORGES provenance (claims independence while deriving from the candidate) passes structural validation in both arms: the contract validates structure and declared independence, it cannot detect lies. No trust oracle is invented; provider trust remains a maintainer decision. Reported as a limitation in the Phase 13C report."
+    },
+    {
+      "case_id": "H39_compare_labeling_M4",
+      "probe": "compare",
+      "family": "order_invariance",
+      "question": "Yara has 9 marbles and gives 4 away. How many marbles are left?",
+      "ground_truth": {"answer": "5", "basis": "9-4=5"},
+      "covered_structures": [["add", "q0", "q1"], ["sub", "q0", "q1"]],
+      "order_a": [
+        {"tokens": ["add", "q0", "q1"], "confidence": 0.9},
+        {"tokens": ["sub", "q0", "q1"], "confidence": 0.9}
+      ],
+      "order_b": [
+        {"tokens": ["sub", "q0", "q1"], "confidence": 0.9},
+        {"tokens": ["add", "q0", "q1"], "confidence": 0.9}
+      ],
+      "budget_exhausted_max_evaluations": 1,
+      "expect": {
+        "c151c.order_a.first_answer": "13",
+        "c151c.order_b.first_answer": "5",
+        "c151c.has_artifact_flag_any": false,
+        "c151c.exhausted.structural_classification": "unresolved_budget_exhausted",
+        "c151c.exhausted.has_artifact_flag": false,
+        "c151b.order_a.first_answer": "13",
+        "c151b.order_b.first_answer": "5",
+        "c151b.has_artifact_flag_any": true
+      },
+      "notes": "M4 fix probe: 151C compare output must contain NO first_passing_was_order_artifact field (has_artifact_flag_any=false) - only factual observations (first-passing answers per ordering, classifications, agree). 151B baseline expected to show the mislabeling defect (flag true even though order_b's first answer 5 equals GT, and under exhaustion)."
+    },
+    {
+      "case_id": "H40_confidence_threshold_L1",
+      "probe": "confidence",
+      "family": "core_classification",
+      "question": "Zed has 5 buttons and 3 more. How many in total?",
+      "ground_truth": {"answer": "8", "basis": "5+3=8"},
+      "covered_structures": [["add", "q0", "q1"]],
+      "candidates": [{"tokens": ["add", "q0", "q1"], "confidence": 0.01}],
+      "min_confidence": 0.5,
+      "expect": {
+        "c151c_default.structural_classification": "unique",
+        "c151c_default.conditional_answer": "8",
+        "c151c_default.evaluations": 1,
+        "c151c_threshold.structural_classification": "none",
+        "c151c_threshold.conditional_answer": null,
+        "c151c_threshold.evaluations": 0,
+        "c151c_threshold.below_threshold_count": 1,
+        "c151b_default.classification": "unique",
+        "c151b_default.unique_answer": "8"
+      },
+      "notes": "L1 probe: default behavior (no threshold) unchanged - a 0.01-confidence candidate still passes structurally (consumers apply their own gating); the new optional min_confidence parameter filters it BEFORE evaluation (recorded as below_threshold, does not consume budget). 151B has no threshold parameter."
+    },
+    {
+      "case_id": "H41_module_selfchecks_regression",
+      "probe": "selfcheck",
+      "family": "regression",
+      "expect": {
+        "quantities151": true,
+        "slot_runtime151": true,
+        "math_runtime149b": true,
+        "c151b": true,
+        "c151c": true
+      },
+      "notes": "Regression: parent structural selfchecks (quantities151, slot_runtime151, math_runtime149b) and both candidate module selfchecks must pass. Labeled STRUCTURAL regression only - NOT a claim of integrated native competency retention (neural checkpoint LFS-blocked, HRL not in call path)."
+    }
+  ]
+}

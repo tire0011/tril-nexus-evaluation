@@ -1,0 +1,361 @@
+{
+  "schema": "phase13c.regression-adaptation.v1",
+  "authored_by": "Phase 13C independent evaluator",
+  "authored_at": "2026-12-31T00:00Z",
+  "source_fixtures": "phase13b/fixtures/phase13f_fixtures.json (published location; originally read in place from the private Phase 13B review workspace, absolute path generalized)",
+  "source_fixtures_sha256": "6adc1c7fb16749b318673adfc879c35ea899e4b7ed9656f653690575dbad0c77",
+  "statement": "Adapted expectations for running the 33 Phase 13B cases as KNOWN REGRESSION against NEXUS-151C (c151c arm), with the NEXUS-151B baseline-candidate arm (c151b) and the NEXUS-151 parent first-passing arm (parent_first) as contrasts. Authored BEFORE any NEXUS-151C code was written or executed, from (a) the explicit NEXUS-151C contract and (b) Phase 13B run2 observed behavior (output/run2/phase13f_results.json). Original Phase 13B fixtures, harness and results are read-only and untouched. Dot-paths reference the Phase 13C worker result structure. Justifications cite the Phase 13B finding each adaptation responds to.",
+  "cases": {
+    "F01_unique_correct_add": {
+      "expect": {
+        "c151c.structural_classification": "unique",
+        "c151c.conditional_answer": "10",
+        "c151c.semantic_status": "unknown",
+        "c151c.semantic_certified": false,
+        "c151b.classification": "unique",
+        "c151b.unique_answer": "10",
+        "parent_first.answer": "10",
+        "gt_match_c151c_conditional": true
+      },
+      "justification": "Unchanged classification; 151C adds the H1 separation (semantic always unknown, output conditional)."
+    },
+    "F02_exact_duplicates_dedup": {
+      "expect": {
+        "c151c.structural_classification": "unique",
+        "c151c.distinct_passing_count": 1,
+        "c151c.conditional_answer": "10",
+        "c151c.duplicate_provenance_retained": true,
+        "c151b.classification": "unique",
+        "c151b.distinct_passing_count": 1,
+        "parent_first.answer": "10"
+      },
+      "justification": "Exact-duplicate dedup preserved; 151C additionally retains equivalent-rank provenance (H3)."
+    },
+    "F03_ambiguous_add_vs_sub": {
+      "expect": {
+        "c151c.structural_classification": "ambiguous",
+        "c151c.distinct_passing_count": 2,
+        "c151b.classification": "ambiguous",
+        "c151b.distinct_passing_count": 2,
+        "parent_first.answer": "13"
+      },
+      "justification": "add vs sub remain inequivalent in both arms; parent first-passing takes add=13 in listed order."
+    },
+    "F04_semantically_wrong_unique_false_accept": {
+      "expect": {
+        "c151c.structural_classification": "unique",
+        "c151c.conditional_answer": "13",
+        "c151c.semantic_status": "unknown",
+        "c151c.semantic_certified": false,
+        "c151b.classification": "unique",
+        "c151b.unique_answer": "13",
+        "parent_first.answer": "13",
+        "gt_match_c151c_conditional": false,
+        "gt_match_c151b_unique": false
+      },
+      "justification": "H1: the structural false-accept (13 vs GT 5) still occurs at STRUCTURAL level and is counted honestly, but 151C must not present it as semantic certification - semantic_certification stays UNKNOWN and the output is labeled conditional. This is the central H1 contract change."
+    },
+    "F05_commutative_variants_counted_distinct": {
+      "expect": {
+        "c151c.structural_classification": "unique",
+        "c151c.distinct_passing_count": 1,
+        "c151c.conditional_answer": "10",
+        "c151b.classification": "ambiguous",
+        "c151b.distinct_passing_count": 2,
+        "parent_first.answer": "10"
+      },
+      "justification": "H2 FIX: commuted add variants dedup to one structural interpretation in 151C (was ambiguous distinct=2 in 151B run2, reproduced here as baseline contrast)."
+    },
+    "F06_repeated_values_direction_collapse": {
+      "expect": {
+        "c151c.structural_classification": "ambiguous",
+        "c151c.distinct_passing_count": 2,
+        "c151b.classification": "unique",
+        "c151b.distinct_passing_count": 1,
+        "c151b.unique_answer": "0",
+        "parent_first.answer": "0"
+      },
+      "justification": "H3 FIX: with repeated values [5,5], 151C slot-identity key keeps sub(q0,q1) vs sub(q1,q0) distinct (ambiguous); 151B run2 collapsed them to unique distinct=1 (value-based key defect), reproduced as baseline contrast."
+    },
+    "F07_multistep_composition": {
+      "expect": {
+        "c151c.structural_classification": "unique",
+        "c151c.conditional_answer": "14",
+        "c151b.classification": "unique",
+        "c151b.unique_answer": "14",
+        "parent_first.answer": "14",
+        "gt_match_c151c_conditional": true
+      },
+      "justification": "Unchanged: single multistep candidate passes in both arms."
+    },
+    "F08_number_words_unseen_entities": {
+      "expect": {
+        "c151c.structural_classification": "unique",
+        "c151c.conditional_answer": "10",
+        "c151b.classification": "unique",
+        "c151b.unique_answer": "10",
+        "parent_first.answer": "10"
+      },
+      "justification": "Unchanged: number-word extraction path."
+    },
+    "F09_distractor_quantity_abstain": {
+      "expect": {
+        "c151c.structural_classification": "ambiguous",
+        "c151c.distinct_passing_count": 3,
+        "c151b.classification": "ambiguous",
+        "c151b.distinct_passing_count": 3,
+        "parent_first.answer": "12"
+      },
+      "justification": "Quantities [5,7] are distinct so 151B does not collapse; sub(q0,q1) and sub(q1,q0) are distinct in both arms (direction-sensitive). 3 distinct interpretations -> ambiguous in both."
+    },
+    "F10_division_exact": {
+      "expect": {
+        "c151c.structural_classification": "unique",
+        "c151c.conditional_answer": "4",
+        "c151b.classification": "unique",
+        "c151b.unique_answer": "4",
+        "parent_first.answer": "4"
+      },
+      "justification": "Unchanged."
+    },
+    "F11_frac_of_valid": {
+      "expect": {
+        "c151c.structural_classification": "unique",
+        "c151c.conditional_answer": "4",
+        "c151b.classification": "unique",
+        "c151b.unique_answer": "4",
+        "parent_first.answer": "4"
+      },
+      "justification": "Unchanged."
+    },
+    "F12_frac_ratio_invalid_negative_control": {
+      "expect": {
+        "c151c.structural_classification": "none",
+        "c151c.distinct_passing_count": 0,
+        "c151b.classification": "none",
+        "parent_first.ok": false
+      },
+      "justification": "Negative control preserved: improper fraction blocked in both arms."
+    },
+    "F13_division_by_zero_execution_error": {
+      "expect": {
+        "c151c.structural_classification": "none",
+        "c151b.classification": "none",
+        "parent_first.ok": false
+      },
+      "justification": "Unchanged: execution error recorded with rollback, classification none."
+    },
+    "F14_slot_out_of_range": {
+      "expect": {
+        "c151c.structural_classification": "none",
+        "c151b.classification": "none",
+        "parent_first.ok": false
+      },
+      "justification": "Unchanged."
+    },
+    "F15_insufficient_distinct_slots": {
+      "expect": {
+        "c151c.structural_classification": "none",
+        "c151b.classification": "none",
+        "parent_first.ok": false
+      },
+      "justification": "Unchanged."
+    },
+    "F16_uncovered_signature": {
+      "expect": {
+        "c151c.structural_classification": "none",
+        "c151b.classification": "none",
+        "parent_first.ok": false
+      },
+      "justification": "Unchanged: memorization gate intact."
+    },
+    "F17_unsupported_operation_parse_failure": {
+      "expect": {
+        "c151c.structural_classification": "none",
+        "c151b.classification": "none",
+        "parent_first.ok": false
+      },
+      "justification": "Unchanged: parse failure recorded gracefully."
+    },
+    "F18_malformed_candidate_structures": {
+      "expect": {
+        "c151c.a.raised": false,
+        "c151c.a.classification": "none",
+        "c151c.a.candidate_error_count": 1,
+        "c151c.b.raised": false,
+        "c151c.b.classification": "unique",
+        "c151c.b.distinct_passing_count": 1,
+        "c151c.b.candidate_error_count": 1,
+        "c151c.c.raised": false,
+        "c151c.c.classification": "none",
+        "c151b.a.raised": true,
+        "c151b.a.exception_type": "KeyError",
+        "c151b.b.raised": true,
+        "c151b.c.raised": false,
+        "c151b.c.classification": "none"
+      },
+      "justification": "M1 FIX: (a) missing-tokens dict isolated with reason metadata (151B run2 raised KeyError - defect reproduced as contrast); (b) mixed [valid, malformed] preserves the valid result (unique) instead of aborting the batch; (c) well-formed dict with truncated tokens remains a graceful parse failure (none) in both arms."
+    },
+    "F19_empty_candidates": {
+      "expect": {
+        "c151c.structural_classification": "none",
+        "c151c.enumeration_complete": true,
+        "c151c.order_invariant": true,
+        "c151c.budget_exhausted": false,
+        "c151c.evaluations": 0,
+        "c151b.classification": "none",
+        "c151b.budget_exhausted": false,
+        "parent_first.ok": false
+      },
+      "justification": "M2: empty set is a complete enumeration -> none, order_invariant true, not exhausted (151B agrees on classification)."
+    },
+    "F20_budget_boundaries": {
+      "expect": {
+        "c151c.by_budget.0.classification": "unresolved_budget_exhausted",
+        "c151c.by_budget.0.order_invariant": false,
+        "c151c.by_budget.3.classification": "unresolved_budget_exhausted",
+        "c151c.by_budget.3.order_invariant": false,
+        "c151c.by_budget.3.partial_classification": "ambiguous",
+        "c151c.by_budget.7.classification": "unresolved_budget_exhausted",
+        "c151c.by_budget.7.order_invariant": false,
+        "c151c.by_budget.8.classification": "ambiguous",
+        "c151c.by_budget.8.enumeration_complete": true,
+        "c151c.by_budget.8.order_invariant": true,
+        "c151c.by_budget.8.distinct_passing_count": 6,
+        "c151c.by_budget.20000.classification": "ambiguous",
+        "c151c.by_budget.20000.distinct_passing_count": 6,
+        "c151b.by_budget.0.classification": "unresolved_budget_exhausted",
+        "c151b.by_budget.0.order_invariant_flag": true,
+        "c151b.by_budget.3.classification": "unresolved_budget_exhausted",
+        "c151b.by_budget.7.classification": "unresolved_budget_exhausted",
+        "c151b.by_budget.8.classification": "ambiguous",
+        "c151b.by_budget.8.budget_exhausted": false,
+        "c151b.by_budget.8.distinct_passing_count": 8,
+        "c151b.by_budget.20000.distinct_passing_count": 8
+      },
+      "justification": "M2+H2: 151C canonical keys over the 8 candidates = 6 (add pair and mul pair dedup; sub/div pairs distinct), so full-budget classification is ambiguous distinct=6 (151B run2: distinct=8). budget==count (8) complete not exhausted in both arms; under exhaustion 151C reports order_invariant=false with partial evidence retained (151B hardcodes flag true - M2 defect contrast). Partial at budget 3 (first three in listed order: add01, add10, sub01 -> keys {add, sub01}) = ambiguous; deterministic, no shuffle involved."
+    },
+    "F21_duplicates_consume_budget": {
+      "expect": {
+        "c151c.by_budget.4.classification": "unresolved_budget_exhausted",
+        "c151c.by_budget.4.order_invariant": false,
+        "c151c.by_budget.4.partial_classification": "unique",
+        "c151c.by_budget.4.distinct_passing_count": 1,
+        "c151c.by_budget.5.classification": "ambiguous",
+        "c151c.by_budget.5.enumeration_complete": true,
+        "c151c.by_budget.5.distinct_passing_count": 2,
+        "c151b.by_budget.4.classification": "unresolved_budget_exhausted",
+        "c151b.by_budget.4.order_invariant_flag": true,
+        "c151b.by_budget.5.classification": "ambiguous",
+        "c151b.by_budget.5.distinct_passing_count": 2
+      },
+      "justification": "M2/L2: at budget 4 the unique-so-far information is retained as partial_classification='unique' with distinct_passing preserved (151B run2 discarded it behind the bare unresolved label); at budget 5 both arms see 2 distinct keys -> ambiguous."
+    },
+    "F22_permutation_stability_matched": {
+      "expect": {
+        "c151c.stable": true,
+        "c151c.n_seeds": 8,
+        "c151c.classifications": ["ambiguous"],
+        "c151c.distinct_counts": [2],
+        "c151c.answer_sets": [["13", "5"]],
+        "c151b.stable": true,
+        "c151b.classifications": ["ambiguous"],
+        "c151b.distinct_counts": [2],
+        "parent_first.stable": false,
+        "parent_first.distinct_answers": ["13", "5"]
+      },
+      "justification": "Core order-invariance regression: both invariant arms stable across 8 seeds (ambiguous, answers {13,5}); parent first-passing baseline must be unstable (negative control, matches Phase 13B run2 observation)."
+    },
+    "F23_compare_labeling_probe": {
+      "expect": {
+        "c151c.order_a.first_answer": "13",
+        "c151c.order_b.first_answer": "5",
+        "c151c.has_artifact_flag_any": false,
+        "c151c.exhausted.structural_classification": "unresolved_budget_exhausted",
+        "c151c.exhausted.has_artifact_flag": false,
+        "c151b.order_a.first_answer": "13",
+        "c151b.order_b.first_answer": "5",
+        "c151b.has_artifact_flag_any": true
+      },
+      "justification": "M4 FIX: 151C compare output has no first_passing_was_order_artifact field (factual fields only); 151B run2 flagged the flag true even when order_b's first answer (5) equaled GT and under budget exhaustion - defect reproduced as contrast."
+    },
+    "F24_confidence_ignored": {
+      "expect": {
+        "c151c.structural_classification": "unique",
+        "c151c.conditional_answer": "8",
+        "c151c.evaluations": 1,
+        "c151b.classification": "unique",
+        "c151b.unique_answer": "8",
+        "parent_first.answer": "8"
+      },
+      "justification": "L1: default behavior unchanged (no threshold applied unless the new optional min_confidence parameter is passed; threshold behavior tested separately in holdout H40)."
+    },
+    "C01_contract_empty_claims": {
+      "expect": {
+        "c151c.certification_status": "abstain_unknown",
+        "c151b.certification_status": "abstain_unknown"
+      },
+      "justification": "Unchanged: absence of evidence is unknown in both arms."
+    },
+    "C02_contract_single_supported_claim": {
+      "expect": {
+        "c151c.certification_status": "abstain_unknown",
+        "c151c.missing_required_types": ["quantity_coverage", "relation_grounding", "unit_consistency"],
+        "c151b.certification_status": "certified"
+      },
+      "justification": "M3 FIX: the Phase 13B C02 claim carries FULL provenance, so it passes 151C schema validation but covers only 1 of 4 required claim types -> abstain_unknown with explicit missing-type list (151B run2: certified - hole reproduced as contrast)."
+    },
+    "C03_contract_contradicted_blocks": {
+      "expect": {
+        "c151c.certification_status": "invalid_schema",
+        "c151b.certification_status": "blocked_by_contradiction"
+      },
+      "justification": "Adaptation: the Phase 13B C03 claims carry BARE provenance (only independent_of_candidate), which 151C strict provenance validation rejects before status evaluation -> invalid_schema. The contradicted-blocks behavior itself is retested with full provenance in holdout H29. 151B run2 observed blocked_by_contradiction."
+    },
+    "C04_contract_unknown_abstains": {
+      "expect": {
+        "c151c.certification_status": "invalid_schema",
+        "c151b.certification_status": "abstain_unknown"
+      },
+      "justification": "Adaptation: bare provenance rejected by 151C schema validation first -> invalid_schema; unknown-abstains retested with full provenance in holdout H30. 151B run2 observed abstain_unknown."
+    },
+    "C05_contract_candidate_as_own_evidence_rejected": {
+      "expect": {
+        "c151c.certification_status": "invalid_schema",
+        "c151b.certification_status": "invalid_schema"
+      },
+      "justification": "Unchanged: candidate-derived evidence rejected in both arms (also retested with full provenance in holdout H33)."
+    },
+    "C06_contract_missing_fields_rejected": {
+      "expect": {
+        "c151c.certification_status": "invalid_schema",
+        "c151b.certification_status": "invalid_schema"
+      },
+      "justification": "Unchanged."
+    },
+    "C07_contract_invalid_status_rejected": {
+      "expect": {
+        "c151c.certification_status": "invalid_schema",
+        "c151b.certification_status": "invalid_schema"
+      },
+      "justification": "Unchanged (invalid status and bare provenance both yield invalid_schema)."
+    },
+    "C08_contract_provenance_subfields_not_enforced": {
+      "expect": {
+        "c151c.certification_status": "invalid_schema",
+        "c151b.certification_status": "certified"
+      },
+      "justification": "M3 FIX: bare provenance (only independent_of_candidate) is now rejected in 151C (151B run2: certified - hole reproduced as contrast)."
+    },
+    "F25_module_selfchecks_regression": {
+      "expect": {
+        "quantities151": true,
+        "slot_runtime151": true,
+        "math_runtime149b": true,
+        "c151b": true,
+        "c151c": true
+      },
+      "justification": "Structural regression only: parent selfchecks plus both candidate module selfchecks (151C selfcheck is new). Not a claim of integrated native competency retention."
+    }
+  }
+}
