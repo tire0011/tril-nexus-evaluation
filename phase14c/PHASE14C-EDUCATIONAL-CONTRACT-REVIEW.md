@@ -144,7 +144,11 @@ about native TRIL cognition is claimed or simulated.
 
 - Re-ran `phase14b/pilot/test_pilot.py`: **6/6 PASS** (gold-access static + runtime
   guards, arm multiset equality + equal exposure 280 + legal order, item/annotation
-  alignment, manifest hashes, dev fidelity re-check). Input blob SHAs re-verified:
+  alignment, manifest hashes and a dev-row-count/identity smoke check). Review correction:
+  the sixth test compares the atom list with itself (`back = A`), so it does not
+  independently re-check Phase 14A conversion fidelity; preserve the 6/6 test-run
+  count without treating that identity check as evidence of a conversion round trip.
+  Input blob SHAs re-verified:
   train `eb101d57…`, dev `a1b43fa1…` (COGS @ `165a7b66`, MIT).
 - 280 items = 40 × 7 competency stages (W1_intransitive 1,637 → Q2_quantification 703
   in train); arms: curriculum (stage order) vs matched shuffle (seed 20261231);
@@ -173,7 +177,7 @@ about native TRIL cognition is claimed or simulated.
 |---|---|---|
 | A | Cumulative staged curriculum (existing TRIL L→W→P→C→S chain) | owner-run only (no public native raw-language interface; 169B abstains) |
 | B | Parallel form–meaning: same total budget, form and meaning evidence offered in parallel | design |
-| C | Matched shuffle control: identical multiset, seeded shuffle (seed 20261231), applied **only where prerequisite constraints permit**; where a legal prerequisite-respecting order cannot be matched fairly (e.g. embedding before argument structure), the mismatch is disclosed, not hidden | pilot fixture generated + verified (280/280) |
+| C | Matched shuffle control: identical multiset, seeded shuffle (seed 20261231), applied **only where prerequisite constraints permit**; where a legal prerequisite-respecting order cannot be matched fairly (e.g. embedding before argument structure), the mismatch is disclosed, not hidden | Pilot multiset and exposure verified (280/280); existing shuffle is unrestricted, not a verified prerequisite-legal schedule. A constrained schedule remains to be prepared if needed. |
 | D | No-teaching control: query-only arm, zero exposure | design |
 
 All arms: identical offered evidence multiset where the comparison requires it; track
@@ -218,7 +222,8 @@ evaluation mode (read-only), external scorer, no gold in any learner-visible fie
 ### B.6 Smallest discriminating native experiment (recommendation)
 
 After the v0.1 API is jointly agreed: an initial order-control run can compare
-arm A vs arm C (matched shuffle) vs arm D (no-teaching), to the extent that the
+arm A vs arm C (matched shuffle, with prerequisite constraints checked) vs arm D
+(no-teaching), to the extent that the
 public 280-item pilot's evidence can be supplied through the native staged interface.
 This does not test the central A vs B hypothesis by itself. A vs B (cumulative vs
 parallel form–meaning) requires a carefully matched evidence schedule and prerequisites;
