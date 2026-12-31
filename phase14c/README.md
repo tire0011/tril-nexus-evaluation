@@ -39,7 +39,9 @@ phase14c/
   (requires the native adapter; not supplied, not simulated).
 - Phase 14B pilot guard tests re-verified: **6/6 PASS** (gold-access static + runtime
   guards, arm multiset equality + equal 280 exposure + legal order, item/annotation
-  alignment, manifest hashes, dev fidelity re-check).
+  alignment, manifest hashes, and a dev-row-count/identity smoke check).
+  **Review correction:** the sixth check assigns `back = A`; it does not independently
+  reconstruct the logical form or reproduce Phase 14A conversion fidelity.
 
 ## Limitations (read before reviewing)
 
