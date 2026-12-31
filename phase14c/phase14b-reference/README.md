@@ -14,8 +14,10 @@ are summarized here.
 - Guard tests `test_pilot.py`: **6/6 PASS** on re-run — generator never references
   held-out paths, runtime guard blocks gold paths, arms equal multiset/exposure/legal
   order, items↔annotations alignment (observable vs supplied annotation), manifest
-  hashes recompute, dev-split mechanical fidelity 3000/3000 (representation fidelity,
-  not accuracy).
+  hashes recompute, dev-row-count/identity smoke check (3,000 rows). **Review correction:**
+  the sixth check compares an atom list with itself (`back = A`), so the 3,000/3,000
+  count does not independently establish a conversion round trip. Five other tests
+  address data preparation and guards.
 - Supervision declared: observable = surface sentence; annotation = COGS logical form
   tagged `supplied_semantic_annotation`. This is **supervised semantic parsing**, not
   grounding, not interaction feedback, not native TRIL acquisition.
@@ -25,8 +27,8 @@ are summarized here.
 - Dataset: https://github.com/najoungkim/COGS @ commit
   `165a7b669eade971fa47bf568a2e51925360fed8`, license **MIT**.
 - Download: `git clone https://github.com/najoungkim/COGS.git && git checkout 165a7b66…`,
-  then place `data/train.tsv`→`cogs_train.tsv` and `data/dev.tsv`→`cogs_dev.tsv` next to
-  the scripts in a local copy of this folder.
+  then place the two files at `phase14c/data/cogs_train.tsv` and
+  `phase14c/data/cogs_dev.tsv` (the sibling `data/` directory relative to this folder).
 - Integrity (pinned in `manifest.json`):
   - train: git blob sha1 `eb101d5755415c4eea7071fb37d32ed56e610ef8`, sha256
     `220b3804b562c0156ee986eff1bdd15c27e52142549362a64f57baf86e304c78`, 24,155 rows
@@ -38,7 +40,7 @@ are summarized here.
 ## Reproduce the 6/6
 
 ```bash
-# with cogs_train.tsv / cogs_dev.tsv placed beside the scripts (see above)
+# from this folder, with data files in ../data/ (see above)
 python3 make_pilot.py     # regenerates out/ + manifest.json (deterministic)
 python3 test_pilot.py     # expect: 6/6 passed
 ```
