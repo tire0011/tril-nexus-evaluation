@@ -1,0 +1,26 @@
+{
+ "phase": "PHASE23",
+ "frozen_before_runtime": true,
+ "seeds_hard_learning": [
+  20270201,
+  20270202,
+  20270203,
+  20270204,
+  20270205
+ ],
+ "seeds_enforcement": [
+  20270301
+ ],
+ "adapter_under_test": "NEXUS-172-M1-R2 (phase21/upstream-r2r2r1/NEXUS-172-M1-R2)",
+ "adapter_before_fix": "NEXUS-172-M1-R1 @ 35df5e8a (preserved, used for A3 reproduction)",
+ "contract": "NEXUS-170-DESIGN-B-R2R2-R1 @ 8b16ca157218c6e1a5d3c593f5cf97f295e971a1",
+ "native_base": "5334647cba1ce42146328754347ecf628b49901b",
+ "gold_custody": "evaluator-only gold rules live in phase23/tests/run_hard_learning.py (this evaluator process); never sent in any learner-visible request; no sealed upstream exam/key read",
+ "test_file_sha256": {
+  "build_phase23_summary.py": "df5ec104f96da25a127f6e2d27101e4cb7bb195547bba847287f9ea691197b65",
+  "repro_a3.py": "9daddf70c131a3f4e9cde797a696b1cdef2ec81452cecdebcef75dae9063a669",
+  "run_hard_learning.py": "cef5695881ebd7ee6392882c5ccd757d2d833b0d78b8ef68560588185d5febd5",
+  "run_resource_enforcement.py": "36e51fd07eb38b0496413f978eb997f76d77720c662cadc39081e0ba01ab2c57",
+  "write_worker_result.py": "adaa5502e8abb76e4b74cd5f323c7f87205b94bab6356ac4af58fe2939e26873"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "schemaVersion": 1,
+ "status": "success",
+ "jobId": "phase20-r2-evaluator-readiness-9b74b619",
+ "summary": "Phase 20 evaluator-side R2 readiness executed locally: 31 pass / 0 fail / 5 not_run of 36 public non-cognitive checks against NEXUS-170-DESIGN-B-R2 @ 9b74b619 using the NOT_NATIVE test-only double, pinned R2 schemas, rfc8785 0.1.4 TRIL-CJ-1 vectors and frozen R1R1 legacy regression. Tier 4/5 NOT_RUN, M1 adapter NOT_STARTED, joint approval PENDING; no cognitive claim.",
+ "findings": [
+  {
+   "id": "phase20-r2-protocol-readiness",
+   "expected": "all supported R2 operations behave per contract via the NOT_NATIVE double; lifecycle fail-closed cases hold; evaluator rejects negative mutants",
+   "actual": "31/31 executed checks pass (schema, vectors V01-V12, legacy 63 immutable, migration 63, 8 op payloads, retry/duplicate/cross-identity/corruption/wrong-hash/read-only/inspect/accounting/budget, 4 evaluator mutants); 5 declared NOT_RUN (Tier4, Tier5, M1 adapter, real cold-process persistence, HRL trace)",
+   "reproduction": [
+    "powershell -File <eval-workspace>\\phase20\\Run-Phase20.ps1",
+    "C:\\Python314\\python.exe <eval-workspace>\\phase20\\tests\\run_all.py"
+   ],
+   "evidence": [
+    "phase20/results/phase20-results.json",
+    "phase20/results/phase20-evidence.jsonl",
+    "phase20/MANIFEST.sha256"
+   ],
+   "recommendedAction": "settle the two open R2 clarifications (row 4 tree-digest recipe, row 9 budget scope) in the joint reply; joint M1 adapter authorization remains the gate before any native work"
+  },
+  {
+   "id": "tier3-eol-vs-blob-identity",
+   "expected": "git-blob identity of native sources matches SOURCE_MANIFEST; Windows EOL smudge kept separate",
+   "actual": "all 8 native .py git blobs match manifest SHA-256; the local working tree is CRLF-smudged (autocrlf artifact) so working-tree bytes differ while blob identity is intact; summary.json is an LFS pointer whose oid matches the manifest",
+   "reproduction": [
+    "git cat-file blob HEAD:<path> | sha256 vs SOURCE_MANIFEST.json"
+   ],
+   "evidence": [
+    "phase20/evidence/tier3-blob-vs-worktree.json"
+   ],
+   "recommendedAction": "compare at git-object level or with autocrlf=false on Windows clones"
+  }
+ ],
+ "verification": {
+  "testsPassed": 31,
+  "testsFailed": 0,
+  "testsSkipped": 5
+ },
+ "artifacts": [
+  {
+   "name": "phase20-results.json",
+   "description": "machine-readable phase20 test results with exact denominators"
+  },
+  {
+   "name": "phase20-evidence.jsonl",
+   "description": "one evidence row per executed test"
+  },
+  {
+   "name": "PHASE20-EVALUATOR-READINESS.md",
+   "description": "readiness report, exam protocol design, pending items"
+  },
+  {
+   "name": "protocol-plan.json",
+   "description": "machine-readable pre-registered examination protocol plan (public dev fixtures only)"
+  },
+  {
+   "name": "acceptance-matrix.json",
+   "description": "acceptance matrix mapping criteria to evidence and status"
+  }
+ ],
+ "decisionRequired": "joint M1 native-adapter authorization (Ren\u00e9); R2 clarifications rows 4 and 9"
+}

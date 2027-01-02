@@ -1,0 +1,7 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tril-nexus.local/schemas/170-design-b-r1/request_envelope.schema.json",
+  "title": "TRIL-Nexus Joint Educational Contract R1 request entry point — PROPOSAL PENDING JOINT APPROVAL",
+  "description": "Executable request message entry point. Root $ref activates the full request envelope and operation-specific payload validation in common.defs.json. DESIGN ONLY; not accepted; no production adapter. promotion=NONE.",
+  "$ref": "common.defs.json#/$defs/requestEnvelope"
+}

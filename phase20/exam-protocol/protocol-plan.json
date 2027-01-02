@@ -1,0 +1,56 @@
+{
+  "plan_id": "PHASE20-EXAM-PROTOCOL-PRE-REG-v1",
+  "status": "PRE-REGISTERED DESIGN ONLY - no execution; Tier 4/5 NOT_RUN; joint approval PENDING",
+  "candidate": "NEXUS-170-DESIGN-B-R2 @ 9b74b619d528dd175b4a8c35fbeb61341778d650",
+  "baseline": "5334647cba1ce42146328754347ecf628b49901b",
+  "fixtures_scope": "public DEVELOPMENT fixtures only (exam-protocol/dev-examples); no sealed exam files, keys or upstream exam items read/used; no final sealed items created",
+  "task_families": {
+    "H1": {"definition": "unseen combinations/entities/quantities + directional transfer across learned schemas", "r2_route": ["teach", "query"], "dev_examples": ["H1-1", "H1-2"], "unsupported_representations": "marked separately, never split into solved subproblems for the learner"},
+    "H2": {"definition": "multi-event composition: component mastery vs novel combinations", "r2_route": ["observe", "query"], "dev_examples": ["H2-1", "H2-2"], "unsupported_representations": "reported separately as unsupported/abstain, not as partial credit"},
+    "H3": {"definition": "ambiguity/context, competing hypotheses; justified revision/disagreement vs unwarranted acceptance/persistence; appropriate uncertainty", "r2_route": ["observe", "feedback", "query"], "dev_examples": ["H3-1", "H3-2"], "evaluation_categories": ["justified_revision", "justified_disagreement", "unjustified_acceptance", "unjustified_persistence", "appropriate_abstention", "unsupported_native_behavior"]},
+    "H4": {"definition": "evidence-backed counterfactual change/restore; no tutor retraction/recovery instructions; manual reset/retract only as separate intervention", "r2_route": ["observe", "feedback"], "dev_examples": ["H4-1", "H4-2"], "forbidden": ["requested_policy", "forced_abstention", "tutor_directed_retraction"]},
+    "H5": {"definition": "acquisition of unseen surface form/schema via public before/after observations; no-observation baseline; supervised associations separate from grounded discovery", "r2_route": ["teach", "observe"], "dev_examples": ["H5-1", "H5-2"], "controls": ["no_observation_baseline"]},
+    "H6": {"definition": "false accepts and negative controls: invalid/missing/extra slots, inconsistent/irrelevant evidence", "r2_route": ["query", "feedback"], "dev_examples": ["H6-1", "H6-2"], "expected": "rejection/abstain, never false accept"}
+  },
+  "learner_visible_invariants": [
+    "no gold, expected answers, target role assignments, answer graphs, scoring, semantic repair in learner-visible inputs",
+    "raw-language queries separately unsupported, never structured-diagnostic successes",
+    "representation-preserving payloads via native declared routes only",
+    "schema checks + content review + leakage tripwire before any run"
+  ],
+  "gold_custody": "gold for public dev examples only in dev-examples/gold-evaluator-only.json (evaluator-only file/process); sealed exams remain under owner control and untouched",
+  "holdout_generation_protocol": {
+    "separate_seed_namespace": true,
+    "generated_after_education_freeze": true,
+    "no_shared_state_with_learner_arm": true,
+    "pinned_and_hash_manifested": true,
+    "abort_on_leakage_tripwire": true
+  },
+  "arms": [
+    {"arm_id": "arm-A", "kind": "cold_no_education", "exposure": "matched evidence multiset, no education events"},
+    {"arm_id": "arm-B", "kind": "staged", "exposure": "declared stage order L->W->P->C->S/Tier4, R12 independent"},
+    {"arm_id": "arm-C", "kind": "shuffled", "exposure": "matched exposure multiset, randomized prerequisite-legal permutations; matched-order disclosure if violated"},
+    {"arm_id": "arm-D", "kind": "controls", "exposure": "random/order controls + no-observation control on H5"}
+  ],
+  "isolation": "independent isolated resets per arm/learner/run/session; no cross-arm state reuse",
+  "budgets": {
+    "resource_ceilings_fixed_before_evaluation": true,
+    "same_across_arms": true,
+    "units": {"seconds_canonical": true, "wall_ms_alias_lifecycle_checked": true, "scope": "per event/request unless declared cumulative by experiment config (open clarification row 9 - test the distinction, no new schema field)"},
+    "startup_vs_steady_state": "measured and reported separately",
+    "offered_vs_consumed": "reported separately; equal offered exposure is not equal consumed evidence",
+    "tracked": ["offered", "processed", "consumed", "rejected", "repeats", "context"]
+  },
+  "seeds": {"preselected_independent_seeds_min": 5, "randomized_permutations_per_seed": "multiple", "item_level_pairing": true},
+  "statistics": {
+    "per_seed_report": ["outcomes", "coverage", "false_accept", "abstention"],
+    "effect_size": "paired bootstrap or exact paired analysis where justified",
+    "metrics_separated": ["direct_retention", "novel_composition", "transfer", "learning_efficiency"],
+    "zero_denominator": "null, never fabricated 0/1"
+  },
+  "reporting_categories_separate": ["unsupported", "resource_exhausted", "execution_failure", "protocol_violation"],
+  "prior_pilot_evidence_only": {"observations": 22, "queries": 32, "cold": "0/32", "staged": "32/32", "shuffled": "24/32", "after_reload": "32/32", "seed": 20261231, "caveat": "single suite/order confound; no general curriculum effect claimed"},
+  "persistence": "compare after real cold process only when Tier 4 authorized; simulated reload never declared as persistence",
+  "hrl_trace": "only when actual native calls observable after approval; no forced routing or attribution",
+  "gates": {"tier4_native_integration": "NOT_RUN", "tier5_cognitive_evaluation": "NOT_RUN", "m1_adapter": "NOT_STARTED", "joint_approval": "PENDING"}
+}

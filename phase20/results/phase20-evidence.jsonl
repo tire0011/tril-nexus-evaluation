@@ -1,0 +1,36 @@
+{"id": "A1", "suite": "A-schema", "status": "pass", "detail": "11 schema docs meta-valid"}
+{"id": "A2", "suite": "A-schema", "status": "pass", "detail": "12 pinned R2 fixtures behave as labeled (4 valid / 8 negative)"}
+{"id": "A3", "suite": "A-schema", "status": "pass", "detail": "9 valid payloads schema-checked covering all 8 ops incl. partial feedback"}
+{"id": "A4", "suite": "A-schema", "status": "pass", "detail": "8 negative mutants schema-rejected (gold field, requested_policy, wrong profile, missing event_id, raw+interpretation, observe annotation, evaluator_score, unsupported-as-accepted)"}
+{"id": "A5", "suite": "A-legacy-immutable", "status": "pass", "detail": "immutable legacy suite separate: 63 R1R1 fixtures vs frozen R1R1 schemas, 0 bad"}
+{"id": "A6", "suite": "A-migration", "status": "pass", "detail": "63 migrated counterparts vs R2 schemas, 0 bad (migration suite kept separate from legacy)"}
+{"id": "A7", "suite": "A-canonical", "status": "pass", "detail": "V01-V12 reproduced with rfc8785 0.1.4 + strict parser (canonical bytes, raw sha256, domain digests, rejections)"}
+{"id": "A8", "suite": "A-canonical", "status": "pass", "detail": "request/event split: new request_id + same event_id => identical tril-event-v1 digest"}
+{"id": "B01", "suite": "B-protocol-NOT_NATIVE", "status": "pass", "detail": "reset ok; capability_declaration 8 ops + 2 unsupported; NOT_NATIVE"}
+{"id": "B02", "suite": "B-protocol-NOT_NATIVE", "status": "pass", "detail": "teach 2 items consumed; accounting reconciled; NOT_NATIVE"}
+{"id": "B03", "suite": "B-protocol-NOT_NATIVE", "status": "pass", "detail": "observe: before/after consumed, surface_text rejected unsupported_representation; NOT_NATIVE"}
+{"id": "B04", "suite": "B-protocol-NOT_NATIVE", "status": "pass", "detail": "partial feedback (evidence_only + commitment targets) schema-valid, reconciled; NOT_NATIVE"}
+{"id": "B05", "suite": "B-protocol-NOT_NATIVE", "status": "pass", "detail": "structured query read-only, before==after, examination_mode set; NOT_NATIVE"}
+{"id": "B06", "suite": "B-protocol-NOT_NATIVE", "status": "pass", "detail": "raw-language query => honest unsupported, never faux success; NOT_NATIVE"}
+{"id": "B07", "suite": "B-protocol-NOT_NATIVE", "status": "pass", "detail": "inspect allow-list enforced (schema + response shape); NOT_NATIVE"}
+{"id": "B08", "suite": "B-protocol-NOT_NATIVE", "status": "pass", "detail": ""}
+{"id": "B09", "suite": "B-protocol-NOT_NATIVE", "status": "pass", "detail": "simulated cold reload (fresh process) identity_match=true, state hash reproduced; NOT_NATIVE"}
+{"id": "B10", "suite": "B-protocol-NOT_NATIVE", "status": "pass", "detail": "retry (new request_id, same event_id): replayed=true, identical digest, no double-count; NOT_NATIVE"}
+{"id": "B11", "suite": "B-protocol-NOT_NATIVE", "status": "pass", "detail": "conflicting duplicate event_id fails closed; NOT_NATIVE"}
+{"id": "B12", "suite": "B-protocol-NOT_NATIVE", "status": "pass", "detail": "retry across simulated reload: replayed=true via durable ledger, no double-count; NOT_NATIVE"}
+{"id": "B13a", "suite": "B-protocol-NOT_NATIVE", "status": "pass", "detail": "cross-identity replay rejected fail-closed (<lambda>); NOT_NATIVE"}
+{"id": "B13b", "suite": "B-protocol-NOT_NATIVE", "status": "pass", "detail": "cross-identity replay rejected fail-closed (<lambda>); NOT_NATIVE"}
+{"id": "B14", "suite": "B-protocol-NOT_NATIVE", "status": "pass", "detail": "corrupted snapshot fails closed, no partial restore; NOT_NATIVE"}
+{"id": "B15", "suite": "B-protocol-NOT_NATIVE", "status": "pass", "detail": "schema-valid WRONG state hash rejected by lifecycle (L06); NOT_NATIVE"}
+{"id": "B16", "suite": "B-protocol-NOT_NATIVE", "status": "pass", "detail": "L08: persistent mutation during exam detected as protocol violation (evaluator rejects); NOT_NATIVE"}
+{"id": "B17", "suite": "B-protocol-NOT_NATIVE", "status": "pass", "detail": "item-level evidence reconciliation across teach/observe/feedback passed (evaluator recount)"}
+{"id": "B18", "suite": "B-protocol-NOT_NATIVE", "status": "pass", "detail": "budget exhaustion: resource_exhausted, partial consumption with reasons; NOT_NATIVE"}
+{"id": "C1", "suite": "C-negative-mutants", "status": "pass", "detail": "mutant wrong_echo: evaluator correlation check rejects (no wrongful accept)"}
+{"id": "C2", "suite": "C-negative-mutants", "status": "pass", "detail": "mutant double_count: replayed-as-fresh detected (consumed 2->4 for one event); evaluator flags it"}
+{"id": "C3", "suite": "C-negative-mutants", "status": "pass", "detail": "mutant leak_gold: schema rejection + tripwire scan detect evaluator_score"}
+{"id": "C4", "suite": "C-negative-mutants", "status": "pass", "detail": "mutant misclassify_unsupported: raw query reported accepted/answer rejected by evaluator"}
+{"id": "D1", "suite": "D-status", "status": "not_run", "detail": "NOT_RUN - requires separate authorization; double results are protocol mechanics only"}
+{"id": "D2", "suite": "D-status", "status": "not_run", "detail": "NOT_RUN - no native learner executed"}
+{"id": "D3", "suite": "D-status", "status": "not_run", "detail": "NOT_STARTED - joint approval PENDING (Ren\u00e9)"}
+{"id": "D4", "suite": "D-status", "status": "not_run", "detail": "NOT_RUN - simulated reload only; never declared as native persistence"}
+{"id": "D5", "suite": "D-status", "status": "not_run", "detail": "NOT_RUN - no actual native HRL calls observable"}

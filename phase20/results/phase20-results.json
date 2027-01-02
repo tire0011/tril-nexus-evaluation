@@ -1,0 +1,312 @@
+{
+ "phase": "PHASE20-R2-EVALUATOR-READINESS",
+ "candidate": "NEXUS-170-DESIGN-B-R2 @ 9b74b619d528dd175b4a8c35fbeb61341778d650",
+ "baseline": "5334647cba1ce42146328754347ecf628b49901b",
+ "profile": "0.4-proposed-joint-m1 / m1-candidate-r2",
+ "joint_approval": "PENDING",
+ "scope": "evaluator-side only; NOT_NATIVE test-only double; public non-cognitive fixtures; no native inference/training/adapter; no sealed exams",
+ "counts": {
+  "pass": 31,
+  "fail": 0,
+  "not_run": 5,
+  "not_applicable": 0
+ },
+ "denominators": {
+  "total": 36,
+  "pass": 31,
+  "fail": 0,
+  "not_run": 5,
+  "not_applicable": 0
+ },
+ "suites": {
+  "A-schema": {
+   "pass": 4,
+   "fail": 0,
+   "not_run": 0
+  },
+  "A-legacy-immutable": {
+   "pass": 1,
+   "fail": 0,
+   "not_run": 0
+  },
+  "A-migration": {
+   "pass": 1,
+   "fail": 0,
+   "not_run": 0
+  },
+  "A-canonical": {
+   "pass": 2,
+   "fail": 0,
+   "not_run": 0
+  },
+  "B-protocol-NOT_NATIVE": {
+   "pass": 19,
+   "fail": 0,
+   "not_run": 0
+  },
+  "C-negative-mutants": {
+   "pass": 4,
+   "fail": 0,
+   "not_run": 0
+  },
+  "D-status": {
+   "pass": 0,
+   "fail": 0,
+   "not_run": 5
+  }
+ },
+ "tests": [
+  {
+   "id": "A1",
+   "suite": "A-schema",
+   "name": "R2 pinned schema meta-validation (11 docs)",
+   "status": "pass",
+   "detail": "11 schema docs meta-valid"
+  },
+  {
+   "id": "A2",
+   "suite": "A-schema",
+   "name": "phase19 pinned R2 fixtures as labeled",
+   "status": "pass",
+   "detail": "12 pinned R2 fixtures behave as labeled (4 valid / 8 negative)"
+  },
+  {
+   "id": "A3",
+   "suite": "A-schema",
+   "name": "phase20 8 op payloads (incl. partial feedback) schema-valid",
+   "status": "pass",
+   "detail": "9 valid payloads schema-checked covering all 8 ops incl. partial feedback"
+  },
+  {
+   "id": "A4",
+   "suite": "A-schema",
+   "name": "phase20 negative mutants rejected by schema",
+   "status": "pass",
+   "detail": "8 negative mutants schema-rejected (gold field, requested_policy, wrong profile, missing event_id, raw+interpretation, observe annotation, evaluator_score, unsupported-as-accepted)"
+  },
+  {
+   "id": "A5",
+   "suite": "A-legacy-immutable",
+   "name": "legacy R1R1 63 fixtures vs frozen R1R1 schemas",
+   "status": "pass",
+   "detail": "immutable legacy suite separate: 63 R1R1 fixtures vs frozen R1R1 schemas, 0 bad"
+  },
+  {
+   "id": "A6",
+   "suite": "A-migration",
+   "name": "63 migrated R1R1 counterparts vs R2 schemas",
+   "status": "pass",
+   "detail": "63 migrated counterparts vs R2 schemas, 0 bad (migration suite kept separate from legacy)"
+  },
+  {
+   "id": "A7",
+   "suite": "A-canonical",
+   "name": "TRIL-CJ-1 vectors V01-V12 via rfc8785 0.1.4",
+   "status": "pass",
+   "detail": "V01-V12 reproduced with rfc8785 0.1.4 + strict parser (canonical bytes, raw sha256, domain digests, rejections)"
+  },
+  {
+   "id": "A8",
+   "suite": "A-canonical",
+   "name": "request/event split digest stability (retry fixture)",
+   "status": "pass",
+   "detail": "request/event split: new request_id + same event_id => identical tril-event-v1 digest"
+  },
+  {
+   "id": "B01",
+   "suite": "B-protocol-NOT_NATIVE",
+   "name": "reset + capability declaration",
+   "status": "pass",
+   "detail": "reset ok; capability_declaration 8 ops + 2 unsupported; NOT_NATIVE"
+  },
+  {
+   "id": "B02",
+   "suite": "B-protocol-NOT_NATIVE",
+   "name": "teach + item-level evidence reconciliation",
+   "status": "pass",
+   "detail": "teach 2 items consumed; accounting reconciled; NOT_NATIVE"
+  },
+  {
+   "id": "B03",
+   "suite": "B-protocol-NOT_NATIVE",
+   "name": "observe mixed + unsupported surface_text not faux-success",
+   "status": "pass",
+   "detail": "observe: before/after consumed, surface_text rejected unsupported_representation; NOT_NATIVE"
+  },
+  {
+   "id": "B04",
+   "suite": "B-protocol-NOT_NATIVE",
+   "name": "partial feedback payload",
+   "status": "pass",
+   "detail": "partial feedback (evidence_only + commitment targets) schema-valid, reconciled; NOT_NATIVE"
+  },
+  {
+   "id": "B05",
+   "suite": "B-protocol-NOT_NATIVE",
+   "name": "structured query read-only vs transient reasoning",
+   "status": "pass",
+   "detail": "structured query read-only, before==after, examination_mode set; NOT_NATIVE"
+  },
+  {
+   "id": "B06",
+   "suite": "B-protocol-NOT_NATIVE",
+   "name": "raw-language query unsupported (not structured success)",
+   "status": "pass",
+   "detail": "raw-language query => honest unsupported, never faux success; NOT_NATIVE"
+  },
+  {
+   "id": "B07",
+   "suite": "B-protocol-NOT_NATIVE",
+   "name": "inspect allowlisting",
+   "status": "pass",
+   "detail": "inspect allow-list enforced (schema + response shape); NOT_NATIVE"
+  },
+  {
+   "id": "B08",
+   "suite": "B-protocol-NOT_NATIVE",
+   "name": "save snapshot + manifest",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "id": "B09",
+   "suite": "B-protocol-NOT_NATIVE",
+   "name": "reload across simulated reload",
+   "status": "pass",
+   "detail": "simulated cold reload (fresh process) identity_match=true, state hash reproduced; NOT_NATIVE"
+  },
+  {
+   "id": "B10",
+   "suite": "B-protocol-NOT_NATIVE",
+   "name": "request/event split + retry no double-count",
+   "status": "pass",
+   "detail": "retry (new request_id, same event_id): replayed=true, identical digest, no double-count; NOT_NATIVE"
+  },
+  {
+   "id": "B11",
+   "suite": "B-protocol-NOT_NATIVE",
+   "name": "duplicate conflict fail-closed",
+   "status": "pass",
+   "detail": "conflicting duplicate event_id fails closed; NOT_NATIVE"
+  },
+  {
+   "id": "B12",
+   "suite": "B-protocol-NOT_NATIVE",
+   "name": "retry across simulated reload, ledger durable",
+   "status": "pass",
+   "detail": "retry across simulated reload: replayed=true via durable ledger, no double-count; NOT_NATIVE"
+  },
+  {
+   "id": "B13a",
+   "suite": "B-protocol-NOT_NATIVE",
+   "name": "cross-learner replay rejected",
+   "status": "pass",
+   "detail": "cross-identity replay rejected fail-closed (<lambda>); NOT_NATIVE"
+  },
+  {
+   "id": "B13b",
+   "suite": "B-protocol-NOT_NATIVE",
+   "name": "cross-arm replay rejected",
+   "status": "pass",
+   "detail": "cross-identity replay rejected fail-closed (<lambda>); NOT_NATIVE"
+  },
+  {
+   "id": "B14",
+   "suite": "B-protocol-NOT_NATIVE",
+   "name": "corrupted snapshot fail-closed",
+   "status": "pass",
+   "detail": "corrupted snapshot fails closed, no partial restore; NOT_NATIVE"
+  },
+  {
+   "id": "B15",
+   "suite": "B-protocol-NOT_NATIVE",
+   "name": "wrong schema-valid state hash rejected",
+   "status": "pass",
+   "detail": "schema-valid WRONG state hash rejected by lifecycle (L06); NOT_NATIVE"
+  },
+  {
+   "id": "B16",
+   "suite": "B-protocol-NOT_NATIVE",
+   "name": "L08 exam mutation rejected / L09 transient allowed",
+   "status": "pass",
+   "detail": "L08: persistent mutation during exam detected as protocol violation (evaluator rejects); NOT_NATIVE"
+  },
+  {
+   "id": "B17",
+   "suite": "B-protocol-NOT_NATIVE",
+   "name": "item-level evidence reconciliation multi-op",
+   "status": "pass",
+   "detail": "item-level evidence reconciliation across teach/observe/feedback passed (evaluator recount)"
+  },
+  {
+   "id": "B18",
+   "suite": "B-protocol-NOT_NATIVE",
+   "name": "budget exhaustion distinct from verified conclusion",
+   "status": "pass",
+   "detail": "budget exhaustion: resource_exhausted, partial consumption with reasons; NOT_NATIVE"
+  },
+  {
+   "id": "C1",
+   "suite": "C-negative-mutants",
+   "name": "evaluator rejects wrong-echo response",
+   "status": "pass",
+   "detail": "mutant wrong_echo: evaluator correlation check rejects (no wrongful accept)"
+  },
+  {
+   "id": "C2",
+   "suite": "C-negative-mutants",
+   "name": "evaluator detects repeated consumption",
+   "status": "pass",
+   "detail": "mutant double_count: replayed-as-fresh detected (consumed 2->4 for one event); evaluator flags it"
+  },
+  {
+   "id": "C3",
+   "suite": "C-negative-mutants",
+   "name": "evaluator detects gold/scoring leak",
+   "status": "pass",
+   "detail": "mutant leak_gold: schema rejection + tripwire scan detect evaluator_score"
+  },
+  {
+   "id": "C4",
+   "suite": "C-negative-mutants",
+   "name": "evaluator rejects unsupported-as-accepted",
+   "status": "pass",
+   "detail": "mutant misclassify_unsupported: raw query reported accepted/answer rejected by evaluator"
+  },
+  {
+   "id": "D1",
+   "suite": "D-status",
+   "name": "Tier 4 native integration",
+   "status": "not_run",
+   "detail": "NOT_RUN - requires separate authorization; double results are protocol mechanics only"
+  },
+  {
+   "id": "D2",
+   "suite": "D-status",
+   "name": "Tier 5 native cognitive evaluation",
+   "status": "not_run",
+   "detail": "NOT_RUN - no native learner executed"
+  },
+  {
+   "id": "D3",
+   "suite": "D-status",
+   "name": "M1 native adapter implementation",
+   "status": "not_run",
+   "detail": "NOT_STARTED - joint approval PENDING (Ren\u00e9)"
+  },
+  {
+   "id": "D4",
+   "suite": "D-status",
+   "name": "Persistence across real cold process (Tier 4)",
+   "status": "not_run",
+   "detail": "NOT_RUN - simulated reload only; never declared as native persistence"
+  },
+  {
+   "id": "D5",
+   "suite": "D-status",
+   "name": "HRL trace attribution",
+   "status": "not_run",
+   "detail": "NOT_RUN - no actual native HRL calls observable"
+  }
+ ]
+}

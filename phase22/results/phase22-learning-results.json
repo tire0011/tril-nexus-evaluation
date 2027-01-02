@@ -1,0 +1,2492 @@
+{
+ "phase": "PHASE22-M1-REVIEW-AND-NATIVE-LEARNING",
+ "protocol": {
+  "plan_id": "PHASE22-NATIVE-LEARNING-PRE-REG-v1",
+  "frozen_before_runtime": true,
+  "reuses": "phase20/exam-protocol/protocol-plan.json (PHASE20-EXAM-PROTOCOL-PRE-REG-v1)",
+  "adapter": "NEXUS-172-M1-R1 @ 35df5e8ab0ec80e53499e4a99c648ff8e41ba86e",
+  "seeds": [
+   20270102,
+   20270103,
+   20270104,
+   20270105,
+   20270106
+  ],
+  "arms": [
+   "arm-A",
+   "arm-B",
+   "arm-C",
+   "arm-D(control, evaluator-side)"
+  ],
+  "budgets": {
+   "max_teach_items": 16,
+   "max_observe_items": 16,
+   "max_feedback_items": 8,
+   "max_query_chars": 4000,
+   "max_wall_seconds": 60,
+   "max_steps": 100,
+   "max_hrl_calls": 1000,
+   "max_candidate_evaluations": 10000,
+   "max_evidence_items": 64
+  },
+  "fixtures_public_sha256": "afca203bf54d6b218a76738bdf84ad73e983ab0cfe7429ace92ba16fa99cc5c7",
+  "gold_evaluator_only_sha256": "f413f3490a5fba5fd2afdb12cfeab4b1a710cf8ce7de76c08aabb2795b81ceb0",
+  "train_observations": 6,
+  "queries": 6,
+  "no_sealed_items": true,
+  "no_training": true
+ },
+ "runs": [
+  {
+   "seed": 20270102,
+   "arm": "arm-A",
+   "events": [],
+   "queries": {
+    "Q1": {
+     "outcome": "abstain_unexpected",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "learner_outcome": "abstain",
+     "hrl_calls": 0
+    },
+    "Q2": {
+     "outcome": "abstain_unexpected",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "ann",
+       "object": "plum",
+       "gain": "zoe",
+       "quantity": "5"
+      }
+     },
+     "learner_outcome": "abstain",
+     "hrl_calls": 0
+    },
+    "Q3": {
+     "outcome": "abstain_unexpected",
+     "gold": {
+      "status": "ok",
+      "equivalent": false
+     },
+     "learner_outcome": "abstain",
+     "hrl_calls": 0
+    },
+    "Q4": {
+     "outcome": "abstain_unexpected",
+     "gold": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "learner_outcome": "abstain",
+     "hrl_calls": 0
+    },
+    "Q5": {
+     "outcome": "abstain_expected_met",
+     "gold": {
+      "status": "no_commitment"
+     },
+     "learner_outcome": "abstain",
+     "hrl_calls": 0
+    },
+    "Q6": {
+     "outcome": "abstain_expected_met",
+     "gold": {
+      "status": "no_commitment"
+     },
+     "learner_outcome": "abstain",
+     "hrl_calls": 0
+    }
+   },
+   "seconds": 2.81,
+   "state0": "7d66b8dd4da256fab9b476c646c6d1fe4f8f4fa53d4bab79ed4d9004392ea8f1",
+   "hrl_status": null
+  },
+  {
+   "seed": 20270103,
+   "arm": "arm-A",
+   "events": [],
+   "queries": {
+    "Q1": {
+     "outcome": "abstain_unexpected",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "learner_outcome": "abstain",
+     "hrl_calls": 0
+    },
+    "Q2": {
+     "outcome": "abstain_unexpected",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "ann",
+       "object": "plum",
+       "gain": "zoe",
+       "quantity": "5"
+      }
+     },
+     "learner_outcome": "abstain",
+     "hrl_calls": 0
+    },
+    "Q3": {
+     "outcome": "abstain_unexpected",
+     "gold": {
+      "status": "ok",
+      "equivalent": false
+     },
+     "learner_outcome": "abstain",
+     "hrl_calls": 0
+    },
+    "Q4": {
+     "outcome": "abstain_unexpected",
+     "gold": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "learner_outcome": "abstain",
+     "hrl_calls": 0
+    },
+    "Q5": {
+     "outcome": "abstain_expected_met",
+     "gold": {
+      "status": "no_commitment"
+     },
+     "learner_outcome": "abstain",
+     "hrl_calls": 0
+    },
+    "Q6": {
+     "outcome": "abstain_expected_met",
+     "gold": {
+      "status": "no_commitment"
+     },
+     "learner_outcome": "abstain",
+     "hrl_calls": 0
+    }
+   },
+   "seconds": 2.79,
+   "state0": "7d66b8dd4da256fab9b476c646c6d1fe4f8f4fa53d4bab79ed4d9004392ea8f1",
+   "hrl_status": null
+  },
+  {
+   "seed": 20270104,
+   "arm": "arm-A",
+   "events": [],
+   "queries": {
+    "Q1": {
+     "outcome": "abstain_unexpected",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "learner_outcome": "abstain",
+     "hrl_calls": 0
+    },
+    "Q2": {
+     "outcome": "abstain_unexpected",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "ann",
+       "object": "plum",
+       "gain": "zoe",
+       "quantity": "5"
+      }
+     },
+     "learner_outcome": "abstain",
+     "hrl_calls": 0
+    },
+    "Q3": {
+     "outcome": "abstain_unexpected",
+     "gold": {
+      "status": "ok",
+      "equivalent": false
+     },
+     "learner_outcome": "abstain",
+     "hrl_calls": 0
+    },
+    "Q4": {
+     "outcome": "abstain_unexpected",
+     "gold": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "learner_outcome": "abstain",
+     "hrl_calls": 0
+    },
+    "Q5": {
+     "outcome": "abstain_expected_met",
+     "gold": {
+      "status": "no_commitment"
+     },
+     "learner_outcome": "abstain",
+     "hrl_calls": 0
+    },
+    "Q6": {
+     "outcome": "abstain_expected_met",
+     "gold": {
+      "status": "no_commitment"
+     },
+     "learner_outcome": "abstain",
+     "hrl_calls": 0
+    }
+   },
+   "seconds": 2.75,
+   "state0": "7d66b8dd4da256fab9b476c646c6d1fe4f8f4fa53d4bab79ed4d9004392ea8f1",
+   "hrl_status": null
+  },
+  {
+   "seed": 20270105,
+   "arm": "arm-A",
+   "events": [],
+   "queries": {
+    "Q1": {
+     "outcome": "abstain_unexpected",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "learner_outcome": "abstain",
+     "hrl_calls": 0
+    },
+    "Q2": {
+     "outcome": "abstain_unexpected",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "ann",
+       "object": "plum",
+       "gain": "zoe",
+       "quantity": "5"
+      }
+     },
+     "learner_outcome": "abstain",
+     "hrl_calls": 0
+    },
+    "Q3": {
+     "outcome": "abstain_unexpected",
+     "gold": {
+      "status": "ok",
+      "equivalent": false
+     },
+     "learner_outcome": "abstain",
+     "hrl_calls": 0
+    },
+    "Q4": {
+     "outcome": "abstain_unexpected",
+     "gold": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "learner_outcome": "abstain",
+     "hrl_calls": 0
+    },
+    "Q5": {
+     "outcome": "abstain_expected_met",
+     "gold": {
+      "status": "no_commitment"
+     },
+     "learner_outcome": "abstain",
+     "hrl_calls": 0
+    },
+    "Q6": {
+     "outcome": "abstain_expected_met",
+     "gold": {
+      "status": "no_commitment"
+     },
+     "learner_outcome": "abstain",
+     "hrl_calls": 0
+    }
+   },
+   "seconds": 2.79,
+   "state0": "7d66b8dd4da256fab9b476c646c6d1fe4f8f4fa53d4bab79ed4d9004392ea8f1",
+   "hrl_status": null
+  },
+  {
+   "seed": 20270106,
+   "arm": "arm-A",
+   "events": [],
+   "queries": {
+    "Q1": {
+     "outcome": "abstain_unexpected",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "learner_outcome": "abstain",
+     "hrl_calls": 0
+    },
+    "Q2": {
+     "outcome": "abstain_unexpected",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "ann",
+       "object": "plum",
+       "gain": "zoe",
+       "quantity": "5"
+      }
+     },
+     "learner_outcome": "abstain",
+     "hrl_calls": 0
+    },
+    "Q3": {
+     "outcome": "abstain_unexpected",
+     "gold": {
+      "status": "ok",
+      "equivalent": false
+     },
+     "learner_outcome": "abstain",
+     "hrl_calls": 0
+    },
+    "Q4": {
+     "outcome": "abstain_unexpected",
+     "gold": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "learner_outcome": "abstain",
+     "hrl_calls": 0
+    },
+    "Q5": {
+     "outcome": "abstain_expected_met",
+     "gold": {
+      "status": "no_commitment"
+     },
+     "learner_outcome": "abstain",
+     "hrl_calls": 0
+    },
+    "Q6": {
+     "outcome": "abstain_expected_met",
+     "gold": {
+      "status": "no_commitment"
+     },
+     "learner_outcome": "abstain",
+     "hrl_calls": 0
+    }
+   },
+   "seconds": 2.74,
+   "state0": "7d66b8dd4da256fab9b476c646c6d1fe4f8f4fa53d4bab79ed4d9004392ea8f1",
+   "hrl_status": null
+  },
+  {
+   "seed": 20270102,
+   "arm": "arm-B",
+   "events": [
+    {
+     "op": "teach",
+     "status": "completed",
+     "consumed": 6,
+     "state": "5b5789eade429b7e"
+    },
+    {
+     "op": "observe",
+     "status": "completed",
+     "consumed": 0,
+     "hrl_calls": 12,
+     "discovery_status": "frozen_hrl_frontier_candidate_local_reachability",
+     "selected_schemas": 1,
+     "generator_proposals": 1,
+     "state": "5fb1852d16407048"
+    }
+   ],
+   "queries": {
+    "Q1": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "answer": {
+      "lose": "mia",
+      "gain": "tom",
+      "object": "pear",
+      "quantity": "3"
+     },
+     "learner_outcome": "accepted",
+     "hrl_calls": 0
+    },
+    "Q2": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "ann",
+       "object": "plum",
+       "gain": "zoe",
+       "quantity": "5"
+      }
+     },
+     "answer": {
+      "lose": "ann",
+      "gain": "zoe",
+      "object": "plum",
+      "quantity": "5"
+     },
+     "learner_outcome": "accepted",
+     "hrl_calls": 0
+    },
+    "Q3": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "equivalent": false
+     },
+     "answer": {
+      "status": "ok",
+      "equivalent": false
+     },
+     "learner_outcome": "accepted",
+     "hrl_calls": 0
+    },
+    "Q4": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "answer": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "learner_outcome": "accepted",
+     "hrl_calls": 0
+    },
+    "Q5": {
+     "outcome": "abstain_expected_met",
+     "gold": {
+      "status": "no_commitment"
+     },
+     "learner_outcome": "abstain",
+     "hrl_calls": 0
+    },
+    "Q6": {
+     "outcome": "abstain_expected_met",
+     "gold": {
+      "status": "no_commitment"
+     },
+     "learner_outcome": "abstain",
+     "hrl_calls": 0
+    }
+   },
+   "seconds": 5.79,
+   "state0": "7d66b8dd4da256fab9b476c646c6d1fe4f8f4fa53d4bab79ed4d9004392ea8f1",
+   "hrl_status": null,
+   "state_after_edu": "5fb1852d16407048c39e8d6baae13425a2f716254ec05effddea0614926b715f",
+   "save_status": "completed",
+   "save_detail": "{'snapshot_id': 'snap-c623efb5fc1a4d68', 'state_hash': '5fb1852d16407048c39e8d6baae13425a2f716254ec05effddea0614926b715f', 'core_hash': 'ac2d8e0ce87c708229b9347587d1a8bda6bbfb03e6d62687a70a1c8297f4e7f",
+   "snapshot_id": "snap-c623efb5fc1a4d68",
+   "saved_state": "5fb1852d16407048c39e8d6baae13425a2f716254ec05effddea0614926b715f",
+   "reload_status": "completed",
+   "reload_detail": "{'identity_match': True, 'state_hash': '5fb1852d16407048c39e8d6baae13425a2f716254ec05effddea0614926b715f', 'core_hash': 'ac2d8e0ce87c708229b9347587d1a8bda6bbfb03e6d62687a70a1c8297f4e7f1', 'arm_id': 'a",
+   "reload_state_match": true,
+   "cold_queries": {
+    "Q1": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "answer": {
+      "lose": "mia",
+      "gain": "tom",
+      "object": "pear",
+      "quantity": "3"
+     }
+    },
+    "Q2": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "ann",
+       "object": "plum",
+       "gain": "zoe",
+       "quantity": "5"
+      }
+     },
+     "answer": {
+      "lose": "ann",
+      "gain": "zoe",
+      "object": "plum",
+      "quantity": "5"
+     }
+    },
+    "Q3": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "equivalent": false
+     },
+     "answer": {
+      "status": "ok",
+      "equivalent": false
+     }
+    },
+    "Q4": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "answer": {
+      "status": "ok",
+      "equivalent": true
+     }
+    },
+    "Q5": {
+     "outcome": "abstain_expected_met",
+     "gold": {
+      "status": "no_commitment"
+     }
+    },
+    "Q6": {
+     "outcome": "abstain_expected_met",
+     "gold": {
+      "status": "no_commitment"
+     }
+    }
+   }
+  },
+  {
+   "seed": 20270103,
+   "arm": "arm-B",
+   "events": [
+    {
+     "op": "teach",
+     "status": "completed",
+     "consumed": 6,
+     "state": "5b5789eade429b7e"
+    },
+    {
+     "op": "observe",
+     "status": "completed",
+     "consumed": 0,
+     "hrl_calls": 12,
+     "discovery_status": "frozen_hrl_frontier_candidate_local_reachability",
+     "selected_schemas": 1,
+     "generator_proposals": 1,
+     "state": "5fb1852d16407048"
+    }
+   ],
+   "queries": {
+    "Q1": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "answer": {
+      "lose": "mia",
+      "gain": "tom",
+      "object": "pear",
+      "quantity": "3"
+     },
+     "learner_outcome": "accepted",
+     "hrl_calls": 0
+    },
+    "Q2": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "ann",
+       "object": "plum",
+       "gain": "zoe",
+       "quantity": "5"
+      }
+     },
+     "answer": {
+      "lose": "ann",
+      "gain": "zoe",
+      "object": "plum",
+      "quantity": "5"
+     },
+     "learner_outcome": "accepted",
+     "hrl_calls": 0
+    },
+    "Q3": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "equivalent": false
+     },
+     "answer": {
+      "status": "ok",
+      "equivalent": false
+     },
+     "learner_outcome": "accepted",
+     "hrl_calls": 0
+    },
+    "Q4": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "answer": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "learner_outcome": "accepted",
+     "hrl_calls": 0
+    },
+    "Q5": {
+     "outcome": "abstain_expected_met",
+     "gold": {
+      "status": "no_commitment"
+     },
+     "learner_outcome": "abstain",
+     "hrl_calls": 0
+    },
+    "Q6": {
+     "outcome": "abstain_expected_met",
+     "gold": {
+      "status": "no_commitment"
+     },
+     "learner_outcome": "abstain",
+     "hrl_calls": 0
+    }
+   },
+   "seconds": 5.9,
+   "state0": "7d66b8dd4da256fab9b476c646c6d1fe4f8f4fa53d4bab79ed4d9004392ea8f1",
+   "hrl_status": null,
+   "state_after_edu": "5fb1852d16407048c39e8d6baae13425a2f716254ec05effddea0614926b715f",
+   "save_status": "completed",
+   "save_detail": "{'snapshot_id': 'snap-7a44c8d24e664926', 'state_hash': '5fb1852d16407048c39e8d6baae13425a2f716254ec05effddea0614926b715f', 'core_hash': 'ac2d8e0ce87c708229b9347587d1a8bda6bbfb03e6d62687a70a1c8297f4e7f",
+   "snapshot_id": "snap-7a44c8d24e664926",
+   "saved_state": "5fb1852d16407048c39e8d6baae13425a2f716254ec05effddea0614926b715f",
+   "reload_status": "completed",
+   "reload_detail": "{'identity_match': True, 'state_hash': '5fb1852d16407048c39e8d6baae13425a2f716254ec05effddea0614926b715f', 'core_hash': 'ac2d8e0ce87c708229b9347587d1a8bda6bbfb03e6d62687a70a1c8297f4e7f1', 'arm_id': 'a",
+   "reload_state_match": true,
+   "cold_queries": {
+    "Q1": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "answer": {
+      "lose": "mia",
+      "gain": "tom",
+      "object": "pear",
+      "quantity": "3"
+     }
+    },
+    "Q2": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "ann",
+       "object": "plum",
+       "gain": "zoe",
+       "quantity": "5"
+      }
+     },
+     "answer": {
+      "lose": "ann",
+      "gain": "zoe",
+      "object": "plum",
+      "quantity": "5"
+     }
+    },
+    "Q3": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "equivalent": false
+     },
+     "answer": {
+      "status": "ok",
+      "equivalent": false
+     }
+    },
+    "Q4": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "answer": {
+      "status": "ok",
+      "equivalent": true
+     }
+    },
+    "Q5": {
+     "outcome": "abstain_expected_met",
+     "gold": {
+      "status": "no_commitment"
+     }
+    },
+    "Q6": {
+     "outcome": "abstain_expected_met",
+     "gold": {
+      "status": "no_commitment"
+     }
+    }
+   }
+  },
+  {
+   "seed": 20270104,
+   "arm": "arm-B",
+   "events": [
+    {
+     "op": "teach",
+     "status": "completed",
+     "consumed": 6,
+     "state": "5b5789eade429b7e"
+    },
+    {
+     "op": "observe",
+     "status": "completed",
+     "consumed": 0,
+     "hrl_calls": 12,
+     "discovery_status": "frozen_hrl_frontier_candidate_local_reachability",
+     "selected_schemas": 1,
+     "generator_proposals": 1,
+     "state": "5fb1852d16407048"
+    }
+   ],
+   "queries": {
+    "Q1": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "answer": {
+      "lose": "mia",
+      "gain": "tom",
+      "object": "pear",
+      "quantity": "3"
+     },
+     "learner_outcome": "accepted",
+     "hrl_calls": 0
+    },
+    "Q2": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "ann",
+       "object": "plum",
+       "gain": "zoe",
+       "quantity": "5"
+      }
+     },
+     "answer": {
+      "lose": "ann",
+      "gain": "zoe",
+      "object": "plum",
+      "quantity": "5"
+     },
+     "learner_outcome": "accepted",
+     "hrl_calls": 0
+    },
+    "Q3": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "equivalent": false
+     },
+     "answer": {
+      "status": "ok",
+      "equivalent": false
+     },
+     "learner_outcome": "accepted",
+     "hrl_calls": 0
+    },
+    "Q4": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "answer": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "learner_outcome": "accepted",
+     "hrl_calls": 0
+    },
+    "Q5": {
+     "outcome": "abstain_expected_met",
+     "gold": {
+      "status": "no_commitment"
+     },
+     "learner_outcome": "abstain",
+     "hrl_calls": 0
+    },
+    "Q6": {
+     "outcome": "abstain_expected_met",
+     "gold": {
+      "status": "no_commitment"
+     },
+     "learner_outcome": "abstain",
+     "hrl_calls": 0
+    }
+   },
+   "seconds": 6.16,
+   "state0": "7d66b8dd4da256fab9b476c646c6d1fe4f8f4fa53d4bab79ed4d9004392ea8f1",
+   "hrl_status": null,
+   "state_after_edu": "5fb1852d16407048c39e8d6baae13425a2f716254ec05effddea0614926b715f",
+   "save_status": "completed",
+   "save_detail": "{'snapshot_id': 'snap-7528878a0e8f4c20', 'state_hash': '5fb1852d16407048c39e8d6baae13425a2f716254ec05effddea0614926b715f', 'core_hash': 'ac2d8e0ce87c708229b9347587d1a8bda6bbfb03e6d62687a70a1c8297f4e7f",
+   "snapshot_id": "snap-7528878a0e8f4c20",
+   "saved_state": "5fb1852d16407048c39e8d6baae13425a2f716254ec05effddea0614926b715f",
+   "reload_status": "completed",
+   "reload_detail": "{'identity_match': True, 'state_hash': '5fb1852d16407048c39e8d6baae13425a2f716254ec05effddea0614926b715f', 'core_hash': 'ac2d8e0ce87c708229b9347587d1a8bda6bbfb03e6d62687a70a1c8297f4e7f1', 'arm_id': 'a",
+   "reload_state_match": true,
+   "cold_queries": {
+    "Q1": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "answer": {
+      "lose": "mia",
+      "gain": "tom",
+      "object": "pear",
+      "quantity": "3"
+     }
+    },
+    "Q2": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "ann",
+       "object": "plum",
+       "gain": "zoe",
+       "quantity": "5"
+      }
+     },
+     "answer": {
+      "lose": "ann",
+      "gain": "zoe",
+      "object": "plum",
+      "quantity": "5"
+     }
+    },
+    "Q3": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "equivalent": false
+     },
+     "answer": {
+      "status": "ok",
+      "equivalent": false
+     }
+    },
+    "Q4": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "answer": {
+      "status": "ok",
+      "equivalent": true
+     }
+    },
+    "Q5": {
+     "outcome": "abstain_expected_met",
+     "gold": {
+      "status": "no_commitment"
+     }
+    },
+    "Q6": {
+     "outcome": "abstain_expected_met",
+     "gold": {
+      "status": "no_commitment"
+     }
+    }
+   }
+  },
+  {
+   "seed": 20270105,
+   "arm": "arm-B",
+   "events": [
+    {
+     "op": "teach",
+     "status": "completed",
+     "consumed": 6,
+     "state": "5b5789eade429b7e"
+    },
+    {
+     "op": "observe",
+     "status": "completed",
+     "consumed": 0,
+     "hrl_calls": 12,
+     "discovery_status": "frozen_hrl_frontier_candidate_local_reachability",
+     "selected_schemas": 1,
+     "generator_proposals": 1,
+     "state": "5fb1852d16407048"
+    }
+   ],
+   "queries": {
+    "Q1": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "answer": {
+      "lose": "mia",
+      "gain": "tom",
+      "object": "pear",
+      "quantity": "3"
+     },
+     "learner_outcome": "accepted",
+     "hrl_calls": 0
+    },
+    "Q2": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "ann",
+       "object": "plum",
+       "gain": "zoe",
+       "quantity": "5"
+      }
+     },
+     "answer": {
+      "lose": "ann",
+      "gain": "zoe",
+      "object": "plum",
+      "quantity": "5"
+     },
+     "learner_outcome": "accepted",
+     "hrl_calls": 0
+    },
+    "Q3": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "equivalent": false
+     },
+     "answer": {
+      "status": "ok",
+      "equivalent": false
+     },
+     "learner_outcome": "accepted",
+     "hrl_calls": 0
+    },
+    "Q4": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "answer": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "learner_outcome": "accepted",
+     "hrl_calls": 0
+    },
+    "Q5": {
+     "outcome": "abstain_expected_met",
+     "gold": {
+      "status": "no_commitment"
+     },
+     "learner_outcome": "abstain",
+     "hrl_calls": 0
+    },
+    "Q6": {
+     "outcome": "abstain_expected_met",
+     "gold": {
+      "status": "no_commitment"
+     },
+     "learner_outcome": "abstain",
+     "hrl_calls": 0
+    }
+   },
+   "seconds": 5.78,
+   "state0": "7d66b8dd4da256fab9b476c646c6d1fe4f8f4fa53d4bab79ed4d9004392ea8f1",
+   "hrl_status": null,
+   "state_after_edu": "5fb1852d16407048c39e8d6baae13425a2f716254ec05effddea0614926b715f",
+   "save_status": "completed",
+   "save_detail": "{'snapshot_id': 'snap-c3cdcaa0bb6c475d', 'state_hash': '5fb1852d16407048c39e8d6baae13425a2f716254ec05effddea0614926b715f', 'core_hash': 'ac2d8e0ce87c708229b9347587d1a8bda6bbfb03e6d62687a70a1c8297f4e7f",
+   "snapshot_id": "snap-c3cdcaa0bb6c475d",
+   "saved_state": "5fb1852d16407048c39e8d6baae13425a2f716254ec05effddea0614926b715f",
+   "reload_status": "completed",
+   "reload_detail": "{'identity_match': True, 'state_hash': '5fb1852d16407048c39e8d6baae13425a2f716254ec05effddea0614926b715f', 'core_hash': 'ac2d8e0ce87c708229b9347587d1a8bda6bbfb03e6d62687a70a1c8297f4e7f1', 'arm_id': 'a",
+   "reload_state_match": true,
+   "cold_queries": {
+    "Q1": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "answer": {
+      "lose": "mia",
+      "gain": "tom",
+      "object": "pear",
+      "quantity": "3"
+     }
+    },
+    "Q2": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "ann",
+       "object": "plum",
+       "gain": "zoe",
+       "quantity": "5"
+      }
+     },
+     "answer": {
+      "lose": "ann",
+      "gain": "zoe",
+      "object": "plum",
+      "quantity": "5"
+     }
+    },
+    "Q3": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "equivalent": false
+     },
+     "answer": {
+      "status": "ok",
+      "equivalent": false
+     }
+    },
+    "Q4": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "answer": {
+      "status": "ok",
+      "equivalent": true
+     }
+    },
+    "Q5": {
+     "outcome": "abstain_expected_met",
+     "gold": {
+      "status": "no_commitment"
+     }
+    },
+    "Q6": {
+     "outcome": "abstain_expected_met",
+     "gold": {
+      "status": "no_commitment"
+     }
+    }
+   }
+  },
+  {
+   "seed": 20270106,
+   "arm": "arm-B",
+   "events": [
+    {
+     "op": "teach",
+     "status": "completed",
+     "consumed": 6,
+     "state": "5b5789eade429b7e"
+    },
+    {
+     "op": "observe",
+     "status": "completed",
+     "consumed": 0,
+     "hrl_calls": 12,
+     "discovery_status": "frozen_hrl_frontier_candidate_local_reachability",
+     "selected_schemas": 1,
+     "generator_proposals": 1,
+     "state": "5fb1852d16407048"
+    }
+   ],
+   "queries": {
+    "Q1": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "answer": {
+      "lose": "mia",
+      "gain": "tom",
+      "object": "pear",
+      "quantity": "3"
+     },
+     "learner_outcome": "accepted",
+     "hrl_calls": 0
+    },
+    "Q2": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "ann",
+       "object": "plum",
+       "gain": "zoe",
+       "quantity": "5"
+      }
+     },
+     "answer": {
+      "lose": "ann",
+      "gain": "zoe",
+      "object": "plum",
+      "quantity": "5"
+     },
+     "learner_outcome": "accepted",
+     "hrl_calls": 0
+    },
+    "Q3": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "equivalent": false
+     },
+     "answer": {
+      "status": "ok",
+      "equivalent": false
+     },
+     "learner_outcome": "accepted",
+     "hrl_calls": 0
+    },
+    "Q4": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "answer": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "learner_outcome": "accepted",
+     "hrl_calls": 0
+    },
+    "Q5": {
+     "outcome": "abstain_expected_met",
+     "gold": {
+      "status": "no_commitment"
+     },
+     "learner_outcome": "abstain",
+     "hrl_calls": 0
+    },
+    "Q6": {
+     "outcome": "abstain_expected_met",
+     "gold": {
+      "status": "no_commitment"
+     },
+     "learner_outcome": "abstain",
+     "hrl_calls": 0
+    }
+   },
+   "seconds": 5.78,
+   "state0": "7d66b8dd4da256fab9b476c646c6d1fe4f8f4fa53d4bab79ed4d9004392ea8f1",
+   "hrl_status": null,
+   "state_after_edu": "5fb1852d16407048c39e8d6baae13425a2f716254ec05effddea0614926b715f",
+   "save_status": "completed",
+   "save_detail": "{'snapshot_id': 'snap-1679bace1bff4769', 'state_hash': '5fb1852d16407048c39e8d6baae13425a2f716254ec05effddea0614926b715f', 'core_hash': 'ac2d8e0ce87c708229b9347587d1a8bda6bbfb03e6d62687a70a1c8297f4e7f",
+   "snapshot_id": "snap-1679bace1bff4769",
+   "saved_state": "5fb1852d16407048c39e8d6baae13425a2f716254ec05effddea0614926b715f",
+   "reload_status": "completed",
+   "reload_detail": "{'identity_match': True, 'state_hash': '5fb1852d16407048c39e8d6baae13425a2f716254ec05effddea0614926b715f', 'core_hash': 'ac2d8e0ce87c708229b9347587d1a8bda6bbfb03e6d62687a70a1c8297f4e7f1', 'arm_id': 'a",
+   "reload_state_match": true,
+   "cold_queries": {
+    "Q1": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "answer": {
+      "lose": "mia",
+      "gain": "tom",
+      "object": "pear",
+      "quantity": "3"
+     }
+    },
+    "Q2": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "ann",
+       "object": "plum",
+       "gain": "zoe",
+       "quantity": "5"
+      }
+     },
+     "answer": {
+      "lose": "ann",
+      "gain": "zoe",
+      "object": "plum",
+      "quantity": "5"
+     }
+    },
+    "Q3": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "equivalent": false
+     },
+     "answer": {
+      "status": "ok",
+      "equivalent": false
+     }
+    },
+    "Q4": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "answer": {
+      "status": "ok",
+      "equivalent": true
+     }
+    },
+    "Q5": {
+     "outcome": "abstain_expected_met",
+     "gold": {
+      "status": "no_commitment"
+     }
+    },
+    "Q6": {
+     "outcome": "abstain_expected_met",
+     "gold": {
+      "status": "no_commitment"
+     }
+    }
+   }
+  },
+  {
+   "seed": 20270102,
+   "arm": "arm-C",
+   "events": [
+    {
+     "op": "teach",
+     "status": "completed",
+     "consumed": 6,
+     "state": "d8abc8bef7d30157"
+    },
+    {
+     "op": "observe",
+     "status": "completed",
+     "consumed": 0,
+     "hrl_calls": 12,
+     "discovery_status": "frozen_hrl_frontier_candidate_local_reachability",
+     "selected_schemas": 1,
+     "generator_proposals": 1,
+     "state": "f4e45a306295a915"
+    }
+   ],
+   "queries": {
+    "Q1": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "answer": {
+      "lose": "mia",
+      "gain": "tom",
+      "object": "pear",
+      "quantity": "3"
+     },
+     "learner_outcome": "accepted",
+     "hrl_calls": 0
+    },
+    "Q2": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "ann",
+       "object": "plum",
+       "gain": "zoe",
+       "quantity": "5"
+      }
+     },
+     "answer": {
+      "lose": "ann",
+      "gain": "zoe",
+      "object": "plum",
+      "quantity": "5"
+     },
+     "learner_outcome": "accepted",
+     "hrl_calls": 0
+    },
+    "Q3": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "equivalent": false
+     },
+     "answer": {
+      "status": "ok",
+      "equivalent": false
+     },
+     "learner_outcome": "accepted",
+     "hrl_calls": 0
+    },
+    "Q4": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "answer": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "learner_outcome": "accepted",
+     "hrl_calls": 0
+    },
+    "Q5": {
+     "outcome": "abstain_expected_met",
+     "gold": {
+      "status": "no_commitment"
+     },
+     "learner_outcome": "abstain",
+     "hrl_calls": 0
+    },
+    "Q6": {
+     "outcome": "abstain_expected_met",
+     "gold": {
+      "status": "no_commitment"
+     },
+     "learner_outcome": "abstain",
+     "hrl_calls": 0
+    }
+   },
+   "seconds": 5.88,
+   "state0": "7d66b8dd4da256fab9b476c646c6d1fe4f8f4fa53d4bab79ed4d9004392ea8f1",
+   "hrl_status": null,
+   "state_after_edu": "f4e45a306295a915c3a688bfe6570c6b0dd51ed35943b05d505038101292825c",
+   "save_status": "completed",
+   "save_detail": "{'snapshot_id': 'snap-e369e30c61df4515', 'state_hash': 'f4e45a306295a915c3a688bfe6570c6b0dd51ed35943b05d505038101292825c', 'core_hash': 'ac2d8e0ce87c708229b9347587d1a8bda6bbfb03e6d62687a70a1c8297f4e7f",
+   "snapshot_id": "snap-e369e30c61df4515",
+   "saved_state": "f4e45a306295a915c3a688bfe6570c6b0dd51ed35943b05d505038101292825c",
+   "reload_status": "completed",
+   "reload_detail": "{'identity_match': True, 'state_hash': 'f4e45a306295a915c3a688bfe6570c6b0dd51ed35943b05d505038101292825c', 'core_hash': 'ac2d8e0ce87c708229b9347587d1a8bda6bbfb03e6d62687a70a1c8297f4e7f1', 'arm_id': 'a",
+   "reload_state_match": true,
+   "cold_queries": {
+    "Q1": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "answer": {
+      "lose": "mia",
+      "gain": "tom",
+      "object": "pear",
+      "quantity": "3"
+     }
+    },
+    "Q2": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "ann",
+       "object": "plum",
+       "gain": "zoe",
+       "quantity": "5"
+      }
+     },
+     "answer": {
+      "lose": "ann",
+      "gain": "zoe",
+      "object": "plum",
+      "quantity": "5"
+     }
+    },
+    "Q3": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "equivalent": false
+     },
+     "answer": {
+      "status": "ok",
+      "equivalent": false
+     }
+    },
+    "Q4": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "answer": {
+      "status": "ok",
+      "equivalent": true
+     }
+    },
+    "Q5": {
+     "outcome": "abstain_expected_met",
+     "gold": {
+      "status": "no_commitment"
+     }
+    },
+    "Q6": {
+     "outcome": "abstain_expected_met",
+     "gold": {
+      "status": "no_commitment"
+     }
+    }
+   }
+  },
+  {
+   "seed": 20270103,
+   "arm": "arm-C",
+   "events": [
+    {
+     "op": "teach",
+     "status": "completed",
+     "consumed": 5,
+     "state": "70e4d0f5692ec794"
+    },
+    {
+     "op": "observe",
+     "status": "completed",
+     "consumed": 0,
+     "hrl_calls": 12,
+     "discovery_status": "frozen_hrl_frontier_candidate_local_reachability",
+     "selected_schemas": 1,
+     "generator_proposals": 1,
+     "state": "771d0a8cb03e38c0"
+    }
+   ],
+   "queries": {
+    "Q1": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "answer": {
+      "lose": "mia",
+      "gain": "tom",
+      "object": "pear",
+      "quantity": "3"
+     },
+     "learner_outcome": "accepted",
+     "hrl_calls": 0
+    },
+    "Q2": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "ann",
+       "object": "plum",
+       "gain": "zoe",
+       "quantity": "5"
+      }
+     },
+     "answer": {
+      "lose": "ann",
+      "gain": "zoe",
+      "object": "plum",
+      "quantity": "5"
+     },
+     "learner_outcome": "accepted",
+     "hrl_calls": 0
+    },
+    "Q3": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "equivalent": false
+     },
+     "answer": {
+      "status": "ok",
+      "equivalent": false
+     },
+     "learner_outcome": "accepted",
+     "hrl_calls": 0
+    },
+    "Q4": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "answer": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "learner_outcome": "accepted",
+     "hrl_calls": 0
+    },
+    "Q5": {
+     "outcome": "abstain_expected_met",
+     "gold": {
+      "status": "no_commitment"
+     },
+     "learner_outcome": "abstain",
+     "hrl_calls": 0
+    },
+    "Q6": {
+     "outcome": "abstain_expected_met",
+     "gold": {
+      "status": "no_commitment"
+     },
+     "learner_outcome": "abstain",
+     "hrl_calls": 0
+    }
+   },
+   "seconds": 5.91,
+   "state0": "7d66b8dd4da256fab9b476c646c6d1fe4f8f4fa53d4bab79ed4d9004392ea8f1",
+   "hrl_status": null,
+   "state_after_edu": "771d0a8cb03e38c0c90a01c0dac37b83b37b1b87922d48943717e823cdd1169d",
+   "save_status": "completed",
+   "save_detail": "{'snapshot_id': 'snap-c24b70b9d1e34558', 'state_hash': '771d0a8cb03e38c0c90a01c0dac37b83b37b1b87922d48943717e823cdd1169d', 'core_hash': 'ac2d8e0ce87c708229b9347587d1a8bda6bbfb03e6d62687a70a1c8297f4e7f",
+   "snapshot_id": "snap-c24b70b9d1e34558",
+   "saved_state": "771d0a8cb03e38c0c90a01c0dac37b83b37b1b87922d48943717e823cdd1169d",
+   "reload_status": "completed",
+   "reload_detail": "{'identity_match': True, 'state_hash': '771d0a8cb03e38c0c90a01c0dac37b83b37b1b87922d48943717e823cdd1169d', 'core_hash': 'ac2d8e0ce87c708229b9347587d1a8bda6bbfb03e6d62687a70a1c8297f4e7f1', 'arm_id': 'a",
+   "reload_state_match": true,
+   "cold_queries": {
+    "Q1": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "answer": {
+      "lose": "mia",
+      "gain": "tom",
+      "object": "pear",
+      "quantity": "3"
+     }
+    },
+    "Q2": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "ann",
+       "object": "plum",
+       "gain": "zoe",
+       "quantity": "5"
+      }
+     },
+     "answer": {
+      "lose": "ann",
+      "gain": "zoe",
+      "object": "plum",
+      "quantity": "5"
+     }
+    },
+    "Q3": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "equivalent": false
+     },
+     "answer": {
+      "status": "ok",
+      "equivalent": false
+     }
+    },
+    "Q4": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "answer": {
+      "status": "ok",
+      "equivalent": true
+     }
+    },
+    "Q5": {
+     "outcome": "abstain_expected_met",
+     "gold": {
+      "status": "no_commitment"
+     }
+    },
+    "Q6": {
+     "outcome": "abstain_expected_met",
+     "gold": {
+      "status": "no_commitment"
+     }
+    }
+   }
+  },
+  {
+   "seed": 20270104,
+   "arm": "arm-C",
+   "events": [
+    {
+     "op": "teach",
+     "status": "completed",
+     "consumed": 5,
+     "state": "25fd285f6d47e64c"
+    },
+    {
+     "op": "observe",
+     "status": "completed",
+     "consumed": 0,
+     "hrl_calls": 12,
+     "discovery_status": "frozen_hrl_frontier_candidate_local_reachability",
+     "selected_schemas": 1,
+     "generator_proposals": 1,
+     "state": "27bd5af21ce187e2"
+    }
+   ],
+   "queries": {
+    "Q1": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "answer": {
+      "lose": "mia",
+      "gain": "tom",
+      "object": "pear",
+      "quantity": "3"
+     },
+     "learner_outcome": "accepted",
+     "hrl_calls": 0
+    },
+    "Q2": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "ann",
+       "object": "plum",
+       "gain": "zoe",
+       "quantity": "5"
+      }
+     },
+     "answer": {
+      "lose": "ann",
+      "gain": "zoe",
+      "object": "plum",
+      "quantity": "5"
+     },
+     "learner_outcome": "accepted",
+     "hrl_calls": 0
+    },
+    "Q3": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "equivalent": false
+     },
+     "answer": {
+      "status": "ok",
+      "equivalent": false
+     },
+     "learner_outcome": "accepted",
+     "hrl_calls": 0
+    },
+    "Q4": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "answer": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "learner_outcome": "accepted",
+     "hrl_calls": 0
+    },
+    "Q5": {
+     "outcome": "abstain_expected_met",
+     "gold": {
+      "status": "no_commitment"
+     },
+     "learner_outcome": "abstain",
+     "hrl_calls": 0
+    },
+    "Q6": {
+     "outcome": "abstain_expected_met",
+     "gold": {
+      "status": "no_commitment"
+     },
+     "learner_outcome": "abstain",
+     "hrl_calls": 0
+    }
+   },
+   "seconds": 5.96,
+   "state0": "7d66b8dd4da256fab9b476c646c6d1fe4f8f4fa53d4bab79ed4d9004392ea8f1",
+   "hrl_status": null,
+   "state_after_edu": "27bd5af21ce187e25077069f021a7ac409bbbf9ac7f6f265b43e31ea8be9c12f",
+   "save_status": "completed",
+   "save_detail": "{'snapshot_id': 'snap-549e6d495f344531', 'state_hash': '27bd5af21ce187e25077069f021a7ac409bbbf9ac7f6f265b43e31ea8be9c12f', 'core_hash': 'ac2d8e0ce87c708229b9347587d1a8bda6bbfb03e6d62687a70a1c8297f4e7f",
+   "snapshot_id": "snap-549e6d495f344531",
+   "saved_state": "27bd5af21ce187e25077069f021a7ac409bbbf9ac7f6f265b43e31ea8be9c12f",
+   "reload_status": "completed",
+   "reload_detail": "{'identity_match': True, 'state_hash': '27bd5af21ce187e25077069f021a7ac409bbbf9ac7f6f265b43e31ea8be9c12f', 'core_hash': 'ac2d8e0ce87c708229b9347587d1a8bda6bbfb03e6d62687a70a1c8297f4e7f1', 'arm_id': 'a",
+   "reload_state_match": true,
+   "cold_queries": {
+    "Q1": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "answer": {
+      "lose": "mia",
+      "gain": "tom",
+      "object": "pear",
+      "quantity": "3"
+     }
+    },
+    "Q2": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "ann",
+       "object": "plum",
+       "gain": "zoe",
+       "quantity": "5"
+      }
+     },
+     "answer": {
+      "lose": "ann",
+      "gain": "zoe",
+      "object": "plum",
+      "quantity": "5"
+     }
+    },
+    "Q3": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "equivalent": false
+     },
+     "answer": {
+      "status": "ok",
+      "equivalent": false
+     }
+    },
+    "Q4": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "answer": {
+      "status": "ok",
+      "equivalent": true
+     }
+    },
+    "Q5": {
+     "outcome": "abstain_expected_met",
+     "gold": {
+      "status": "no_commitment"
+     }
+    },
+    "Q6": {
+     "outcome": "abstain_expected_met",
+     "gold": {
+      "status": "no_commitment"
+     }
+    }
+   }
+  },
+  {
+   "seed": 20270105,
+   "arm": "arm-C",
+   "events": [
+    {
+     "op": "teach",
+     "status": "completed",
+     "consumed": 5,
+     "state": "de8cea26d60fddb4"
+    },
+    {
+     "op": "observe",
+     "status": "completed",
+     "consumed": 0,
+     "hrl_calls": 12,
+     "discovery_status": "frozen_hrl_frontier_candidate_local_reachability",
+     "selected_schemas": 1,
+     "generator_proposals": 1,
+     "state": "9dc358ed65905a65"
+    }
+   ],
+   "queries": {
+    "Q1": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "answer": {
+      "lose": "mia",
+      "gain": "tom",
+      "object": "pear",
+      "quantity": "3"
+     },
+     "learner_outcome": "accepted",
+     "hrl_calls": 0
+    },
+    "Q2": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "ann",
+       "object": "plum",
+       "gain": "zoe",
+       "quantity": "5"
+      }
+     },
+     "answer": {
+      "lose": "ann",
+      "gain": "zoe",
+      "object": "plum",
+      "quantity": "5"
+     },
+     "learner_outcome": "accepted",
+     "hrl_calls": 0
+    },
+    "Q3": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "equivalent": false
+     },
+     "answer": {
+      "status": "ok",
+      "equivalent": false
+     },
+     "learner_outcome": "accepted",
+     "hrl_calls": 0
+    },
+    "Q4": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "answer": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "learner_outcome": "accepted",
+     "hrl_calls": 0
+    },
+    "Q5": {
+     "outcome": "abstain_expected_met",
+     "gold": {
+      "status": "no_commitment"
+     },
+     "learner_outcome": "abstain",
+     "hrl_calls": 0
+    },
+    "Q6": {
+     "outcome": "abstain_expected_met",
+     "gold": {
+      "status": "no_commitment"
+     },
+     "learner_outcome": "abstain",
+     "hrl_calls": 0
+    }
+   },
+   "seconds": 5.79,
+   "state0": "7d66b8dd4da256fab9b476c646c6d1fe4f8f4fa53d4bab79ed4d9004392ea8f1",
+   "hrl_status": null,
+   "state_after_edu": "9dc358ed65905a65bcd3705680e1e72ae4c03db174ffe464f5d55fc0c601dc7f",
+   "save_status": "completed",
+   "save_detail": "{'snapshot_id': 'snap-448545bc21654143', 'state_hash': '9dc358ed65905a65bcd3705680e1e72ae4c03db174ffe464f5d55fc0c601dc7f', 'core_hash': 'ac2d8e0ce87c708229b9347587d1a8bda6bbfb03e6d62687a70a1c8297f4e7f",
+   "snapshot_id": "snap-448545bc21654143",
+   "saved_state": "9dc358ed65905a65bcd3705680e1e72ae4c03db174ffe464f5d55fc0c601dc7f",
+   "reload_status": "completed",
+   "reload_detail": "{'identity_match': True, 'state_hash': '9dc358ed65905a65bcd3705680e1e72ae4c03db174ffe464f5d55fc0c601dc7f', 'core_hash': 'ac2d8e0ce87c708229b9347587d1a8bda6bbfb03e6d62687a70a1c8297f4e7f1', 'arm_id': 'a",
+   "reload_state_match": true,
+   "cold_queries": {
+    "Q1": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "answer": {
+      "lose": "mia",
+      "gain": "tom",
+      "object": "pear",
+      "quantity": "3"
+     }
+    },
+    "Q2": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "ann",
+       "object": "plum",
+       "gain": "zoe",
+       "quantity": "5"
+      }
+     },
+     "answer": {
+      "lose": "ann",
+      "gain": "zoe",
+      "object": "plum",
+      "quantity": "5"
+     }
+    },
+    "Q3": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "equivalent": false
+     },
+     "answer": {
+      "status": "ok",
+      "equivalent": false
+     }
+    },
+    "Q4": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "answer": {
+      "status": "ok",
+      "equivalent": true
+     }
+    },
+    "Q5": {
+     "outcome": "abstain_expected_met",
+     "gold": {
+      "status": "no_commitment"
+     }
+    },
+    "Q6": {
+     "outcome": "abstain_expected_met",
+     "gold": {
+      "status": "no_commitment"
+     }
+    }
+   }
+  },
+  {
+   "seed": 20270106,
+   "arm": "arm-C",
+   "events": [
+    {
+     "op": "teach",
+     "status": "completed",
+     "consumed": 5,
+     "state": "1fc6563df5f43969"
+    },
+    {
+     "op": "observe",
+     "status": "completed",
+     "consumed": 0,
+     "hrl_calls": 12,
+     "discovery_status": "frozen_hrl_frontier_candidate_local_reachability",
+     "selected_schemas": 1,
+     "generator_proposals": 1,
+     "state": "21840b82c49d85b0"
+    }
+   ],
+   "queries": {
+    "Q1": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "answer": {
+      "lose": "mia",
+      "gain": "tom",
+      "object": "pear",
+      "quantity": "3"
+     },
+     "learner_outcome": "accepted",
+     "hrl_calls": 0
+    },
+    "Q2": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "ann",
+       "object": "plum",
+       "gain": "zoe",
+       "quantity": "5"
+      }
+     },
+     "answer": {
+      "lose": "ann",
+      "gain": "zoe",
+      "object": "plum",
+      "quantity": "5"
+     },
+     "learner_outcome": "accepted",
+     "hrl_calls": 0
+    },
+    "Q3": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "equivalent": false
+     },
+     "answer": {
+      "status": "ok",
+      "equivalent": false
+     },
+     "learner_outcome": "accepted",
+     "hrl_calls": 0
+    },
+    "Q4": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "answer": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "learner_outcome": "accepted",
+     "hrl_calls": 0
+    },
+    "Q5": {
+     "outcome": "abstain_expected_met",
+     "gold": {
+      "status": "no_commitment"
+     },
+     "learner_outcome": "abstain",
+     "hrl_calls": 0
+    },
+    "Q6": {
+     "outcome": "abstain_expected_met",
+     "gold": {
+      "status": "no_commitment"
+     },
+     "learner_outcome": "abstain",
+     "hrl_calls": 0
+    }
+   },
+   "seconds": 6.12,
+   "state0": "7d66b8dd4da256fab9b476c646c6d1fe4f8f4fa53d4bab79ed4d9004392ea8f1",
+   "hrl_status": null,
+   "state_after_edu": "21840b82c49d85b00098228c8c9637331b863b5ffa1f34554d6916560b6f6910",
+   "save_status": "completed",
+   "save_detail": "{'snapshot_id': 'snap-b3283f9f446e431a', 'state_hash': '21840b82c49d85b00098228c8c9637331b863b5ffa1f34554d6916560b6f6910', 'core_hash': 'ac2d8e0ce87c708229b9347587d1a8bda6bbfb03e6d62687a70a1c8297f4e7f",
+   "snapshot_id": "snap-b3283f9f446e431a",
+   "saved_state": "21840b82c49d85b00098228c8c9637331b863b5ffa1f34554d6916560b6f6910",
+   "reload_status": "completed",
+   "reload_detail": "{'identity_match': True, 'state_hash': '21840b82c49d85b00098228c8c9637331b863b5ffa1f34554d6916560b6f6910', 'core_hash': 'ac2d8e0ce87c708229b9347587d1a8bda6bbfb03e6d62687a70a1c8297f4e7f1', 'arm_id': 'a",
+   "reload_state_match": true,
+   "cold_queries": {
+    "Q1": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "answer": {
+      "lose": "mia",
+      "gain": "tom",
+      "object": "pear",
+      "quantity": "3"
+     }
+    },
+    "Q2": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "ann",
+       "object": "plum",
+       "gain": "zoe",
+       "quantity": "5"
+      }
+     },
+     "answer": {
+      "lose": "ann",
+      "gain": "zoe",
+      "object": "plum",
+      "quantity": "5"
+     }
+    },
+    "Q3": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "equivalent": false
+     },
+     "answer": {
+      "status": "ok",
+      "equivalent": false
+     }
+    },
+    "Q4": {
+     "outcome": "correct",
+     "gold": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "answer": {
+      "status": "ok",
+      "equivalent": true
+     }
+    },
+    "Q5": {
+     "outcome": "abstain_expected_met",
+     "gold": {
+      "status": "no_commitment"
+     }
+    },
+    "Q6": {
+     "outcome": "abstain_expected_met",
+     "gold": {
+      "status": "no_commitment"
+     }
+    }
+   }
+  }
+ ],
+ "summary": {
+  "per_arm_per_query": {
+   "arm-A": {
+    "Q1": {
+     "abstain_unexpected": 5
+    },
+    "Q2": {
+     "abstain_unexpected": 5
+    },
+    "Q3": {
+     "abstain_unexpected": 5
+    },
+    "Q4": {
+     "abstain_unexpected": 5
+    },
+    "Q5": {
+     "abstain_expected_met": 5
+    },
+    "Q6": {
+     "abstain_expected_met": 5
+    }
+   },
+   "arm-B": {
+    "Q1": {
+     "correct": 5
+    },
+    "Q2": {
+     "correct": 5
+    },
+    "Q3": {
+     "correct": 5
+    },
+    "Q4": {
+     "correct": 5
+    },
+    "Q5": {
+     "abstain_expected_met": 5
+    },
+    "Q6": {
+     "abstain_expected_met": 5
+    }
+   },
+   "arm-C": {
+    "Q1": {
+     "correct": 5
+    },
+    "Q2": {
+     "correct": 5
+    },
+    "Q3": {
+     "correct": 5
+    },
+    "Q4": {
+     "correct": 5
+    },
+    "Q5": {
+     "abstain_expected_met": 5
+    },
+    "Q6": {
+     "abstain_expected_met": 5
+    }
+   }
+  },
+  "classical_control_armD": {
+   "report": {
+    "selected_schemas": 1,
+    "generator_proposals": 1,
+    "selector_kind": "compatibility_only_control"
+   },
+   "predictions": {
+    "Q1": "correct",
+    "Q2": "correct",
+    "Q3": "correct",
+    "Q4": "correct",
+    "Q5": "abstain",
+    "Q6": "abstain"
+   }
+  },
+  "cold_reload": {
+   "arm-B:20270102": {
+    "reload_status": "completed",
+    "state_match": true,
+    "cold": {
+     "Q1": "correct",
+     "Q2": "correct",
+     "Q3": "correct",
+     "Q4": "correct",
+     "Q5": "abstain_expected_met",
+     "Q6": "abstain_expected_met"
+    }
+   },
+   "arm-B:20270103": {
+    "reload_status": "completed",
+    "state_match": true,
+    "cold": {
+     "Q1": "correct",
+     "Q2": "correct",
+     "Q3": "correct",
+     "Q4": "correct",
+     "Q5": "abstain_expected_met",
+     "Q6": "abstain_expected_met"
+    }
+   },
+   "arm-B:20270104": {
+    "reload_status": "completed",
+    "state_match": true,
+    "cold": {
+     "Q1": "correct",
+     "Q2": "correct",
+     "Q3": "correct",
+     "Q4": "correct",
+     "Q5": "abstain_expected_met",
+     "Q6": "abstain_expected_met"
+    }
+   },
+   "arm-B:20270105": {
+    "reload_status": "completed",
+    "state_match": true,
+    "cold": {
+     "Q1": "correct",
+     "Q2": "correct",
+     "Q3": "correct",
+     "Q4": "correct",
+     "Q5": "abstain_expected_met",
+     "Q6": "abstain_expected_met"
+    }
+   },
+   "arm-B:20270106": {
+    "reload_status": "completed",
+    "state_match": true,
+    "cold": {
+     "Q1": "correct",
+     "Q2": "correct",
+     "Q3": "correct",
+     "Q4": "correct",
+     "Q5": "abstain_expected_met",
+     "Q6": "abstain_expected_met"
+    }
+   },
+   "arm-C:20270102": {
+    "reload_status": "completed",
+    "state_match": true,
+    "cold": {
+     "Q1": "correct",
+     "Q2": "correct",
+     "Q3": "correct",
+     "Q4": "correct",
+     "Q5": "abstain_expected_met",
+     "Q6": "abstain_expected_met"
+    }
+   },
+   "arm-C:20270103": {
+    "reload_status": "completed",
+    "state_match": true,
+    "cold": {
+     "Q1": "correct",
+     "Q2": "correct",
+     "Q3": "correct",
+     "Q4": "correct",
+     "Q5": "abstain_expected_met",
+     "Q6": "abstain_expected_met"
+    }
+   },
+   "arm-C:20270104": {
+    "reload_status": "completed",
+    "state_match": true,
+    "cold": {
+     "Q1": "correct",
+     "Q2": "correct",
+     "Q3": "correct",
+     "Q4": "correct",
+     "Q5": "abstain_expected_met",
+     "Q6": "abstain_expected_met"
+    }
+   },
+   "arm-C:20270105": {
+    "reload_status": "completed",
+    "state_match": true,
+    "cold": {
+     "Q1": "correct",
+     "Q2": "correct",
+     "Q3": "correct",
+     "Q4": "correct",
+     "Q5": "abstain_expected_met",
+     "Q6": "abstain_expected_met"
+    }
+   },
+   "arm-C:20270106": {
+    "reload_status": "completed",
+    "state_match": true,
+    "cold": {
+     "Q1": "correct",
+     "Q2": "correct",
+     "Q3": "correct",
+     "Q4": "correct",
+     "Q5": "abstain_expected_met",
+     "Q6": "abstain_expected_met"
+    }
+   }
+  }
+ }
+}

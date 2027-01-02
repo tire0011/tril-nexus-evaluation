@@ -1,0 +1,115 @@
+{
+ "phase": "PHASE23-RESOURCE-ENFORCEMENT",
+ "adapter_label": "r2verify",
+ "adapter": "<eval-workspace>\\phase21\\upstream-r2r2r1\\NEXUS-172-M1-R2\\m1_adapter.py",
+ "probe": {
+  "hrl_delta": 2,
+  "proposals": 1
+ },
+ "counts": {
+  "info": 2,
+  "pass": 18
+ },
+ "tests": [
+  {
+   "id": "probe",
+   "status": "info",
+   "detail": "hrl_delta=2 proposals=1 status=completed"
+  },
+  {
+   "id": "hrl_zero",
+   "status": "pass",
+   "detail": "max_hrl_calls=0 -> resource_exhausted hrl=0 (expect resource_exhausted, hrl 0)"
+  },
+  {
+   "id": "hrl_low",
+   "status": "pass",
+   "detail": "max_hrl_calls=1 -> resource_exhausted hrl=2 (expect resource_exhausted measured overrun)"
+  },
+  {
+   "id": "hrl_exact",
+   "status": "pass",
+   "detail": "max_hrl_calls=2 -> completed (expect completed at exact bound)"
+  },
+  {
+   "id": "hrl_high",
+   "status": "pass",
+   "detail": "max_hrl_calls=102 -> completed"
+  },
+  {
+   "id": "cand_zero",
+   "status": "pass",
+   "detail": "max_candidate_evaluations=0 -> resource_exhausted cand=1 (expect resource_exhausted, actual>=1)"
+  },
+  {
+   "id": "cand_exact",
+   "status": "pass",
+   "detail": "max_candidate_evaluations=1 -> completed"
+  },
+  {
+   "id": "wall_low",
+   "status": "pass",
+   "detail": "max_wall_seconds=1e-6 -> resource_exhausted wall=0.000122 (expect resource_exhausted measured overrun)"
+  },
+  {
+   "id": "wall_high_startup_excluded",
+   "status": "pass",
+   "detail": "max_wall_seconds=120 -> completed; startup=8.246s steady=0.027s (startup excluded from steady-state wall)"
+  },
+  {
+   "id": "wallms_alias_mismatch",
+   "status": "pass",
+   "detail": "max_wall_ms=999999999 vs 120s -> rejected_invalid_request detail=max_wall_ms_alias_mismatch: max_wall_ms=999999999 != max_wall_seconds*1000"
+  },
+  {
+   "id": "wallms_alias_match",
+   "status": "pass",
+   "detail": "max_wall_ms=120000 == 120*1000 -> completed"
+  },
+  {
+   "id": "steps_zero",
+   "status": "pass",
+   "detail": "max_steps=0 teach 2 -> resource_exhausted steps=0 state_unchanged=True"
+  },
+  {
+   "id": "steps_low_partial_failclosed",
+   "status": "pass",
+   "detail": "max_steps=2 teach 3 -> resource_exhausted steps=2 detail=budget max_steps=2: 2 already consumed + 1 planned > limit (pre-check before native dispat (fail-closed, no success)"
+  },
+  {
+   "id": "steps_exact",
+   "status": "pass",
+   "detail": "max_steps=3 teach 3 -> completed steps=3"
+  },
+  {
+   "id": "enforcement_status_present",
+   "status": "info",
+   "detail": "claims: [('resource_exhausted', 'ENFORCED'), ('resource_exhausted', 'ENFORCED'), ('resource_exhausted', 'ENFORCED'), ('resource_exhausted', 'ENFORCED'), ('resource_exhausted', 'ENFORCED'), ('resource_exhausted', 'ENFORCED')]"
+  },
+  {
+   "id": "evidence_reconciliation_teach",
+   "status": "pass",
+   "detail": "teach 2 -> offered=2 processed=2 consumed=2 rejected=0"
+  },
+  {
+   "id": "evidence_reconciliation_reject",
+   "status": "pass",
+   "detail": "unsupported surface_text -> offered=1 consumed=0 rejected=1 outcome=unsupported"
+  },
+  {
+   "id": "abstain_not_exhaustion",
+   "status": "pass",
+   "detail": "unknown-token query -> completed/abstain_insufficient_evidence (abstain, NOT resource_exhausted)"
+  },
+  {
+   "id": "replay_no_duplicate_cognition",
+   "status": "pass",
+   "detail": "replayed=True steps=0 cognitive_executions=0 (expect True/0/0)"
+  },
+  {
+   "id": "cumulative_durable_after_cold_reload",
+   "status": "pass",
+   "detail": "after cold reload cumulative_session steps=27 events=19 (durable; per-event budgets still per-event)"
+  }
+ ]
+}

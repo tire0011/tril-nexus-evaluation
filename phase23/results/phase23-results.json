@@ -1,0 +1,183 @@
+{
+ "phase": "PHASE23-RESOURCE-ENFORCEMENT-AND-HARD-LEARNING",
+ "date_utc": "2027-01-02",
+ "authorization": "https://github.com/DragOOneD01/TRIL-Nexus/discussions/6#discussioncomment-20992427",
+ "contract": "8b16ca157218c6e1a5d3c593f5cf97f295e971a1",
+ "native_base": "5334647cba1ce42146328754347ecf628b49901b",
+ "p1_a3_reproduction_r1": {
+  "reproduced_gaps": 5,
+  "of": 5
+ },
+ "p1_enforcement_r1_before": {
+  "info": 2,
+  "fail": 10,
+  "pass": 8
+ },
+ "p1_enforcement_r2_after": {
+  "info": 2,
+  "pass": 18
+ },
+ "p1_adapter": "NEXUS-172-M1-R2 (new versioned dir; R1 @ 35df5e8a preserved untouched)",
+ "reruns": {
+  "phase21_compat": {
+   "pass": 13,
+   "fail": 0,
+   "unavailable": 1
+  },
+  "phase21_tier4_after_commit": {
+   "pass": 18,
+   "fail": 0,
+   "not_run": 2,
+   "log": "phase23-rerun-tier4.log"
+  },
+  "phase22_adversarial": {
+   "pass": 8,
+   "fail": 0,
+   "gap": 3,
+   "unavailable": 1
+  },
+  "phase22_learning_rerun": "intermittent WinError 5 on save (environmental); original phase22 results preserved + backed up"
+ },
+ "p2_hard_learning": {
+  "seeds": [
+   20270201,
+   20270202,
+   20270203,
+   20270204,
+   20270205
+  ],
+  "edu": {
+   "H2-give-novel": {
+    "correct": 5
+   },
+   "H2-dax-novel": {
+    "correct": 5
+   },
+   "H2-para-novel": {
+    "correct": 5
+   },
+   "H2-combo-give-dax": {
+    "correct": 5
+   },
+   "H2-combo-give-para": {
+    "correct": 5
+   },
+   "H2-combo-neg": {
+    "correct": 5
+   },
+   "H2-multievent": {
+    "abstain_expected_met": 5
+   },
+   "H3-unknown-surface": {
+    "abstain_expected_met": 5
+   },
+   "H4-belief": {
+    "correct": 5
+   }
+  },
+  "cold": {
+   "H2-give-novel": {
+    "abstain_unexpected": 5
+   },
+   "H2-dax-novel": {
+    "abstain_unexpected": 5
+   },
+   "H2-para-novel": {
+    "abstain_unexpected": 5
+   },
+   "H2-combo-give-dax": {
+    "abstain_unexpected": 5
+   },
+   "H2-combo-give-para": {
+    "abstain_unexpected": 5
+   },
+   "H2-combo-neg": {
+    "abstain_unexpected": 5
+   },
+   "H2-multievent": {
+    "abstain_expected_met": 5
+   },
+   "H3-unknown-surface": {
+    "abstain_expected_met": 5
+   },
+   "H4-belief": {
+    "abstain_unexpected": 5
+   }
+  },
+  "cold_reload": {
+   "H2-give-novel": {
+    "correct": 5
+   },
+   "H2-dax-novel": {
+    "correct": 5
+   },
+   "H2-para-novel": {
+    "correct": 5
+   },
+   "H2-combo-give-dax": {
+    "correct": 5
+   },
+   "H2-combo-give-para": {
+    "correct": 5
+   },
+   "H2-combo-neg": {
+    "correct": 5
+   },
+   "H2-multievent": {
+    "abstain_expected_met": 5
+   },
+   "H3-unknown-surface": {
+    "abstain_expected_met": 5
+   },
+   "H4-belief": {
+    "correct": 5
+   }
+  },
+  "h3_ambiguous": {
+   "status": "completed",
+   "learner_outcome": "abstain",
+   "cognitive_status": "abstain_insufficient_evidence",
+   "consumed": 0,
+   "offered": 1,
+   "rejected": 1,
+   "evidence_need": [
+    "before_after_inventories"
+   ]
+  },
+  "h3_conflict": {
+   "status": "completed",
+   "learner_outcome": "abstain",
+   "cognitive_status": "conflict",
+   "consumed": 0
+  },
+  "h4_after_conflict": {
+   "20270201": "correct",
+   "20270202": "correct",
+   "20270203": "correct",
+   "20270204": "correct",
+   "20270205": "correct"
+  },
+  "h4_after_feedback": {
+   "20270201": "correct",
+   "20270202": "correct",
+   "20270203": "correct",
+   "20270204": "correct",
+   "20270205": "correct"
+  },
+  "h4_restore": {
+   "20270201": "acquired",
+   "20270202": "acquired",
+   "20270203": "acquired",
+   "20270204": "acquired",
+   "20270205": "acquired"
+  },
+  "reload_status": {
+   "20270201": "completed",
+   "20270202": "completed",
+   "20270203": "completed",
+   "20270204": "completed",
+   "20270205": "completed"
+  }
+ },
+ "claims": "Tier-4 lifecycle + bounded native acquisition on public dev fixtures only; no HRL-superiority, no general-learning, no Tier-5, no capability promotion"
+}

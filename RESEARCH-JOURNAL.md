@@ -579,3 +579,12 @@ Phase 7B–9 = published in reviewed history · Phase 10 = local `31515dfb70f1cb
 - **Boundaries honored:** no push/post/upstream change; Phase15/16 publication @ `61600d13`
   and older profiles/results preserved; local commit only, repo-local identity
   René <tire0011@gmx.net>; no private exams.
+
+## Phase 19–23 — M1 native educational adapter evaluation (published on research/phase19-23-m1-evaluation)
+
+- **Phase 19:** independent R2 joint-contract review; freeze-compat evidence audited (13/0/1; historical tree 1daf5235 missing 76/96 blobs = missing evidence, not mismatch).
+- **Phase 20:** evaluator readiness + exam protocol pre-registration (public dev fixtures only; gold evaluator-only, never learner-visible).
+- **Phase 21:** M1-R1 adapter implemented on local branch (35df5e8a); Tier-4 18/0/2; compat rerun 13/0/1.
+- **Phase 22 (R1, historical control):** adversarial 8 pass/3 gap/1 unavailable (A3 resource-enforcement gap, A9 ledger-only refs accounting, A10 in-memory budgets; A5 symlink unavailable WinError 1314); learning 20/20 staged + 20/20 shuffled correct, cold 0/20, persistence 10/10.
+- **Phase 23 (R2 = 8e660cd5):** A3 reproduced 5/5 on R1; enforcement matrix R1 8/10 fail → R2 18 pass/0 fail/2 info; Tier-4 rerun 18/0/2; hard learning 15/15 bounded held-outs per arm ×5 seeds, cold 0 correct, cold-reload 5/5 per task; conflict/multi-event → abstain, prior commitment persists, no autonomous reconsideration, no HRL-superiority claim. Intermittent WinError 5 on save observed once in learning rerun (logged, not dismissed); A5 remains privilege-unavailable.
+- **Phase 24:** contribution published to fork tire0011/TRIL-Nexus branch feature/m1-native-educational-adapter @ 8e660cd5 (verified remote tip, René identity); R2 enforcement suite independently re-run 18/0/2. No upstream PR/discussion post (owner communicates after verified publication).

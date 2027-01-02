@@ -1,0 +1,96 @@
+{
+ "phase": "PHASE21-A-FREEZE-COMPATIBILITY",
+ "base": "8b16ca157218c6e1a5d3c593f5cf97f295e971a1",
+ "native_baseline": "5334647cba1ce42146328754347ecf628b49901b",
+ "counts": {
+  "pass": 13,
+  "fail": 0,
+  "unavailable": 1
+ },
+ "results": [
+  {
+   "id": "A-DIFF-1",
+   "name": "native base 5334647 unchanged through R2R2-R1 (8b16ca1)",
+   "status": "pass",
+   "detail": "1012 changed paths, all under NEXUS-170*/171* design/audit dirs"
+  },
+  {
+   "id": "A-DIFF-2",
+   "name": "all changes are pure additions (no modification/deletion of frozen files)",
+   "status": "pass",
+   "detail": "0 non-additive entries"
+  },
+  {
+   "id": "A-DIFF-3",
+   "name": "wire protocol/version/profile constants retained (0.4-proposed-joint-m1 / m1-candidate-r2)",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "id": "A-VEC",
+   "name": "canonical vectors V01-V28 (preserved) + V29-V42 (R2R2 closure) all reproduce via rfc8785+TRIL-CJ-1",
+   "status": "pass",
+   "detail": "failures: []"
+  },
+  {
+   "id": "A-VEC-IDS",
+   "name": "R2R2 vector ids are exactly V29-V42",
+   "status": "pass",
+   "detail": "['V29', 'V30', 'V31', 'V32', 'V33', 'V34', 'V35', 'V36', 'V37', 'V38', 'V39', 'V40', 'V41', 'V42']"
+  },
+  {
+   "id": "A-VEC-V29",
+   "name": "V29 rejects 1e20 bare unsafe integer (historical V17 acceptance preserved separately)",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "id": "A-VEC-HIST",
+   "name": "historical V01-V28 preserved unchanged (V17 acceptance retained)",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "id": "A-VEC-SPOT",
+   "name": "numeric closure spot checks (1e21 kept, 1e-7 exponent, -0.0->0, safe boundary, 1e20 rejected)",
+   "status": "pass",
+   "detail": "{}"
+  },
+  {
+   "id": "A-TREE",
+   "name": "synthetic tree-digest vectors T01-T06 reproduce + 5 rejection controls present (recipe: path+LF+sha256+LF, casefold sort, UTF8 tiebreak, runs/ excluded)",
+   "status": "pass",
+   "detail": "failures: []"
+  },
+  {
+   "id": "A-TREE-HIST",
+   "status": "unavailable",
+   "detail": "76 of 96 blobs/LFS objects not local"
+  },
+  {
+   "id": "A-RES",
+   "name": "resource cases R01-R13 (incl. R04b) present with expected outcomes (exhaustion distinct, no fabricated zeros)",
+   "status": "pass",
+   "detail": "[]"
+  },
+  {
+   "id": "A-ID",
+   "name": "cognitive identity cases D01-D12 present (content-only tril-state-v1 continuity semantics)",
+   "status": "pass",
+   "detail": "[]"
+  },
+  {
+   "id": "A-SCHEMA",
+   "name": "pinned R2R2-R1 schema set meta-valid (11 docs)",
+   "status": "pass",
+   "detail": "[]"
+  },
+  {
+   "id": "A-FIX",
+   "name": "R2R2-R1 fixtures: valid accepted, negative rejected",
+   "status": "pass",
+   "detail": "valid+negative ok=12 bad=0"
+  }
+ ],
+ "compatibility_decision": "ACCEPTED for M1 native adapter implementation"
+}

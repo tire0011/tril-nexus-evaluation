@@ -1,0 +1,408 @@
+{
+ "phase": "PHASE22-M1-REVIEW-AND-NATIVE-LEARNING",
+ "date_utc": "2027-01-02",
+ "cwd": "<eval-workspace>",
+ "branch": "feature/m1-native-educational-adapter",
+ "adapter_commit": "35df5e8ab0ec80e53499e4a99c648ff8e41ba86e",
+ "contract_base": "8b16ca157218c6e1a5d3c593f5cf97f295e971a1",
+ "native_baseline": "5334647cba1ce42146328754347ecf628b49901b (verified unchanged)",
+ "pushed": false,
+ "review": {
+  "phase21_compat_rerun": {
+   "exit": 0,
+   "counts": {
+    "pass": 13,
+    "fail": 0,
+    "unavailable": 1
+   }
+  },
+  "phase21_tier4_rerun": {
+   "exit": 0,
+   "counts": {
+    "pass": 18,
+    "fail": 0,
+    "not_run": 2
+   }
+  },
+  "not_run": [
+   {
+    "id": "T4-19",
+    "reason": "Tier-5 independent cognitive exam requires separate authorization; no sealed items used"
+   },
+   {
+    "id": "T4-20",
+    "reason": "autonomous reconsideration declared unsupported by design; manual retraction only"
+   }
+  ],
+  "adversarial": {
+   "counts": {
+    "pass": 8,
+    "gap": 3,
+    "unavailable": 1
+   },
+   "tests": [
+    {
+     "id": "A1",
+     "status": "pass",
+     "detail": "independent tril-state-v1 recompute from raw bytes 3f17be1e2e54209f manifest 3f17be1e2e54209f"
+    },
+    {
+     "id": "A4",
+     "status": "pass",
+     "detail": "query read-only externally verified: before=320c5f92dd41 after=320c5f92dd41 pre-query=320c5f92dd41 inspect=320c5f92dd41 (adapter-side before/after are computed BEFORE routing: vacuous internal check; external inspect is the real read-only evidence)"
+    },
+    {
+     "id": "A6",
+     "status": "pass",
+     "detail": "unknown stage rejected at payload-schema level protocol_status=rejected_invalid_request outcome=error state_unchanged=True"
+    },
+    {
+     "id": "A8",
+     "status": "pass",
+     "detail": "save ok=completed duplicate snapshot_id -> protocol_violation"
+    },
+    {
+     "id": "A1b",
+     "status": "pass",
+     "detail": "independent digest on fresh snapshot: match=True (320c5f92dd416930 vs 320c5f92dd416930)"
+    },
+    {
+     "id": "A9",
+     "status": "gap",
+     "detail": "feedback status=completed: public_evidence_refs counted consumed=1 though native routes were ['admin.ledger_only'] (refs are metadata; only public_observation is routed to R12)"
+    },
+    {
+     "id": "A2",
+     "status": "pass",
+     "detail": "corrupt on-disk ledger: _load_ledger silently ignores it (misleading 'fail-closed' comment) but in-process replay still works replayed=True; cross-process requires reset which rewrites the ledger -> residual LOW"
+    },
+    {
+     "id": "A3",
+     "status": "gap",
+     "detail": "max_hrl_calls=0 NOT enforced: protocol_status=completed hrl_calls_delta=2 (only item/char budgets pre-checked; max_wall_seconds/max_steps/max_hrl_calls/max_candidate_evaluations never checked despite budget_enforcement_status=ENFORCED)"
+    },
+    {
+     "id": "A5",
+     "status": "unavailable",
+     "detail": "symlink creation not permitted on this FS: [WinError 1314] A required privilege is not held by the client: 'D:\\\\AI\\\\tril-nexus-eval\\\\phase22\\\\evidence\\\\adv-state\\\\R12.backup.json' -> 'D:\\\\AI\\\\tril-nexus-eval\\\\phase22\\\\evidence\\\\adv-state\\\\adv4\\\\exp-172-m1-phase22-adv\\\\learner-adv\\\\run-phase22-adv\\\\sess-d46de0f32ea448a8\\\\arm-A\\\\20270102\\\\snapshots\\\\snap-aaaa0000bbbb1111\\\\R12.json'"
+    },
+    {
+     "id": "A7",
+     "status": "pass",
+     "detail": "snapshot with C.json removed -> execution_failure detail=fail-closed, no partial restore: inventory mismatch: present=['L_memory.json', 'L_space.json', 'P.js"
+    },
+    {
+     "id": "A10",
+     "status": "gap",
+     "detail": "budgets_consumed is in-memory only: after cold reload the teach counter restarts at 0, so 2 more items under max_teach_items=2 -> completed (a durable counter would give resource_exhausted). Contract defines budgets as per-event/per-request, so this is consistent with the contract text; cumulative arm budgets are evaluator-side."
+    },
+    {
+     "id": "A11",
+     "status": "pass",
+     "detail": "native learner genuinely invoked: hrl_calls_delta=2 discovery_status=frozen_hrl_frontier_candidate_local_reachability selector=frozen_hrl_frontier_candidate_local_reachability"
+    }
+   ]
+  },
+  "gaps": [
+   {
+    "id": "A3",
+    "severity": "medium",
+    "issue": "max_hrl_calls/max_wall_seconds/max_steps/max_candidate_evaluations never enforced though budget_enforcement_status=ENFORCED is claimed"
+   },
+   {
+    "id": "A9",
+    "severity": "low",
+    "issue": "feedback public_evidence_refs counted consumed without native routing (admin.ledger_only)"
+   },
+   {
+    "id": "A10",
+    "severity": "low",
+    "issue": "budget counters in-memory only; restart after cold reload (consistent with per-event contract text)"
+   },
+   {
+    "id": "A4-note",
+    "severity": "low",
+    "issue": "op_query internal before/after check is vacuous (computed pre-routing); read-only verified externally via inspect"
+   },
+   {
+    "id": "A2-note",
+    "severity": "low",
+    "issue": "_load_ledger silently ignores corrupt on-disk ledger (misleading comment); mitigated by in-memory replay + reset-required + save heals"
+   }
+  ],
+  "unavailable": [
+   {
+    "id": "A5",
+    "reason": "symlink creation not permitted (WinError 1314); is_symlink fail-closed branch verified by inspection only"
+   }
+  ],
+  "gate_decision": "PASS - no critical integrity issue; proceed to Tier-4 functional experiments; Tier-5 NOT entered"
+ },
+ "native_learning": {
+  "protocol": {
+   "plan_id": "PHASE22-NATIVE-LEARNING-PRE-REG-v1",
+   "frozen_before_runtime": true,
+   "reuses": "phase20/exam-protocol/protocol-plan.json (PHASE20-EXAM-PROTOCOL-PRE-REG-v1)",
+   "adapter": "NEXUS-172-M1-R1 @ 35df5e8ab0ec80e53499e4a99c648ff8e41ba86e",
+   "seeds": [
+    20270102,
+    20270103,
+    20270104,
+    20270105,
+    20270106
+   ],
+   "arms": [
+    "arm-A",
+    "arm-B",
+    "arm-C",
+    "arm-D(control, evaluator-side)"
+   ],
+   "budgets": {
+    "max_teach_items": 16,
+    "max_observe_items": 16,
+    "max_feedback_items": 8,
+    "max_query_chars": 4000,
+    "max_wall_seconds": 60,
+    "max_steps": 100,
+    "max_hrl_calls": 1000,
+    "max_candidate_evaluations": 10000,
+    "max_evidence_items": 64
+   },
+   "fixtures_public_sha256": "afca203bf54d6b218a76738bdf84ad73e983ab0cfe7429ace92ba16fa99cc5c7",
+   "gold_evaluator_only_sha256": "f413f3490a5fba5fd2afdb12cfeab4b1a710cf8ce7de76c08aabb2795b81ceb0",
+   "train_observations": 6,
+   "queries": 6,
+   "no_sealed_items": true,
+   "no_training": true
+  },
+  "per_arm_per_query": {
+   "arm-A": {
+    "Q1": {
+     "abstain_unexpected": 5
+    },
+    "Q2": {
+     "abstain_unexpected": 5
+    },
+    "Q3": {
+     "abstain_unexpected": 5
+    },
+    "Q4": {
+     "abstain_unexpected": 5
+    },
+    "Q5": {
+     "abstain_expected_met": 5
+    },
+    "Q6": {
+     "abstain_expected_met": 5
+    }
+   },
+   "arm-B": {
+    "Q1": {
+     "correct": 5
+    },
+    "Q2": {
+     "correct": 5
+    },
+    "Q3": {
+     "correct": 5
+    },
+    "Q4": {
+     "correct": 5
+    },
+    "Q5": {
+     "abstain_expected_met": 5
+    },
+    "Q6": {
+     "abstain_expected_met": 5
+    }
+   },
+   "arm-C": {
+    "Q1": {
+     "correct": 5
+    },
+    "Q2": {
+     "correct": 5
+    },
+    "Q3": {
+     "correct": 5
+    },
+    "Q4": {
+     "correct": 5
+    },
+    "Q5": {
+     "abstain_expected_met": 5
+    },
+    "Q6": {
+     "abstain_expected_met": 5
+    }
+   }
+  },
+  "classical_control_armD": {
+   "report": {
+    "selected_schemas": 1,
+    "generator_proposals": 1,
+    "selector_kind": "compatibility_only_control"
+   },
+   "predictions": {
+    "Q1": "correct",
+    "Q2": "correct",
+    "Q3": "correct",
+    "Q4": "correct",
+    "Q5": "abstain",
+    "Q6": "abstain"
+   }
+  },
+  "cold_reload": {
+   "arm-B:20270102": {
+    "reload_status": "completed",
+    "state_match": true,
+    "cold": {
+     "Q1": "correct",
+     "Q2": "correct",
+     "Q3": "correct",
+     "Q4": "correct",
+     "Q5": "abstain_expected_met",
+     "Q6": "abstain_expected_met"
+    }
+   },
+   "arm-B:20270103": {
+    "reload_status": "completed",
+    "state_match": true,
+    "cold": {
+     "Q1": "correct",
+     "Q2": "correct",
+     "Q3": "correct",
+     "Q4": "correct",
+     "Q5": "abstain_expected_met",
+     "Q6": "abstain_expected_met"
+    }
+   },
+   "arm-B:20270104": {
+    "reload_status": "completed",
+    "state_match": true,
+    "cold": {
+     "Q1": "correct",
+     "Q2": "correct",
+     "Q3": "correct",
+     "Q4": "correct",
+     "Q5": "abstain_expected_met",
+     "Q6": "abstain_expected_met"
+    }
+   },
+   "arm-B:20270105": {
+    "reload_status": "completed",
+    "state_match": true,
+    "cold": {
+     "Q1": "correct",
+     "Q2": "correct",
+     "Q3": "correct",
+     "Q4": "correct",
+     "Q5": "abstain_expected_met",
+     "Q6": "abstain_expected_met"
+    }
+   },
+   "arm-B:20270106": {
+    "reload_status": "completed",
+    "state_match": true,
+    "cold": {
+     "Q1": "correct",
+     "Q2": "correct",
+     "Q3": "correct",
+     "Q4": "correct",
+     "Q5": "abstain_expected_met",
+     "Q6": "abstain_expected_met"
+    }
+   },
+   "arm-C:20270102": {
+    "reload_status": "completed",
+    "state_match": true,
+    "cold": {
+     "Q1": "correct",
+     "Q2": "correct",
+     "Q3": "correct",
+     "Q4": "correct",
+     "Q5": "abstain_expected_met",
+     "Q6": "abstain_expected_met"
+    }
+   },
+   "arm-C:20270103": {
+    "reload_status": "completed",
+    "state_match": true,
+    "cold": {
+     "Q1": "correct",
+     "Q2": "correct",
+     "Q3": "correct",
+     "Q4": "correct",
+     "Q5": "abstain_expected_met",
+     "Q6": "abstain_expected_met"
+    }
+   },
+   "arm-C:20270104": {
+    "reload_status": "completed",
+    "state_match": true,
+    "cold": {
+     "Q1": "correct",
+     "Q2": "correct",
+     "Q3": "correct",
+     "Q4": "correct",
+     "Q5": "abstain_expected_met",
+     "Q6": "abstain_expected_met"
+    }
+   },
+   "arm-C:20270105": {
+    "reload_status": "completed",
+    "state_match": true,
+    "cold": {
+     "Q1": "correct",
+     "Q2": "correct",
+     "Q3": "correct",
+     "Q4": "correct",
+     "Q5": "abstain_expected_met",
+     "Q6": "abstain_expected_met"
+    }
+   },
+   "arm-C:20270106": {
+    "reload_status": "completed",
+    "state_match": true,
+    "cold": {
+     "Q1": "correct",
+     "Q2": "correct",
+     "Q3": "correct",
+     "Q4": "correct",
+     "Q5": "abstain_expected_met",
+     "Q6": "abstain_expected_met"
+    }
+   }
+  },
+  "totals": {
+   "arm-A": {
+    "h1_correct": "0/20",
+    "abstain_met": "10/10"
+   },
+   "arm-B": {
+    "h1_correct": "20/20",
+    "abstain_met": "10/10",
+    "cold_reload": "5/5 state match, 0 outcome changes"
+   },
+   "arm-C": {
+    "h1_correct": "20/20",
+    "abstain_met": "10/10",
+    "cold_reload": "5/5 state match, 0 outcome changes"
+   },
+   "wrong": 0,
+   "false_accept": 0,
+   "protocol_error": 0,
+   "resource_exhausted": 0,
+   "queries_total": 90,
+   "seeds": 5
+  },
+  "hrl_calls_per_observe_event": 12,
+  "selected_schemas_per_educated_run": 1,
+  "wall_seconds_per_run": {
+   "arm-A": "~2.8",
+   "arm-B": "5.8-6.2",
+   "arm-C": "5.8-6.1"
+  },
+  "claims": "no general learning, no HRL superiority (classical control identical), no capability promotion; Tier-4 lifecycle evidence on public dev fixtures only"
+ }
+}

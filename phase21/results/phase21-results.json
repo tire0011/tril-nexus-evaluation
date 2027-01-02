@@ -1,0 +1,152 @@
+{
+ "phase": "PHASE21-M1-NATIVE-INTEGRATION-TIER4",
+ "adapter": "NEXUS-172-M1-R1 @ branch feature/m1-native-educational-adapter",
+ "contract_base": "NEXUS-170-DESIGN-B-R2R2-R1 @ 8b16ca157218c6e1a5d3c593f5cf97f295e971a1",
+ "native_baseline": "5334647cba1ce42146328754347ecf628b49901b (verified unchanged)",
+ "scope": "native adapter integration tests; public dev fixtures only; no sealed exams; no training; Tier5 NOT_RUN; promotion NONE",
+ "counts": {
+  "pass": 18,
+  "fail": 0,
+  "not_run": 2
+ },
+ "tests": [
+  {
+   "id": "T4-01",
+   "name": "native reset + capability declaration + frozen HRL active",
+   "status": "pass",
+   "detail": "reset ok; components=7; hrl=FROZEN_ACTIVE; ckpt core=191335831268",
+   "seconds": 2.87
+  },
+  {
+   "id": "T4-02",
+   "name": "reset on main process",
+   "status": "pass",
+   "detail": "state0=7d66b8dd4da256fa",
+   "seconds": 2.37
+  },
+  {
+   "id": "T4-03",
+   "name": "teach L/W/P/S/TIER4 routed to native callables",
+   "status": "pass",
+   "detail": "routes=['L.LetterConceptSpace.acquire', 'L.LetterConceptSpace.acquire', 'L.LetterConceptSpace.acquire', 'L.LetterConceptSpace.acquire', 'L.LetterConceptSpace.acquire', 'L.LetterConceptSpace.acquire', 'L.LetterConceptSpace.acquire', 'W.WordConceptMemory.learn', 'W.WordConceptMemory.learn', 'P.PhraseConceptRuntime.learn_phrase', 'S.SemanticLexicon.acquire', 'TIER4.Tier4SemanticLexicon.acquire'] statuses=['bound', 'bound', 'bound', 'bound', 'bound', 'bound', 'bound', 'bound', 'bound', 'bound', 'bound', 'bound']",
+   "seconds": 0.02
+  },
+  {
+   "id": "T4-04",
+   "name": "observe -> native R12 observe_acquire + discover with real HRL",
+   "status": "pass",
+   "detail": "discovery ran via frozen HRL; hrl_calls=4 selected_schemas=1 statuses=['no_commitment', 'no_commitment']",
+   "seconds": 0.03
+  },
+  {
+   "id": "T4-05",
+   "name": "structured query read-only (state hash unchanged)",
+   "status": "pass",
+   "detail": "outcome=accepted route=R12.DiscoveryRuntime.predict_sentence",
+   "seconds": 0.01
+  },
+  {
+   "id": "T4-06",
+   "name": "raw-language query -> honest unsupported",
+   "status": "pass",
+   "detail": "honest unsupported/abstain, no fabricated answer",
+   "seconds": 0.01
+  },
+  {
+   "id": "T4-07",
+   "name": "equivalence probe routed to R12.equivalent",
+   "status": "pass",
+   "detail": "outcome=accepted native={'equivalent': False, 'status': 'ok'}",
+   "seconds": 0.02
+  },
+  {
+   "id": "T4-08",
+   "name": "inspect allowlisted read-only diagnostics",
+   "status": "pass",
+   "detail": "diagnostics keys=['capability_flags', 'conflicts', 'core_hash', 'evidence_scope', 'retractions', 'state_hash']",
+   "seconds": 0.01
+  },
+  {
+   "id": "T4-09",
+   "name": "feedback evidence-only, honest partial",
+   "status": "pass",
+   "detail": "evidence-only feedback accepted; conflicts=0 commitment_targets=0",
+   "seconds": 0.04
+  },
+  {
+   "id": "T4-10",
+   "name": "retry idempotency + conflicting duplicate rejection",
+   "status": "pass",
+   "detail": "idempotent replay ok; conflicting duplicate rejected",
+   "seconds": 0.01
+  },
+  {
+   "id": "T4-11",
+   "name": "cross-scope (arm) event replay rejected",
+   "status": "pass",
+   "detail": "cross-arm replay of same event rejected",
+   "seconds": 0.0
+  },
+  {
+   "id": "T4-12",
+   "name": "save: atomic snapshot + manifest + raw byte hashes",
+   "status": "pass",
+   "detail": "snapshot snap-9416725410194da with 9 hashed files, manifest digest ok",
+   "seconds": 0.07
+  },
+  {
+   "id": "T4-13",
+   "name": "cold-process reload: identity+hash verify, unchanged state",
+   "status": "pass",
+   "detail": "cold process reload ok; post-reload query outcome=accepted",
+   "seconds": 2.7
+  },
+  {
+   "id": "T4-14",
+   "name": "corrupted snapshot -> fail-closed reload",
+   "status": "pass",
+   "detail": "corrupted snapshot fail-closed, no partial restore: fail-closed, no partial restore: hash mismatch: R12.json",
+   "seconds": 0.46
+  },
+  {
+   "id": "T4-15",
+   "name": "reload with wrong learner scope rejected",
+   "status": "pass",
+   "detail": "cross-learner reload rejected (identity_match=false)",
+   "seconds": 0.38
+  },
+  {
+   "id": "T4-16",
+   "name": "negative controls: wrong profile, missing field, extra field",
+   "status": "pass",
+   "detail": "wrong profile / missing event_id / extra field all rejected",
+   "seconds": 0.37
+  },
+  {
+   "id": "T4-17",
+   "name": "resource exhaustion reported distinctly",
+   "status": "pass",
+   "detail": "budget exhaustion distinct (resource_exhausted), not cognitive failure",
+   "seconds": 2.66
+  },
+  {
+   "id": "T4-18",
+   "name": "frozen native sources/checkpoints unchanged",
+   "status": "pass",
+   "detail": "git status: only NEXUS-172-M1-R1/ additions; frozen sources untouched",
+   "seconds": 0.34
+  },
+  {
+   "id": "T4-19",
+   "name": "Tier 5 independent cognitive exam",
+   "status": "not_run",
+   "detail": "NOT_RUN until Tier 4 review and separate exam authorization; no sealed items used"
+  },
+  {
+   "id": "T4-20",
+   "name": "feedback commitment-linked autonomous reconsideration",
+   "status": "not_run",
+   "detail": "declared unsupported; native R12 records conflict, retraction is manual"
+  }
+ ]
+}

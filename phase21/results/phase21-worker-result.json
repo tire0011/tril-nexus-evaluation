@@ -1,0 +1,50 @@
+{
+ "schemaVersion": 1,
+ "status": "success",
+ "jobId": "job-5053b4a392cc",
+ "summary": "Phase 21 executed locally in <eval-workspace>: independent freeze compatibility gate PASSED (native base 5334647c unchanged through R2R2-R1 @ 8b16ca1; V01-V28+V29-V42, T01-T06 recipe, R01-R13, D01-D12 verified; historical 1daf5235 checkout reproduction UNAVAILABLE - 76/96 blobs not local, missing evidence not mismatch), and the M1 native adapter NEXUS-172-M1-R1 was implemented on local branch feature/m1-native-educational-adapter (commit 35df5e8a, no push) and Tier-4 tested against the real frozen native components: 18 PASS / 0 FAIL / 2 NOT_RUN of 20. Real frozen HRL Frontier selector participated on the R12 path with verified checkpoints (hrl_calls=4 in observe test). Tier 5 NOT_RUN; promotion NONE; no sealed items, no training.",
+ "findings": [
+  {
+   "id": "phase21-freeze-compat-gate",
+   "expected": "R2->R2R2-R1 diff keeps native base unchanged; four corrected semantics verify; wire constants retained",
+   "actual": "13 PASS / 0 FAIL / 1 UNAVAILABLE of 14 checks: 1012 changed paths all additions under NEXUS-170*/171*; V01-V28 preserved + V29-V42 closure reproduce via rfc8785 0.1.4 (1e20 rejected unsafe_integer, 1e21 preserved as 1e+21, V17 historical acceptance retained); T01-T06 synthetic tree-digest recipe + 5 rejection controls pass; R01-R13 and D01-D12 structural semantics verified; R1R1 historical checkout digest 1daf5235 NOT reproduced locally (76 of 96 blobs absent from the blob-filtered clone) - recorded UNAVAILABLE, not a mismatch",
+   "reproduction": [
+    "C:\\Python314\\python.exe <eval-workspace>\\phase21\\tests\\verify_freeze_compat.py"
+   ],
+   "evidence": [
+    "phase21/results/phase21-compat-results.json",
+    "phase21/vectors/",
+    "phase21/MANIFEST.sha256"
+   ],
+   "recommendedAction": "record compatibility ACCEPTED; proceed to review of Tier-4 evidence before any Tier-5 exam authorization"
+  },
+  {
+   "id": "phase21-m1-native-adapter-tier4",
+   "expected": "M1 adapter routes all 8 ops to real native callables with honest statuses, durable replay, fail-closed reload",
+   "actual": "18/18 executed Tier-4 tests PASS against the real adapter subprocess: reset with 7 frozen components + FROZEN_ACTIVE HRL (checkpoint hashes verified); teach L/W/P/S/TIER4 all native-bound; observe -> R12 observe_acquire + discover via frozen HRL selector (hrl_calls_delta=4); structured query read-only (state hash unchanged); raw query honest unsupported; inspect allowlisted; feedback evidence-only; retry idempotent replay with no second consumption; conflicting duplicate and cross-arm replay rejected; save atomic with manifest + raw byte hashes; cold-process reload reproduces identical tril-state-v1 digest; corrupted snapshot and wrong-scope reload fail-closed; negative schema controls rejected; budget exhaustion distinct; frozen sources unchanged (git clean except NEXUS-172-M1-R1)",
+   "reproduction": [
+    "powershell -ExecutionPolicy Bypass -File <eval-workspace>\\phase21\\Run-Phase21.ps1"
+   ],
+   "evidence": [
+    "phase21/results/phase21-results.json",
+    "phase21/results/phase21-evidence.jsonl",
+    "phase21/evidence/tier4-state/",
+    "phase21/upstream-r2r2r1 @ 35df5e8a (branch feature/m1-native-educational-adapter)"
+   ],
+   "recommendedAction": "joint review of Tier-4 evidence; Tier-5 independent cognitive exam remains NOT_RUN pending separate authorization"
+  }
+ ],
+ "verification": {
+  "testsPassed": 31,
+  "testsFailed": 0,
+  "testsSkipped": 3
+ },
+ "artifacts": [
+  {"name": "PHASE21-M1-NATIVE-INTEGRATION.md", "description": "phase21 report: contract diff/approval, branch/commit, tests, evidence, gates, next work"},
+  {"name": "phase21-results.json", "description": "machine-readable Tier-4 results (18 pass / 0 fail / 2 not_run)"},
+  {"name": "phase21-evidence.jsonl", "description": "per-test evidence lines"},
+  {"name": "phase21-compat-results.json", "description": "freeze compatibility gate results (13 pass / 1 unavailable)"},
+  {"name": "MANIFEST.sha256", "description": "sanitized phase21 artifact manifest"}
+ ],
+ "decisionRequired": "review of Tier-4 native evidence and separate Tier-5 exam authorization; no push/PR/discussion post made"
+}

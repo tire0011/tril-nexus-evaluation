@@ -1,0 +1,19 @@
+V08: rfc8785 rejected with FloatDomainError: nan is not representable in JCS (expected fragment non_finite)
+V09: rfc8785 rejected with IntegerDomainError: 9007199254740992 exceeds safe integer domain for JSON floats (expected fragment unsafe_integer)
+V10: rfc8785 rejected with CanonicalizationError: input contains non-UTF-8 codepoints (expected fragment lone_surrogate)
+--- canonicalize vectors: 
+FAIL V07: rfc8785 ACCEPTED input that must be rejected (duplicate_key)
+--- adversarial extras (rfc8785 output):
+  {"a":0.1} -> OK
+  {"a":1e21} -> OK
+  {"a":1e-7} -> OK
+  {"a":123456789012345680} -> rfc8785 rejects: IntegerDomainError
+  {"\u00e9":"x"} -> OK
+  {"\ud83d\ude00":"x"} -> OK
+  {"b":1,"a":{"d":4,"c":3}} -> OK
+  {"\uffff":1,"\uff00":2} -> DIFF got b'{"\xef\xbc\x80":2,"\xef\xbf\xbf":1}' want b'{"\xef\xbf\xbf":1,"\xef\xbf\x80":2}'
+  {"\ud83d\ude00":1,"\ue000":2} -> OK
+safe-int 9007199254740991: accept (TRIL-CJ-1)
+safe-int 9007199254740992: reject (TRIL-CJ-1)
+safe-int -9007199254740991: accept (TRIL-CJ-1)
+safe-int 9007199254740992: reject (TRIL-CJ-1)

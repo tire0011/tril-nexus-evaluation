@@ -1,0 +1,70 @@
+{
+ "phase": "PHASE22-ADVERSARIAL-REVIEW",
+ "counts": {
+  "pass": 8,
+  "gap": 3,
+  "unavailable": 1
+ },
+ "tests": [
+  {
+   "id": "A1",
+   "status": "pass",
+   "detail": "independent tril-state-v1 recompute from raw bytes b29d131db7596006 manifest b29d131db7596006"
+  },
+  {
+   "id": "A4",
+   "status": "pass",
+   "detail": "query read-only externally verified: before=48e4d9feb404 after=48e4d9feb404 pre-query=48e4d9feb404 inspect=48e4d9feb404 (adapter-side before/after are computed BEFORE routing: vacuous internal check; external inspect is the real read-only evidence)"
+  },
+  {
+   "id": "A6",
+   "status": "pass",
+   "detail": "unknown stage rejected at payload-schema level protocol_status=rejected_invalid_request outcome=error state_unchanged=True"
+  },
+  {
+   "id": "A8",
+   "status": "pass",
+   "detail": "save ok=completed duplicate snapshot_id -> protocol_violation"
+  },
+  {
+   "id": "A1b",
+   "status": "pass",
+   "detail": "independent digest on fresh snapshot: match=True (48e4d9feb404ab0d vs 48e4d9feb404ab0d)"
+  },
+  {
+   "id": "A9",
+   "status": "gap",
+   "detail": "feedback status=completed: public_evidence_refs counted consumed=1 though native routes were ['admin.ledger_only'] (refs are metadata; only public_observation is routed to R12)"
+  },
+  {
+   "id": "A2",
+   "status": "pass",
+   "detail": "corrupt on-disk ledger: _load_ledger silently ignores it (misleading 'fail-closed' comment) but in-process replay still works replayed=True; cross-process requires reset which rewrites the ledger -> residual LOW"
+  },
+  {
+   "id": "A3",
+   "status": "gap",
+   "detail": "max_hrl_calls=0 NOT enforced: protocol_status=completed hrl_calls_delta=2 (only item/char budgets pre-checked; max_wall_seconds/max_steps/max_hrl_calls/max_candidate_evaluations never checked despite budget_enforcement_status=ENFORCED)"
+  },
+  {
+   "id": "A5",
+   "status": "unavailable",
+   "detail": "symlink creation not permitted on this FS: [WinError 1314] A required privilege is not held by the client: 'D:\\\\AI\\\\tril-nexus-eval\\\\phase22\\\\evidence\\\\adv-state\\\\R12.backup.json' -> 'D:\\\\AI\\\\tril-nexus-eval\\\\phase22\\\\evidence\\\\adv-state\\\\adv4\\\\exp-172-m1-phase22-adv\\\\learner-adv\\\\run-phase22-adv\\\\sess-db88ab6e57434518\\\\arm-A\\\\20270102\\\\snapshots\\\\snap-aaaa0000bbbb1111\\\\R12.json'"
+  },
+  {
+   "id": "A7",
+   "status": "pass",
+   "detail": "snapshot with C.json removed -> execution_failure detail=fail-closed, no partial restore: inventory mismatch: present=['L_memory.json', 'L_space.json', 'P.js"
+  },
+  {
+   "id": "A10",
+   "status": "gap",
+   "detail": "budgets_consumed is in-memory only: after cold reload the teach counter restarts at 0, so 2 more items under max_teach_items=2 -> completed (a durable counter would give resource_exhausted). Contract defines budgets as per-event/per-request, so this is consistent with the contract text; cumulative arm budgets are evaluator-side."
+  },
+  {
+   "id": "A11",
+   "status": "pass",
+   "detail": "native learner genuinely invoked: hrl_calls_delta=2 discovery_status=frozen_hrl_frontier_candidate_local_reachability selector=frozen_hrl_frontier_candidate_local_reachability"
+  }
+ ]
+}

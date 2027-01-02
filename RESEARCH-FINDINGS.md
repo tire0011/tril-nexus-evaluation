@@ -301,3 +301,9 @@ Source: Discussion #6, comments `20882173` (Dec 29) and `20899271` (Dec 30); ful
   absence of semantic leakage (canary-tested only); canonical state-hash formula (JRQ C1)
   still OPEN and marked, not invented. Minimal M1 still requires joint approval + owner
   native adapter; native tests remain NOT_RUN.
+
+## Phase 19–23 findings (M1 adapter evaluation)
+
+- M1-R2 enforces all nine budget keys at the call boundary: pre-check prevention where known, measured overruns reported as resource_exhausted with actual counters (never claimed as preemption); honest ENFORCED status; durable cumulative ledger across cold reload; idempotent replay (0 cognitive executions). Verified 18/0/2 on R2 vs 8/10 fail on R1.
+- Native learner acquires bounded public-fixture tasks through M1 (20/20 staged+shuffled, 15/15×5 seeds held-outs on R2) but cold-start without staged evidence abstains (0/20); persistence after cold reload holds (10/10; 5/5 per task).
+- Conflict and multi-event inputs yield abstention (conflict / insufficient_evidence); the prior commitment persists — no autonomous native reconsideration demonstrated. This motivates the Phase-24 native epistemic-revision research proposal (read-only; no cognitive change).

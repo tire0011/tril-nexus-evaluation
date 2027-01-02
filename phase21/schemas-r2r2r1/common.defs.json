@@ -1,0 +1,1031 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tril-nexus.local/schemas/170-design-b-r2r2-r1/common.defs.json",
+  "title": "TRIL-Nexus Joint Educational Contract R2R2-R1 shared definitions — PROPOSAL PENDING JOINT APPROVAL",
+  "description": "DESIGN ONLY, remediation of NEXUS-170-DESIGN-B. Shared definitions library; not itself a message entry point. Validate requests with request_envelope.schema.json, responses with response_envelope.schema.json, and operation payloads with schemas/ops/<op>.payload.schema.json. JSON Schema enforces structure and limited conditionals only; lifecycle/evaluator checks remain required. No production adapter is implemented. promotion=NONE.",
+  "$defs": {
+    "uuid4": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "eventId": {
+      "type": "string",
+      "pattern": "^evt-[0-9a-f]{8,64}$"
+    },
+    "responseId": {
+      "type": "string",
+      "pattern": "^rsp-[0-9a-f]{8,64}$"
+    },
+    "learnerResponseId": {
+      "type": "string",
+      "pattern": "^lresp-[0-9a-f]{8,64}$"
+    },
+    "commitmentId": {
+      "type": "string",
+      "pattern": "^cmt-[0-9a-f]{8,64}$"
+    },
+    "sessionId": {
+      "type": "string",
+      "pattern": "^sess-[0-9a-f]{8,64}$"
+    },
+    "armId": {
+      "type": "string",
+      "pattern": "^arm-[A-Za-z0-9_-]{1,32}$"
+    },
+    "baselineRef": {
+      "type": "string",
+      "pattern": "^base-[0-9a-f]{8,64}$"
+    },
+    "snapshotId": {
+      "type": "string",
+      "pattern": "^snap-[0-9a-f]{16,64}$"
+    },
+    "evidenceId": {
+      "type": "string",
+      "pattern": "^ev-[0-9a-f]{8,64}$"
+    },
+    "feedbackId": {
+      "type": "string",
+      "pattern": "^fb-[0-9a-f]{8,64}$"
+    },
+    "architectureBaseline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["identifier", "core_hash", "core_hashes"],
+      "properties": {
+        "identifier": {"type": "string", "minLength": 1},
+        "baseline_ref": {"$ref": "#/$defs/baselineRef"},
+        "core_hash": {"$ref": "#/$defs/sha256"},
+        "core_hashes": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {"$ref": "#/$defs/sha256"}
+        },
+        "frozen_artifact_refs": {"type": "array", "items": {"type": "string", "minLength": 1}}
+      }
+    },
+    "budgets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_teach_items", "max_observe_items", "max_feedback_items",
+        "max_query_chars", "max_wall_seconds", "max_steps",
+        "max_hrl_calls", "max_candidate_evaluations", "max_evidence_items"
+      ],
+      "properties": {
+        "max_teach_items": {"type": "integer", "minimum": 1},
+        "max_observe_items": {"type": "integer", "minimum": 1},
+        "max_feedback_items": {"type": "integer", "minimum": 1},
+        "max_query_chars": {"type": "integer", "minimum": 1, "maximum": 100000},
+        "max_wall_seconds": {"type": "number", "exclusiveMinimum": 0},
+        "max_steps": {"type": "integer", "minimum": 0},
+        "max_hrl_calls": {"type": "integer", "minimum": 0},
+        "max_candidate_evaluations": {"type": "integer", "minimum": 0},
+        "max_evidence_items": {"type": "integer", "minimum": 0},
+        "max_wall_ms": {"type": "integer", "minimum": 0}
+      }
+    },
+    "stateHashes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["algorithm", "before", "after"],
+      "properties": {
+        "algorithm": {"type": "string", "enum": ["tril-cj1-sha256-v1"]},
+        "before": {"oneOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]},
+        "after": {"oneOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]}
+      }
+    },
+    "evidenceAccountingItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["evidence_id", "status"],
+      "properties": {
+        "evidence_id": {"$ref": "#/$defs/evidenceId"},
+        "status": {"type": "string", "enum": ["offered", "processed", "consumed", "rejected"]},
+        "used_in_acquisition_or_reasoning": {"type": "boolean"},
+        "reason": {"type": "string"},
+        "repeat_of": {"oneOf": [{"$ref": "#/$defs/evidenceId"}, {"type": "null"}]}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"status": {"const": "rejected"}}, "required": ["status"]},
+          "then": {"required": ["reason"], "properties": {"reason": {"minLength": 1}}}
+        },
+        {
+          "if": {"properties": {"status": {"const": "consumed"}}, "required": ["status"]},
+          "then": {
+            "required": ["used_in_acquisition_or_reasoning"],
+            "properties": {"used_in_acquisition_or_reasoning": {"const": true}}
+          }
+        }
+      ]
+    },
+    "evidenceAccounting": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["offered", "processed", "consumed", "rejected", "items"],
+      "properties": {
+        "offered": {"type": "integer", "minimum": 0},
+        "processed": {"type": "integer", "minimum": 0},
+        "consumed": {"type": "integer", "minimum": 0},
+        "rejected": {"type": "integer", "minimum": 0},
+        "items": {"type": "array", "items": {"$ref": "#/$defs/evidenceAccountingItem"}}
+      }
+    },
+    "metricCount": {
+      "oneOf": [
+        {"type": "integer", "minimum": 0},
+        {"const": "UNAVAILABLE"}
+      ]
+    },
+    "metricSeconds": {
+      "oneOf": [
+        {"type": "number", "minimum": 0},
+        {"const": "UNAVAILABLE"}
+      ]
+    },
+    "resourceScopeAccounting": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "steps": {"$ref": "#/$defs/metricCount"},
+        "hrl_calls": {"$ref": "#/$defs/metricCount"},
+        "candidate_evaluations": {"$ref": "#/$defs/metricCount"},
+        "wall_seconds": {"$ref": "#/$defs/metricSeconds"},
+        "wall_ms": {"$ref": "#/$defs/metricCount"},
+        "evidence_items_consumed": {"$ref": "#/$defs/metricCount"},
+        "cognitive_executions": {"$ref": "#/$defs/metricCount"},
+        "transport_attempts": {"$ref": "#/$defs/metricCount"},
+        "measurement_status": {"type": "string", "enum": ["MEASURED", "PARTIAL", "UNAVAILABLE"]}
+      }
+    },
+    "resourceAccounting": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "cognitive_executions": {"$ref": "#/$defs/metricCount"},
+        "transport_attempts": {"$ref": "#/$defs/metricCount"},
+        "startup": {"$ref": "#/$defs/resourceScopeAccounting"},
+        "steady_state": {"$ref": "#/$defs/resourceScopeAccounting"},
+        "transport": {"$ref": "#/$defs/resourceScopeAccounting"},
+        "administrative": {"$ref": "#/$defs/resourceScopeAccounting"},
+        "cumulative_session": {"$ref": "#/$defs/resourceScopeAccounting"},
+        "cumulative_arm": {"$ref": "#/$defs/resourceScopeAccounting"},
+        "unavailable_metrics": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": ["steps", "hrl_calls", "candidate_evaluations", "wall_seconds", "wall_ms", "evidence_items_consumed", "cognitive_executions", "transport_attempts"]
+          }
+        },
+        "budget_enforcement_status": {"type": "string", "enum": ["ENFORCED", "NOT_ENFORCEABLE_UNAVAILABLE"]},
+        "scope_notes": {"type": ["string", "null"], "maxLength": 2000}
+      }
+    },
+    "resourceConsumption": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["steps", "hrl_calls", "candidate_evaluations", "wall_seconds", "evidence_items_consumed"],
+      "properties": {
+        "steps": {"$ref": "#/$defs/metricCount"},
+        "hrl_calls": {"$ref": "#/$defs/metricCount"},
+        "candidate_evaluations": {"$ref": "#/$defs/metricCount"},
+        "wall_seconds": {"$ref": "#/$defs/metricSeconds"},
+        "wall_ms": {"$ref": "#/$defs/metricCount"},
+        "evidence_items_consumed": {"$ref": "#/$defs/metricCount"},
+        "accounting": {"$ref": "#/$defs/resourceAccounting"}
+      }
+    },
+    "evidenceRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["evidence_id", "type", "origin"],
+      "properties": {
+        "evidence_id": {"$ref": "#/$defs/evidenceId"},
+        "type": {"type": "string", "enum": ["surface_utterance", "paired_annotation", "context_observation", "feedback_observation"]},
+        "origin": {"type": "string", "enum": ["public_dataset", "interaction", "evaluator_fixture", "owner_supplied"]},
+        "kind": {"type": "string", "enum": ["teaching_example", "world_observation", "corrective_feedback", "examination_context", "public_reference"]},
+        "scope": {"type": "string", "enum": ["public_curriculum", "public_observation", "examination_context"]},
+        "content_sha256": {"oneOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]},
+        "offered_event_id": {"oneOf": [{"$ref": "#/$defs/eventId"}, {"type": "null"}]}
+      }
+    },
+    "publicContextRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["evidence_id", "type", "origin"],
+      "properties": {
+        "evidence_id": {"$ref": "#/$defs/evidenceId"},
+        "type": {"type": "string", "enum": ["surface_utterance", "context_observation"]},
+        "origin": {"type": "string", "enum": ["public_dataset", "interaction", "evaluator_fixture", "owner_supplied"]},
+        "kind": {"type": "string", "enum": ["examination_context", "public_reference", "world_observation"]},
+        "scope": {"type": "string", "enum": ["examination_context", "public_observation"]},
+        "content_sha256": {"oneOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]},
+        "offered_event_id": {"oneOf": [{"$ref": "#/$defs/eventId"}, {"type": "null"}]}
+      }
+    },
+    "transportStatus": {"type": "string", "enum": ["ok", "transport_error"]},
+    "protocolStatus": {
+      "type": "string",
+      "enum": [
+        "completed", "rejected_invalid_request", "profile_not_supported", "protocol_violation",
+        "execution_failure", "resource_exhausted", "unsupported_operation", "error"
+      ]
+    },
+    "learnerOutcome": {"type": "string", "enum": ["accepted", "abstain", "unsupported", "error"]},
+    "cognitiveOutcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "evidence_need", "evidence_refs", "uncertainty"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "answer", "abstain", "abstain_insufficient_evidence",
+            "abstain_contradictory_evidence", "unsupported", "resource_exhausted",
+            "execution_failure", "conflict", "acquired", "consistent",
+            "retracted", "reset", "saved", "reloaded", "inspected", "unknown"
+          ]
+        },
+        "answer": {"type": ["object", "array", "string", "number", "boolean"]},
+        "evidence_need": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "evidence_refs": {"type": "array", "items": {"$ref": "#/$defs/evidenceId"}},
+        "uncertainty": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["level"],
+          "properties": {
+            "level": {"type": "string", "enum": ["none", "low", "medium", "high", "unknown"]},
+            "notes": {"type": ["string", "null"], "maxLength": 2000}
+          }
+        },
+        "learner_response_id": {"$ref": "#/$defs/learnerResponseId"},
+        "commitment_id": {"$ref": "#/$defs/commitmentId"},
+        "revision": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "previous_event_id": {"$ref": "#/$defs/eventId"},
+            "previous_commitment_id": {"$ref": "#/$defs/commitmentId"},
+            "retracted": {"type": "boolean"},
+            "conflict_recorded": {"type": "boolean"}
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"status": {"const": "answer"}}, "required": ["status"]},
+          "then": {"required": ["answer", "learner_response_id", "commitment_id"]}
+        },
+        {
+          "if": {"properties": {"status": {"not": {"const": "answer"}}}, "required": ["status"]},
+          "then": {"not": {"required": ["answer"]}}
+        }
+      ]
+    },
+    "examinationMode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["is_examination", "state_mutation_allowed"],
+      "properties": {
+        "is_examination": {"type": "boolean"},
+        "state_mutation_allowed": {"type": "boolean"},
+        "mutations_observed": {"type": "boolean"}
+      }
+    },
+    "requestEnvelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "protocol", "version", "schema_version", "m1_profile", "op", "request_id", "event_id",
+        "session_id", "arm_id", "experiment_id", "learner_id", "run_id", "seed",
+        "budgets", "architecture_baseline", "payload"
+      ],
+      "properties": {
+        "protocol": {"const": "tril-nexus-educational-contract"},
+        "version": {"const": "0.4-proposed-joint-m1"},
+        "schema_version": {"const": "tril-educational-interface/0.4-proposed-joint-m1"},
+        "m1_profile": {"const": "m1-candidate-r2"},
+        "retry_of_request_id": {"$ref": "#/$defs/uuid4"},
+        "op": {"type": "string", "enum": ["reset", "teach", "observe", "feedback", "query", "save", "reload", "inspect"]},
+        "request_id": {"$ref": "#/$defs/uuid4"},
+        "event_id": {"$ref": "#/$defs/eventId"},
+        "session_id": {"$ref": "#/$defs/sessionId"},
+        "arm_id": {"$ref": "#/$defs/armId"},
+        "experiment_id": {"type": "string", "minLength": 1},
+        "learner_id": {"type": "string", "minLength": 1},
+        "run_id": {"type": "string", "minLength": 1},
+        "seed": {"type": "integer", "minimum": 0},
+        "budgets": {"$ref": "#/$defs/budgets"},
+        "architecture_baseline": {"$ref": "#/$defs/architectureBaseline"},
+        "payload": {"type": "object"}
+      },
+      "allOf": [
+        {"if": {"properties": {"op": {"const": "reset"}}, "required": ["op"]}, "then": {"properties": {"payload": {"$ref": "#/$defs/resetPayload"}}}},
+        {"if": {"properties": {"op": {"const": "teach"}}, "required": ["op"]}, "then": {"properties": {"payload": {"$ref": "#/$defs/teachPayload"}}}},
+        {"if": {"properties": {"op": {"const": "observe"}}, "required": ["op"]}, "then": {"properties": {"payload": {"$ref": "#/$defs/observePayload"}}}},
+        {"if": {"properties": {"op": {"const": "feedback"}}, "required": ["op"]}, "then": {"properties": {"payload": {"$ref": "#/$defs/feedbackPayload"}}}},
+        {"if": {"properties": {"op": {"const": "query"}}, "required": ["op"]}, "then": {"properties": {"payload": {"$ref": "#/$defs/queryPayload"}}}},
+        {"if": {"properties": {"op": {"const": "save"}}, "required": ["op"]}, "then": {"properties": {"payload": {"$ref": "#/$defs/savePayload"}}}},
+        {"if": {"properties": {"op": {"const": "reload"}}, "required": ["op"]}, "then": {"properties": {"payload": {"$ref": "#/$defs/reloadPayload"}}}},
+        {"if": {"properties": {"op": {"const": "inspect"}}, "required": ["op"]}, "then": {"properties": {"payload": {"$ref": "#/$defs/inspectPayload"}}}}
+      ]
+    },
+    "resetPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["baseline_ref", "expected_core_hash", "isolation", "declared_initial_baselines"],
+      "properties": {
+        "baseline_ref": {"$ref": "#/$defs/baselineRef"},
+        "expected_core_hash": {"$ref": "#/$defs/sha256"},
+        "isolation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["scope", "fresh_memory"],
+          "properties": {"scope": {"const": "arm_session"}, "fresh_memory": {"const": true}}
+        },
+        "mode": {"type": "string", "enum": ["fresh", "from_declared_baseline"]},
+        "declared_initial_baselines": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["L", "W", "P", "C", "S", "TIER4", "R12"],
+          "properties": {
+            "L": {"type": "string", "minLength": 1},
+            "W": {"type": "string", "minLength": 1},
+            "P": {"type": "string", "minLength": 1},
+            "C": {"type": "string", "minLength": 1},
+            "S": {"type": "string", "minLength": 1},
+            "TIER4": {"type": "string", "minLength": 1},
+            "R12": {"type": "string", "minLength": 1}
+          }
+        },
+        "preserve_frozen_artifacts": {"const": true}
+      }
+    },
+    "suppliedAnnotation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["supervision", "logical_form"],
+      "properties": {
+        "supervision": {"const": "supplied_semantic_annotation"},
+        "logical_form": {"type": "string", "minLength": 1, "maxLength": 20000}
+      }
+    },
+    "teachItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["evidence_id", "type", "origin", "observable", "stage", "curriculum_track", "target"],
+      "properties": {
+        "evidence_id": {"$ref": "#/$defs/evidenceId"},
+        "type": {"type": "string", "enum": ["surface_utterance", "paired_annotation", "context_observation"]},
+        "origin": {"type": "string", "enum": ["public_dataset", "interaction", "evaluator_fixture", "owner_supplied"]},
+        "observable": {"type": "string", "minLength": 1, "maxLength": 20000},
+        "annotation": {"$ref": "#/$defs/suppliedAnnotation"},
+        "stage": {"type": "string", "enum": ["L", "W", "P", "C", "S", "TIER4"]},
+        "curriculum_track": {"type": "string", "enum": ["supervised_form_meaning", "situated_grounding"]},
+        "observed_form": {"oneOf": [{"type": "string"}, {"type": "array", "items": {"type": "string"}}, {"type": "object"}]},
+        "target": {"type": "object"},
+        "evidence_refs": {"type": "array", "items": {"$ref": "#/$defs/evidenceRef"}}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"type": {"const": "paired_annotation"}}, "required": ["type"]},
+          "then": {"required": ["annotation"]}
+        },
+        {
+          "if": {"properties": {"type": {"not": {"const": "paired_annotation"}}}, "required": ["type"]},
+          "then": {"not": {"required": ["annotation"]}}
+        }
+      ]
+    },
+    "teachPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["curriculum_track", "items"],
+      "properties": {
+        "curriculum_track": {"type": "string", "enum": ["supervised_form_meaning", "situated_grounding"]},
+        "items": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/teachItem"}},
+        "notes": {"type": "string", "maxLength": 2000}
+      }
+    },
+    "observeItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["evidence_id", "type", "origin", "observation_type"],
+      "properties": {
+        "evidence_id": {"$ref": "#/$defs/evidenceId"},
+        "type": {"type": "string", "enum": ["surface_utterance", "context_observation", "feedback_observation"]},
+        "origin": {"type": "string", "enum": ["public_dataset", "interaction", "evaluator_fixture", "owner_supplied"]},
+        "observation_type": {"type": "string", "enum": ["before_after_world_state", "single_world_state", "surface_text", "demonstration"]},
+        "text": {"type": "string", "minLength": 1, "maxLength": 20000},
+        "tokens": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+        "before": {"type": "object"},
+        "after": {"type": "object"},
+        "state": {"type": "object"},
+        "evidence_refs": {"type": "array", "items": {"$ref": "#/$defs/evidenceRef"}}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"observation_type": {"const": "before_after_world_state"}}, "required": ["observation_type"]},
+          "then": {"required": ["tokens", "before", "after"]}
+        },
+        {
+          "if": {"properties": {"observation_type": {"const": "single_world_state"}}, "required": ["observation_type"]},
+          "then": {"required": ["state"]}
+        },
+        {
+          "if": {"properties": {"observation_type": {"const": "surface_text"}}, "required": ["observation_type"]},
+          "then": {"required": ["text"]}
+        },
+        {
+          "if": {"properties": {"observation_type": {"const": "demonstration"}}, "required": ["observation_type"]},
+          "then": {"required": ["text"]}
+        }
+      ]
+    },
+    "observePayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["observations"],
+      "properties": {
+        "observations": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/observeItem"}},
+        "offered_evidence_refs": {"type": "array", "items": {"$ref": "#/$defs/evidenceRef"}}
+      }
+    },
+    "publicObservation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["observation_type"],
+      "properties": {
+        "observation_type": {"type": "string", "enum": ["before_after_world_state", "single_world_state", "surface_text"]},
+        "tokens": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+        "before": {"type": "object"},
+        "after": {"type": "object"},
+        "state": {"type": "object"},
+        "text": {"type": "string", "minLength": 1, "maxLength": 20000}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"observation_type": {"const": "before_after_world_state"}}, "required": ["observation_type"]},
+          "then": {"required": ["tokens", "before", "after"]}
+        },
+        {
+          "if": {"properties": {"observation_type": {"const": "single_world_state"}}, "required": ["observation_type"]},
+          "then": {"required": ["state"]}
+        },
+        {
+          "if": {"properties": {"observation_type": {"const": "surface_text"}}, "required": ["observation_type"]},
+          "then": {"required": ["text"]}
+        }
+      ]
+    },
+    "explanatoryMaterial": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["material_kind", "content"],
+      "properties": {
+        "material_kind": {"type": "string", "enum": ["public_example", "public_rule", "public_explanation"]},
+        "content": {"type": "string", "minLength": 1, "maxLength": 20000},
+        "supplied_annotation": {"$ref": "#/$defs/suppliedAnnotation"}
+      }
+    },
+    "feedbackItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["feedback_id", "feedback_type", "target_type"],
+      "properties": {
+        "feedback_id": {"$ref": "#/$defs/feedbackId"},
+        "target_type": {"type": "string", "enum": ["evidence_only", "commitment"]},
+        "target_evidence_id": {"$ref": "#/$defs/evidenceId"},
+        "target_commitment_id": {"$ref": "#/$defs/commitmentId"},
+        "previous_learner_response_id": {"$ref": "#/$defs/learnerResponseId"},
+        "feedback_type": {"type": "string", "enum": ["positive", "negative", "correction", "clarification_request"]},
+        "feedback_kind": {"type": "string", "enum": ["reported_disagreement", "reported_correction", "additional_observation", "explanatory_teaching", "confirmation"]},
+        "note": {"type": "string", "maxLength": 2000},
+        "public_evidence_refs": {"type": "array", "items": {"$ref": "#/$defs/evidenceRef"}},
+        "public_observation": {"$ref": "#/$defs/publicObservation"},
+        "explanatory_material": {"$ref": "#/$defs/explanatoryMaterial"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"target_type": {"const": "evidence_only"}}, "required": ["target_type"]},
+          "then": {
+            "required": ["target_evidence_id"],
+            "not": {"required": ["target_commitment_id"]}
+          }
+        },
+        {
+          "if": {"properties": {"target_type": {"const": "evidence_only"}}, "required": ["target_type"]},
+          "then": {"not": {"required": ["previous_learner_response_id"]}}
+        },
+        {
+          "if": {"properties": {"target_type": {"const": "commitment"}}, "required": ["target_type"]},
+          "then": {"required": ["target_commitment_id", "previous_learner_response_id"]}
+        }
+      ]
+    },
+    "feedbackPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["feedbacks"],
+      "properties": {
+        "feedbacks": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/feedbackItem"}}
+      }
+    },
+    "rawLanguageQuery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["query_id", "query_kind", "mode", "text"],
+      "properties": {
+        "query_id": {"type": "string", "minLength": 1},
+        "query_kind": {"const": "raw_language_examination"},
+        "mode": {"const": "evaluation"},
+        "text": {"type": "string", "minLength": 1, "maxLength": 20000},
+        "context_refs": {"type": "array", "items": {"$ref": "#/$defs/evidenceId"}},
+        "evidence_refs": {"type": "array", "items": {"$ref": "#/$defs/publicContextRef"}}
+      }
+    },
+    "structuredNativeProbe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["query_id", "query_kind", "probe_type", "diagnostic_label", "mode"],
+      "properties": {
+        "query_id": {"type": "string", "minLength": 1},
+        "query_kind": {"const": "structured_native_probe"},
+        "probe_type": {"type": "string", "enum": ["controlled_tokens", "structure_claim", "equivalence"]},
+        "diagnostic_label": {"const": "structured_diagnostic_evaluation"},
+        "mode": {"const": "evaluation"},
+        "tokens": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+        "tokens_a": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+        "tokens_b": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+        "structure": {"type": "object"},
+        "claim": {"type": "object"},
+        "context_refs": {"type": "array", "items": {"$ref": "#/$defs/evidenceId"}},
+        "evidence_refs": {"type": "array", "items": {"$ref": "#/$defs/evidenceRef"}}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"probe_type": {"const": "controlled_tokens"}}, "required": ["probe_type"]},
+          "then": {
+            "required": ["tokens"],
+            "not": {"anyOf": [{"required": ["tokens_a"]}, {"required": ["tokens_b"]}, {"required": ["structure"]}, {"required": ["claim"]}]}
+          }
+        },
+        {
+          "if": {"properties": {"probe_type": {"const": "structure_claim"}}, "required": ["probe_type"]},
+          "then": {
+            "required": ["structure", "claim"],
+            "not": {"anyOf": [{"required": ["tokens"]}, {"required": ["tokens_a"]}, {"required": ["tokens_b"]}]}
+          }
+        },
+        {
+          "if": {"properties": {"probe_type": {"const": "equivalence"}}, "required": ["probe_type"]},
+          "then": {
+            "required": ["tokens_a", "tokens_b"],
+            "not": {"anyOf": [{"required": ["tokens"]}, {"required": ["structure"]}, {"required": ["claim"]}]}
+          }
+        }
+      ]
+    },
+    "queryPayload": {
+      "oneOf": [
+        {"$ref": "#/$defs/rawLanguageQuery"},
+        {"$ref": "#/$defs/structuredNativeProbe"}
+      ]
+    },
+    "savePayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "snapshot_id": {"$ref": "#/$defs/snapshotId"},
+        "components": {"type": "array", "uniqueItems": true, "items": {"type": "string", "enum": ["L", "W", "P", "C", "S", "TIER4", "R12"]}},
+        "journal_root_ref": {"type": "string", "minLength": 1},
+        "description": {"type": "string", "maxLength": 2000}
+      }
+    },
+    "snapshotManifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["snapshot_id", "experiment_id", "learner_id", "run_id", "session_id", "arm_id", "seed", "state_hash", "core_hash", "component_hashes"],
+      "properties": {
+        "snapshot_id": {"$ref": "#/$defs/snapshotId"},
+        "experiment_id": {"type": "string", "minLength": 1},
+        "learner_id": {"type": "string", "minLength": 1},
+        "run_id": {"type": "string", "minLength": 1},
+        "session_id": {"$ref": "#/$defs/sessionId"},
+        "arm_id": {"$ref": "#/$defs/armId"},
+        "seed": {"type": "integer", "minimum": 0},
+        "state_hash": {"$ref": "#/$defs/sha256"},
+        "core_hash": {"$ref": "#/$defs/sha256"},
+        "component_hashes": {"type": "object", "minProperties": 1, "additionalProperties": {"$ref": "#/$defs/sha256"}},
+        "frozen_component_manifest_sha256": {"$ref": "#/$defs/sha256"},
+        "mutable_state_manifest_sha256": {"$ref": "#/$defs/sha256"},
+        "event_ledger_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "capabilityStatus": {"type": "string", "enum": ["supported", "partial", "unsupported"]},
+    "capabilityDeclaration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["profile", "operations", "raw_language_exam", "autonomous_reconsideration"],
+      "properties": {
+        "profile": {"const": "m1-candidate-r2"},
+        "operations": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["reset", "teach", "observe", "feedback", "query", "save", "reload", "inspect"],
+          "properties": {
+            "reset": {"$ref": "#/$defs/capabilityStatus"},
+            "teach": {"$ref": "#/$defs/capabilityStatus"},
+            "observe": {"$ref": "#/$defs/capabilityStatus"},
+            "feedback": {"$ref": "#/$defs/capabilityStatus"},
+            "query": {"$ref": "#/$defs/capabilityStatus"},
+            "save": {"$ref": "#/$defs/capabilityStatus"},
+            "reload": {"$ref": "#/$defs/capabilityStatus"},
+            "inspect": {"$ref": "#/$defs/capabilityStatus"}
+          }
+        },
+        "raw_language_exam": {"$ref": "#/$defs/capabilityStatus"},
+        "autonomous_reconsideration": {"$ref": "#/$defs/capabilityStatus"}
+      }
+    },
+    "reloadPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["snapshot_id", "manifest"],
+      "properties": {
+        "snapshot_id": {"$ref": "#/$defs/snapshotId"},
+        "manifest": {"$ref": "#/$defs/snapshotManifest"},
+        "cold_process": {"type": "boolean"},
+        "components": {"type": "array", "uniqueItems": true, "items": {"type": "string", "enum": ["L", "W", "P", "C", "S", "TIER4", "R12"]}}
+      }
+    },
+    "inspectPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["diagnostic_only", "include"],
+      "properties": {
+        "diagnostic_only": {"const": true},
+        "include": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string", "enum": ["state_hash", "core_hash", "budgets_consumed", "evidence_log", "capability_flags", "outcome_counts", "conflicts", "retractions", "evidence_scope"]}
+        },
+        "scope": {"type": "string", "enum": ["state_summary", "conflicts", "retractions", "evidence_scope", "schema_version"]},
+        "include_hashes": {"type": "boolean"},
+        "component": {"type": "string", "enum": ["L", "W", "P", "C", "S", "TIER4", "R12"]}
+      }
+    },
+    "resetResponsePayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state_hash", "core_hash", "arm_id", "session_id", "reset_confirmed", "capability_declaration"],
+      "properties": {
+        "state_hash": {"$ref": "#/$defs/sha256"},
+        "core_hash": {"$ref": "#/$defs/sha256"},
+        "arm_id": {"$ref": "#/$defs/armId"},
+        "session_id": {"$ref": "#/$defs/sessionId"},
+        "reset_confirmed": {"const": true},
+        "capability_declaration": {"$ref": "#/$defs/capabilityDeclaration"}
+      }
+    },
+    "teachResponsePayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["offered", "consumed", "rejected", "rejected_evidence_ids", "state_hash", "core_hash"],
+      "properties": {
+        "offered": {"type": "integer", "minimum": 0},
+        "consumed": {"type": "integer", "minimum": 0},
+        "rejected": {"type": "integer", "minimum": 0},
+        "rejected_evidence_ids": {"type": "array", "items": {"$ref": "#/$defs/evidenceId"}},
+        "state_hash": {"$ref": "#/$defs/sha256"},
+        "core_hash": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "feedbackResponsePayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["offered", "consumed", "rejected", "rejected_feedback_ids", "state_hash", "core_hash"],
+      "properties": {
+        "offered": {"type": "integer", "minimum": 0},
+        "consumed": {"type": "integer", "minimum": 0},
+        "rejected": {"type": "integer", "minimum": 0},
+        "rejected_feedback_ids": {"type": "array", "items": {"$ref": "#/$defs/feedbackId"}},
+        "state_hash": {"$ref": "#/$defs/sha256"},
+        "core_hash": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "queryResponsePayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["read_only_confirmed", "state_hash_before", "state_hash_after"],
+      "properties": {
+        "response_text": {"type": "string", "minLength": 1, "maxLength": 20000},
+        "read_only_confirmed": {"const": true},
+        "state_hash_before": {"$ref": "#/$defs/sha256"},
+        "state_hash_after": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "saveResponsePayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["snapshot_id", "state_hash", "core_hash", "arm_id", "session_id", "seed"],
+      "properties": {
+        "snapshot_id": {"$ref": "#/$defs/snapshotId"},
+        "state_hash": {"$ref": "#/$defs/sha256"},
+        "core_hash": {"$ref": "#/$defs/sha256"},
+        "arm_id": {"$ref": "#/$defs/armId"},
+        "session_id": {"$ref": "#/$defs/sessionId"},
+        "seed": {"type": "integer", "minimum": 0}
+      }
+    },
+    "reloadResponsePayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["identity_match", "state_hash", "core_hash", "arm_id", "session_id"],
+      "properties": {
+        "identity_match": {"type": "boolean"},
+        "state_hash": {"oneOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]},
+        "core_hash": {"oneOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]},
+        "arm_id": {"$ref": "#/$defs/armId"},
+        "session_id": {"$ref": "#/$defs/sessionId"},
+        "error_detail": {"type": ["string", "null"], "maxLength": 2000}
+      }
+    },
+    "inspectResponsePayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["diagnostic_only", "state_hash_unchanged", "diagnostics"],
+      "properties": {
+        "diagnostic_only": {"const": true},
+        "state_hash_unchanged": {"const": true},
+        "diagnostics": {"type": "object"}
+      }
+    },
+    "responseEnvelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "protocol", "version", "schema_version", "m1_profile", "response_id", "request_id",
+        "event_id", "op", "architecture_baseline", "experiment_id", "learner_id",
+        "run_id", "session_id", "arm_id", "seed", "transport_status",
+        "protocol_status", "learner_outcome", "cognitive_outcome",
+        "state_hashes", "evidence_accounting", "resource_consumption", "payload"
+      ],
+      "properties": {
+        "protocol": {"const": "tril-nexus-educational-contract"},
+        "version": {"const": "0.4-proposed-joint-m1"},
+        "schema_version": {"const": "tril-educational-interface/0.4-proposed-joint-m1"},
+        "m1_profile": {"const": "m1-candidate-r2"},
+        "replayed": {"type": "boolean"},
+        "request_content_sha256": {"$ref": "#/$defs/sha256"},
+        "response_id": {"$ref": "#/$defs/responseId"},
+        "request_id": {"$ref": "#/$defs/uuid4"},
+        "event_id": {"$ref": "#/$defs/eventId"},
+        "op": {"type": "string", "enum": ["reset", "teach", "observe", "feedback", "query", "save", "reload", "inspect"]},
+        "architecture_baseline": {"$ref": "#/$defs/architectureBaseline"},
+        "experiment_id": {"type": "string", "minLength": 1},
+        "learner_id": {"type": "string", "minLength": 1},
+        "run_id": {"type": "string", "minLength": 1},
+        "session_id": {"$ref": "#/$defs/sessionId"},
+        "arm_id": {"$ref": "#/$defs/armId"},
+        "seed": {"type": "integer", "minimum": 0},
+        "transport_status": {"$ref": "#/$defs/transportStatus"},
+        "protocol_status": {"$ref": "#/$defs/protocolStatus"},
+        "protocol_detail": {"type": ["string", "null"], "maxLength": 2000},
+        "learner_outcome": {"$ref": "#/$defs/learnerOutcome"},
+        "cognitive_outcome": {"$ref": "#/$defs/cognitiveOutcome"},
+        "state_hashes": {"$ref": "#/$defs/stateHashes"},
+        "evidence_accounting": {"$ref": "#/$defs/evidenceAccounting"},
+        "resource_consumption": {"$ref": "#/$defs/resourceConsumption"},
+        "examination_mode": {"$ref": "#/$defs/examinationMode"},
+        "payload": {"type": "object"}
+      },
+      "allOf": [
+        {"if": {"properties": {"op": {"const": "reset"}}, "required": ["op"]}, "then": {"properties": {"payload": {"$ref": "#/$defs/resetResponsePayload"}}}},
+        {"if": {"properties": {"op": {"const": "teach"}}, "required": ["op"]}, "then": {"properties": {"payload": {"$ref": "#/$defs/teachResponsePayload"}}}},
+        {"if": {"properties": {"op": {"const": "observe"}}, "required": ["op"]}, "then": {"properties": {"payload": {"$ref": "#/$defs/teachResponsePayload"}}}},
+        {"if": {"properties": {"op": {"const": "feedback"}}, "required": ["op"]}, "then": {"properties": {"payload": {"$ref": "#/$defs/feedbackResponsePayload"}}}},
+        {"if": {"properties": {"op": {"const": "query"}}, "required": ["op"]}, "then": {"properties": {"payload": {"$ref": "#/$defs/queryResponsePayload"}}}},
+        {"if": {"properties": {"op": {"const": "save"}}, "required": ["op"]}, "then": {"properties": {"payload": {"$ref": "#/$defs/saveResponsePayload"}}}},
+        {"if": {"properties": {"op": {"const": "reload"}}, "required": ["op"]}, "then": {"properties": {"payload": {"$ref": "#/$defs/reloadResponsePayload"}}}},
+        {"if": {"properties": {"op": {"const": "inspect"}}, "required": ["op"]}, "then": {"properties": {"payload": {"$ref": "#/$defs/inspectResponsePayload"}}}},
+        {
+          "if": {"properties": {"transport_status": {"const": "transport_error"}}, "required": ["transport_status"]},
+          "then": {
+            "properties": {
+              "protocol_status": {"const": "error"},
+              "learner_outcome": {"const": "error"},
+              "cognitive_outcome": {"properties": {"status": {"const": "unknown"}}}
+            }
+          }
+        },
+        {
+          "if": {"properties": {"protocol_status": {"const": "protocol_violation"}}, "required": ["protocol_status"]},
+          "then": {
+            "properties": {
+              "learner_outcome": {"const": "error"},
+              "cognitive_outcome": {"properties": {"status": {"const": "unknown"}}}
+            }
+          }
+        },
+        {
+          "if": {"properties": {"protocol_status": {"const": "rejected_invalid_request"}}, "required": ["protocol_status"]},
+          "then": {
+            "properties": {
+              "learner_outcome": {"const": "error"},
+              "cognitive_outcome": {"properties": {"status": {"const": "unknown"}}}
+            }
+          }
+        },
+        {
+          "if": {"properties": {"protocol_status": {"const": "profile_not_supported"}}, "required": ["protocol_status"]},
+          "then": {
+            "properties": {
+              "learner_outcome": {"const": "error"},
+              "cognitive_outcome": {"properties": {"status": {"const": "unknown"}}}
+            }
+          }
+        },
+        {
+          "if": {"properties": {"protocol_status": {"const": "unsupported_operation"}}, "required": ["protocol_status"]},
+          "then": {
+            "properties": {
+              "learner_outcome": {"const": "error"},
+              "cognitive_outcome": {"properties": {"status": {"const": "unknown"}}}
+            }
+          }
+        },
+        {
+          "if": {"properties": {"protocol_status": {"const": "execution_failure"}}, "required": ["protocol_status"]},
+          "then": {
+            "properties": {
+              "learner_outcome": {"const": "error"},
+              "cognitive_outcome": {"properties": {"status": {"enum": ["execution_failure", "unknown"]}}}
+            }
+          }
+        },
+        {
+          "if": {"properties": {"protocol_status": {"const": "resource_exhausted"}}, "required": ["protocol_status"]},
+          "then": {
+            "properties": {
+              "learner_outcome": {"const": "error"},
+              "cognitive_outcome": {"properties": {"status": {"enum": ["resource_exhausted", "unknown"]}}}
+            }
+          }
+        },
+        {
+          "if": {"properties": {"protocol_status": {"const": "error"}}, "required": ["protocol_status"]},
+          "then": {
+            "properties": {
+              "learner_outcome": {"const": "error"},
+              "cognitive_outcome": {"properties": {"status": {"enum": ["unknown", "execution_failure"]}}}
+            }
+          }
+        },
+        {
+          "if": {"properties": {"learner_outcome": {"const": "accepted"}}, "required": ["learner_outcome"]},
+          "then": {
+            "properties": {
+              "protocol_status": {"const": "completed"},
+              "cognitive_outcome": {"properties": {"status": {"enum": ["answer", "acquired", "consistent", "retracted", "reset", "saved", "reloaded", "inspected"]}}}
+            }
+          }
+        },
+        {
+          "if": {"properties": {"learner_outcome": {"const": "abstain"}}, "required": ["learner_outcome"]},
+          "then": {
+            "properties": {
+              "protocol_status": {"const": "completed"},
+              "cognitive_outcome": {
+                "properties": {
+                  "status": {"enum": ["abstain", "abstain_insufficient_evidence", "abstain_contradictory_evidence", "conflict"]},
+                  "evidence_need": {"minItems": 1}
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {"properties": {"learner_outcome": {"const": "unsupported"}}, "required": ["learner_outcome"]},
+          "then": {
+            "properties": {
+              "protocol_status": {"const": "completed"},
+              "cognitive_outcome": {
+                "properties": {
+                  "status": {"const": "unsupported"},
+                  "evidence_need": {"minItems": 1}
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {"properties": {"learner_outcome": {"const": "error"}}, "required": ["learner_outcome"]},
+          "then": {
+            "properties": {
+              "protocol_status": {"enum": ["rejected_invalid_request", "profile_not_supported", "protocol_violation", "execution_failure", "resource_exhausted", "unsupported_operation", "error"]},
+              "cognitive_outcome": {"properties": {"status": {"enum": ["unknown", "execution_failure", "resource_exhausted"]}}}
+            }
+          }
+        },
+        {
+          "if": {"properties": {"cognitive_outcome": {"properties": {"status": {"const": "answer"}}, "required": ["status"]}}},
+          "then": {
+            "properties": {
+              "op": {"const": "query"},
+              "learner_outcome": {"const": "accepted"},
+              "protocol_status": {"const": "completed"}
+            }
+          }
+        },
+        {
+          "if": {"properties": {"op": {"const": "query"}}, "required": ["op"]},
+          "then": {
+            "required": ["examination_mode"],
+            "properties": {
+              "examination_mode": {
+                "properties": {
+                  "is_examination": {"const": true},
+                  "state_mutation_allowed": {"const": false}
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {"properties": {"op": {"const": "reset"}, "learner_outcome": {"const": "accepted"}}, "required": ["op", "learner_outcome"]},
+          "then": {"properties": {"cognitive_outcome": {"properties": {"status": {"const": "reset"}}}}}
+        },
+        {
+          "if": {"properties": {"op": {"const": "teach"}, "learner_outcome": {"const": "accepted"}}, "required": ["op", "learner_outcome"]},
+          "then": {"properties": {"cognitive_outcome": {"properties": {"status": {"enum": ["acquired", "consistent"]}}}}}
+        },
+        {
+          "if": {"properties": {"op": {"const": "observe"}, "learner_outcome": {"const": "accepted"}}, "required": ["op", "learner_outcome"]},
+          "then": {"properties": {"cognitive_outcome": {"properties": {"status": {"enum": ["acquired", "consistent"]}}}}}
+        },
+        {
+          "if": {"properties": {"op": {"const": "feedback"}, "learner_outcome": {"const": "accepted"}}, "required": ["op", "learner_outcome"]},
+          "then": {"properties": {"cognitive_outcome": {"properties": {"status": {"enum": ["acquired", "consistent", "retracted"]}}}}}
+        },
+        {
+          "if": {"properties": {"op": {"const": "save"}, "learner_outcome": {"const": "accepted"}}, "required": ["op", "learner_outcome"]},
+          "then": {"properties": {"cognitive_outcome": {"properties": {"status": {"const": "saved"}}}}}
+        },
+        {
+          "if": {"properties": {"op": {"const": "reload"}, "learner_outcome": {"const": "accepted"}}, "required": ["op", "learner_outcome"]},
+          "then": {"properties": {"cognitive_outcome": {"properties": {"status": {"const": "reloaded"}}}}}
+        },
+        {
+          "if": {"properties": {"op": {"const": "inspect"}, "learner_outcome": {"const": "accepted"}}, "required": ["op", "learner_outcome"]},
+          "then": {"properties": {"cognitive_outcome": {"properties": {"status": {"const": "inspected"}}}}}
+        },
+        {
+          "if": {"properties": {"op": {"const": "query"}, "learner_outcome": {"const": "accepted"}}, "required": ["op", "learner_outcome"]},
+          "then": {"properties": {"cognitive_outcome": {"properties": {"status": {"const": "answer"}}}}}
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {"const": "query"},
+              "learner_outcome": {"const": "accepted"},
+              "cognitive_outcome": {"properties": {"status": {"const": "answer"}}, "required": ["status"]}
+            },
+            "required": ["op", "learner_outcome"]
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "required": ["response_text"],
+                "properties": {"response_text": {"minLength": 1}}
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {"const": "reload"},
+              "payload": {"properties": {"identity_match": {"const": false}}, "required": ["identity_match"]}
+            },
+            "required": ["op", "payload"]
+          },
+          "then": {
+            "properties": {
+              "learner_outcome": {"const": "error"},
+              "protocol_status": {"enum": ["execution_failure", "rejected_invalid_request", "profile_not_supported", "protocol_violation"]},
+              "cognitive_outcome": {"properties": {"status": {"enum": ["unknown", "execution_failure"]}}}
+            }
+          }
+        }
+      ]
+    }
+  }
+}

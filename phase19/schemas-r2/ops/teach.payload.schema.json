@@ -1,0 +1,7 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tril-nexus.local/schemas/170-design-b-r1/ops/teach.payload.schema.json",
+  "title": "TRIL-Nexus Joint Educational Contract R1 teach payload entry point — PROPOSAL",
+  "description": "Executable operation-specific payload entry point for the teach request payload. Not a standalone message envelope.",
+  "$ref": "../common.defs.json#/$defs/teachPayload"
+}

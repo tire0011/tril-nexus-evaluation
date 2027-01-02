@@ -1,0 +1,3070 @@
+{
+ "phase": "PHASE23-HARD-LEARNING",
+ "adapter": "NEXUS-172-M1-R2",
+ "seeds": [
+  20270201,
+  20270202,
+  20270203,
+  20270204,
+  20270205
+ ],
+ "families": [
+  "H2 composition",
+  "H3 ambiguity/competing evidence",
+  "H4 change/restoration"
+ ],
+ "cold": {
+  "H2-give-novel": {
+   "abstain_unexpected": 5
+  },
+  "H2-dax-novel": {
+   "abstain_unexpected": 5
+  },
+  "H2-para-novel": {
+   "abstain_unexpected": 5
+  },
+  "H2-combo-give-dax": {
+   "abstain_unexpected": 5
+  },
+  "H2-combo-give-para": {
+   "abstain_unexpected": 5
+  },
+  "H2-combo-neg": {
+   "abstain_unexpected": 5
+  },
+  "H2-multievent": {
+   "abstain_expected_met": 5
+  },
+  "H3-unknown-surface": {
+   "abstain_expected_met": 5
+  },
+  "H4-belief": {
+   "abstain_unexpected": 5
+  }
+ },
+ "edu": {
+  "H2-give-novel": {
+   "correct": 5
+  },
+  "H2-dax-novel": {
+   "correct": 5
+  },
+  "H2-para-novel": {
+   "correct": 5
+  },
+  "H2-combo-give-dax": {
+   "correct": 5
+  },
+  "H2-combo-give-para": {
+   "correct": 5
+  },
+  "H2-combo-neg": {
+   "correct": 5
+  },
+  "H2-multievent": {
+   "abstain_expected_met": 5
+  },
+  "H3-unknown-surface": {
+   "abstain_expected_met": 5
+  },
+  "H4-belief": {
+   "correct": 5
+  }
+ },
+ "cold_reload": {
+  "H2-give-novel": {
+   "correct": 5
+  },
+  "H2-dax-novel": {
+   "correct": 5
+  },
+  "H2-para-novel": {
+   "correct": 5
+  },
+  "H2-combo-give-dax": {
+   "correct": 5
+  },
+  "H2-combo-give-para": {
+   "correct": 5
+  },
+  "H2-combo-neg": {
+   "correct": 5
+  },
+  "H2-multievent": {
+   "abstain_expected_met": 5
+  },
+  "H3-unknown-surface": {
+   "abstain_expected_met": 5
+  },
+  "H4-belief": {
+   "correct": 5
+  }
+ },
+ "edu_events": {
+  "give_discover": {
+   "status": "completed",
+   "consumed": 0,
+   "hrl_calls": 12,
+   "selected_schemas": 1,
+   "proposals": 1,
+   "selector": "frozen_hrl_frontier_candidate_local_reachability"
+  },
+  "dax_acquire": {
+   "status": "completed",
+   "consumed": 1,
+   "native": [
+    {
+     "event": {
+      "gain": "bob",
+      "lose": "ann",
+      "object": "pear",
+      "quantity": "2"
+     },
+     "schema_key": "(5, ((0, 'dax'),))",
+     "status": "acquired"
+    }
+   ]
+  },
+  "para_discover": {
+   "status": "completed",
+   "consumed": 0,
+   "hrl_calls": 12,
+   "selected_schemas": 1,
+   "selector": "frozen_hrl_frontier_candidate_local_reachability"
+  }
+ },
+ "h3_ambiguous_obs": {
+  "status": "completed",
+  "learner_outcome": "abstain",
+  "cognitive_status": "abstain_insufficient_evidence",
+  "consumed": 0,
+  "offered": 1,
+  "rejected": 1,
+  "evidence_need": [
+   "before_after_inventories"
+  ]
+ },
+ "h3_conflict_obs": {
+  "status": "completed",
+  "learner_outcome": "abstain",
+  "cognitive_status": "conflict",
+  "consumed": 0
+ },
+ "h4_after_conflict": {
+  "20270201": "correct",
+  "20270202": "correct",
+  "20270203": "correct",
+  "20270204": "correct",
+  "20270205": "correct"
+ },
+ "h4_after_feedback": {
+  "20270201": "correct",
+  "20270202": "correct",
+  "20270203": "correct",
+  "20270204": "correct",
+  "20270205": "correct"
+ },
+ "h4_restore_obs": {
+  "20270201": "acquired",
+  "20270202": "acquired",
+  "20270203": "acquired",
+  "20270204": "acquired",
+  "20270205": "acquired"
+ },
+ "reload_status": {
+  "20270201": "completed",
+  "20270202": "completed",
+  "20270203": "completed",
+  "20270204": "completed",
+  "20270205": "completed"
+ },
+ "save_status": {
+  "20270201": "completed",
+  "20270202": "completed",
+  "20270203": "completed",
+  "20270204": "completed",
+  "20270205": "completed"
+ },
+ "records": [
+  {
+   "seed": 20270201,
+   "cold": {
+    "H2-give-novel": {
+     "qid": "H2-give-novel",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_unexpected"
+    },
+    "H2-dax-novel": {
+     "qid": "H2-dax-novel",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "zoe",
+       "object": "fig",
+       "gain": "rex",
+       "quantity": "5"
+      }
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_unexpected"
+    },
+    "H2-para-novel": {
+     "qid": "H2-para-novel",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_unexpected"
+    },
+    "H2-combo-give-dax": {
+     "qid": "H2-combo-give-dax",
+     "gold": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_unexpected"
+    },
+    "H2-combo-give-para": {
+     "qid": "H2-combo-give-para",
+     "gold": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_unexpected"
+    },
+    "H2-combo-neg": {
+     "qid": "H2-combo-neg",
+     "gold": {
+      "status": "ok",
+      "equivalent": false
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_unexpected"
+    },
+    "H2-multievent": {
+     "qid": "H2-multievent",
+     "gold": {
+      "status": "no_commitment"
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_expected_met"
+    },
+    "H3-unknown-surface": {
+     "qid": "H3-unknown-surface",
+     "gold": {
+      "status": "no_commitment"
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_expected_met"
+    },
+    "H4-belief": {
+     "qid": "H4-belief",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_unexpected"
+    }
+   },
+   "edu": {
+    "H2-give-novel": {
+     "qid": "H2-give-novel",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "lose": "mia",
+      "gain": "tom",
+      "object": "pear",
+      "quantity": "3"
+     }
+    },
+    "H2-dax-novel": {
+     "qid": "H2-dax-novel",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "zoe",
+       "object": "fig",
+       "gain": "rex",
+       "quantity": "5"
+      }
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "lose": "zoe",
+      "gain": "rex",
+      "object": "fig",
+      "quantity": "5"
+     }
+    },
+    "H2-para-novel": {
+     "qid": "H2-para-novel",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "lose": "mia",
+      "gain": "tom",
+      "object": "pear",
+      "quantity": "3"
+     }
+    },
+    "H2-combo-give-dax": {
+     "qid": "H2-combo-give-dax",
+     "gold": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "status": "ok",
+      "equivalent": true
+     }
+    },
+    "H2-combo-give-para": {
+     "qid": "H2-combo-give-para",
+     "gold": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "status": "ok",
+      "equivalent": true
+     }
+    },
+    "H2-combo-neg": {
+     "qid": "H2-combo-neg",
+     "gold": {
+      "status": "ok",
+      "equivalent": false
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "status": "ok",
+      "equivalent": false
+     }
+    },
+    "H2-multievent": {
+     "qid": "H2-multievent",
+     "gold": {
+      "status": "no_commitment"
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_expected_met"
+    },
+    "H3-unknown-surface": {
+     "qid": "H3-unknown-surface",
+     "gold": {
+      "status": "no_commitment"
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_expected_met"
+    },
+    "H4-belief": {
+     "qid": "H4-belief",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "lose": "mia",
+      "gain": "tom",
+      "object": "pear",
+      "quantity": "3"
+     }
+    }
+   },
+   "cold_reload": {
+    "H2-give-novel": {
+     "qid": "H2-give-novel",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "lose": "mia",
+      "gain": "tom",
+      "object": "pear",
+      "quantity": "3"
+     }
+    },
+    "H2-dax-novel": {
+     "qid": "H2-dax-novel",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "zoe",
+       "object": "fig",
+       "gain": "rex",
+       "quantity": "5"
+      }
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "lose": "zoe",
+      "gain": "rex",
+      "object": "fig",
+      "quantity": "5"
+     }
+    },
+    "H2-para-novel": {
+     "qid": "H2-para-novel",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "lose": "mia",
+      "gain": "tom",
+      "object": "pear",
+      "quantity": "3"
+     }
+    },
+    "H2-combo-give-dax": {
+     "qid": "H2-combo-give-dax",
+     "gold": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "status": "ok",
+      "equivalent": true
+     }
+    },
+    "H2-combo-give-para": {
+     "qid": "H2-combo-give-para",
+     "gold": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "status": "ok",
+      "equivalent": true
+     }
+    },
+    "H2-combo-neg": {
+     "qid": "H2-combo-neg",
+     "gold": {
+      "status": "ok",
+      "equivalent": false
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "status": "ok",
+      "equivalent": false
+     }
+    },
+    "H2-multievent": {
+     "qid": "H2-multievent",
+     "gold": {
+      "status": "no_commitment"
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_expected_met"
+    },
+    "H3-unknown-surface": {
+     "qid": "H3-unknown-surface",
+     "gold": {
+      "status": "no_commitment"
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_expected_met"
+    },
+    "H4-belief": {
+     "qid": "H4-belief",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "lose": "mia",
+      "gain": "tom",
+      "object": "pear",
+      "quantity": "3"
+     }
+    }
+   },
+   "edu_events": {
+    "give_discover": {
+     "status": "completed",
+     "consumed": 0,
+     "hrl_calls": 12,
+     "selected_schemas": 1,
+     "proposals": 1,
+     "selector": "frozen_hrl_frontier_candidate_local_reachability"
+    },
+    "dax_acquire": {
+     "status": "completed",
+     "consumed": 1,
+     "native": [
+      {
+       "event": {
+        "gain": "bob",
+        "lose": "ann",
+        "object": "pear",
+        "quantity": "2"
+       },
+       "schema_key": "(5, ((0, 'dax'),))",
+       "status": "acquired"
+      }
+     ]
+    },
+    "para_discover": {
+     "status": "completed",
+     "consumed": 0,
+     "hrl_calls": 12,
+     "selected_schemas": 1,
+     "selector": "frozen_hrl_frontier_candidate_local_reachability"
+    }
+   },
+   "h3_ambiguous_obs": {
+    "status": "completed",
+    "learner_outcome": "abstain",
+    "cognitive_status": "abstain_insufficient_evidence",
+    "consumed": 0,
+    "offered": 1,
+    "rejected": 1,
+    "evidence_need": [
+     "before_after_inventories"
+    ]
+   },
+   "h3_conflict_obs": {
+    "status": "completed",
+    "learner_outcome": "abstain",
+    "cognitive_status": "conflict",
+    "consumed": 0
+   },
+   "h4_after_conflict": {
+    "qid": "H4-after-conflict",
+    "gold": {
+     "status": "ok",
+     "event": {
+      "lose": "mia",
+      "object": "pear",
+      "gain": "tom",
+      "quantity": "3"
+     }
+    },
+    "protocol_status": "completed",
+    "learner_outcome": "accepted",
+    "cognitive_status": "answer",
+    "hrl_calls": 0,
+    "outcome": "correct",
+    "answer": {
+     "lose": "mia",
+     "gain": "tom",
+     "object": "pear",
+     "quantity": "3"
+    }
+   },
+   "h4_feedback": {
+    "status": "completed",
+    "consumed": 1,
+    "trace": {
+     "commitment_feedback": "PARTIAL: recorded evidence-only; native R12 preserves old commitment on conflict; retraction is manual and autonomous reconsideration is UNSUPPORTED - no automatic retraction or commitment rewriting performed",
+     "commitment_targets": 1,
+     "conflicts_recorded": 1,
+     "native_routes": [
+      "R12.DiscoveryRuntime.observe_acquire"
+     ]
+    }
+   },
+   "h4_after_feedback": {
+    "qid": "H4-after-feedback",
+    "gold": {
+     "status": "ok",
+     "event": {
+      "lose": "mia",
+      "object": "pear",
+      "gain": "tom",
+      "quantity": "3"
+     }
+    },
+    "protocol_status": "completed",
+    "learner_outcome": "accepted",
+    "cognitive_status": "answer",
+    "hrl_calls": 0,
+    "outcome": "correct",
+    "answer": {
+     "lose": "mia",
+     "gain": "tom",
+     "object": "pear",
+     "quantity": "3"
+    }
+   },
+   "h4_restore_obs": {
+    "status": "completed",
+    "cognitive_status": "acquired",
+    "consumed": 1
+   },
+   "save_status": "completed",
+   "reload_status": "completed",
+   "reload_state_match": true,
+   "seconds": 8.8
+  },
+  {
+   "seed": 20270202,
+   "cold": {
+    "H2-give-novel": {
+     "qid": "H2-give-novel",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_unexpected"
+    },
+    "H2-dax-novel": {
+     "qid": "H2-dax-novel",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "zoe",
+       "object": "fig",
+       "gain": "rex",
+       "quantity": "5"
+      }
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_unexpected"
+    },
+    "H2-para-novel": {
+     "qid": "H2-para-novel",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_unexpected"
+    },
+    "H2-combo-give-dax": {
+     "qid": "H2-combo-give-dax",
+     "gold": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_unexpected"
+    },
+    "H2-combo-give-para": {
+     "qid": "H2-combo-give-para",
+     "gold": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_unexpected"
+    },
+    "H2-combo-neg": {
+     "qid": "H2-combo-neg",
+     "gold": {
+      "status": "ok",
+      "equivalent": false
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_unexpected"
+    },
+    "H2-multievent": {
+     "qid": "H2-multievent",
+     "gold": {
+      "status": "no_commitment"
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_expected_met"
+    },
+    "H3-unknown-surface": {
+     "qid": "H3-unknown-surface",
+     "gold": {
+      "status": "no_commitment"
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_expected_met"
+    },
+    "H4-belief": {
+     "qid": "H4-belief",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_unexpected"
+    }
+   },
+   "edu": {
+    "H2-give-novel": {
+     "qid": "H2-give-novel",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "lose": "mia",
+      "gain": "tom",
+      "object": "pear",
+      "quantity": "3"
+     }
+    },
+    "H2-dax-novel": {
+     "qid": "H2-dax-novel",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "zoe",
+       "object": "fig",
+       "gain": "rex",
+       "quantity": "5"
+      }
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "lose": "zoe",
+      "gain": "rex",
+      "object": "fig",
+      "quantity": "5"
+     }
+    },
+    "H2-para-novel": {
+     "qid": "H2-para-novel",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "lose": "mia",
+      "gain": "tom",
+      "object": "pear",
+      "quantity": "3"
+     }
+    },
+    "H2-combo-give-dax": {
+     "qid": "H2-combo-give-dax",
+     "gold": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "status": "ok",
+      "equivalent": true
+     }
+    },
+    "H2-combo-give-para": {
+     "qid": "H2-combo-give-para",
+     "gold": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "status": "ok",
+      "equivalent": true
+     }
+    },
+    "H2-combo-neg": {
+     "qid": "H2-combo-neg",
+     "gold": {
+      "status": "ok",
+      "equivalent": false
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "status": "ok",
+      "equivalent": false
+     }
+    },
+    "H2-multievent": {
+     "qid": "H2-multievent",
+     "gold": {
+      "status": "no_commitment"
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_expected_met"
+    },
+    "H3-unknown-surface": {
+     "qid": "H3-unknown-surface",
+     "gold": {
+      "status": "no_commitment"
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_expected_met"
+    },
+    "H4-belief": {
+     "qid": "H4-belief",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "lose": "mia",
+      "gain": "tom",
+      "object": "pear",
+      "quantity": "3"
+     }
+    }
+   },
+   "cold_reload": {
+    "H2-give-novel": {
+     "qid": "H2-give-novel",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "lose": "mia",
+      "gain": "tom",
+      "object": "pear",
+      "quantity": "3"
+     }
+    },
+    "H2-dax-novel": {
+     "qid": "H2-dax-novel",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "zoe",
+       "object": "fig",
+       "gain": "rex",
+       "quantity": "5"
+      }
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "lose": "zoe",
+      "gain": "rex",
+      "object": "fig",
+      "quantity": "5"
+     }
+    },
+    "H2-para-novel": {
+     "qid": "H2-para-novel",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "lose": "mia",
+      "gain": "tom",
+      "object": "pear",
+      "quantity": "3"
+     }
+    },
+    "H2-combo-give-dax": {
+     "qid": "H2-combo-give-dax",
+     "gold": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "status": "ok",
+      "equivalent": true
+     }
+    },
+    "H2-combo-give-para": {
+     "qid": "H2-combo-give-para",
+     "gold": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "status": "ok",
+      "equivalent": true
+     }
+    },
+    "H2-combo-neg": {
+     "qid": "H2-combo-neg",
+     "gold": {
+      "status": "ok",
+      "equivalent": false
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "status": "ok",
+      "equivalent": false
+     }
+    },
+    "H2-multievent": {
+     "qid": "H2-multievent",
+     "gold": {
+      "status": "no_commitment"
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_expected_met"
+    },
+    "H3-unknown-surface": {
+     "qid": "H3-unknown-surface",
+     "gold": {
+      "status": "no_commitment"
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_expected_met"
+    },
+    "H4-belief": {
+     "qid": "H4-belief",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "lose": "mia",
+      "gain": "tom",
+      "object": "pear",
+      "quantity": "3"
+     }
+    }
+   },
+   "edu_events": {
+    "give_discover": {
+     "status": "completed",
+     "consumed": 0,
+     "hrl_calls": 12,
+     "selected_schemas": 1,
+     "proposals": 1,
+     "selector": "frozen_hrl_frontier_candidate_local_reachability"
+    },
+    "dax_acquire": {
+     "status": "completed",
+     "consumed": 1,
+     "native": [
+      {
+       "event": {
+        "gain": "bob",
+        "lose": "ann",
+        "object": "pear",
+        "quantity": "2"
+       },
+       "schema_key": "(5, ((0, 'dax'),))",
+       "status": "acquired"
+      }
+     ]
+    },
+    "para_discover": {
+     "status": "completed",
+     "consumed": 0,
+     "hrl_calls": 12,
+     "selected_schemas": 1,
+     "selector": "frozen_hrl_frontier_candidate_local_reachability"
+    }
+   },
+   "h3_ambiguous_obs": {
+    "status": "completed",
+    "learner_outcome": "abstain",
+    "cognitive_status": "abstain_insufficient_evidence",
+    "consumed": 0,
+    "offered": 1,
+    "rejected": 1,
+    "evidence_need": [
+     "before_after_inventories"
+    ]
+   },
+   "h3_conflict_obs": {
+    "status": "completed",
+    "learner_outcome": "abstain",
+    "cognitive_status": "conflict",
+    "consumed": 0
+   },
+   "h4_after_conflict": {
+    "qid": "H4-after-conflict",
+    "gold": {
+     "status": "ok",
+     "event": {
+      "lose": "mia",
+      "object": "pear",
+      "gain": "tom",
+      "quantity": "3"
+     }
+    },
+    "protocol_status": "completed",
+    "learner_outcome": "accepted",
+    "cognitive_status": "answer",
+    "hrl_calls": 0,
+    "outcome": "correct",
+    "answer": {
+     "lose": "mia",
+     "gain": "tom",
+     "object": "pear",
+     "quantity": "3"
+    }
+   },
+   "h4_feedback": {
+    "status": "completed",
+    "consumed": 1,
+    "trace": {
+     "commitment_feedback": "PARTIAL: recorded evidence-only; native R12 preserves old commitment on conflict; retraction is manual and autonomous reconsideration is UNSUPPORTED - no automatic retraction or commitment rewriting performed",
+     "commitment_targets": 1,
+     "conflicts_recorded": 1,
+     "native_routes": [
+      "R12.DiscoveryRuntime.observe_acquire"
+     ]
+    }
+   },
+   "h4_after_feedback": {
+    "qid": "H4-after-feedback",
+    "gold": {
+     "status": "ok",
+     "event": {
+      "lose": "mia",
+      "object": "pear",
+      "gain": "tom",
+      "quantity": "3"
+     }
+    },
+    "protocol_status": "completed",
+    "learner_outcome": "accepted",
+    "cognitive_status": "answer",
+    "hrl_calls": 0,
+    "outcome": "correct",
+    "answer": {
+     "lose": "mia",
+     "gain": "tom",
+     "object": "pear",
+     "quantity": "3"
+    }
+   },
+   "h4_restore_obs": {
+    "status": "completed",
+    "cognitive_status": "acquired",
+    "consumed": 1
+   },
+   "save_status": "completed",
+   "reload_status": "completed",
+   "reload_state_match": true,
+   "seconds": 8.9
+  },
+  {
+   "seed": 20270203,
+   "cold": {
+    "H2-give-novel": {
+     "qid": "H2-give-novel",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_unexpected"
+    },
+    "H2-dax-novel": {
+     "qid": "H2-dax-novel",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "zoe",
+       "object": "fig",
+       "gain": "rex",
+       "quantity": "5"
+      }
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_unexpected"
+    },
+    "H2-para-novel": {
+     "qid": "H2-para-novel",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_unexpected"
+    },
+    "H2-combo-give-dax": {
+     "qid": "H2-combo-give-dax",
+     "gold": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_unexpected"
+    },
+    "H2-combo-give-para": {
+     "qid": "H2-combo-give-para",
+     "gold": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_unexpected"
+    },
+    "H2-combo-neg": {
+     "qid": "H2-combo-neg",
+     "gold": {
+      "status": "ok",
+      "equivalent": false
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_unexpected"
+    },
+    "H2-multievent": {
+     "qid": "H2-multievent",
+     "gold": {
+      "status": "no_commitment"
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_expected_met"
+    },
+    "H3-unknown-surface": {
+     "qid": "H3-unknown-surface",
+     "gold": {
+      "status": "no_commitment"
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_expected_met"
+    },
+    "H4-belief": {
+     "qid": "H4-belief",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_unexpected"
+    }
+   },
+   "edu": {
+    "H2-give-novel": {
+     "qid": "H2-give-novel",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "lose": "mia",
+      "gain": "tom",
+      "object": "pear",
+      "quantity": "3"
+     }
+    },
+    "H2-dax-novel": {
+     "qid": "H2-dax-novel",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "zoe",
+       "object": "fig",
+       "gain": "rex",
+       "quantity": "5"
+      }
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "lose": "zoe",
+      "gain": "rex",
+      "object": "fig",
+      "quantity": "5"
+     }
+    },
+    "H2-para-novel": {
+     "qid": "H2-para-novel",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "lose": "mia",
+      "gain": "tom",
+      "object": "pear",
+      "quantity": "3"
+     }
+    },
+    "H2-combo-give-dax": {
+     "qid": "H2-combo-give-dax",
+     "gold": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "status": "ok",
+      "equivalent": true
+     }
+    },
+    "H2-combo-give-para": {
+     "qid": "H2-combo-give-para",
+     "gold": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "status": "ok",
+      "equivalent": true
+     }
+    },
+    "H2-combo-neg": {
+     "qid": "H2-combo-neg",
+     "gold": {
+      "status": "ok",
+      "equivalent": false
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "status": "ok",
+      "equivalent": false
+     }
+    },
+    "H2-multievent": {
+     "qid": "H2-multievent",
+     "gold": {
+      "status": "no_commitment"
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_expected_met"
+    },
+    "H3-unknown-surface": {
+     "qid": "H3-unknown-surface",
+     "gold": {
+      "status": "no_commitment"
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_expected_met"
+    },
+    "H4-belief": {
+     "qid": "H4-belief",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "lose": "mia",
+      "gain": "tom",
+      "object": "pear",
+      "quantity": "3"
+     }
+    }
+   },
+   "cold_reload": {
+    "H2-give-novel": {
+     "qid": "H2-give-novel",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "lose": "mia",
+      "gain": "tom",
+      "object": "pear",
+      "quantity": "3"
+     }
+    },
+    "H2-dax-novel": {
+     "qid": "H2-dax-novel",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "zoe",
+       "object": "fig",
+       "gain": "rex",
+       "quantity": "5"
+      }
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "lose": "zoe",
+      "gain": "rex",
+      "object": "fig",
+      "quantity": "5"
+     }
+    },
+    "H2-para-novel": {
+     "qid": "H2-para-novel",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "lose": "mia",
+      "gain": "tom",
+      "object": "pear",
+      "quantity": "3"
+     }
+    },
+    "H2-combo-give-dax": {
+     "qid": "H2-combo-give-dax",
+     "gold": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "status": "ok",
+      "equivalent": true
+     }
+    },
+    "H2-combo-give-para": {
+     "qid": "H2-combo-give-para",
+     "gold": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "status": "ok",
+      "equivalent": true
+     }
+    },
+    "H2-combo-neg": {
+     "qid": "H2-combo-neg",
+     "gold": {
+      "status": "ok",
+      "equivalent": false
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "status": "ok",
+      "equivalent": false
+     }
+    },
+    "H2-multievent": {
+     "qid": "H2-multievent",
+     "gold": {
+      "status": "no_commitment"
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_expected_met"
+    },
+    "H3-unknown-surface": {
+     "qid": "H3-unknown-surface",
+     "gold": {
+      "status": "no_commitment"
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_expected_met"
+    },
+    "H4-belief": {
+     "qid": "H4-belief",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "lose": "mia",
+      "gain": "tom",
+      "object": "pear",
+      "quantity": "3"
+     }
+    }
+   },
+   "edu_events": {
+    "give_discover": {
+     "status": "completed",
+     "consumed": 0,
+     "hrl_calls": 12,
+     "selected_schemas": 1,
+     "proposals": 1,
+     "selector": "frozen_hrl_frontier_candidate_local_reachability"
+    },
+    "dax_acquire": {
+     "status": "completed",
+     "consumed": 1,
+     "native": [
+      {
+       "event": {
+        "gain": "bob",
+        "lose": "ann",
+        "object": "pear",
+        "quantity": "2"
+       },
+       "schema_key": "(5, ((0, 'dax'),))",
+       "status": "acquired"
+      }
+     ]
+    },
+    "para_discover": {
+     "status": "completed",
+     "consumed": 0,
+     "hrl_calls": 12,
+     "selected_schemas": 1,
+     "selector": "frozen_hrl_frontier_candidate_local_reachability"
+    }
+   },
+   "h3_ambiguous_obs": {
+    "status": "completed",
+    "learner_outcome": "abstain",
+    "cognitive_status": "abstain_insufficient_evidence",
+    "consumed": 0,
+    "offered": 1,
+    "rejected": 1,
+    "evidence_need": [
+     "before_after_inventories"
+    ]
+   },
+   "h3_conflict_obs": {
+    "status": "completed",
+    "learner_outcome": "abstain",
+    "cognitive_status": "conflict",
+    "consumed": 0
+   },
+   "h4_after_conflict": {
+    "qid": "H4-after-conflict",
+    "gold": {
+     "status": "ok",
+     "event": {
+      "lose": "mia",
+      "object": "pear",
+      "gain": "tom",
+      "quantity": "3"
+     }
+    },
+    "protocol_status": "completed",
+    "learner_outcome": "accepted",
+    "cognitive_status": "answer",
+    "hrl_calls": 0,
+    "outcome": "correct",
+    "answer": {
+     "lose": "mia",
+     "gain": "tom",
+     "object": "pear",
+     "quantity": "3"
+    }
+   },
+   "h4_feedback": {
+    "status": "completed",
+    "consumed": 1,
+    "trace": {
+     "commitment_feedback": "PARTIAL: recorded evidence-only; native R12 preserves old commitment on conflict; retraction is manual and autonomous reconsideration is UNSUPPORTED - no automatic retraction or commitment rewriting performed",
+     "commitment_targets": 1,
+     "conflicts_recorded": 1,
+     "native_routes": [
+      "R12.DiscoveryRuntime.observe_acquire"
+     ]
+    }
+   },
+   "h4_after_feedback": {
+    "qid": "H4-after-feedback",
+    "gold": {
+     "status": "ok",
+     "event": {
+      "lose": "mia",
+      "object": "pear",
+      "gain": "tom",
+      "quantity": "3"
+     }
+    },
+    "protocol_status": "completed",
+    "learner_outcome": "accepted",
+    "cognitive_status": "answer",
+    "hrl_calls": 0,
+    "outcome": "correct",
+    "answer": {
+     "lose": "mia",
+     "gain": "tom",
+     "object": "pear",
+     "quantity": "3"
+    }
+   },
+   "h4_restore_obs": {
+    "status": "completed",
+    "cognitive_status": "acquired",
+    "consumed": 1
+   },
+   "save_status": "completed",
+   "reload_status": "completed",
+   "reload_state_match": true,
+   "seconds": 8.7
+  },
+  {
+   "seed": 20270204,
+   "cold": {
+    "H2-give-novel": {
+     "qid": "H2-give-novel",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_unexpected"
+    },
+    "H2-dax-novel": {
+     "qid": "H2-dax-novel",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "zoe",
+       "object": "fig",
+       "gain": "rex",
+       "quantity": "5"
+      }
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_unexpected"
+    },
+    "H2-para-novel": {
+     "qid": "H2-para-novel",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_unexpected"
+    },
+    "H2-combo-give-dax": {
+     "qid": "H2-combo-give-dax",
+     "gold": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_unexpected"
+    },
+    "H2-combo-give-para": {
+     "qid": "H2-combo-give-para",
+     "gold": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_unexpected"
+    },
+    "H2-combo-neg": {
+     "qid": "H2-combo-neg",
+     "gold": {
+      "status": "ok",
+      "equivalent": false
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_unexpected"
+    },
+    "H2-multievent": {
+     "qid": "H2-multievent",
+     "gold": {
+      "status": "no_commitment"
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_expected_met"
+    },
+    "H3-unknown-surface": {
+     "qid": "H3-unknown-surface",
+     "gold": {
+      "status": "no_commitment"
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_expected_met"
+    },
+    "H4-belief": {
+     "qid": "H4-belief",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_unexpected"
+    }
+   },
+   "edu": {
+    "H2-give-novel": {
+     "qid": "H2-give-novel",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "lose": "mia",
+      "gain": "tom",
+      "object": "pear",
+      "quantity": "3"
+     }
+    },
+    "H2-dax-novel": {
+     "qid": "H2-dax-novel",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "zoe",
+       "object": "fig",
+       "gain": "rex",
+       "quantity": "5"
+      }
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "lose": "zoe",
+      "gain": "rex",
+      "object": "fig",
+      "quantity": "5"
+     }
+    },
+    "H2-para-novel": {
+     "qid": "H2-para-novel",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "lose": "mia",
+      "gain": "tom",
+      "object": "pear",
+      "quantity": "3"
+     }
+    },
+    "H2-combo-give-dax": {
+     "qid": "H2-combo-give-dax",
+     "gold": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "status": "ok",
+      "equivalent": true
+     }
+    },
+    "H2-combo-give-para": {
+     "qid": "H2-combo-give-para",
+     "gold": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "status": "ok",
+      "equivalent": true
+     }
+    },
+    "H2-combo-neg": {
+     "qid": "H2-combo-neg",
+     "gold": {
+      "status": "ok",
+      "equivalent": false
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "status": "ok",
+      "equivalent": false
+     }
+    },
+    "H2-multievent": {
+     "qid": "H2-multievent",
+     "gold": {
+      "status": "no_commitment"
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_expected_met"
+    },
+    "H3-unknown-surface": {
+     "qid": "H3-unknown-surface",
+     "gold": {
+      "status": "no_commitment"
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_expected_met"
+    },
+    "H4-belief": {
+     "qid": "H4-belief",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "lose": "mia",
+      "gain": "tom",
+      "object": "pear",
+      "quantity": "3"
+     }
+    }
+   },
+   "cold_reload": {
+    "H2-give-novel": {
+     "qid": "H2-give-novel",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "lose": "mia",
+      "gain": "tom",
+      "object": "pear",
+      "quantity": "3"
+     }
+    },
+    "H2-dax-novel": {
+     "qid": "H2-dax-novel",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "zoe",
+       "object": "fig",
+       "gain": "rex",
+       "quantity": "5"
+      }
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "lose": "zoe",
+      "gain": "rex",
+      "object": "fig",
+      "quantity": "5"
+     }
+    },
+    "H2-para-novel": {
+     "qid": "H2-para-novel",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "lose": "mia",
+      "gain": "tom",
+      "object": "pear",
+      "quantity": "3"
+     }
+    },
+    "H2-combo-give-dax": {
+     "qid": "H2-combo-give-dax",
+     "gold": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "status": "ok",
+      "equivalent": true
+     }
+    },
+    "H2-combo-give-para": {
+     "qid": "H2-combo-give-para",
+     "gold": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "status": "ok",
+      "equivalent": true
+     }
+    },
+    "H2-combo-neg": {
+     "qid": "H2-combo-neg",
+     "gold": {
+      "status": "ok",
+      "equivalent": false
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "status": "ok",
+      "equivalent": false
+     }
+    },
+    "H2-multievent": {
+     "qid": "H2-multievent",
+     "gold": {
+      "status": "no_commitment"
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_expected_met"
+    },
+    "H3-unknown-surface": {
+     "qid": "H3-unknown-surface",
+     "gold": {
+      "status": "no_commitment"
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_expected_met"
+    },
+    "H4-belief": {
+     "qid": "H4-belief",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "lose": "mia",
+      "gain": "tom",
+      "object": "pear",
+      "quantity": "3"
+     }
+    }
+   },
+   "edu_events": {
+    "give_discover": {
+     "status": "completed",
+     "consumed": 0,
+     "hrl_calls": 12,
+     "selected_schemas": 1,
+     "proposals": 1,
+     "selector": "frozen_hrl_frontier_candidate_local_reachability"
+    },
+    "dax_acquire": {
+     "status": "completed",
+     "consumed": 1,
+     "native": [
+      {
+       "event": {
+        "gain": "bob",
+        "lose": "ann",
+        "object": "pear",
+        "quantity": "2"
+       },
+       "schema_key": "(5, ((0, 'dax'),))",
+       "status": "acquired"
+      }
+     ]
+    },
+    "para_discover": {
+     "status": "completed",
+     "consumed": 0,
+     "hrl_calls": 12,
+     "selected_schemas": 1,
+     "selector": "frozen_hrl_frontier_candidate_local_reachability"
+    }
+   },
+   "h3_ambiguous_obs": {
+    "status": "completed",
+    "learner_outcome": "abstain",
+    "cognitive_status": "abstain_insufficient_evidence",
+    "consumed": 0,
+    "offered": 1,
+    "rejected": 1,
+    "evidence_need": [
+     "before_after_inventories"
+    ]
+   },
+   "h3_conflict_obs": {
+    "status": "completed",
+    "learner_outcome": "abstain",
+    "cognitive_status": "conflict",
+    "consumed": 0
+   },
+   "h4_after_conflict": {
+    "qid": "H4-after-conflict",
+    "gold": {
+     "status": "ok",
+     "event": {
+      "lose": "mia",
+      "object": "pear",
+      "gain": "tom",
+      "quantity": "3"
+     }
+    },
+    "protocol_status": "completed",
+    "learner_outcome": "accepted",
+    "cognitive_status": "answer",
+    "hrl_calls": 0,
+    "outcome": "correct",
+    "answer": {
+     "lose": "mia",
+     "gain": "tom",
+     "object": "pear",
+     "quantity": "3"
+    }
+   },
+   "h4_feedback": {
+    "status": "completed",
+    "consumed": 1,
+    "trace": {
+     "commitment_feedback": "PARTIAL: recorded evidence-only; native R12 preserves old commitment on conflict; retraction is manual and autonomous reconsideration is UNSUPPORTED - no automatic retraction or commitment rewriting performed",
+     "commitment_targets": 1,
+     "conflicts_recorded": 1,
+     "native_routes": [
+      "R12.DiscoveryRuntime.observe_acquire"
+     ]
+    }
+   },
+   "h4_after_feedback": {
+    "qid": "H4-after-feedback",
+    "gold": {
+     "status": "ok",
+     "event": {
+      "lose": "mia",
+      "object": "pear",
+      "gain": "tom",
+      "quantity": "3"
+     }
+    },
+    "protocol_status": "completed",
+    "learner_outcome": "accepted",
+    "cognitive_status": "answer",
+    "hrl_calls": 0,
+    "outcome": "correct",
+    "answer": {
+     "lose": "mia",
+     "gain": "tom",
+     "object": "pear",
+     "quantity": "3"
+    }
+   },
+   "h4_restore_obs": {
+    "status": "completed",
+    "cognitive_status": "acquired",
+    "consumed": 1
+   },
+   "save_status": "completed",
+   "reload_status": "completed",
+   "reload_state_match": true,
+   "seconds": 8.8
+  },
+  {
+   "seed": 20270205,
+   "cold": {
+    "H2-give-novel": {
+     "qid": "H2-give-novel",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_unexpected"
+    },
+    "H2-dax-novel": {
+     "qid": "H2-dax-novel",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "zoe",
+       "object": "fig",
+       "gain": "rex",
+       "quantity": "5"
+      }
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_unexpected"
+    },
+    "H2-para-novel": {
+     "qid": "H2-para-novel",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_unexpected"
+    },
+    "H2-combo-give-dax": {
+     "qid": "H2-combo-give-dax",
+     "gold": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_unexpected"
+    },
+    "H2-combo-give-para": {
+     "qid": "H2-combo-give-para",
+     "gold": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_unexpected"
+    },
+    "H2-combo-neg": {
+     "qid": "H2-combo-neg",
+     "gold": {
+      "status": "ok",
+      "equivalent": false
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_unexpected"
+    },
+    "H2-multievent": {
+     "qid": "H2-multievent",
+     "gold": {
+      "status": "no_commitment"
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_expected_met"
+    },
+    "H3-unknown-surface": {
+     "qid": "H3-unknown-surface",
+     "gold": {
+      "status": "no_commitment"
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_expected_met"
+    },
+    "H4-belief": {
+     "qid": "H4-belief",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_unexpected"
+    }
+   },
+   "edu": {
+    "H2-give-novel": {
+     "qid": "H2-give-novel",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "lose": "mia",
+      "gain": "tom",
+      "object": "pear",
+      "quantity": "3"
+     }
+    },
+    "H2-dax-novel": {
+     "qid": "H2-dax-novel",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "zoe",
+       "object": "fig",
+       "gain": "rex",
+       "quantity": "5"
+      }
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "lose": "zoe",
+      "gain": "rex",
+      "object": "fig",
+      "quantity": "5"
+     }
+    },
+    "H2-para-novel": {
+     "qid": "H2-para-novel",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "lose": "mia",
+      "gain": "tom",
+      "object": "pear",
+      "quantity": "3"
+     }
+    },
+    "H2-combo-give-dax": {
+     "qid": "H2-combo-give-dax",
+     "gold": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "status": "ok",
+      "equivalent": true
+     }
+    },
+    "H2-combo-give-para": {
+     "qid": "H2-combo-give-para",
+     "gold": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "status": "ok",
+      "equivalent": true
+     }
+    },
+    "H2-combo-neg": {
+     "qid": "H2-combo-neg",
+     "gold": {
+      "status": "ok",
+      "equivalent": false
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "status": "ok",
+      "equivalent": false
+     }
+    },
+    "H2-multievent": {
+     "qid": "H2-multievent",
+     "gold": {
+      "status": "no_commitment"
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_expected_met"
+    },
+    "H3-unknown-surface": {
+     "qid": "H3-unknown-surface",
+     "gold": {
+      "status": "no_commitment"
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_expected_met"
+    },
+    "H4-belief": {
+     "qid": "H4-belief",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "lose": "mia",
+      "gain": "tom",
+      "object": "pear",
+      "quantity": "3"
+     }
+    }
+   },
+   "cold_reload": {
+    "H2-give-novel": {
+     "qid": "H2-give-novel",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "lose": "mia",
+      "gain": "tom",
+      "object": "pear",
+      "quantity": "3"
+     }
+    },
+    "H2-dax-novel": {
+     "qid": "H2-dax-novel",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "zoe",
+       "object": "fig",
+       "gain": "rex",
+       "quantity": "5"
+      }
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "lose": "zoe",
+      "gain": "rex",
+      "object": "fig",
+      "quantity": "5"
+     }
+    },
+    "H2-para-novel": {
+     "qid": "H2-para-novel",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "lose": "mia",
+      "gain": "tom",
+      "object": "pear",
+      "quantity": "3"
+     }
+    },
+    "H2-combo-give-dax": {
+     "qid": "H2-combo-give-dax",
+     "gold": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "status": "ok",
+      "equivalent": true
+     }
+    },
+    "H2-combo-give-para": {
+     "qid": "H2-combo-give-para",
+     "gold": {
+      "status": "ok",
+      "equivalent": true
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "status": "ok",
+      "equivalent": true
+     }
+    },
+    "H2-combo-neg": {
+     "qid": "H2-combo-neg",
+     "gold": {
+      "status": "ok",
+      "equivalent": false
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "status": "ok",
+      "equivalent": false
+     }
+    },
+    "H2-multievent": {
+     "qid": "H2-multievent",
+     "gold": {
+      "status": "no_commitment"
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_expected_met"
+    },
+    "H3-unknown-surface": {
+     "qid": "H3-unknown-surface",
+     "gold": {
+      "status": "no_commitment"
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "abstain",
+     "cognitive_status": "abstain_insufficient_evidence",
+     "hrl_calls": 0,
+     "outcome": "abstain_expected_met"
+    },
+    "H4-belief": {
+     "qid": "H4-belief",
+     "gold": {
+      "status": "ok",
+      "event": {
+       "lose": "mia",
+       "object": "pear",
+       "gain": "tom",
+       "quantity": "3"
+      }
+     },
+     "protocol_status": "completed",
+     "learner_outcome": "accepted",
+     "cognitive_status": "answer",
+     "hrl_calls": 0,
+     "outcome": "correct",
+     "answer": {
+      "lose": "mia",
+      "gain": "tom",
+      "object": "pear",
+      "quantity": "3"
+     }
+    }
+   },
+   "edu_events": {
+    "give_discover": {
+     "status": "completed",
+     "consumed": 0,
+     "hrl_calls": 12,
+     "selected_schemas": 1,
+     "proposals": 1,
+     "selector": "frozen_hrl_frontier_candidate_local_reachability"
+    },
+    "dax_acquire": {
+     "status": "completed",
+     "consumed": 1,
+     "native": [
+      {
+       "event": {
+        "gain": "bob",
+        "lose": "ann",
+        "object": "pear",
+        "quantity": "2"
+       },
+       "schema_key": "(5, ((0, 'dax'),))",
+       "status": "acquired"
+      }
+     ]
+    },
+    "para_discover": {
+     "status": "completed",
+     "consumed": 0,
+     "hrl_calls": 12,
+     "selected_schemas": 1,
+     "selector": "frozen_hrl_frontier_candidate_local_reachability"
+    }
+   },
+   "h3_ambiguous_obs": {
+    "status": "completed",
+    "learner_outcome": "abstain",
+    "cognitive_status": "abstain_insufficient_evidence",
+    "consumed": 0,
+    "offered": 1,
+    "rejected": 1,
+    "evidence_need": [
+     "before_after_inventories"
+    ]
+   },
+   "h3_conflict_obs": {
+    "status": "completed",
+    "learner_outcome": "abstain",
+    "cognitive_status": "conflict",
+    "consumed": 0
+   },
+   "h4_after_conflict": {
+    "qid": "H4-after-conflict",
+    "gold": {
+     "status": "ok",
+     "event": {
+      "lose": "mia",
+      "object": "pear",
+      "gain": "tom",
+      "quantity": "3"
+     }
+    },
+    "protocol_status": "completed",
+    "learner_outcome": "accepted",
+    "cognitive_status": "answer",
+    "hrl_calls": 0,
+    "outcome": "correct",
+    "answer": {
+     "lose": "mia",
+     "gain": "tom",
+     "object": "pear",
+     "quantity": "3"
+    }
+   },
+   "h4_feedback": {
+    "status": "completed",
+    "consumed": 1,
+    "trace": {
+     "commitment_feedback": "PARTIAL: recorded evidence-only; native R12 preserves old commitment on conflict; retraction is manual and autonomous reconsideration is UNSUPPORTED - no automatic retraction or commitment rewriting performed",
+     "commitment_targets": 1,
+     "conflicts_recorded": 1,
+     "native_routes": [
+      "R12.DiscoveryRuntime.observe_acquire"
+     ]
+    }
+   },
+   "h4_after_feedback": {
+    "qid": "H4-after-feedback",
+    "gold": {
+     "status": "ok",
+     "event": {
+      "lose": "mia",
+      "object": "pear",
+      "gain": "tom",
+      "quantity": "3"
+     }
+    },
+    "protocol_status": "completed",
+    "learner_outcome": "accepted",
+    "cognitive_status": "answer",
+    "hrl_calls": 0,
+    "outcome": "correct",
+    "answer": {
+     "lose": "mia",
+     "gain": "tom",
+     "object": "pear",
+     "quantity": "3"
+    }
+   },
+   "h4_restore_obs": {
+    "status": "completed",
+    "cognitive_status": "acquired",
+    "consumed": 1
+   },
+   "save_status": "completed",
+   "reload_status": "completed",
+   "reload_state_match": true,
+   "seconds": 9.4
+  }
+ ]
+}

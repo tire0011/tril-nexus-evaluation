@@ -1,0 +1,58 @@
+{
+ "phase": "PHASE21-M1-NATIVE-INTEGRATION",
+ "date_utc": "2027-01-01",
+ "workspace": "<eval-workspace> (cwd verified case-insensitive)",
+ "authorization": {
+  "maintainer_permalink": "https://github.com/DragOOneD01/TRIL-Nexus/discussions/6#discussioncomment-20992427",
+  "scope": "M1 native adapter implementation only, against frozen native base; no training, no sealed data, no owner-only exams, no unrelated native changes",
+  "rene": "authorized proceeding after independent compatibility review",
+  "design_docs_NOT_GRANTED_labels": "historical pre-comment state; documents preserved unmodified"
+ },
+ "contract_candidate": {
+  "package": "NEXUS-170-DESIGN-B-R2R2-R1",
+  "commit": "8b16ca157218c6e1a5d3c593f5cf97f295e971a1",
+  "upstream_HEAD_confirmed_via": "git ls-remote https://github.com/DragOOneD01/TRIL-Nexus.git HEAD == 8b16ca1..."
+ },
+ "native_baseline": {
+  "commit": "5334647cba1ce42146328754347ecf628b49901b",
+  "verified_unchanged_through_8b16ca1": "git diff 5334647..8b16ca1 = 1012 added paths, all under NEXUS-170*/NEXUS-171*; 0 modifications/deletions outside"
+ },
+ "contribution_branch": {
+  "clone": "<eval-workspace>\\phase21\\upstream-r2r2r1 (blob-filtered clone, LFS smudge skipped)",
+  "branch": "feature/m1-native-educational-adapter",
+  "base_commit": "8b16ca157218c6e1a5d3c593f5cf97f295e971a1",
+  "adapter_commit": "35df5e8a",
+  "package": "NEXUS-172-M1-R1",
+  "identity": "project-local git config in that clone only: Rene <tire0011@gmx.net>; global config untouched",
+  "pushed": false
+ },
+ "frozen_hrl_checkpoints": {
+  "location": "<eval-workspace>\\phase21\\hrl-checkpoints (selective git lfs fetch of 4 checkpoint objects + nexus009_reference.json)",
+  "sha256": {
+   "core": "191335831268c26aff17016de8cc5eacf044763f2dbab33de4b6998372c747a8",
+   "head": "58257403a8ffad6c53d874a1b708a3716e568c99fcc0e9ce5129341e9ba2e0f6",
+   "controller": "2f11d212e863b8dc65f31f99505cc217a968b5956128622e43134771b58850c4",
+   "verifier": "5fb9087d1ac99c28a50ad4859f9e6148a4abc4effe0f106a0eb7b2a3e39aef81"
+  },
+  "verified_by": "sizes match LFS pointers; FrozenFrontierEngine.load_models verifies SHA-256 against frozen nexus009_reference.json (fail-closed)"
+ },
+ "lfs_note": "one earlier 'git lfs pull --include' fetched additional LFS objects into the clone's .git/lfs only (worktree smudge was skipped, so no tracked file changed); subsequent fetches were selective per file",
+ "evaluator_pin": {
+  "schemas": "phase21/schemas-r2r2r1 (extracted from upstream 8b16ca1; each file SHA-256-verified against its LFS pointer oid)",
+  "canonicalizer": "rfc8785 0.1.4 (established library; no homemade canonicalizer) + TRIL-CJ-1 strict parse; R2R2 numeric-closure refinement applied in phase21/evalproto/canonical.py only (phase20 preserved)",
+  "jsonschema": "Draft 2020-12 via jsonschema + referencing"
+ },
+ "results": {
+  "compat": "phase21/results/phase21-compat-results.json (13 pass / 0 fail / 1 unavailable)",
+  "tier4": "phase21/results/phase21-results.json (18 pass / 0 fail / 2 not_run of 20)",
+  "evidence": "phase21/results/phase21-evidence.jsonl",
+  "worker_result": "phase21/results/phase21-worker-result.json (validated; sanitized copy written to $env:MAILBOX_JOB_RESULT_PATH)"
+ },
+ "not_done": [
+  "no public push, upstream commit, discussion post or PR",
+  "Tier 5 independent cognitive exam NOT_RUN (separate authorization required)",
+  "no sealed items/answers loaded or created; no training or weight changes",
+  "historical R1R1 checkout digest 1daf5235 reproduction UNAVAILABLE locally (76/96 blobs absent from blob-filtered clone) - missing evidence, not mismatch",
+  "capability promotion NONE; no native general-intelligence or autonomous-correction claim"
+ ]
+}

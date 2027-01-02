@@ -1,0 +1,7 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tril-nexus.local/schemas/170-design-b-r2r2-r1/response_envelope.schema.json",
+  "title": "TRIL-Nexus Joint Educational Contract R2R2-R1 response entry point — PROPOSAL PENDING JOINT APPROVAL",
+  "description": "Executable response message entry point. Root $ref activates the full response envelope, status compatibility rules and operation-specific response payload validation in common.defs.json. DESIGN ONLY; not accepted; no production adapter. promotion=NONE.",
+  "$ref": "common.defs.json#/$defs/responseEnvelope"
+}

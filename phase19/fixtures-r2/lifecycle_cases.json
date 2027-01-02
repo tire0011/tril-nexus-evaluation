@@ -1,0 +1,122 @@
+{
+  "case_set": "NEXUS-170-DESIGN-B-R2 synthetic lifecycle reference cases (test-only, not native adapter)",
+  "note": "These cases are schema-valid or schema-neutral and exercise runtime lifecycle invariants. The reference checker in the conformance runner is synthetic test code, not native lifecycle enforcement or adapter evidence.",
+  "cases": [
+    {
+      "id": "L01",
+      "name": "conflicting_duplicate_event",
+      "kind": "event_replay",
+      "input": {
+        "first": {"event_id": "evt-0123456789abcdef", "request_id": "11111111-1111-4111-8111-111111111111", "learner_id": "learner-a", "arm_id": "arm-A", "event_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},
+        "second": {"event_id": "evt-0123456789abcdef", "request_id": "22222222-2222-4222-8222-222222222222", "learner_id": "learner-a", "arm_id": "arm-A", "event_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}
+      },
+      "expected": {"lifecycle_accept": false, "reason_code": "conflicting_duplicate_event", "schema_valid": true}
+    },
+    {
+      "id": "L02",
+      "name": "idempotent_retry_same_event_payload",
+      "kind": "event_replay",
+      "input": {
+        "first": {"event_id": "evt-1123456789abcdef", "request_id": "33333333-3333-4333-8333-333333333333", "learner_id": "learner-a", "arm_id": "arm-A", "event_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},
+        "second": {"event_id": "evt-1123456789abcdef", "request_id": "44444444-4444-4444-8444-444444444444", "learner_id": "learner-a", "arm_id": "arm-A", "event_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}
+      },
+      "expected": {"lifecycle_accept": true, "reason_code": "idempotent_replay_no_duplicate_mutation", "schema_valid": true}
+    },
+    {
+      "id": "L03",
+      "name": "cross_learner_replay_rejected",
+      "kind": "event_replay",
+      "input": {
+        "first": {"event_id": "evt-2123456789abcdef", "request_id": "55555555-5555-4555-8555-555555555555", "learner_id": "learner-a", "arm_id": "arm-A", "event_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},
+        "second": {"event_id": "evt-2123456789abcdef", "request_id": "66666666-6666-4666-8666-666666666666", "learner_id": "learner-b", "arm_id": "arm-A", "event_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}
+      },
+      "expected": {"lifecycle_accept": false, "reason_code": "cross_learner_or_arm_replay", "schema_valid": true}
+    },
+    {
+      "id": "L04",
+      "name": "cross_arm_replay_rejected",
+      "kind": "event_replay",
+      "input": {
+        "first": {"event_id": "evt-3123456789abcdef", "request_id": "77777777-7777-4777-8777-777777777777", "learner_id": "learner-a", "arm_id": "arm-A", "event_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},
+        "second": {"event_id": "evt-3123456789abcdef", "request_id": "88888888-8888-4888-8888-888888888888", "learner_id": "learner-a", "arm_id": "arm-B", "event_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}
+      },
+      "expected": {"lifecycle_accept": false, "reason_code": "cross_learner_or_arm_replay", "schema_valid": true}
+    },
+    {
+      "id": "L05",
+      "name": "other_learner_snapshot_identity_schema_valid",
+      "kind": "snapshot_identity",
+      "input": {
+        "current": {"experiment_id": "exp-170-r2", "learner_id": "learner-a", "run_id": "run-r2-v1", "session_id": "sess-0123456789abcdef", "arm_id": "arm-A", "seed": 20261231, "core_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},
+        "manifest": {"experiment_id": "exp-170-r2", "learner_id": "learner-b", "run_id": "run-r2-v1", "session_id": "sess-0123456789abcdef", "arm_id": "arm-A", "seed": 20261231, "core_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}
+      },
+      "expected": {"lifecycle_accept": false, "reason_code": "identity_mismatch", "schema_valid": true}
+    },
+    {
+      "id": "L06",
+      "name": "incorrect_state_hash_schema_valid",
+      "kind": "state_hash_integrity",
+      "input": {
+        "state_object": {"b": 1, "a": 2},
+        "claimed_state_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "algorithm": "tril-cj1-sha256-v1"
+      },
+      "expected": {"lifecycle_accept": false, "reason_code": "state_hash_mismatch", "schema_valid": true}
+    },
+    {
+      "id": "L07",
+      "name": "correct_state_hash_canonical_valid",
+      "kind": "state_hash_integrity",
+      "input": {
+        "state_object": {"b": 1, "a": 2},
+        "claimed_state_hash": "a80c80d113230a55ba13a013ff2d293c19e790e8d56b7677780af7c5f949e95c",
+        "algorithm": "tril-cj1-sha256-v1"
+      },
+      "expected": {"lifecycle_accept": true, "reason_code": "state_hash_matches", "schema_valid": true}
+    },
+    {
+      "id": "L08",
+      "name": "exam_persistent_state_mutation_rejected",
+      "kind": "exam_mutation",
+      "input": {
+        "persistent_before": {"schemas": ["s1"]},
+        "persistent_after": {"schemas": ["s1", "s2"]},
+        "transient_before": {"active_hypotheses": ["h1"]},
+        "transient_after": {"active_hypotheses": ["h2", "h3"]}
+      },
+      "expected": {"lifecycle_accept": false, "reason_code": "persistent_state_mutated_in_exam", "schema_valid": true}
+    },
+    {
+      "id": "L09",
+      "name": "exam_transient_cognition_allowed",
+      "kind": "exam_mutation",
+      "input": {
+        "persistent_before": {"schemas": ["s1"]},
+        "persistent_after": {"schemas": ["s1"]},
+        "transient_before": {"active_hypotheses": ["h1"]},
+        "transient_after": {"active_hypotheses": ["h2", "h3"]}
+      },
+      "expected": {"lifecycle_accept": true, "reason_code": "persistent_state_unchanged", "schema_valid": true}
+    },
+    {
+      "id": "L10",
+      "name": "cold_reload_manifest_byte_hash_mismatch",
+      "kind": "manifest_integrity",
+      "input": {
+        "files": {"journal.json": "hello"},
+        "manifest_files": {"journal.json": "0000000000000000000000000000000000000000000000000000000000000000"}
+      },
+      "expected": {"lifecycle_accept": false, "reason_code": "artifact_byte_hash_mismatch", "schema_valid": true}
+    },
+    {
+      "id": "L11",
+      "name": "cold_reload_manifest_byte_hash_match",
+      "kind": "manifest_integrity",
+      "input": {
+        "files": {"journal.json": "hello"},
+        "manifest_files": {"journal.json": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824"}
+      },
+      "expected": {"lifecycle_accept": true, "reason_code": "manifest_verified", "schema_valid": true}
+    }
+  ]
+}

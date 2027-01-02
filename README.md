@@ -388,3 +388,13 @@ MIT license in `LICENSE`. The upstream TRIL-Nexus
 project is **AGPL-3.0-only** and is **not** redistributed here; see `THIRD-PARTY-NOTICES.md`.
 Because the harness loads upstream modules at runtime, reviewers should confirm the chosen
 license is appropriate for their intended distribution.
+
+## Phase 19–23 publication (M1 native educational adapter evaluation)
+
+See `PHASE19-23-PUBLICATION-NOTES.md`. Evaluator-owned Phase 19–23 reports,
+protocols, dev fixtures, scripts, and results are under `phase19/`–`phase23/`.
+The M1 contribution itself is pinned on the personal fork
+`tire0011/TRIL-Nexus` branch `feature/m1-native-educational-adapter` at commit
+`8e660cd58ca5b12fdd60c3f2ed0d7d33b6f394a7` (upstream AGPL code/checkpoints are
+referenced, not redistributed, here). Gold/sealed exam keys, raw runtime state,
+local paths, and credentials are excluded by design.

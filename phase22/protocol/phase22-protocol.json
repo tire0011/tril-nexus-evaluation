@@ -1,0 +1,36 @@
+{
+ "plan_id": "PHASE22-NATIVE-LEARNING-PRE-REG-v1",
+ "frozen_before_runtime": true,
+ "reuses": "phase20/exam-protocol/protocol-plan.json (PHASE20-EXAM-PROTOCOL-PRE-REG-v1)",
+ "adapter": "NEXUS-172-M1-R1 @ 35df5e8ab0ec80e53499e4a99c648ff8e41ba86e",
+ "seeds": [
+  20270102,
+  20270103,
+  20270104,
+  20270105,
+  20270106
+ ],
+ "arms": [
+  "arm-A",
+  "arm-B",
+  "arm-C",
+  "arm-D(control, evaluator-side)"
+ ],
+ "budgets": {
+  "max_teach_items": 16,
+  "max_observe_items": 16,
+  "max_feedback_items": 8,
+  "max_query_chars": 4000,
+  "max_wall_seconds": 60,
+  "max_steps": 100,
+  "max_hrl_calls": 1000,
+  "max_candidate_evaluations": 10000,
+  "max_evidence_items": 64
+ },
+ "fixtures_public_sha256": "afca203bf54d6b218a76738bdf84ad73e983ab0cfe7429ace92ba16fa99cc5c7",
+ "gold_evaluator_only_sha256": "f413f3490a5fba5fd2afdb12cfeab4b1a710cf8ce7de76c08aabb2795b81ceb0",
+ "train_observations": 6,
+ "queries": 6,
+ "no_sealed_items": true,
+ "no_training": true
+}

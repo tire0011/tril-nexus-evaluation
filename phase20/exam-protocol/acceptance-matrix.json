@@ -1,0 +1,25 @@
+{
+  "matrix_id": "PHASE20-ACCEPTANCE-MATRIX-v1",
+  "candidate": "NEXUS-170-DESIGN-B-R2 @ 9b74b619d528dd175b4a8c35fbeb61341778d650",
+  "joint_approval": "PENDING",
+  "rows": [
+    {"criterion": "R2 pinned schemas meta-valid and fixtures behave as labeled", "evidence": "phase20 results A1-A2 (11 docs; 4 valid + 8 negative)", "status": "MET (31/31 executed pass)"},
+    {"criterion": "all 8 R2 operations exercised as protocol tests via NOT_NATIVE double, clearly labeled", "evidence": "phase20 results B01-B09 (reset/teach/observe/feedback/query x2/save/reload/inspect)", "status": "MET (protocol mechanics only; not cognitive)"},
+    {"criterion": "8 payloads incl. partial feedback schema-checked; unsupported raw-language never faux success", "evidence": "A3 (9 valid payloads), A4 + B06 (8 negative; raw query -> unsupported)", "status": "MET"},
+    {"criterion": "request/event split, duplicate conflict, retry across simulated reload no double-count, cross learner/arm rejection", "evidence": "A8, B10, B11, B12, B13a/b", "status": "MET (NOT_NATIVE)"},
+    {"criterion": "corrupted snapshot, wrong schema-valid state hash, read-only query vs transient reasoning, inspect allowlisting", "evidence": "B14, B15, B05/B16, B07", "status": "MET (NOT_NATIVE)"},
+    {"criterion": "item-level evidence reconciliation + budget exhaustion distinct from verified conclusion", "evidence": "B02/B03/B04/B17, B18", "status": "MET (NOT_NATIVE)"},
+    {"criterion": "negative mutants: evaluator rejects wrong accept, repeated consumption, gold leak, unsupported-as-accepted", "evidence": "C1-C4", "status": "MET (evaluator-side detection)"},
+    {"criterion": "immutable legacy R1R1 tests separate from R2 migrations", "evidence": "A5 (63 legacy vs frozen schemas) vs A6 (63 migrated vs R2)", "status": "MET"},
+    {"criterion": "TRIL-CJ-1 vectors via established rfc8785 0.1.4, no homemade JCS", "evidence": "A7 (V01-V12)", "status": "MET"},
+    {"criterion": "worker result export schema-valid (prior type_error at jobId fixed: jobId string)", "evidence": "results/worker-result.json validated by tests/validate_worker_result.py (errors: NONE)", "status": "MET"},
+    {"criterion": "Tier 3 EOL mismatch preserved separately from git-blob identity", "evidence": "evidence/tier3-blob-vs-worktree.json (8/8 py blobs match manifest; 8 CRLF-smudged worktrees; 1 LFS pointer oid matches)", "status": "MET (documented, no artifact rewritten)"},
+    {"criterion": "open clarifications documented, no unilateral freeze", "evidence": "row 4 tree-digest recipe: 9 documented-recipe variants tried, none reproduce 1daf5235... (evidence/treedigest-recipe-attempts.txt); row 9 budget scope: per-event default vs declared cumulative tested as distinction (protocol-plan.json budgets)", "status": "OPEN (carried to joint reply)"},
+    {"criterion": "H1-H6 exam protocol designed on public dev fixtures only; holdout custody locked; arms pre-registered", "evidence": "exam-protocol/PHASE20-EXAM-PROTOCOL-DESIGN.md, protocol-plan.json, dev-examples/", "status": "MET (design only)"},
+    {"criterion": "Tier 4 native integration", "evidence": "D1", "status": "NOT_RUN"},
+    {"criterion": "Tier 5 native cognitive evaluation", "evidence": "D2", "status": "NOT_RUN"},
+    {"criterion": "M1 native adapter implementation", "evidence": "D3; joint approval PENDING (René)", "status": "NOT_STARTED"},
+    {"criterion": "persistence across real cold process", "evidence": "D4", "status": "NOT_RUN (simulated reload only)"},
+    {"criterion": "HRL trace attribution", "evidence": "D5", "status": "NOT_RUN"}
+  ]
+}

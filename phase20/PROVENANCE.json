@@ -1,0 +1,29 @@
+{
+  "phase": "PHASE20-R2-EVALUATOR-READINESS",
+  "candidate": "NEXUS-170-DESIGN-B-R2 @ 9b74b619d528dd175b4a8c35fbeb61341778d650 (upstream unchanged at check time; pinned review stays reproducible; no silent migration)",
+  "baseline": "5334647cba1ce42146328754347ecf628b49901b",
+  "profile": "0.4-proposed-joint-m1 / m1-candidate-r2",
+  "joint_approval": "PENDING",
+  "sources": {
+    "schemas": "phase19/schemas-r2 (byte-exact git-archive extraction @ 9b74b619; hashes in phase19/evidence/SHA256SUMS-schemas-r2.txt; referenced read-only via PHASE20_R2_SCHEMAS_DIR default)",
+    "fixtures_pinned": "phase19/fixtures-r2 (byte-exact; SHA256SUMS-fixtures-r2.txt)",
+    "vectors": "phase19/upstream-r2/NEXUS-170-DESIGN-B-R2/CANONICALIZATION_VECTORS.json (V01-V12)",
+    "legacy_r1r1": "phase18/schemas-r1r1 + phase18/fixtures-r1r1 (frozen; immutable regression suite)",
+    "migrated": "phase19/upstream-r2/NEXUS-170-DESIGN-B-R2/runs/schema-conformance-eval19b/migrated_r1r1_fixtures (63)",
+    "canonicalization": "Trail of Bits rfc8785 0.1.4 (established validator; no homemade JCS)",
+    "python": "C:\\Python314\\python.exe (jsonschema 4.25.1, referencing, rfc8785 0.1.4)"
+  },
+  "phase20_authored": {
+    "evalproto_r2x": "evaluator-side candidate modules (schemas loader, lifecycle checks, TRIL-CJ-1 canonical wrapper)",
+    "double/transport_double_r2.py": "NOT_NATIVE test-only deterministic transport/lifecycle double (subprocess NDJSON); protocol mechanics only, never cognitive evidence",
+    "fixtures-r2x": "fresh public non-cognitive fixtures (9 valid incl. partial feedback; 8 negative mutants)",
+    "exam-protocol": "H1-H6 exam protocol design, pre-registered plan, acceptance matrix, public dev examples + evaluator-only dev gold",
+    "evidence": "tier3-blob-vs-worktree.json; treedigest-recipe-attempts.txt; double-state/ (throwaway double state roots)"
+  },
+  "open_clarifications": [
+    "row 4: deterministic R1R1 tree-digest recipe - documented recipe + 8 further variants do not reproduce 1daf5235...; per-file hashes all verify; carried to joint reply, no unilateral freeze",
+    "row 9: budget scope - per-event/request default vs separately declared cumulative experiment config; tested as a distinction, no new schema field"
+  ],
+  "tier_status": {"tier4_native_integration": "NOT_RUN", "tier5_cognitive_evaluation": "NOT_RUN", "m1_adapter": "NOT_STARTED", "training": 0, "inference": 0, "promotion": "NONE"},
+  "untouched": "upstream source/checkpoints/journals, sealed exams/keys, worker source/config, prior phase artifacts"
+}

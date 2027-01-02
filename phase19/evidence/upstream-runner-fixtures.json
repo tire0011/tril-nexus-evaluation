@@ -1,0 +1,2547 @@
+{
+  "counts": {
+    "r2_valid": 4,
+    "r2_negative": 8,
+    "legacy_valid": 26,
+    "legacy_negative": 37,
+    "migrated_valid": 26,
+    "migrated_negative": 37,
+    "lifecycle_cases": 11,
+    "canonical_vectors": 12
+  },
+  "results": [
+    {
+      "set": "r2_valid",
+      "name": "request_reload_manifest_m1.json",
+      "expected_valid": true,
+      "actual_valid": true,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": []
+    },
+    {
+      "set": "r2_valid",
+      "name": "request_teach_m1_retry.json",
+      "expected_valid": true,
+      "actual_valid": true,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": []
+    },
+    {
+      "set": "r2_valid",
+      "name": "response_profile_not_supported_m1.json",
+      "expected_valid": true,
+      "actual_valid": true,
+      "passed": true,
+      "entry_point": "response_envelope.schema.json",
+      "errors": []
+    },
+    {
+      "set": "r2_valid",
+      "name": "response_reset_m1.json",
+      "expected_valid": true,
+      "actual_valid": true,
+      "passed": true,
+      "entry_point": "response_envelope.schema.json",
+      "errors": []
+    },
+    {
+      "set": "r2_negative",
+      "name": "request_m1_feedback_requested_policy.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "payload",
+            "feedbacks",
+            "0"
+          ],
+          "message": "Additional properties are not allowed ('requested_policy' was unexpected)",
+          "validator": "additionalProperties"
+        }
+      ]
+    },
+    {
+      "set": "r2_negative",
+      "name": "request_m1_missing_event_id.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": [
+        {
+          "path": [],
+          "message": "'event_id' is a required property",
+          "validator": "required"
+        }
+      ]
+    },
+    {
+      "set": "r2_negative",
+      "name": "request_m1_missing_profile.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": [
+        {
+          "path": [],
+          "message": "'m1_profile' is a required property",
+          "validator": "required"
+        }
+      ]
+    },
+    {
+      "set": "r2_negative",
+      "name": "request_m1_raw_query_supplied_interpretation.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "payload"
+          ],
+          "message": "{'query_id': 'q-r2-r04', 'query_kind': 'raw_language_examination', 'mode': 'evaluation', 'text': 'How many boxes?', 'supplied_semantic_interpretation': {'logical_form': 'count(box)=2'}} is not valid under any of the given schemas",
+          "validator": "oneOf"
+        }
+      ]
+    },
+    {
+      "set": "r2_negative",
+      "name": "request_m1_unsupported_profile.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "m1_profile"
+          ],
+          "message": "'m1-candidate-r2' was expected",
+          "validator": "const"
+        }
+      ]
+    },
+    {
+      "set": "r2_negative",
+      "name": "response_m1_legacy_hash_algorithm.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "response_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "state_hashes",
+            "algorithm"
+          ],
+          "message": "'sha256-canonical-json-proposed' is not one of ['tril-cj1-sha256-v1']",
+          "validator": "enum"
+        }
+      ]
+    },
+    {
+      "set": "r2_negative",
+      "name": "response_m1_profile_not_supported_accepted.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "response_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "cognitive_outcome",
+            "status"
+          ],
+          "message": "'unknown' was expected",
+          "validator": "const"
+        },
+        {
+          "path": [
+            "learner_outcome"
+          ],
+          "message": "'error' was expected",
+          "validator": "const"
+        },
+        {
+          "path": [
+            "protocol_status"
+          ],
+          "message": "'completed' was expected",
+          "validator": "const"
+        },
+        {
+          "path": [
+            "protocol_status"
+          ],
+          "message": "'completed' was expected",
+          "validator": "const"
+        }
+      ]
+    },
+    {
+      "set": "r2_negative",
+      "name": "response_m1_reset_missing_capability.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "response_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "payload"
+          ],
+          "message": "'capability_declaration' is a required property",
+          "validator": "required"
+        }
+      ]
+    },
+    {
+      "set": "legacy_valid",
+      "name": "payload_feedback_valid.json",
+      "expected_valid": true,
+      "actual_valid": true,
+      "passed": true,
+      "entry_point": "ops/feedback.payload.schema.json",
+      "errors": []
+    },
+    {
+      "set": "legacy_valid",
+      "name": "payload_inspect_valid.json",
+      "expected_valid": true,
+      "actual_valid": true,
+      "passed": true,
+      "entry_point": "ops/inspect.payload.schema.json",
+      "errors": []
+    },
+    {
+      "set": "legacy_valid",
+      "name": "payload_observe_valid.json",
+      "expected_valid": true,
+      "actual_valid": true,
+      "passed": true,
+      "entry_point": "ops/observe.payload.schema.json",
+      "errors": []
+    },
+    {
+      "set": "legacy_valid",
+      "name": "payload_query_valid.json",
+      "expected_valid": true,
+      "actual_valid": true,
+      "passed": true,
+      "entry_point": "ops/query.payload.schema.json",
+      "errors": []
+    },
+    {
+      "set": "legacy_valid",
+      "name": "payload_reload_valid.json",
+      "expected_valid": true,
+      "actual_valid": true,
+      "passed": true,
+      "entry_point": "ops/reload.payload.schema.json",
+      "errors": []
+    },
+    {
+      "set": "legacy_valid",
+      "name": "payload_reset_valid.json",
+      "expected_valid": true,
+      "actual_valid": true,
+      "passed": true,
+      "entry_point": "ops/reset.payload.schema.json",
+      "errors": []
+    },
+    {
+      "set": "legacy_valid",
+      "name": "payload_save_valid.json",
+      "expected_valid": true,
+      "actual_valid": true,
+      "passed": true,
+      "entry_point": "ops/save.payload.schema.json",
+      "errors": []
+    },
+    {
+      "set": "legacy_valid",
+      "name": "payload_teach_valid.json",
+      "expected_valid": true,
+      "actual_valid": true,
+      "passed": true,
+      "entry_point": "ops/teach.payload.schema.json",
+      "errors": []
+    },
+    {
+      "set": "legacy_valid",
+      "name": "request_feedback.json",
+      "expected_valid": true,
+      "actual_valid": true,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": []
+    },
+    {
+      "set": "legacy_valid",
+      "name": "request_inspect.json",
+      "expected_valid": true,
+      "actual_valid": true,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": []
+    },
+    {
+      "set": "legacy_valid",
+      "name": "request_observe.json",
+      "expected_valid": true,
+      "actual_valid": true,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": []
+    },
+    {
+      "set": "legacy_valid",
+      "name": "request_query_raw.json",
+      "expected_valid": true,
+      "actual_valid": true,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": []
+    },
+    {
+      "set": "legacy_valid",
+      "name": "request_query_structured.json",
+      "expected_valid": true,
+      "actual_valid": true,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": []
+    },
+    {
+      "set": "legacy_valid",
+      "name": "request_reload.json",
+      "expected_valid": true,
+      "actual_valid": true,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": []
+    },
+    {
+      "set": "legacy_valid",
+      "name": "request_reset.json",
+      "expected_valid": true,
+      "actual_valid": true,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": []
+    },
+    {
+      "set": "legacy_valid",
+      "name": "request_save.json",
+      "expected_valid": true,
+      "actual_valid": true,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": []
+    },
+    {
+      "set": "legacy_valid",
+      "name": "request_teach.json",
+      "expected_valid": true,
+      "actual_valid": true,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": []
+    },
+    {
+      "set": "legacy_valid",
+      "name": "response_feedback.json",
+      "expected_valid": true,
+      "actual_valid": true,
+      "passed": true,
+      "entry_point": "response_envelope.schema.json",
+      "errors": []
+    },
+    {
+      "set": "legacy_valid",
+      "name": "response_inspect.json",
+      "expected_valid": true,
+      "actual_valid": true,
+      "passed": true,
+      "entry_point": "response_envelope.schema.json",
+      "errors": []
+    },
+    {
+      "set": "legacy_valid",
+      "name": "response_observe.json",
+      "expected_valid": true,
+      "actual_valid": true,
+      "passed": true,
+      "entry_point": "response_envelope.schema.json",
+      "errors": []
+    },
+    {
+      "set": "legacy_valid",
+      "name": "response_query_raw_unsupported.json",
+      "expected_valid": true,
+      "actual_valid": true,
+      "passed": true,
+      "entry_point": "response_envelope.schema.json",
+      "errors": []
+    },
+    {
+      "set": "legacy_valid",
+      "name": "response_query_structured_answer.json",
+      "expected_valid": true,
+      "actual_valid": true,
+      "passed": true,
+      "entry_point": "response_envelope.schema.json",
+      "errors": []
+    },
+    {
+      "set": "legacy_valid",
+      "name": "response_reload.json",
+      "expected_valid": true,
+      "actual_valid": true,
+      "passed": true,
+      "entry_point": "response_envelope.schema.json",
+      "errors": []
+    },
+    {
+      "set": "legacy_valid",
+      "name": "response_reset.json",
+      "expected_valid": true,
+      "actual_valid": true,
+      "passed": true,
+      "entry_point": "response_envelope.schema.json",
+      "errors": []
+    },
+    {
+      "set": "legacy_valid",
+      "name": "response_save.json",
+      "expected_valid": true,
+      "actual_valid": true,
+      "passed": true,
+      "entry_point": "response_envelope.schema.json",
+      "errors": []
+    },
+    {
+      "set": "legacy_valid",
+      "name": "response_teach.json",
+      "expected_valid": true,
+      "actual_valid": true,
+      "passed": true,
+      "entry_point": "response_envelope.schema.json",
+      "errors": []
+    },
+    {
+      "set": "legacy_negative",
+      "name": "request_feedback_evidence_only_missing_target.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "payload",
+            "feedbacks",
+            "0"
+          ],
+          "message": "'target_evidence_id' is a required property",
+          "validator": "required"
+        }
+      ]
+    },
+    {
+      "set": "legacy_negative",
+      "name": "request_feedback_requested_policy.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "payload",
+            "feedbacks",
+            "0"
+          ],
+          "message": "Additional properties are not allowed ('requested_policy' was unexpected)",
+          "validator": "additionalProperties"
+        }
+      ]
+    },
+    {
+      "set": "legacy_negative",
+      "name": "request_feedback_retraction_kind.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "payload",
+            "feedbacks",
+            "0",
+            "feedback_kind"
+          ],
+          "message": "'retraction' is not one of ['reported_disagreement', 'reported_correction', 'additional_observation', 'explanatory_teaching', 'confirmation']",
+          "validator": "enum"
+        }
+      ]
+    },
+    {
+      "set": "legacy_negative",
+      "name": "request_inspect_diagnostic_false.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "payload",
+            "diagnostic_only"
+          ],
+          "message": "True was expected",
+          "validator": "const"
+        }
+      ]
+    },
+    {
+      "set": "legacy_negative",
+      "name": "request_inspect_forbidden_weights.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "payload",
+            "include",
+            "0"
+          ],
+          "message": "'weights' is not one of ['state_hash', 'core_hash', 'budgets_consumed', 'evidence_log', 'capability_flags', 'outcome_counts', 'conflicts', 'retractions', 'evidence_scope']",
+          "validator": "enum"
+        }
+      ]
+    },
+    {
+      "set": "legacy_negative",
+      "name": "request_missing_event_id.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": [
+        {
+          "path": [],
+          "message": "'event_id' is a required property",
+          "validator": "required"
+        }
+      ]
+    },
+    {
+      "set": "legacy_negative",
+      "name": "request_observe_annotation.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "payload",
+            "observations",
+            "0"
+          ],
+          "message": "Additional properties are not allowed ('annotation' was unexpected)",
+          "validator": "additionalProperties"
+        }
+      ]
+    },
+    {
+      "set": "legacy_negative",
+      "name": "request_query_mixed_raw_structured.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "payload"
+          ],
+          "message": "{'query_id': 'q-mixed', 'query_kind': 'raw_language_examination', 'mode': 'evaluation', 'text': 'How many boxes are on the shelf?', 'tokens_a': ['how', 'many'], 'tokens_b': ['how', 'many']} is not valid under any of the given schemas",
+          "validator": "oneOf"
+        }
+      ]
+    },
+    {
+      "set": "legacy_negative",
+      "name": "request_query_structured_missing_claim.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "payload"
+          ],
+          "message": "{'query_id': 'q-missing-claim', 'query_kind': 'structured_native_probe', 'probe_type': 'structure_claim', 'diagnostic_label': 'structured_diagnostic_evaluation', 'mode': 'evaluation', 'structure': {'root': 'chase'}} is not valid under any of the given schemas",
+          "validator": "oneOf"
+        }
+      ]
+    },
+    {
+      "set": "legacy_negative",
+      "name": "request_R01_empty_object.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": [
+        {
+          "path": [],
+          "message": "'architecture_baseline' is a required property",
+          "validator": "required"
+        },
+        {
+          "path": [],
+          "message": "'arm_id' is a required property",
+          "validator": "required"
+        },
+        {
+          "path": [],
+          "message": "'budgets' is a required property",
+          "validator": "required"
+        },
+        {
+          "path": [],
+          "message": "'event_id' is a required property",
+          "validator": "required"
+        },
+        {
+          "path": [],
+          "message": "'experiment_id' is a required property",
+          "validator": "required"
+        }
+      ]
+    },
+    {
+      "set": "legacy_negative",
+      "name": "request_R02_prohibited_gold_fields.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "payload"
+          ],
+          "message": "{'query_id': 'q-r02', 'query_kind': 'raw_language_examination', 'mode': 'evaluation', 'text': 'How many boxes are on the shelf?', 'gold_answer': '2', 'expected_answer': '2'} is not valid under any of the given schemas",
+          "validator": "oneOf"
+        }
+      ]
+    },
+    {
+      "set": "legacy_negative",
+      "name": "request_R03_unknown_operation.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "op"
+          ],
+          "message": "'grade' is not one of ['reset', 'teach', 'observe', 'feedback', 'query', 'save', 'reload', 'inspect']",
+          "validator": "enum"
+        }
+      ]
+    },
+    {
+      "set": "legacy_negative",
+      "name": "request_R04_raw_query_supplied_interpretation.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "payload"
+          ],
+          "message": "{'query_id': 'q-r04', 'query_kind': 'raw_language_examination', 'mode': 'evaluation', 'text': 'How many boxes are on the shelf?', 'supplied_semantic_interpretation': {'logical_form': 'count(box) = 2'}, 'target_role_assignments': {'agent': 'dog'}} is not valid under any of the given schemas",
+          "validator": "oneOf"
+        }
+      ]
+    },
+    {
+      "set": "legacy_negative",
+      "name": "request_R05_before_after_missing_state.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "payload",
+            "observations",
+            "0"
+          ],
+          "message": "'after' is a required property",
+          "validator": "required"
+        },
+        {
+          "path": [
+            "payload",
+            "observations",
+            "0"
+          ],
+          "message": "'before' is a required property",
+          "validator": "required"
+        }
+      ]
+    },
+    {
+      "set": "legacy_negative",
+      "name": "request_R06_paired_annotation_missing.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "payload",
+            "items",
+            "0"
+          ],
+          "message": "'annotation' is a required property",
+          "validator": "required"
+        }
+      ]
+    },
+    {
+      "set": "legacy_negative",
+      "name": "request_R07_feedback_without_valid_target.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "payload",
+            "feedbacks",
+            "0"
+          ],
+          "message": "'previous_learner_response_id' is a required property",
+          "validator": "required"
+        },
+        {
+          "path": [
+            "payload",
+            "feedbacks",
+            "0"
+          ],
+          "message": "'target_commitment_id' is a required property",
+          "validator": "required"
+        }
+      ]
+    },
+    {
+      "set": "legacy_negative",
+      "name": "request_R08_reload_verify_hashes_false.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "payload"
+          ],
+          "message": "Additional properties are not allowed ('verify_hashes' was unexpected)",
+          "validator": "additionalProperties"
+        }
+      ]
+    },
+    {
+      "set": "legacy_negative",
+      "name": "request_reload_missing_manifest.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "payload"
+          ],
+          "message": "'manifest' is a required property",
+          "validator": "required"
+        }
+      ]
+    },
+    {
+      "set": "legacy_negative",
+      "name": "request_reset_missing_expected_core_hash.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "payload"
+          ],
+          "message": "'expected_core_hash' is a required property",
+          "validator": "required"
+        }
+      ]
+    },
+    {
+      "set": "legacy_negative",
+      "name": "request_save_unknown_field.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "payload"
+          ],
+          "message": "Additional properties are not allowed ('unknown_save_option' was unexpected)",
+          "validator": "additionalProperties"
+        }
+      ]
+    },
+    {
+      "set": "legacy_negative",
+      "name": "request_teach_annotation_without_paired.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "payload",
+            "items",
+            "0"
+          ],
+          "message": "{'evidence_id': 'ev-0000000000000018', 'type': 'surface_utterance', 'origin': 'public_dataset', 'observable': 'The dog chased the cat.', 'annotation': {'supervision': 'supplied_semantic_annotation', 'logical_form': 'chase(dog, cat)'}, 'stage': 'C', 'curriculum_track': 'supervised_form_meaning', 'target': {'concept': 'chase'}} should not be valid under {'required': ['annotation']}",
+          "validator": "not"
+        }
+      ]
+    },
+    {
+      "set": "legacy_negative",
+      "name": "response_feedback_missing_rejected_feedback_ids.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "response_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "payload"
+          ],
+          "message": "'rejected_feedback_ids' is a required property",
+          "validator": "required"
+        }
+      ]
+    },
+    {
+      "set": "legacy_negative",
+      "name": "response_inspect_state_hash_changed.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "response_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "payload",
+            "state_hash_unchanged"
+          ],
+          "message": "True was expected",
+          "validator": "const"
+        }
+      ]
+    },
+    {
+      "set": "legacy_negative",
+      "name": "response_observe_missing_rejected_count.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "response_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "payload"
+          ],
+          "message": "'rejected' is a required property",
+          "validator": "required"
+        }
+      ]
+    },
+    {
+      "set": "legacy_negative",
+      "name": "response_query_abstain_missing_evidence_need.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "response_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "cognitive_outcome",
+            "evidence_need"
+          ],
+          "message": "[] should be non-empty",
+          "validator": "minItems"
+        }
+      ]
+    },
+    {
+      "set": "legacy_negative",
+      "name": "response_query_answer_missing_commitment.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "response_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "cognitive_outcome"
+          ],
+          "message": "'commitment_id' is a required property",
+          "validator": "required"
+        }
+      ]
+    },
+    {
+      "set": "legacy_negative",
+      "name": "response_query_answer_missing_response_text.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "response_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "payload"
+          ],
+          "message": "'response_text' is a required property",
+          "validator": "required"
+        }
+      ]
+    },
+    {
+      "set": "legacy_negative",
+      "name": "response_query_evaluator_score_field.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "response_envelope.schema.json",
+      "errors": [
+        {
+          "path": [],
+          "message": "Additional properties are not allowed ('score' was unexpected)",
+          "validator": "additionalProperties"
+        }
+      ]
+    },
+    {
+      "set": "legacy_negative",
+      "name": "response_query_resource_exhausted_completed_answer.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "response_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "cognitive_outcome",
+            "status"
+          ],
+          "message": "'answer' is not one of ['resource_exhausted', 'unknown']",
+          "validator": "enum"
+        },
+        {
+          "path": [
+            "learner_outcome"
+          ],
+          "message": "'error' was expected",
+          "validator": "const"
+        },
+        {
+          "path": [
+            "protocol_status"
+          ],
+          "message": "'completed' was expected",
+          "validator": "const"
+        },
+        {
+          "path": [
+            "protocol_status"
+          ],
+          "message": "'completed' was expected",
+          "validator": "const"
+        }
+      ]
+    },
+    {
+      "set": "legacy_negative",
+      "name": "response_query_transport_error_accepted_answer.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "response_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "cognitive_outcome",
+            "status"
+          ],
+          "message": "'unknown' was expected",
+          "validator": "const"
+        },
+        {
+          "path": [
+            "learner_outcome"
+          ],
+          "message": "'error' was expected",
+          "validator": "const"
+        },
+        {
+          "path": [
+            "protocol_status"
+          ],
+          "message": "'error' was expected",
+          "validator": "const"
+        }
+      ]
+    },
+    {
+      "set": "legacy_negative",
+      "name": "response_query_unsupported_as_answer.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "response_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "cognitive_outcome",
+            "evidence_need"
+          ],
+          "message": "[] should be non-empty",
+          "validator": "minItems"
+        },
+        {
+          "path": [
+            "cognitive_outcome",
+            "status"
+          ],
+          "message": "'unsupported' was expected",
+          "validator": "const"
+        },
+        {
+          "path": [
+            "learner_outcome"
+          ],
+          "message": "'accepted' was expected",
+          "validator": "const"
+        }
+      ]
+    },
+    {
+      "set": "legacy_negative",
+      "name": "response_R01_empty_object.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "response_envelope.schema.json",
+      "errors": [
+        {
+          "path": [],
+          "message": "'architecture_baseline' is a required property",
+          "validator": "required"
+        },
+        {
+          "path": [],
+          "message": "'arm_id' is a required property",
+          "validator": "required"
+        },
+        {
+          "path": [],
+          "message": "'cognitive_outcome' is a required property",
+          "validator": "required"
+        },
+        {
+          "path": [],
+          "message": "'event_id' is a required property",
+          "validator": "required"
+        },
+        {
+          "path": [],
+          "message": "'evidence_accounting' is a required property",
+          "validator": "required"
+        }
+      ]
+    },
+    {
+      "set": "legacy_negative",
+      "name": "response_R09_accepted_with_protocol_violation.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "response_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "cognitive_outcome",
+            "status"
+          ],
+          "message": "'unknown' was expected",
+          "validator": "const"
+        },
+        {
+          "path": [
+            "learner_outcome"
+          ],
+          "message": "'error' was expected",
+          "validator": "const"
+        },
+        {
+          "path": [
+            "protocol_status"
+          ],
+          "message": "'completed' was expected",
+          "validator": "const"
+        },
+        {
+          "path": [
+            "protocol_status"
+          ],
+          "message": "'completed' was expected",
+          "validator": "const"
+        }
+      ]
+    },
+    {
+      "set": "legacy_negative",
+      "name": "response_reload_identity_mismatch_accepted.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "response_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "cognitive_outcome",
+            "status"
+          ],
+          "message": "'reloaded' is not one of ['unknown', 'execution_failure']",
+          "validator": "enum"
+        },
+        {
+          "path": [
+            "learner_outcome"
+          ],
+          "message": "'error' was expected",
+          "validator": "const"
+        },
+        {
+          "path": [
+            "protocol_status"
+          ],
+          "message": "'completed' is not one of ['execution_failure', 'rejected_invalid_request', 'protocol_violation']",
+          "validator": "enum"
+        }
+      ]
+    },
+    {
+      "set": "legacy_negative",
+      "name": "response_reset_reset_confirmed_false.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "response_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "payload",
+            "reset_confirmed"
+          ],
+          "message": "True was expected",
+          "validator": "const"
+        }
+      ]
+    },
+    {
+      "set": "legacy_negative",
+      "name": "response_save_bad_snapshot_id.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "response_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "payload",
+            "snapshot_id"
+          ],
+          "message": "'snapshot-1' does not match '^snap-[0-9a-f]{16,64}$'",
+          "validator": "pattern"
+        }
+      ]
+    },
+    {
+      "set": "legacy_negative",
+      "name": "response_teach_missing_state_hash.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "response_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "payload"
+          ],
+          "message": "'state_hash' is a required property",
+          "validator": "required"
+        }
+      ]
+    },
+    {
+      "set": "migrated_valid",
+      "name": "payload_feedback_valid.json",
+      "expected_valid": true,
+      "actual_valid": true,
+      "passed": true,
+      "entry_point": "ops/feedback.payload.schema.json",
+      "errors": []
+    },
+    {
+      "set": "migrated_valid",
+      "name": "payload_inspect_valid.json",
+      "expected_valid": true,
+      "actual_valid": true,
+      "passed": true,
+      "entry_point": "ops/inspect.payload.schema.json",
+      "errors": []
+    },
+    {
+      "set": "migrated_valid",
+      "name": "payload_observe_valid.json",
+      "expected_valid": true,
+      "actual_valid": true,
+      "passed": true,
+      "entry_point": "ops/observe.payload.schema.json",
+      "errors": []
+    },
+    {
+      "set": "migrated_valid",
+      "name": "payload_query_valid.json",
+      "expected_valid": true,
+      "actual_valid": true,
+      "passed": true,
+      "entry_point": "ops/query.payload.schema.json",
+      "errors": []
+    },
+    {
+      "set": "migrated_valid",
+      "name": "payload_reload_valid.json",
+      "expected_valid": true,
+      "actual_valid": true,
+      "passed": true,
+      "entry_point": "ops/reload.payload.schema.json",
+      "errors": []
+    },
+    {
+      "set": "migrated_valid",
+      "name": "payload_reset_valid.json",
+      "expected_valid": true,
+      "actual_valid": true,
+      "passed": true,
+      "entry_point": "ops/reset.payload.schema.json",
+      "errors": []
+    },
+    {
+      "set": "migrated_valid",
+      "name": "payload_save_valid.json",
+      "expected_valid": true,
+      "actual_valid": true,
+      "passed": true,
+      "entry_point": "ops/save.payload.schema.json",
+      "errors": []
+    },
+    {
+      "set": "migrated_valid",
+      "name": "payload_teach_valid.json",
+      "expected_valid": true,
+      "actual_valid": true,
+      "passed": true,
+      "entry_point": "ops/teach.payload.schema.json",
+      "errors": []
+    },
+    {
+      "set": "migrated_valid",
+      "name": "request_feedback.json",
+      "expected_valid": true,
+      "actual_valid": true,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": []
+    },
+    {
+      "set": "migrated_valid",
+      "name": "request_inspect.json",
+      "expected_valid": true,
+      "actual_valid": true,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": []
+    },
+    {
+      "set": "migrated_valid",
+      "name": "request_observe.json",
+      "expected_valid": true,
+      "actual_valid": true,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": []
+    },
+    {
+      "set": "migrated_valid",
+      "name": "request_query_raw.json",
+      "expected_valid": true,
+      "actual_valid": true,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": []
+    },
+    {
+      "set": "migrated_valid",
+      "name": "request_query_structured.json",
+      "expected_valid": true,
+      "actual_valid": true,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": []
+    },
+    {
+      "set": "migrated_valid",
+      "name": "request_reload.json",
+      "expected_valid": true,
+      "actual_valid": true,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": []
+    },
+    {
+      "set": "migrated_valid",
+      "name": "request_reset.json",
+      "expected_valid": true,
+      "actual_valid": true,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": []
+    },
+    {
+      "set": "migrated_valid",
+      "name": "request_save.json",
+      "expected_valid": true,
+      "actual_valid": true,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": []
+    },
+    {
+      "set": "migrated_valid",
+      "name": "request_teach.json",
+      "expected_valid": true,
+      "actual_valid": true,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": []
+    },
+    {
+      "set": "migrated_valid",
+      "name": "response_feedback.json",
+      "expected_valid": true,
+      "actual_valid": true,
+      "passed": true,
+      "entry_point": "response_envelope.schema.json",
+      "errors": []
+    },
+    {
+      "set": "migrated_valid",
+      "name": "response_inspect.json",
+      "expected_valid": true,
+      "actual_valid": true,
+      "passed": true,
+      "entry_point": "response_envelope.schema.json",
+      "errors": []
+    },
+    {
+      "set": "migrated_valid",
+      "name": "response_observe.json",
+      "expected_valid": true,
+      "actual_valid": true,
+      "passed": true,
+      "entry_point": "response_envelope.schema.json",
+      "errors": []
+    },
+    {
+      "set": "migrated_valid",
+      "name": "response_query_raw_unsupported.json",
+      "expected_valid": true,
+      "actual_valid": true,
+      "passed": true,
+      "entry_point": "response_envelope.schema.json",
+      "errors": []
+    },
+    {
+      "set": "migrated_valid",
+      "name": "response_query_structured_answer.json",
+      "expected_valid": true,
+      "actual_valid": true,
+      "passed": true,
+      "entry_point": "response_envelope.schema.json",
+      "errors": []
+    },
+    {
+      "set": "migrated_valid",
+      "name": "response_reload.json",
+      "expected_valid": true,
+      "actual_valid": true,
+      "passed": true,
+      "entry_point": "response_envelope.schema.json",
+      "errors": []
+    },
+    {
+      "set": "migrated_valid",
+      "name": "response_reset.json",
+      "expected_valid": true,
+      "actual_valid": true,
+      "passed": true,
+      "entry_point": "response_envelope.schema.json",
+      "errors": []
+    },
+    {
+      "set": "migrated_valid",
+      "name": "response_save.json",
+      "expected_valid": true,
+      "actual_valid": true,
+      "passed": true,
+      "entry_point": "response_envelope.schema.json",
+      "errors": []
+    },
+    {
+      "set": "migrated_valid",
+      "name": "response_teach.json",
+      "expected_valid": true,
+      "actual_valid": true,
+      "passed": true,
+      "entry_point": "response_envelope.schema.json",
+      "errors": []
+    },
+    {
+      "set": "migrated_negative",
+      "name": "request_feedback_evidence_only_missing_target.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "payload",
+            "feedbacks",
+            "0"
+          ],
+          "message": "'target_evidence_id' is a required property",
+          "validator": "required"
+        }
+      ]
+    },
+    {
+      "set": "migrated_negative",
+      "name": "request_feedback_requested_policy.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "payload",
+            "feedbacks",
+            "0"
+          ],
+          "message": "Additional properties are not allowed ('requested_policy' was unexpected)",
+          "validator": "additionalProperties"
+        }
+      ]
+    },
+    {
+      "set": "migrated_negative",
+      "name": "request_feedback_retraction_kind.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "payload",
+            "feedbacks",
+            "0",
+            "feedback_kind"
+          ],
+          "message": "'retraction' is not one of ['reported_disagreement', 'reported_correction', 'additional_observation', 'explanatory_teaching', 'confirmation']",
+          "validator": "enum"
+        }
+      ]
+    },
+    {
+      "set": "migrated_negative",
+      "name": "request_inspect_diagnostic_false.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "payload",
+            "diagnostic_only"
+          ],
+          "message": "True was expected",
+          "validator": "const"
+        }
+      ]
+    },
+    {
+      "set": "migrated_negative",
+      "name": "request_inspect_forbidden_weights.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "payload",
+            "include",
+            "0"
+          ],
+          "message": "'weights' is not one of ['state_hash', 'core_hash', 'budgets_consumed', 'evidence_log', 'capability_flags', 'outcome_counts', 'conflicts', 'retractions', 'evidence_scope']",
+          "validator": "enum"
+        }
+      ]
+    },
+    {
+      "set": "migrated_negative",
+      "name": "request_missing_event_id.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": [
+        {
+          "path": [],
+          "message": "'event_id' is a required property",
+          "validator": "required"
+        }
+      ]
+    },
+    {
+      "set": "migrated_negative",
+      "name": "request_observe_annotation.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "payload",
+            "observations",
+            "0"
+          ],
+          "message": "Additional properties are not allowed ('annotation' was unexpected)",
+          "validator": "additionalProperties"
+        }
+      ]
+    },
+    {
+      "set": "migrated_negative",
+      "name": "request_query_mixed_raw_structured.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "payload"
+          ],
+          "message": "{'query_id': 'q-mixed', 'query_kind': 'raw_language_examination', 'mode': 'evaluation', 'text': 'How many boxes are on the shelf?', 'tokens_a': ['how', 'many'], 'tokens_b': ['how', 'many']} is not valid under any of the given schemas",
+          "validator": "oneOf"
+        }
+      ]
+    },
+    {
+      "set": "migrated_negative",
+      "name": "request_query_structured_missing_claim.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "payload"
+          ],
+          "message": "{'query_id': 'q-missing-claim', 'query_kind': 'structured_native_probe', 'probe_type': 'structure_claim', 'diagnostic_label': 'structured_diagnostic_evaluation', 'mode': 'evaluation', 'structure': {'root': 'chase'}} is not valid under any of the given schemas",
+          "validator": "oneOf"
+        }
+      ]
+    },
+    {
+      "set": "migrated_negative",
+      "name": "request_R01_empty_object.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": [
+        {
+          "path": [],
+          "message": "'architecture_baseline' is a required property",
+          "validator": "required"
+        },
+        {
+          "path": [],
+          "message": "'arm_id' is a required property",
+          "validator": "required"
+        },
+        {
+          "path": [],
+          "message": "'budgets' is a required property",
+          "validator": "required"
+        },
+        {
+          "path": [],
+          "message": "'event_id' is a required property",
+          "validator": "required"
+        },
+        {
+          "path": [],
+          "message": "'experiment_id' is a required property",
+          "validator": "required"
+        }
+      ]
+    },
+    {
+      "set": "migrated_negative",
+      "name": "request_R02_prohibited_gold_fields.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "payload"
+          ],
+          "message": "{'query_id': 'q-r02', 'query_kind': 'raw_language_examination', 'mode': 'evaluation', 'text': 'How many boxes are on the shelf?', 'gold_answer': '2', 'expected_answer': '2'} is not valid under any of the given schemas",
+          "validator": "oneOf"
+        }
+      ]
+    },
+    {
+      "set": "migrated_negative",
+      "name": "request_R03_unknown_operation.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "op"
+          ],
+          "message": "'grade' is not one of ['reset', 'teach', 'observe', 'feedback', 'query', 'save', 'reload', 'inspect']",
+          "validator": "enum"
+        }
+      ]
+    },
+    {
+      "set": "migrated_negative",
+      "name": "request_R04_raw_query_supplied_interpretation.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "payload"
+          ],
+          "message": "{'query_id': 'q-r04', 'query_kind': 'raw_language_examination', 'mode': 'evaluation', 'text': 'How many boxes are on the shelf?', 'supplied_semantic_interpretation': {'logical_form': 'count(box) = 2'}, 'target_role_assignments': {'agent': 'dog'}} is not valid under any of the given schemas",
+          "validator": "oneOf"
+        }
+      ]
+    },
+    {
+      "set": "migrated_negative",
+      "name": "request_R05_before_after_missing_state.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "payload",
+            "observations",
+            "0"
+          ],
+          "message": "'after' is a required property",
+          "validator": "required"
+        },
+        {
+          "path": [
+            "payload",
+            "observations",
+            "0"
+          ],
+          "message": "'before' is a required property",
+          "validator": "required"
+        }
+      ]
+    },
+    {
+      "set": "migrated_negative",
+      "name": "request_R06_paired_annotation_missing.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "payload",
+            "items",
+            "0"
+          ],
+          "message": "'annotation' is a required property",
+          "validator": "required"
+        }
+      ]
+    },
+    {
+      "set": "migrated_negative",
+      "name": "request_R07_feedback_without_valid_target.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "payload",
+            "feedbacks",
+            "0"
+          ],
+          "message": "'previous_learner_response_id' is a required property",
+          "validator": "required"
+        },
+        {
+          "path": [
+            "payload",
+            "feedbacks",
+            "0"
+          ],
+          "message": "'target_commitment_id' is a required property",
+          "validator": "required"
+        }
+      ]
+    },
+    {
+      "set": "migrated_negative",
+      "name": "request_R08_reload_verify_hashes_false.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "payload"
+          ],
+          "message": "Additional properties are not allowed ('verify_hashes' was unexpected)",
+          "validator": "additionalProperties"
+        }
+      ]
+    },
+    {
+      "set": "migrated_negative",
+      "name": "request_reload_missing_manifest.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "payload"
+          ],
+          "message": "'manifest' is a required property",
+          "validator": "required"
+        }
+      ]
+    },
+    {
+      "set": "migrated_negative",
+      "name": "request_reset_missing_expected_core_hash.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "payload"
+          ],
+          "message": "'expected_core_hash' is a required property",
+          "validator": "required"
+        }
+      ]
+    },
+    {
+      "set": "migrated_negative",
+      "name": "request_save_unknown_field.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "payload"
+          ],
+          "message": "Additional properties are not allowed ('unknown_save_option' was unexpected)",
+          "validator": "additionalProperties"
+        }
+      ]
+    },
+    {
+      "set": "migrated_negative",
+      "name": "request_teach_annotation_without_paired.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "request_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "payload",
+            "items",
+            "0"
+          ],
+          "message": "{'evidence_id': 'ev-0000000000000018', 'type': 'surface_utterance', 'origin': 'public_dataset', 'observable': 'The dog chased the cat.', 'annotation': {'supervision': 'supplied_semantic_annotation', 'logical_form': 'chase(dog, cat)'}, 'stage': 'C', 'curriculum_track': 'supervised_form_meaning', 'target': {'concept': 'chase'}} should not be valid under {'required': ['annotation']}",
+          "validator": "not"
+        }
+      ]
+    },
+    {
+      "set": "migrated_negative",
+      "name": "response_feedback_missing_rejected_feedback_ids.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "response_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "payload"
+          ],
+          "message": "'rejected_feedback_ids' is a required property",
+          "validator": "required"
+        }
+      ]
+    },
+    {
+      "set": "migrated_negative",
+      "name": "response_inspect_state_hash_changed.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "response_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "payload",
+            "state_hash_unchanged"
+          ],
+          "message": "True was expected",
+          "validator": "const"
+        }
+      ]
+    },
+    {
+      "set": "migrated_negative",
+      "name": "response_observe_missing_rejected_count.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "response_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "payload"
+          ],
+          "message": "'rejected' is a required property",
+          "validator": "required"
+        }
+      ]
+    },
+    {
+      "set": "migrated_negative",
+      "name": "response_query_abstain_missing_evidence_need.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "response_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "cognitive_outcome",
+            "evidence_need"
+          ],
+          "message": "[] should be non-empty",
+          "validator": "minItems"
+        }
+      ]
+    },
+    {
+      "set": "migrated_negative",
+      "name": "response_query_answer_missing_commitment.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "response_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "cognitive_outcome"
+          ],
+          "message": "'commitment_id' is a required property",
+          "validator": "required"
+        }
+      ]
+    },
+    {
+      "set": "migrated_negative",
+      "name": "response_query_answer_missing_response_text.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "response_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "payload"
+          ],
+          "message": "'response_text' is a required property",
+          "validator": "required"
+        }
+      ]
+    },
+    {
+      "set": "migrated_negative",
+      "name": "response_query_evaluator_score_field.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "response_envelope.schema.json",
+      "errors": [
+        {
+          "path": [],
+          "message": "Additional properties are not allowed ('score' was unexpected)",
+          "validator": "additionalProperties"
+        }
+      ]
+    },
+    {
+      "set": "migrated_negative",
+      "name": "response_query_resource_exhausted_completed_answer.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "response_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "cognitive_outcome",
+            "status"
+          ],
+          "message": "'answer' is not one of ['resource_exhausted', 'unknown']",
+          "validator": "enum"
+        },
+        {
+          "path": [
+            "learner_outcome"
+          ],
+          "message": "'error' was expected",
+          "validator": "const"
+        },
+        {
+          "path": [
+            "protocol_status"
+          ],
+          "message": "'completed' was expected",
+          "validator": "const"
+        },
+        {
+          "path": [
+            "protocol_status"
+          ],
+          "message": "'completed' was expected",
+          "validator": "const"
+        }
+      ]
+    },
+    {
+      "set": "migrated_negative",
+      "name": "response_query_transport_error_accepted_answer.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "response_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "cognitive_outcome",
+            "status"
+          ],
+          "message": "'unknown' was expected",
+          "validator": "const"
+        },
+        {
+          "path": [
+            "learner_outcome"
+          ],
+          "message": "'error' was expected",
+          "validator": "const"
+        },
+        {
+          "path": [
+            "protocol_status"
+          ],
+          "message": "'error' was expected",
+          "validator": "const"
+        }
+      ]
+    },
+    {
+      "set": "migrated_negative",
+      "name": "response_query_unsupported_as_answer.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "response_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "cognitive_outcome",
+            "evidence_need"
+          ],
+          "message": "[] should be non-empty",
+          "validator": "minItems"
+        },
+        {
+          "path": [
+            "cognitive_outcome",
+            "status"
+          ],
+          "message": "'unsupported' was expected",
+          "validator": "const"
+        },
+        {
+          "path": [
+            "learner_outcome"
+          ],
+          "message": "'accepted' was expected",
+          "validator": "const"
+        }
+      ]
+    },
+    {
+      "set": "migrated_negative",
+      "name": "response_R01_empty_object.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "response_envelope.schema.json",
+      "errors": [
+        {
+          "path": [],
+          "message": "'architecture_baseline' is a required property",
+          "validator": "required"
+        },
+        {
+          "path": [],
+          "message": "'arm_id' is a required property",
+          "validator": "required"
+        },
+        {
+          "path": [],
+          "message": "'cognitive_outcome' is a required property",
+          "validator": "required"
+        },
+        {
+          "path": [],
+          "message": "'event_id' is a required property",
+          "validator": "required"
+        },
+        {
+          "path": [],
+          "message": "'evidence_accounting' is a required property",
+          "validator": "required"
+        }
+      ]
+    },
+    {
+      "set": "migrated_negative",
+      "name": "response_R09_accepted_with_protocol_violation.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "response_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "cognitive_outcome",
+            "status"
+          ],
+          "message": "'unknown' was expected",
+          "validator": "const"
+        },
+        {
+          "path": [
+            "learner_outcome"
+          ],
+          "message": "'error' was expected",
+          "validator": "const"
+        },
+        {
+          "path": [
+            "protocol_status"
+          ],
+          "message": "'completed' was expected",
+          "validator": "const"
+        },
+        {
+          "path": [
+            "protocol_status"
+          ],
+          "message": "'completed' was expected",
+          "validator": "const"
+        }
+      ]
+    },
+    {
+      "set": "migrated_negative",
+      "name": "response_reload_identity_mismatch_accepted.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "response_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "cognitive_outcome",
+            "status"
+          ],
+          "message": "'reloaded' is not one of ['unknown', 'execution_failure']",
+          "validator": "enum"
+        },
+        {
+          "path": [
+            "learner_outcome"
+          ],
+          "message": "'error' was expected",
+          "validator": "const"
+        },
+        {
+          "path": [
+            "protocol_status"
+          ],
+          "message": "'completed' is not one of ['execution_failure', 'rejected_invalid_request', 'profile_not_supported', 'protocol_violation']",
+          "validator": "enum"
+        }
+      ]
+    },
+    {
+      "set": "migrated_negative",
+      "name": "response_reset_reset_confirmed_false.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "response_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "payload",
+            "reset_confirmed"
+          ],
+          "message": "True was expected",
+          "validator": "const"
+        }
+      ]
+    },
+    {
+      "set": "migrated_negative",
+      "name": "response_save_bad_snapshot_id.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "response_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "payload",
+            "snapshot_id"
+          ],
+          "message": "'snapshot-1' does not match '^snap-[0-9a-f]{16,64}$'",
+          "validator": "pattern"
+        }
+      ]
+    },
+    {
+      "set": "migrated_negative",
+      "name": "response_teach_missing_state_hash.json",
+      "expected_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "entry_point": "response_envelope.schema.json",
+      "errors": [
+        {
+          "path": [
+            "payload"
+          ],
+          "message": "'state_hash' is a required property",
+          "validator": "required"
+        }
+      ]
+    }
+  ],
+  "lifecycle_reference_cases": {
+    "status": "PASS",
+    "total": 11,
+    "passed": 11,
+    "results": [
+      {
+        "id": "L01",
+        "name": "conflicting_duplicate_event",
+        "kind": "event_replay",
+        "expected": {
+          "lifecycle_accept": false,
+          "reason_code": "conflicting_duplicate_event",
+          "schema_valid": true
+        },
+        "actual": {
+          "lifecycle_accept": false,
+          "reason_code": "conflicting_duplicate_event"
+        },
+        "passed": true
+      },
+      {
+        "id": "L02",
+        "name": "idempotent_retry_same_event_payload",
+        "kind": "event_replay",
+        "expected": {
+          "lifecycle_accept": true,
+          "reason_code": "idempotent_replay_no_duplicate_mutation",
+          "schema_valid": true
+        },
+        "actual": {
+          "lifecycle_accept": true,
+          "reason_code": "idempotent_replay_no_duplicate_mutation"
+        },
+        "passed": true
+      },
+      {
+        "id": "L03",
+        "name": "cross_learner_replay_rejected",
+        "kind": "event_replay",
+        "expected": {
+          "lifecycle_accept": false,
+          "reason_code": "cross_learner_or_arm_replay",
+          "schema_valid": true
+        },
+        "actual": {
+          "lifecycle_accept": false,
+          "reason_code": "cross_learner_or_arm_replay"
+        },
+        "passed": true
+      },
+      {
+        "id": "L04",
+        "name": "cross_arm_replay_rejected",
+        "kind": "event_replay",
+        "expected": {
+          "lifecycle_accept": false,
+          "reason_code": "cross_learner_or_arm_replay",
+          "schema_valid": true
+        },
+        "actual": {
+          "lifecycle_accept": false,
+          "reason_code": "cross_learner_or_arm_replay"
+        },
+        "passed": true
+      },
+      {
+        "id": "L05",
+        "name": "other_learner_snapshot_identity_schema_valid",
+        "kind": "snapshot_identity",
+        "expected": {
+          "lifecycle_accept": false,
+          "reason_code": "identity_mismatch",
+          "schema_valid": true
+        },
+        "actual": {
+          "lifecycle_accept": false,
+          "reason_code": "identity_mismatch"
+        },
+        "passed": true
+      },
+      {
+        "id": "L06",
+        "name": "incorrect_state_hash_schema_valid",
+        "kind": "state_hash_integrity",
+        "expected": {
+          "lifecycle_accept": false,
+          "reason_code": "state_hash_mismatch",
+          "schema_valid": true
+        },
+        "actual": {
+          "lifecycle_accept": false,
+          "reason_code": "state_hash_mismatch"
+        },
+        "passed": true
+      },
+      {
+        "id": "L07",
+        "name": "correct_state_hash_canonical_valid",
+        "kind": "state_hash_integrity",
+        "expected": {
+          "lifecycle_accept": true,
+          "reason_code": "state_hash_matches",
+          "schema_valid": true
+        },
+        "actual": {
+          "lifecycle_accept": true,
+          "reason_code": "state_hash_matches"
+        },
+        "passed": true
+      },
+      {
+        "id": "L08",
+        "name": "exam_persistent_state_mutation_rejected",
+        "kind": "exam_mutation",
+        "expected": {
+          "lifecycle_accept": false,
+          "reason_code": "persistent_state_mutated_in_exam",
+          "schema_valid": true
+        },
+        "actual": {
+          "lifecycle_accept": false,
+          "reason_code": "persistent_state_mutated_in_exam"
+        },
+        "passed": true
+      },
+      {
+        "id": "L09",
+        "name": "exam_transient_cognition_allowed",
+        "kind": "exam_mutation",
+        "expected": {
+          "lifecycle_accept": true,
+          "reason_code": "persistent_state_unchanged",
+          "schema_valid": true
+        },
+        "actual": {
+          "lifecycle_accept": true,
+          "reason_code": "persistent_state_unchanged"
+        },
+        "passed": true
+      },
+      {
+        "id": "L10",
+        "name": "cold_reload_manifest_byte_hash_mismatch",
+        "kind": "manifest_integrity",
+        "expected": {
+          "lifecycle_accept": false,
+          "reason_code": "artifact_byte_hash_mismatch",
+          "schema_valid": true
+        },
+        "actual": {
+          "lifecycle_accept": false,
+          "reason_code": "artifact_byte_hash_mismatch"
+        },
+        "passed": true
+      },
+      {
+        "id": "L11",
+        "name": "cold_reload_manifest_byte_hash_match",
+        "kind": "manifest_integrity",
+        "expected": {
+          "lifecycle_accept": true,
+          "reason_code": "manifest_verified",
+          "schema_valid": true
+        },
+        "actual": {
+          "lifecycle_accept": true,
+          "reason_code": "manifest_verified"
+        },
+        "passed": true
+      }
+    ],
+    "note": "Synthetic test-only lifecycle reference checker; NOT native adapter or native lifecycle enforcement."
+  },
+  "canonicalization_vectors": {
+    "status": "PASS",
+    "total": 12,
+    "passed": 12,
+    "results": [
+      {
+        "id": "V01",
+        "kind": "canonicalize",
+        "passed": true,
+        "detail": {
+          "canonical_match": true,
+          "raw_match": true,
+          "domains_match": true
+        }
+      },
+      {
+        "id": "V02",
+        "kind": "canonicalize",
+        "passed": true,
+        "detail": {
+          "canonical_match": true,
+          "raw_match": true,
+          "domains_match": true
+        }
+      },
+      {
+        "id": "V03",
+        "kind": "canonicalize",
+        "passed": true,
+        "detail": {
+          "canonical_match": true,
+          "raw_match": true,
+          "domains_match": true
+        }
+      },
+      {
+        "id": "V04",
+        "kind": "canonicalize",
+        "passed": true,
+        "detail": {
+          "canonical_match": true,
+          "raw_match": true,
+          "domains_match": true
+        }
+      },
+      {
+        "id": "V05",
+        "kind": "canonicalize",
+        "passed": true,
+        "detail": {
+          "canonical_match": true,
+          "raw_match": true,
+          "domains_match": true
+        }
+      },
+      {
+        "id": "V06",
+        "kind": "canonicalize",
+        "passed": true,
+        "detail": {
+          "canonical_match": true,
+          "raw_match": true,
+          "domains_match": true
+        }
+      },
+      {
+        "id": "V07",
+        "kind": "reject_parse",
+        "passed": true,
+        "detail": "duplicate_key"
+      },
+      {
+        "id": "V08",
+        "kind": "reject_parse",
+        "passed": true,
+        "detail": "non_finite"
+      },
+      {
+        "id": "V09",
+        "kind": "reject_parse",
+        "passed": true,
+        "detail": "unsafe_integer"
+      },
+      {
+        "id": "V10",
+        "kind": "reject_parse",
+        "passed": true,
+        "detail": "lone_surrogate"
+      },
+      {
+        "id": "V11",
+        "kind": "manifest_paths_valid",
+        "passed": true,
+        "detail": [
+          "a/c.txt",
+          "b.txt",
+          "z/1.json"
+        ]
+      },
+      {
+        "id": "V12",
+        "kind": "manifest_paths_reject",
+        "passed": true,
+        "detail": [
+          "invalid_path",
+          "invalid_path",
+          "invalid_path",
+          "invalid_path",
+          "invalid_path"
+        ]
+      }
+    ]
+  }
+}

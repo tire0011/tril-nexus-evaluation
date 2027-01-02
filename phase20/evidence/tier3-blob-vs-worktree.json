@@ -1,0 +1,123 @@
+{
+ "check": "Tier3 raw blob bytes vs Windows working-tree bytes, kept separate from git-blob identity",
+ "repo": "<eval-workspace>/phase19/upstream-r2",
+ "revision": "9b74b619d528dd175b4a8c35fbeb61341778d650",
+ "baseline": "5334647cba1ce42146328754347ecf628b49901b",
+ "core_autocrlf_local": "false",
+ "rows": [
+  {
+   "path": "NEXUS-167R5/letter_runtime.py",
+   "manifest_sha256": "231435f62e3a687fdfc4778dcdac9fb325dffc6a6a6044b754b5b6c3510afb5d",
+   "blob_sha256": "231435f62e3a687fdfc4778dcdac9fb325dffc6a6a6044b754b5b6c3510afb5d",
+   "blob_matches_manifest": true,
+   "worktree_sha256": "b9132c9d446589fbe5b81422c06d886d9acb73507a5337964b5d1ce3a4d02a23",
+   "worktree_matches_manifest": false,
+   "worktree_CRLF_lines": 367,
+   "worktree_LF_lines": 367,
+   "blob_is_lfs_pointer": false,
+   "note": "git-blob identity is the durable artifact identity; the CRLF working-tree smudge is a local clone EOL artifact, not a content change"
+  },
+  {
+   "path": "NEXUS-167R6/word_runtime.py",
+   "manifest_sha256": "fe909c0c91b74a69cd2b15c73a332a5b0c0e8016e9752a8fe425af508a68d6eb",
+   "blob_sha256": "fe909c0c91b74a69cd2b15c73a332a5b0c0e8016e9752a8fe425af508a68d6eb",
+   "blob_matches_manifest": true,
+   "worktree_sha256": "0b4551bfb6176b244ba03289e11c9a3fd37fcebef15899472e4061d861738106",
+   "worktree_matches_manifest": false,
+   "worktree_CRLF_lines": 262,
+   "worktree_LF_lines": 262,
+   "blob_is_lfs_pointer": false,
+   "note": "git-blob identity is the durable artifact identity; the CRLF working-tree smudge is a local clone EOL artifact, not a content change"
+  },
+  {
+   "path": "NEXUS-167R7/phrase_runtime.py",
+   "manifest_sha256": "906d2c2609ae3b62ca17320c46d8d73396bb067d2a87d261fd68c27c9428312a",
+   "blob_sha256": "906d2c2609ae3b62ca17320c46d8d73396bb067d2a87d261fd68c27c9428312a",
+   "blob_matches_manifest": true,
+   "worktree_sha256": "20ed70f7764fe4fd7c22497d5c2dd8cfb5699d0c93d71c73eb38cc1a34f165f3",
+   "worktree_matches_manifest": false,
+   "worktree_CRLF_lines": 355,
+   "worktree_LF_lines": 355,
+   "blob_is_lfs_pointer": false,
+   "note": "git-blob identity is the durable artifact identity; the CRLF working-tree smudge is a local clone EOL artifact, not a content change"
+  },
+  {
+   "path": "NEXUS-167R8/structure_runtime.py",
+   "manifest_sha256": "962a63fcac445072e61b667ed293fb4fb21899645dce484c749135e36c5d6791",
+   "blob_sha256": "962a63fcac445072e61b667ed293fb4fb21899645dce484c749135e36c5d6791",
+   "blob_matches_manifest": true,
+   "worktree_sha256": "c638020e73e1f72a62a6b6adb549c06fa5af05cf0b5690328accf5fa0b87267c",
+   "worktree_matches_manifest": false,
+   "worktree_CRLF_lines": 683,
+   "worktree_LF_lines": 683,
+   "blob_is_lfs_pointer": false,
+   "note": "git-blob identity is the durable artifact identity; the CRLF working-tree smudge is a local clone EOL artifact, not a content change"
+  },
+  {
+   "path": "NEXUS-167R9/semantic_runtime.py",
+   "manifest_sha256": "4e87a56b72e2afdf38df2f808423437a75f561afc0939c9c5eb7515177e63bff",
+   "blob_sha256": "4e87a56b72e2afdf38df2f808423437a75f561afc0939c9c5eb7515177e63bff",
+   "blob_matches_manifest": true,
+   "worktree_sha256": "e41f3ef62e45cf1de1e83ced39f1007e2d6252262330d818e9a6d5790843c4ad",
+   "worktree_matches_manifest": false,
+   "worktree_CRLF_lines": 464,
+   "worktree_LF_lines": 464,
+   "blob_is_lfs_pointer": false,
+   "note": "git-blob identity is the durable artifact identity; the CRLF working-tree smudge is a local clone EOL artifact, not a content change"
+  },
+  {
+   "path": "NEXUS-167R11T4/tier4_runtime.py",
+   "manifest_sha256": "b1875d4a46f773515da5ba447ea9a2f1d15813e5528301ac50a812c01ff7998a",
+   "blob_sha256": "b1875d4a46f773515da5ba447ea9a2f1d15813e5528301ac50a812c01ff7998a",
+   "blob_matches_manifest": true,
+   "worktree_sha256": "ee076999504d8ad663078c378da2be993b23e68315f614122da99c004cb80af2",
+   "worktree_matches_manifest": false,
+   "worktree_CRLF_lines": 241,
+   "worktree_LF_lines": 241,
+   "blob_is_lfs_pointer": false,
+   "note": "git-blob identity is the durable artifact identity; the CRLF working-tree smudge is a local clone EOL artifact, not a content change"
+  },
+  {
+   "path": "NEXUS-167R12/hypothesis_runtime.py",
+   "manifest_sha256": "636386dcf0ac737d715fbf5018461632c582b85c5ad7ce91b51a4aa2da55aaba",
+   "blob_sha256": "636386dcf0ac737d715fbf5018461632c582b85c5ad7ce91b51a4aa2da55aaba",
+   "blob_matches_manifest": true,
+   "worktree_sha256": "39ea0d142c7dcc8521dfaa9cba292a3cbd8d1cd72b92d5aa8273046f2dcb6d62",
+   "worktree_matches_manifest": false,
+   "worktree_CRLF_lines": 751,
+   "worktree_LF_lines": 751,
+   "blob_is_lfs_pointer": false,
+   "note": "git-blob identity is the durable artifact identity; the CRLF working-tree smudge is a local clone EOL artifact, not a content change"
+  },
+  {
+   "path": "NEXUS-090R4/runtime090r4.py",
+   "manifest_sha256": "1cdca31bf5967f28b3809622bc002c44623a6cad2f01d7e931c2880b0e119566",
+   "blob_sha256": "1cdca31bf5967f28b3809622bc002c44623a6cad2f01d7e931c2880b0e119566",
+   "blob_matches_manifest": true,
+   "worktree_sha256": "285e5062701afb5c467e0cc362d80959105535434823964ebb58441906545e51",
+   "worktree_matches_manifest": false,
+   "worktree_CRLF_lines": 259,
+   "worktree_LF_lines": 259,
+   "blob_is_lfs_pointer": false,
+   "note": "git-blob identity is the durable artifact identity; the CRLF working-tree smudge is a local clone EOL artifact, not a content change"
+  },
+  {
+   "path": "NEXUS-167R12R1/runs/r12-discovery-r1-v1/summary.json",
+   "manifest_sha256": "0b1a731ef465e5363ac49e6fadb0f1573e8896982dd7b6b91bd864c0ad8b2bcf",
+   "blob_sha256": "c179803a31c7a789a3840965ff311bb26f40409f15b44dc5df2c09bb48cf3837",
+   "blob_matches_manifest": false,
+   "worktree_sha256": "0b1a731ef465e5363ac49e6fadb0f1573e8896982dd7b6b91bd864c0ad8b2bcf",
+   "worktree_matches_manifest": true,
+   "worktree_CRLF_lines": 0,
+   "worktree_LF_lines": 2536,
+   "blob_is_lfs_pointer": true,
+   "note": "git-blob identity is the durable artifact identity; the CRLF working-tree smudge is a local clone EOL artifact, not a content change"
+  }
+ ],
+ "summary": {
+  "native_sources": 9,
+  "blob_matches_manifest": 8,
+  "worktree_crlf_smudged": 8,
+  "lfs_pointers": 1
+ }
+}

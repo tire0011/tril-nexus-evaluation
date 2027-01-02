@@ -1,0 +1,46 @@
+{
+ "phase": "PHASE23-A3-REPRODUCTION-BEFORE-FIX",
+ "adapter": "NEXUS-172-M1-R1 @ 35df5e8a",
+ "findings": [
+  {
+   "id": "A3-hrl",
+   "protocol_status": "completed",
+   "claimed_enforcement": "ENFORCED",
+   "hrl_calls_delta_actual": 2,
+   "max_hrl_calls": 0,
+   "verdict": "GAP-REPRODUCED"
+  },
+  {
+   "id": "A3-steps",
+   "protocol_status": "completed",
+   "claimed_enforcement": "ENFORCED",
+   "steps_reported": 2,
+   "max_steps": 0,
+   "verdict": "GAP-REPRODUCED"
+  },
+  {
+   "id": "A3-wall",
+   "protocol_status": "completed",
+   "wall_seconds_actual": 0.013675,
+   "max_wall_seconds": 1e-06,
+   "claimed_enforcement": "ENFORCED",
+   "verdict": "GAP-REPRODUCED"
+  },
+  {
+   "id": "A3-candidates",
+   "protocol_status": "completed",
+   "candidate_evaluations_reported": 1,
+   "generator_proposals_actual": 1,
+   "max_candidate_evaluations": 0,
+   "verdict": "GAP-REPRODUCED"
+  },
+  {
+   "id": "A3-wallms-alias",
+   "protocol_status": "completed",
+   "max_wall_ms_sent": 999999999,
+   "max_wall_seconds": 120,
+   "verdict": "GAP-REPRODUCED (alias mismatch accepted)"
+  }
+ ],
+ "reproduced": 5
+}

@@ -1,0 +1,11 @@
+c42f4e1c458270e84cb173c5614e48a47029ce9569349db6d34527cb163ee421 *./common.defs.json
+7c4675d902dd55d17630c8634742271d060e2996768a3993cc6fef7819e4ee7e *./ops/feedback.payload.schema.json
+61a688cd18e5f8646cba56c23aba3ac85c42b1a09605fdd77ca69781076e0845 *./ops/inspect.payload.schema.json
+b01e3ec041312765d6dec5c53bf3b705c132f55e3538498e7f4821ee1e023638 *./ops/observe.payload.schema.json
+20cb70d6a7c80c319f91ebacef73dbe39e10a0349f5385b22c469e465bce4baf *./ops/query.payload.schema.json
+7d9449dd02c7a15322fcd4cfb4fe6005cd4391e3ce4d7632b8ca364566352715 *./ops/reload.payload.schema.json
+e6235b2859c0503edd726cac9f3be9d09a6b157bfef5b92a9c6fd1ce05308f07 *./ops/reset.payload.schema.json
+efb1b12dadff26e53bac74624788ac30003ad3fe0064ad6b4bd591c807d46be9 *./ops/save.payload.schema.json
+3c5c6d69364758ae9b47ed3dfca613ed4b8b3dd20ea6bf5ad045e1b87fb2a599 *./ops/teach.payload.schema.json
+2bbe9c6cada3dfab1c2f8f486bed85db9aff73137f7d2d13bbfe689416156371 *./request_envelope.schema.json
+de44597fd2d06db44b49c46482dfcb78fd646cedab46c8887221f626746cf3d1 *./response_envelope.schema.json

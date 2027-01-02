@@ -1,0 +1,20 @@
+{"id": "T4-01", "status": "pass", "detail": "reset ok; components=7; hrl=FROZEN_ACTIVE; ckpt core=191335831268"}
+{"id": "T4-02", "status": "pass", "detail": "state0=7d66b8dd4da256fa"}
+{"id": "T4-03", "status": "pass", "detail": "routes=['L.LetterConceptSpace.acquire', 'L.LetterConceptSpace.acquire', 'L.LetterConceptSpace.acquire', 'L.LetterConceptSpace.acquire', 'L.LetterConceptSpace.acquire', 'L.LetterConceptSpace.acquire', 'L.LetterConceptSpace.acquire', 'W.WordConceptMemory.learn', 'W.WordConceptMemory.learn', 'P.PhraseConceptRuntime.learn_phrase', 'S.SemanticLexicon.acquire', 'TIER4.Tier4SemanticLexicon.acquire'] statuses=['bound', 'bound', 'bound', 'bound', 'bound', 'bound', 'bound', 'bound', 'bound', 'bound', 'bound', 'bound']"}
+{"id": "T4-04", "status": "pass", "detail": "discovery ran via frozen HRL; hrl_calls=4 selected_schemas=1 statuses=['no_commitment', 'no_commitment']"}
+{"id": "T4-05", "status": "pass", "detail": "outcome=accepted route=R12.DiscoveryRuntime.predict_sentence"}
+{"id": "T4-06", "status": "pass", "detail": "honest unsupported/abstain, no fabricated answer"}
+{"id": "T4-07", "status": "pass", "detail": "outcome=accepted native={'equivalent': False, 'status': 'ok'}"}
+{"id": "T4-08", "status": "pass", "detail": "diagnostics keys=['capability_flags', 'conflicts', 'core_hash', 'evidence_scope', 'retractions', 'state_hash']"}
+{"id": "T4-09", "status": "pass", "detail": "evidence-only feedback accepted; conflicts=0 commitment_targets=0"}
+{"id": "T4-10", "status": "pass", "detail": "idempotent replay ok; conflicting duplicate rejected"}
+{"id": "T4-11", "status": "pass", "detail": "cross-arm replay of same event rejected"}
+{"id": "T4-12", "status": "pass", "detail": "snapshot snap-9416725410194da with 9 hashed files, manifest digest ok"}
+{"id": "T4-13", "status": "pass", "detail": "cold process reload ok; post-reload query outcome=accepted"}
+{"id": "T4-14", "status": "pass", "detail": "corrupted snapshot fail-closed, no partial restore: fail-closed, no partial restore: hash mismatch: R12.json"}
+{"id": "T4-15", "status": "pass", "detail": "cross-learner reload rejected (identity_match=false)"}
+{"id": "T4-16", "status": "pass", "detail": "wrong profile / missing event_id / extra field all rejected"}
+{"id": "T4-17", "status": "pass", "detail": "budget exhaustion distinct (resource_exhausted), not cognitive failure"}
+{"id": "T4-18", "status": "pass", "detail": "git status: only NEXUS-172-M1-R1/ additions; frozen sources untouched"}
+{"id": "T4-19", "status": "not_run", "detail": "NOT_RUN until Tier 4 review and separate exam authorization; no sealed items used"}
+{"id": "T4-20", "status": "not_run", "detail": "declared unsupported; native R12 records conflict, retraction is manual"}

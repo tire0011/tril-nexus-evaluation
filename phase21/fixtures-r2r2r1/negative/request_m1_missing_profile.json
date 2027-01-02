@@ -1,0 +1,17 @@
+{
+  "protocol": "tril-nexus-educational-contract",
+  "version": "0.4-proposed-joint-m1",
+  "schema_version": "tril-educational-interface/0.4-proposed-joint-m1",
+  "op": "teach",
+  "request_id": "23232323-2323-4232-8232-232323232323",
+  "event_id": "evt-1123456789abcdef",
+  "session_id": "sess-0123456789abcdef",
+  "arm_id": "arm-A",
+  "experiment_id": "exp-170-r2",
+  "learner_id": "learner-tr1",
+  "run_id": "run-r2-v1",
+  "seed": 20261231,
+  "budgets": {"max_teach_items": 100, "max_observe_items": 100, "max_feedback_items": 100, "max_query_chars": 20000, "max_wall_seconds": 30, "max_steps": 1000, "max_hrl_calls": 1000, "max_candidate_evaluations": 1000, "max_evidence_items": 1000},
+  "architecture_baseline": {"identifier": "tril-nexus-170-design-b-r2-proposal", "baseline_ref": "base-0123456789abcdef", "core_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "core_hashes": {"L": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "HRL": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}},
+  "payload": {"curriculum_track": "supervised_form_meaning", "items": [{"evidence_id": "ev-0000000000000001", "type": "paired_annotation", "origin": "public_dataset", "observable": "x", "annotation": {"supervision": "supplied_semantic_annotation", "logical_form": "lf"}, "stage": "C", "curriculum_track": "supervised_form_meaning", "target": {}}]}
+}

@@ -1,0 +1,5 @@
+{
+ "fixtures_public_sha256": "afca203bf54d6b218a76738bdf84ad73e983ab0cfe7429ace92ba16fa99cc5c7",
+ "gold_evaluator_only_sha256": "f413f3490a5fba5fd2afdb12cfeab4b1a710cf8ce7de76c08aabb2795b81ceb0",
+ "note": "gold file never sent to adapter; learner-visible requests contain only public fixtures. No upstream sealed exam/answer items used."
+}

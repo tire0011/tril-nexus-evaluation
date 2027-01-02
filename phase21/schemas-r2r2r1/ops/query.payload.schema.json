@@ -1,0 +1,7 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tril-nexus.local/schemas/170-design-b-r2r2-r1/ops/query.payload.schema.json",
+  "title": "TRIL-Nexus Joint Educational Contract R2R2-R1 query payload entry point — PROPOSAL",
+  "description": "Executable operation-specific payload entry point for the mutually exclusive raw-language examination and structured native probe request payloads. Not a standalone message envelope.",
+  "$ref": "../common.defs.json#/$defs/queryPayload"
+}

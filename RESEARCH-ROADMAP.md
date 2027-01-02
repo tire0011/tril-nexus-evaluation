@@ -315,3 +315,8 @@ for promotion · local commits permitted for history; **no push/publish without 
   learner_outcome projection retention (JRQ C3) resolved; (5) only then epistemic-autonomy
   falsifiability trials with the native learner (scorer already tested on public simulated
   traces). Tier 4/5 remain NOT_RUN. Hard stop before native code/inference.
+
+## Phase 24 next steps
+
+- Contribution pinned at tire0011/TRIL-Nexus@8e660cd5 (branch feature/m1-native-educational-adapter); evaluation evidence on research/phase19-23-m1-evaluation. Owner to communicate results upstream after verified publication; no PR opened by evaluator.
+- Native epistemic-revision study proposed (read-only analysis of frozen R12 conflict path, S/Tier4 retraction, provenance; AGM/JTMS/TMS literature review; minimal separately versioned native experiment pre-registered with matched controls) — pending joint scope with Dragos. No cognitive implementation yet.
